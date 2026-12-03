@@ -1,6 +1,6 @@
 # Page 5 | Validating modules and discovering communication directly in spatial data
 
-[← Home](../../README.en.md#7-readouts-in-spatial-data) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · **5 Spatial-first validation** · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](05_spatial_first_validation.md)
+[← Home](../../README.md#7-readouts-in-spatial-data) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · **5 Spatial-first validation** · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](05_spatial_first_validation.md)
 
 The 0906 release followed the sequence “single-cell CMs → single-cell LIANA → axis selection → spatial readouts → bulk proxies.” Spatial data entered late in the chain, testing axes that had already been selected. This page considers moving spatial validation earlier: once modules have been identified, first test whether their members meet in tissue, then investigate communication only among those cell pairs.
 
@@ -38,4 +38,4 @@ The 0906 release followed the sequence “single-cell CMs → single-cell LIANA 
 
 The project also has a SpaCoVarNet prototype (design dated 2026-10-28) in which sample and spatial views share W but have separate H matrices, with graph regularization. Using 106 historical states, 755 samples, and one field of 6,090 cells, the real spatial graph produced lower roughness than two null models. This shows only that graph regularization behaves as designed; whether it yields more biologically valid modules still requires the independent spatial readouts above. For completed eligibility assessment of MERFISH spatial molecular measurements, see the [CM02 spatial measurement extension](../../methods/CM02-spatial-communication-extension-20261018.md).
 
-[← Home](../../README.en.md#7-readouts-in-spatial-data)
+[← Home](../../README.md#7-readouts-in-spatial-data)

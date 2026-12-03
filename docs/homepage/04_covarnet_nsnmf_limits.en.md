@@ -1,6 +1,6 @@
 # Page 4 | Limitations of nsNMF in CoVarNet and possible improvements
 
-[← Home](../../README.en.md#5-the-k9-cellular-module-landscape) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · **4 nsNMF** · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](04_covarnet_nsnmf_limits.md)
+[← Home](../../README.md#5-the-k9-cellular-module-landscape) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · **4 nsNMF** · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](04_covarnet_nsnmf_limits.md)
 
 CoVarNet formulates the question “which cell populations increase and decrease together?” as a nonnegative matrix factorization problem. This formulation is simple and interpretable, but input construction and optimization details can substantially affect the modules obtained. This page illustrates these effects using a reproducible simulation and diagnostics from actual project fits.
 
@@ -43,4 +43,4 @@ S smooths H toward the mean across factors, encouraging a sparser W and making m
 
 A basic identity for within-cell-type states is m = Σₖ π_k·μ_k, the mean of program g in parent lineage c for patient p, where π is the subtype proportion and μ the within-subtype mean. Standardizing to fixed reference proportions π_ref separates changes in subtype composition from changes in within-subtype state. The tool review dated 2026-10-28 assigns six NMF implementations to different roles: cNMF for consensus across repeated fits; RcppML for fast sensitivity fits; CoGAPS for posterior parameter uncertainty; log1pNMF for changing the link between count means and programs; LIGER for separating shared and source-specific structure; and scikit-learn as a transparent baseline. They address different problems and should not be placed in a single ranking. See the [next-stage plan](../../methods/CM-project-next-stage-20261030.md) and [CoVarNet comparison report dated 2026-10-31](../reports/20261031_TME_CM_review/CoVarNet_comparison.md).
 
-[← Home](../../README.en.md#5-the-k9-cellular-module-landscape)
+[← Home](../../README.md#5-the-k9-cellular-module-landscape)

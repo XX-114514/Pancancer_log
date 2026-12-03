@@ -1,6 +1,6 @@
 # Page 1 | Dataset selection and processing
 
-[← Home](../../README.en.md#3-data-organization) · Pages: **1 Data** · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](01_datasets.md)
+[← Home](../../README.md#3-data-organization) · Pages: **1 Data** · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](01_datasets.md)
 
 This page describes the datasets assembled at different stages, the questions each collection was intended to address, and the shift from maximizing cell numbers to establishing eligibility by specimen and patient.
 
@@ -54,4 +54,4 @@ From October onward, data were therefore divided into four use categories: non-e
 | Enriched and non-enriched material is mixed | Compositional proportions have different meanings | Analyze separate branches; do not project enriched material as whole TME |
 | Treatment phase remains unverified for 457 of the 770 eligible TME units | Material from different phases enters the same NMF | First freeze a subset with verifiable treatment phases |
 
-[← Home](../../README.en.md#3-data-organization)
+[← Home](../../README.md#3-data-organization)

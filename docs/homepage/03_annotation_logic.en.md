@@ -1,6 +1,6 @@
 # Page 3 | Annotation logic in the 0906 release and subsequent revisions
 
-[← Home](../../README.en.md#4-integration-and-annotation-in-the-0906-release) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · **3 Annotation** · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](03_annotation_logic.md)
+[← Home](../../README.md#4-integration-and-annotation-in-the-0906-release) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · **3 Annotation** · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](03_annotation_logic.md)
 
 CM nodes are annotated cell subpopulations, so annotation determines what a module contains. This page describes the annotations used in the 0906 release (V5 identities and the V7 reference), the subsequent V8/V9 attempts, and the cluster-first, hierarchical strategy adopted in October.
 
@@ -48,4 +48,4 @@ Neither replaced V7. The main lessons are that holdout sets must be defined befo
 
 These revisions share one goal: every CM node should have its own native-expression evidence and consistency across sources, while unresolved identity remains visible rather than being absorbed into a named member.
 
-[← Home](../../README.en.md#4-integration-and-annotation-in-the-0906-release)
+[← Home](../../README.md#4-integration-and-annotation-in-the-0906-release)

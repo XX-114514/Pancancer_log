@@ -1,6 +1,6 @@
 # Page 2 | Linking LIANA communication to cellular modules: interpretation and limitations
 
-[← Home](../../README.en.md#6-cellcell-communication-axes-in-cm01-cm07-and-cm08) · Pages: [1 Data](01_datasets.en.md) · **2 LIANA and CMs** · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](02_liana_cm_communication.md)
+[← Home](../../README.md#6-cellcell-communication-axes-in-cm01-cm07-and-cm08) · Pages: [1 Data](01_datasets.en.md) · **2 LIANA and CMs** · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · [6 CM improvements](06_cm_discovery_improvements.en.md) · [中文](02_liana_cm_communication.md)
 
 In the 0906 release, communication analysis connects compositional modules to mechanistic interpretation. This page explains how that connection was constructed and where the evidence remains insufficient.
 
@@ -43,4 +43,4 @@ In the 0906 release, communication analysis connects compositional modules to me
 
 For the full audit, see the [communication evidence-chain report (Chinese)](../../releases/communication_evidence_chain_20260906/reports/COMMUNICATION_EVIDENCE_CHAIN_CN.md) and [evidence matrix](../../releases/communication_evidence_chain_20260906/tables/EVIDENCE_MATRIX.tsv).
 
-[← Home](../../README.en.md#6-cellcell-communication-axes-in-cm01-cm07-and-cm08)
+[← Home](../../README.md#6-cellcell-communication-axes-in-cm01-cm07-and-cm08)

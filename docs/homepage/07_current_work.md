@@ -1,6 +1,6 @@
 # PanCancer｜当前研究进展、正在推进的分析与下一阶段任务
 
-[← 历史0906首页](../../README.md) · [数据](01_datasets.md) · [通讯](02_liana_cm_communication.md) · [注释](03_annotation_logic.md) · [CoVarNet](04_covarnet_nsnmf_limits.md) · [空间](05_spatial_first_validation.md) · [CM改进](06_cm_discovery_improvements.md) · [服务器系统审计](../reports/20261105_server_analysis_audit/README.md)
+[← 历史0906首页](../../README.zh-CN.md) · [数据](01_datasets.md) · [通讯](02_liana_cm_communication.md) · [注释](03_annotation_logic.md) · [CoVarNet](04_covarnet_nsnmf_limits.md) · [空间](05_spatial_first_validation.md) · [CM改进](06_cm_discovery_improvements.md) · [服务器系统审计](../reports/20261105_server_analysis_audit/README.md)
 
 > **Living Research Overview｜更新于2026-11-05（Australia/Melbourne）。** 本页连接历史研究问题与下一阶段执行。先读快照与看板了解全局，再沿各工作线追踪方法、结果和验收。已补入11月5日01:50—01:52 UTC的WEHI现场证据，以及随后发布的V7完整来源留出/材料分层报告（`fa2d26a`）；状态仅在取证时刻成立，**不是自动刷新面板**；检查范围、Git基线与时间口径见[版本与证据](#versions)。
 
@@ -30,7 +30,7 @@ PanCancer已从0906版本“建立CM并依次读取通讯、空间和临床关�
 
 ## 2 从原始研究问题到当前新方向
 
-README的两个科学问题仍然成立：**哪些多细胞组合与肿瘤及治疗结局相关？这些组合内的通讯是否与免疫浸润有关？** 0906版本把这条链完整走了一遍，但“共同增减”“表达上具备通讯可能”“组织邻近”和“患者结局关联”各自测量不同对象。V5 CM01/07/08的LIANA、Visium/CosMx和bulk读出提供了候选线索，并没有自动把它们连成因果链。[历史首页](../../README.md) · [LIANA与CM的关系](02_liana_cm_communication.md)
+README的两个科学问题仍然成立：**哪些多细胞组合与肿瘤及治疗结局相关？这些组合内的通讯是否与免疫浸润有关？** 0906版本把这条链完整走了一遍，但“共同增减”“表达上具备通讯可能”“组织邻近”和“患者结局关联”各自测量不同对象。V5 CM01/07/08的LIANA、Visium/CosMx和bulk读出提供了候选线索，并没有自动把它们连成因果链。[历史首页](../../README.zh-CN.md) · [LIANA与CM的关系](02_liana_cm_communication.md)
 
 后续工作首先改变了**什么可以进入比例分母**。免疫富集、作者只发布T细胞子集、血液、肿瘤组织以及不同治疗阶段不能无差别混入全TME组成。10月按材料范围形成免疫图谱和合格TME工作线，11月进一步补同癌种来源、统一decontX和恶性判定。这一扩展的意义是提高可比性和可追溯性，而非用更大细胞数替代独立患者或研究数；来源内患者键也不能自动认证跨研究独立性。[数据演变](01_datasets.md) · [扩展数据说明](../INTEGRATION_V2.md)
 
@@ -203,7 +203,7 @@ flowchart LR
 
 **问题、已完成结果及历史边界。** 0906 LIANA在1,301/1,322样本成功，先按CM top10限定发送/接收对，再筛magnitude/specificity rank。V5 CM07 COL1A1–DDR1标准支持115/203、严格66/203；V5 CM08 LGALS1–PTPRC为291/317、严格123/317。rank是排序而非校正p值；预先限定成员又统计within-CM通讯，不能作为独立CM验证。已处理32空间对象均未同时覆盖这两条轴的两端，指的是处理后词表资格，不等于原始panel必缺，更不是通讯阴性。[历史轴表](../../inventories/server_analysis/2026-11-05/tables/historical_0906/focus_axes_replication_summary.tsv) · [panel轴覆盖](../../inventories/server_analysis/2026-11-05/tables/historical_0906/panel_axis_coverage.tsv) · [LIANA局限](02_liana_cm_communication.md)
 
-历史TCGA对9,034例原发肿瘤、27癌种的CM表达代理已有关联读出，但癌种间方向相反，ICI队列的结果也不一致。另一个值得保留的正向研究线是**2026-10-14免疫图谱CM02 v1、T原发肿瘤范围**：来源等权下七个核心成员保留；固定调节相关—细胞毒RNA代理在IMvigor210关联应答（OR 3.57，95%CI 1.80–7.06），在SU2C_MARK关联OS（HR 0.51，0.32–0.82）。这是两个不同终点的代理关联，不能当作同终点独立复制，更不能移植成V5、V7、CT75或扩展TME“CM02”的临床结果。NSCLC淋巴结中已有相对蛋白状态组织证据，同样保持癌种、组织、测量与患者单位边界。[0906临床读出](../../README.md#8-bulk队列与免疫治疗队列中的读出) · [免疫CM02历史首页](../../README_20261026_CM02.md) · [完整比较口径](../PROJECT_PUBLICATION_EVIDENCE_20261026.md)
+历史TCGA对9,034例原发肿瘤、27癌种的CM表达代理已有关联读出，但癌种间方向相反，ICI队列的结果也不一致。另一个值得保留的正向研究线是**2026-10-14免疫图谱CM02 v1、T原发肿瘤范围**：来源等权下七个核心成员保留；固定调节相关—细胞毒RNA代理在IMvigor210关联应答（OR 3.57，95%CI 1.80–7.06），在SU2C_MARK关联OS（HR 0.51，0.32–0.82）。这是两个不同终点的代理关联，不能当作同终点独立复制，更不能移植成V5、V7、CT75或扩展TME“CM02”的临床结果。NSCLC淋巴结中已有相对蛋白状态组织证据，同样保持癌种、组织、测量与患者单位边界。[0906临床读出](../../README.zh-CN.md#8-bulk队列与免疫治疗队列中的读出) · [免疫CM02历史首页](../../README_20261026_CM02.md) · [完整比较口径](../PROJECT_PUBLICATION_EVIDENCE_20261026.md)
 
 ![历史免疫CM02固定RNA代理的两个临床关联](../../assets/publication/20261026/cm02_clinical_associations.png)
 
@@ -315,7 +315,7 @@ WEHI最新系统快照起点为**2026-11-05 00:49:42 UTC / 08:49:42 UTC+8 / 11:4
 
 ### 7.3 权威入口与后续维护
 
-- **研究叙事：** [历史0906首页](../../README.md)、[免疫CM02历史首页](../../README_20261026_CM02.md)、本页及前六分页。
+- **研究叙事：** [历史0906首页](../../README.zh-CN.md)、[免疫CM02历史首页](../../README_20261026_CM02.md)、本页及前六分页。
 - **最新事实与执行：** [11月5日系统审计](../reports/20261105_server_analysis_audit/README.md)、[STATUS](../../STATUS.md)、[TODO](../../TODO.md)、[ROADMAP](../../ROADMAP.md)、[CHANGELOG](../../CHANGELOG.md)。旧节点的“当前”应按版本和取证时间解读。
 - **研究证据：** [分析线索引](../../inventories/server_analysis/2026-11-05/analysis_lines.tsv)、[运行索引](../../runs/README.md)、[方法](../../methods/README.md)、[决策](../../decisions/README.md)、[数据与公开政策](../DATA_POLICY.md)。
 

@@ -1,6 +1,6 @@
 # 分页6｜CM模块发掘的改进
 
-[← 返回首页](../../README.md#9-开放问题与六个延伸分页) · 分页：[1 数据](01_datasets.md) · [2 LIANA与CM](02_liana_cm_communication.md) · [3 注释](03_annotation_logic.md) · [4 nsNMF](04_covarnet_nsnmf_limits.md) · [5 空间优先](05_spatial_first_validation.md) · **6 CM改进** · [English](06_cm_discovery_improvements.en.md)
+[← 返回首页](../../README.zh-CN.md#9-开放问题与六个延伸分页) · 分页：[1 数据](01_datasets.md) · [2 LIANA与CM](02_liana_cm_communication.md) · [3 注释](03_annotation_logic.md) · [4 nsNMF](04_covarnet_nsnmf_limits.md) · [5 空间优先](05_spatial_first_validation.md) · **6 CM改进** · [English](06_cm_discovery_improvements.en.md)
 
 0906的K=9把所有谱系（包括恶性上皮分层节点和未定节点）放进同一个频率矩阵。本页讨论两类改进：调整“哪些细胞进入模块发现”（移除或加入肿瘤/上皮），以及在免疫数据集中加入细胞状态层。部分设计已在10月的新数据范围上执行，相应结果在此一并展示。
 
@@ -47,4 +47,4 @@
 
 注释和输入的影响需要分开估计。在可对齐的数据上构建四格：旧资格/旧标签、旧资格/新标签、新资格/旧标签、新资格/新标签；每格内使用共同细胞、同一K和种子，报告模块的一一匹配、拆分/合并、来源内边和来源留出投影。缺少某一格时如实记为不可比较。成功标准包括节点表达可解释性、来源留出恢复和细胞预算扰动下的稳定性；网络更多、K更大或UMAP更好看都不作为标准。设计细节见[下一阶段方案](../../methods/CM-project-next-stage-20261030.md)与[CoVarNet对照报告](../reports/20261031_TME_CM_review/CoVarNet_comparison.md)。
 
-[← 返回首页](../../README.md#9-开放问题与六个延伸分页)
+[← 返回首页](../../README.zh-CN.md#9-开放问题与六个延伸分页)

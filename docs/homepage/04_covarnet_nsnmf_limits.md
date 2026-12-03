@@ -1,6 +1,6 @@
 # 分页4｜CoVarNet所用nsNMF的局限与改进方向
 
-[← 返回首页](../../README.md#5-k9细胞模块图谱) · 分页：[1 数据](01_datasets.md) · [2 LIANA与CM](02_liana_cm_communication.md) · [3 注释](03_annotation_logic.md) · **4 nsNMF** · [5 空间优先](05_spatial_first_validation.md) · [6 CM改进](06_cm_discovery_improvements.md) · [English](04_covarnet_nsnmf_limits.en.md)
+[← 返回首页](../../README.zh-CN.md#5-k9细胞模块图谱) · 分页：[1 数据](01_datasets.md) · [2 LIANA与CM](02_liana_cm_communication.md) · [3 注释](03_annotation_logic.md) · **4 nsNMF** · [5 空间优先](05_spatial_first_validation.md) · [6 CM改进](06_cm_discovery_improvements.md) · [English](04_covarnet_nsnmf_limits.en.md)
 
 CoVarNet把“哪些细胞群一起增减”写成一个非负矩阵分解问题。这个设定简洁、可解释，但输入构造和求解细节会显著影响得到的模块。本页结合一个可复现的模拟和项目内真实拟合的诊断说明这些影响。
 
@@ -43,4 +43,4 @@ S把H向各因子的均值方向平滑，从而让W更稀疏、更易于选出�
 
 细胞类型内状态的一个基本恒等式是：父谱系c、程序g在患者p中的均值 m = Σₖ π_k·μ_k（π为亚型比例、μ为亚型内均值）。固定参考比例π_ref得到的标准化均值，可以把“亚型构成变化”和“亚型内状态变化”分开。2026-10-28的工具梳理把六种NMF实现分别对应到不同环节：cNMF负责重复拟合的共识，RcppML负责快速的敏感性拟合，CoGAPS给出参数后验不确定性，log1pNMF改变计数均值与程序的链接方式，LIGER分开共享与来源特异结构，scikit-learn作为透明基线；它们改进的是不同问题，不宜作单一排名。相关设计见[下一阶段方案](../../methods/CM-project-next-stage-20261030.md)与[2026-10-31 CoVarNet对照报告](../reports/20261031_TME_CM_review/CoVarNet_comparison.md)。
 
-[← 返回首页](../../README.md#5-k9细胞模块图谱)
+[← 返回首页](../../README.zh-CN.md#5-k9细胞模块图谱)

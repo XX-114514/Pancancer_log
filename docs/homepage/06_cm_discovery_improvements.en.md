@@ -1,6 +1,6 @@
 # Page 6 | Improving cellular module discovery
 
-[← Home](../../README.en.md#9-open-questions-and-six-companion-pages) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · **6 CM improvements** · [中文](06_cm_discovery_improvements.md)
+[← Home](../../README.md#9-open-questions-and-six-companion-pages) · Pages: [1 Data](01_datasets.en.md) · [2 LIANA and CMs](02_liana_cm_communication.en.md) · [3 Annotation](03_annotation_logic.en.md) · [4 nsNMF](04_covarnet_nsnmf_limits.en.md) · [5 Spatial-first validation](05_spatial_first_validation.en.md) · **6 CM improvements** · [中文](06_cm_discovery_improvements.md)
 
 The 0906 K=9 model placed all lineages—including epithelial malignancy-evidence categories and unresolved nodes—into one frequency matrix. This page discusses two improvements: changing which cells enter module discovery by excluding or including tumor/epithelial cells, and adding a cell-state layer to immune datasets. Some designs have already been implemented in the new October data scope, and their results are also presented here.
 
@@ -47,4 +47,4 @@ Compositional CMs record abundance alone. Immune datasets also allow functional 
 
 Annotation effects and input effects need to be estimated separately. Where data can be aligned, construct four cells of a comparison: old eligibility/old labels, old eligibility/new labels, new eligibility/old labels, and new eligibility/new labels. Use common cells and the same K and seeds within each comparison; report one-to-one module matching, splits/merges, within-source edges, and source-held-out projection. If a comparison cell is unavailable, explicitly mark it as not comparable. Success criteria include interpretable node expression, recovery in held-out sources, and stability under cell-budget perturbation. More edges, a larger K, or a more attractive UMAP are not success criteria. See the [next-stage plan](../../methods/CM-project-next-stage-20261030.md) and [CoVarNet comparison report](../reports/20261031_TME_CM_review/CoVarNet_comparison.md).
 
-[← Home](../../README.en.md#9-open-questions-and-six-companion-pages)
+[← Home](../../README.md#9-open-questions-and-six-companion-pages)
