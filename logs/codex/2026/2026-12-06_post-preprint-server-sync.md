@@ -143,3 +143,62 @@
 ## 建议 commit message
 
 `logs: backfill 2026-11-26 to 12-06 server work (lymphoid audit, Tex spatial, CM07-DDR1)`
+
+## 补充节点：CM07–DDR1 预处理修复（2026-12-06 17:30–18:05 UTC+8）
+
+用户在同一会话要求处理该失败。下面是本会话实际执行的修改，不再是补录。
+
+### 诊断（只读）
+
+- **恶性标记中的 NA：** V7 的 `is_malignant_primary_v7` 是可空布尔列，4,676,787 个细胞中 4,050,870 个为 NA。按 `malignancy_tier_v7` 分层：
+
+  | 层 | NA 细胞数 |
+  |---|---|
+  | not_candidate | 3,520,667 |
+  | uncertain | 380,870 |
+  | sensitive_union_only | 73,969 |
+  | not_evaluable | 45,284 |
+  | high_confidence_malignant | 30,080 |
+
+- **high_confidence_malignant 层不一致：** 该层另有 208,338 个细胞的 primary=True，而 `is_malignant_high_confidence_v7` 对该层全部 238,418 个细胞都为 True。因此判断 primary 列对这 30,080 个细胞是冻结时的缺失值。这是解释，冻结流程本身没有复查。
+- **元数据连接键：** 原脚本用 `local_sample_id` 连接样本元数据，匹配率为 0。正确的键是 `sample_uid`，1,322/1,322 精确匹配。
+
+### 修改
+
+1. **第一轮：** 两个恶性标记列改为 `fillna(False)`。预处理成功退出，但元数据匹配为 0，`sample_class` 全部为空，下一步检验会筛不出任何合格样本。
+   - 产物改名为 `inputs_superseded_run1_localid_join_failed/`（8 个文件），日志改名为 `logs/prep_run1_localid_join_failed.log`；
+   - 该轮脚本备份为 `scripts/01_prep.py.run1_fillna`。
+2. **第二轮：**
+   - 恶性细胞直接按层定义为 high_confidence_malignant 加 cluster_supported_malignant，共 545,111 个细胞，相当于 primary=True 的 515,031 个再加上述 30,080 个；
+   - 加入断言：primary=True 必须是这一定义的子集；
+   - 高置信子集继续使用 `is_malignant_high_confidence_v7.fillna(False)`，共 238,418 个细胞；
+   - 元数据改用 `sample_uid` 连接，并断言全部匹配。
+3. **原始文件保留：** 原脚本保存为 `scripts/01_prep.py.orig_20261206T1703`，原失败日志保存为 `logs/prep_failed_20261206T1704_NaN_to_bool.log`。
+
+### 结果
+
+- 第二轮用时 241 秒正常退出。
+- 1,322 个样本的 `sample_class` 全部填入：primary_or_unspecified_tumor 692、unknown 284、normal_or_adjacent 177、metastatic_tumor 80、bone_marrow 35、blood 32、lymph_node 22。
+- 按 `config.json` 的资格规则，只读取计数和元数据、不读取结局变量：
+  - 合格样本 389 个；
+  - 加上每个来源至少 3 个样本的规则后剩 380 个，来自 36 个来源、31 个癌种标签。
+- `inputs/` 中各文件的 SHA256：
+
+| 文件 | SHA256 |
+|---|---|
+| sample_table.tsv | c3bdd6809c5bbb4d15ae94796a28897b38c5cc238401bfb64e6539e59ff9de85 |
+| mean_mal.npy | 06ac05c54be411e18b7ca4b95fe429d96de7f994464dad188e01235f88dbead1 |
+| mean_malhc.npy | 2c95bf38734d3210fbdb8af27b665d7230032cf1a057356e5d1214d16222e688 |
+| det_mal.npy | 0f645b8c80fc6721ad6fdb82a08a06918b965dc5e7db3d331451ed134e18e21c |
+| mean_cd8.npy | bf6f4713cc2f0059c597dde9d6135557f02febcf9bfefa615f0a782811f6d6ad |
+| mean_fib.npy | 1a92b1d57062b2daedef5cd43de7b576d386d18d0cd196ea72e9e0f5a4d9931e |
+| genes.txt | 767f4fd8d9cee6d340a3442c5228a2c3b3e8eda2e1e5e3bc4e4fd3691d548499 |
+| samples.txt | f56a467e1dbec45ee41bd86367e574f56c0d01bb9efed053e38e5814c47c19e8 |
+| scripts/01_prep.py | b13ecc4024152d383421e816fa3165f9d296ac760fe3ae40e076fc4ff8cab1cf |
+
+### 未执行，边界
+
+- 没有生成 `freeze_receipt.json`，没有运行 `02_test.py` 的合成模式或真实检验，也没有看任何效应。
+- 恶性定义改为按层定义是一项方法选择，需要作者确认后再冻结。
+- 该分析使用 0906 编号的 CM07，与 R4/K15 的同号模块不是同一模块，也不属于预印本主线。
+- 另一会话留下的轮询 shell（PID 156663）因为 `pgrep -f` 会匹配到它自己而无法提前退出，大约 57 分钟后自行结束。本会话没有停止它。
