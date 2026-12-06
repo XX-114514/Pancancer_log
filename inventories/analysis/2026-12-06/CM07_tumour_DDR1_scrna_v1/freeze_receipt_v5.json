@@ -1,0 +1,23 @@
+{
+ "frozen_at_utc": "2026-12-06T10:09:02+00:00",
+ "decision": "v5 (final): v4 lung_NSCLC exact label list kept; 02_test.py adds a within-source permutation P for the DDR1xCOL1A1 interaction and marks model SE as invalid (overdispersion; synthetic runs gave z 16-19 with no planted interaction). Synthetic reruns: effect recovered (primary beta -0.161, p_perm 0.0005, p_gene 0.002); null clean (primary p 0.33, lung 0.71, interaction 0.78). No real-data model fitted before this freeze. Decision rule: primary pass requires p_perm_neg<0.05 AND p_gene_neg<0.05; lung_NSCLC and high-confidence malignant are secondary; interaction descriptive with permutation P.",
+ "supersedes": [
+  "freeze_receipt_v4_superseded_interaction_no_perm.json",
+  "freeze_receipt_v3_superseded_lung_keys.json",
+  "freeze_receipt_v1_superseded_split_bug.json",
+  "freeze_receipt_v2_superseded_assert_commented.json"
+ ],
+ "sha256": {
+  "inputs/det_mal.npy": "0f645b8c80fc6721ad6fdb82a08a06918b965dc5e7db3d331451ed134e18e21c",
+  "inputs/genes.txt": "767f4fd8d9cee6d340a3442c5228a2c3b3e8eda2e1e5e3bc4e4fd3691d548499",
+  "inputs/mean_cd8.npy": "bf6f4713cc2f0059c597dde9d6135557f02febcf9bfefa615f0a782811f6d6ad",
+  "inputs/mean_fib.npy": "1a92b1d57062b2daedef5cd43de7b576d386d18d0cd196ea72e9e0f5a4d9931e",
+  "inputs/mean_mal.npy": "06ac05c54be411e18b7ca4b95fe429d96de7f994464dad188e01235f88dbead1",
+  "inputs/mean_malhc.npy": "2c95bf38734d3210fbdb8af27b665d7230032cf1a057356e5d1214d16222e688",
+  "inputs/sample_table.tsv": "c3bdd6809c5bbb4d15ae94796a28897b38c5cc238401bfb64e6539e59ff9de85",
+  "inputs/samples.txt": "f56a467e1dbec45ee41bd86367e574f56c0d01bb9efed053e38e5814c47c19e8",
+  "scripts/01_prep.py": "b13ecc4024152d383421e816fa3165f9d296ac760fe3ae40e076fc4ff8cab1cf",
+  "scripts/02_test.py": "e799c9ea30bd4ada5f3a91e2f12f8375301c8b188f38411056ab0d1058b41c2c",
+  "scripts/config.json": "f5401f1d0e433be7edd75e3878ab8cab648e672d9df088e6fac52308542b6af3"
+ }
+}
