@@ -1,3 +1,5 @@
+[CM07肿瘤细胞DDR1单细胞检验](20261206_CM07_tumour_DDR1_scrna_v1.md)：冻结后主分析未通过（β=+0.02，置换P=0.61，基因对照P=0.56）；CM07胶原—DDR1线停止。
+
 [2026-11-20 WEHI R4全部24模型参数敏感性](20261120_WEHI_R4_all24_sensitivity.md)
 
 [ccRCC原身份空间定位](20261110_ccRCC_localization_v1.md)：精确期望、区域贡献和影响诊断完成，身份复核后置。
