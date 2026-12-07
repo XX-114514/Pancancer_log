@@ -53,3 +53,9 @@
 阶段 2 空间检验，候选为髓系 CXCL9/10 与 Tex 的共定位，队列 GSE348499。v3 正文是否提及这一结果由用户决定。
 
 建议的提交信息：`Record Treg–Tex communication supplement: 0/24 with rebuilt labels, 2/24 with manuscript labels, CXCL9/10–Tex confirmed in hold-out`
+
+## 发布收据
+
+- 内容提交 `d883f909ee4575fffeabfb430443f7b7ac9aa2eb`，普通 push 到 origin main（此前远端为 `8c1385bb`，无需合并），推送时间 2026-12-07T11:19:27Z。
+- 核验：推送后 `git ls-remote origin refs/heads/main` 返回同一 SHA。
+- 推送前检查：`git diff --check` 通过；`validate_repository.sh` 0 错误；`validate_releases.sh` 0 错误（其中依赖 `rg` 的一步因本机没有该命令未执行）；单元测试 656 项中 4 项报错，原因是本机线程数上限、缺少 `ATLAS_SYMPHONY_WHEEL` 和缺少一个配置文件，均为注释相关的既有测试，与本次新增文件无关。
