@@ -43,3 +43,27 @@
 ## 2026-10-11T21:46:20.912081+08:00 aria2真实运行
 
 UTC 2026-10-11T13:46:20.912081+00:00 /UTC+8 2026-10-11T21:46:20.912081+08:00取证补录：aria2资源实际13:42:48.284558 UTC开始，worker360124/child360360于13:44:08.747863 UTC存在且命令身份匹配。保留续用25154316bytes连续前缀，实际日志30MiB/249MiB、12%、约106KiB/s，完整MD5尚未通过；不能用文件逻辑大小当完成。真实科学生产未开始，v16/资源active_jobs与科学完成分开。 [运行证据](../inventories/analysis/2026-10-11/fullgene_receiver_target_aria2_running_v3.json)。下一生产使用冻结worker v2，资源真正完整终态和官方checksum为前置条件。
+
+## 2026-10-11T21:54:07.721835+08:00 验收代码及后续来源覆盖预声明
+
+资源79MiB/249MiB、仍活跃且未校验。v17验收登记脚本已准备/未执行；当前科学证据v16。另冻结[45源原生header/既有覆盖探索](../inventories/analysis/2026-10-11/reviewed45_native_header_recon_plan_v1.json)，scope全部已审来源，原编号分别保留，仅读header/旧覆盖、不拟合统计或晋升身份。[前一运行节点push回执](../inventories/analysis/2026-10-11/fullgene_receiver_target_running_v3_git_receipt.json)。
+
+## 2026-10-11T22:09:31.866016+08:00 资源真实失败与手动清理准备
+
+aria2于13:51:38.494517 UTC真实exit1，errno122组quota；双进程不存在、v16/active空/0冲突，生产/audit未启动。13:53的31%是旧尾行，先前活跃表述更正。用户指定手动删除，约4.961GiB候选及782文件真实只读preview通过，代理无删除。等待用户处置后以新资源版本恢复。[事件与轨迹](../logs/incidents/2026-10-11_group-quota-and-manual-cleanup.md)。
+
+## 2026-10-11T23:50:48.128458+08:00 用户暂停下载，阶段转为规划
+
+用户手动删除根GPU传输目录后要求今日只规划；当前3源336/15/1008真实生产/audit仍未开始。已确认canonical/当前登记证据路径存在，但没有复验全部SHA或恢复资源。未来先实际quota/输入/先验验收，旧v3资源失败必须以新阶段真实成功终态解决；不按旧worker入口自动派发。[研究主线与支线](../ROADMAP.md)、[只读观察](../inventories/analysis/2026-10-11/planning_pause_checkpoint_v1.json)。
+
+## 2026-10-12T10:11:30.425815+08:00 quota扩充后离线恢复v4预声明
+
+实测2048G组硬限/1495G已用；用户恢复执行。新[合同](../inventories/analysis/2026-10-12/fullgene_offline_resource_recovery_v4_spec.json)/[冻结](../inventories/analysis/2026-10-12/fullgene_receiver_target_code_freeze_v4.json)保留旧v3失败，完整本机target传输后按官方MD5/原SHA验收；worker v3生产/audit及registrar v2接受真实v4资源。producer/auditor未改变；现在尚未派发，336/15/1008/原13目录及9实际节点保持。[代码](../scripts/verify_transferred_fullgene_priors_v4.py)。
+
+## 2026-10-12T10:20:05.804843+08:00 资源v4验收与实际生产
+
+scp02:13:09—02:16:59 UTC；资源02:17:24—02:17:27 UTC exit0、全部官方MD5与本机SHA一致。新worker v3 production实际02:18:14 UTC启动，manifest/子进程实时核实；audit尚未启动，未据输入或代码通过发布轴。[真实证据](../inventories/analysis/2026-10-12/fullgene_resume_running_checkpoint_v1.json)。45源header审阅/独立审计支线使用新来源汇总，不改3源生物合同。
+
+## 2026-10-12T10:38:40.719500+08:00 全范围生产与独立审计真实验收
+
+生产02:18:14—02:20:18 UTC，审计02:23:49—02:25:47 UTC均exit0；139558612值/1121原单位全量独立复算、原336/15/1008全部保留。02:26:59 UTC接受v17，0登记活跃/0冲突；仅完整基因/先验输入就绪。[终态及SHA](../inventories/analysis/2026-10-12/fullgene_readiness_v17/public_checkpoint_v17.json)。下一项患者证据覆盖表先明确175来源内患者块，再预声明响应模型；当前无新p值/轴验证。

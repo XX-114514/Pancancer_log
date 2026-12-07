@@ -1,0 +1,7 @@
+analysis	outcome	n_samples	n_sources	n_cancers	beta	se	p_perm_neg	p_gene_neg	null_median	null_q05	n_null	note	p_perm_two_sided	note_se
+primary:DDR1	cd8	380	36.0	31.0	0.019544792225028976	0.0008681121631158444	0.6061969015492253	0.562874251497006	0.011315500478565237	-0.08422632302350724	500.0			model-based SE is not valid here (overdispersion); use permutation and gene-null P only
+subgroup:lung_NSCLC	cd8	73	5.0	6.0	0.15601072737478772	0.0030495125269506384	0.703648175912044	0.8303393213572854	-0.08703668505197434	-0.4431677987894452	500.0			model-based SE is not valid here (overdispersion); use permutation and gene-null P only
+subgroup:thyroid		11										below min_subgroup; not estimable		model-based SE is not valid here (overdispersion); use permutation and gene-null P only
+secondary:CD8_of_T	cd8_of_t	380	36.0	31.0	-0.001834588976665285	0.001214016421489524	0.5037481259370314							model-based SE is not valid here (overdispersion); use permutation and gene-null P only
+secondary:DDR1xCOL1A1_interaction	cd8	308	32.0		0.08285383061060042	0.0009961949413524285							0.271864067966017	model-based SE is not valid here (overdispersion); use permutation and gene-null P only
+sens_highconf_malignant:DDR1	cd8	309	34.0	29.0	0.03953930830905437	0.0009215613251150219	0.7181409295352323	0.5708582834331337	0.02748547393012156	-0.08125848685867745	500.0			model-based SE is not valid here (overdispersion); use permutation and gene-null P only

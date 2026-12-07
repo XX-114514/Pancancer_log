@@ -1,0 +1,104 @@
+{
+  "schema": "technical_common_measurement_source_holdout_v1",
+  "observed_UTC": "2026-10-23T19:38:37.749631+00:00",
+  "status": "producer_independent_replay_and_fixed_paired_source_comparison_complete",
+  "launch": {
+    "observed_UTC": "2026-10-23T19:36:58.689754+00:00",
+    "script_SHA256": {
+      "scripts/run_lineage_feature_source_holdout_v1.py": "f257b125559e734e0152995183a01ec67c5fdaf9be946d0628f444e873324dff",
+      "scripts/lineage_holdout_diagnostics_v1.py": "82817514d3fb398f1ff4aafdc5c3117d2a43f236ffa02007226bbf92be6ec509",
+      "scripts/run_annotation_source_holdout_v1.py": "8a7efa12e57701ade857fb0b03192fc8c9803306db0e7702832c0697b106c389",
+      "scripts/frozen_symphony_reference_v1.py": "bb2636ed81c1b0fd10e15616623667de7bbcb1e1741a8e9c335a07d9965541fd",
+      "scripts/annotation_pilot_sampling_v1.py": "a2bbffb7302ea84d79133d604664d31a24b97980c2a16149c9b8db700130f34b",
+      "scripts/annotation_representation_pilot_v1.py": "eeff13472e7b938a37e00cce5a323b89d669c84de4293a8df9eb6730616c17b2",
+      "scripts/load_annotation_pilot_native_v1.py": "7fa9a4153603d9049acf0af0136657d6cb4290d4f1a3737705d9145b5e20c6bd",
+      "scripts/full_context_atlas_v1.py": "2efded68f74d9b8787272803e4911d657e87014f7bbde31ecc39c69a0551dd24",
+      "scripts/backed_atlas_collection_v1.py": "ddd6df1fb17667fd03bd23a93b6b87624a42e886a83bf6ef9d963f065310bb9b",
+      "scripts/native_panel_aggregate_v1.py": "f9d881c2db731daf72cebc7ae64f5fed3b0242e3ffbef1a7f702be36d3325248",
+      "scripts/supervise_atlas_stage_v1.py": "8cb276e56aa5c2544161cc62837906217489da56a4beff05cb561c0f61dbd42f",
+      "tests/test_lineage_source_holdout_v1.py": "4c5cda35c044c2aab5c4f47daddd99aaa198766e71a584be453271659e1e05d8",
+      "scripts/common_measured_feature_contract_v1.py": "bd402aeb65c46ef51879dcd8877e85876b21ff5b577bda08b5b7ae201f1eb0bb",
+      "tests/test_common_measured_feature_contract_v1.py": "ddeee0e211eaeef3bb527cb0449258aec479330b188ffc9b674a88bbbe67061c"
+    },
+    "config_sha256": "0cc51a82881be724b2343fa438bb06080b200abf096c8cfdf9ec1b49900f1592",
+    "stage": "NEW_ROUTE_FEATURE_SOURCE_HOLDOUT_LAUNCHED_NOT_RESULT"
+  },
+  "numerical_tests": {
+    "actual_exit_code": 0,
+    "n_tests": 9,
+    "no_skips": true
+  },
+  "native_counts_copied": false,
+  "candidate_universe_metadata_only_query_expression_not_ranked": true,
+  "source_scientific_results_private": true,
+  "independent_audit": {
+    "terminal": {
+      "status": "NEW_ROUTE_FEATURE_HOLDOUT_AXES_FEATURES_PROFILES_AND_DIRECT_PREDICTIONS_ACCEPTED",
+      "completed_UTC": "2026-10-23T19:54:54.674168+00:00",
+      "output_sha256": "f2ea8aabb86cea34492871e16dc34b59a04ac2f41f5ab88edb34a4d4ba0d5fe1",
+      "completed_route_folds": 10,
+      "profile_records_replayed": 384,
+      "independent_finite_prediction_values": 3096,
+      "independent_prediction_max_abs_error": 8.881784197001252e-16,
+      "boundary_tied_query_rows_not_adjudicated": 0,
+      "wall_seconds": 214.97999198175967,
+      "peak_RSS_bytes_Linux": 7931600896,
+      "new_authoritative_labels": false,
+      "native_counts_copied": false
+    },
+    "supervisor_terminal": {
+      "completed_UTC": "2026-10-23T19:54:55.968914+00:00",
+      "actual_child_exit_code": 0,
+      "wall_timeout": false,
+      "science_terminal_exists": true
+    }
+  },
+  "new_authoritative_labels": false,
+  "public_push": "prior_rejection_preserved_no_retry",
+  "repository_validation": {
+    "actual_exit_code": 0,
+    "errors": 0,
+    "warnings": 1,
+    "preexisting_warning": true,
+    "sha256": "ae19d66d087e8ad4b547094098602beff0234bedeb894e4cc23dd6715762e67e"
+  },
+  "owned_AST_JSON_private_path_and_whitespace_check": "passed",
+  "latest_observed_UTC": "2026-10-23T19:57:13.833693+00:00",
+  "exact_producer_live": false,
+  "paired_comparison_implementation": "complete_four_way_matched_queries_exact_anchors_and_native_readouts",
+  "producer_terminal": {
+    "status": "NEW_ROUTE_TRAIN_ONLY_FEATURE_HOLDOUT_COMPLETE_INDEPENDENT_AUDIT_PENDING",
+    "completed_UTC": "2026-10-23T19:49:22.914833+00:00",
+    "n_folds": 5,
+    "n_completed_route_folds": 10,
+    "n_source_profile_records": 384,
+    "index_sha256": "4f1f42f1909d5032c5e0aae7fb6e58140819bdc35cec335771cb2ed50971c85b",
+    "wall_seconds": 740.853001658339,
+    "peak_RSS_bytes_Linux": 8592568320,
+    "native_counts_copied": false,
+    "final_identity_accuracy_claimed": false,
+    "new_authoritative_labels": false,
+    "candidate_routes_from_transductive_review_condition_evaluation": true,
+    "known_or_possible_source_overlap_retained_in_same_fold": true,
+    "production_winner_selected": false
+  },
+  "producer_supervisor_terminal": {
+    "completed_UTC": "2026-10-23T19:49:24.045174+00:00",
+    "actual_child_exit_code": 0,
+    "wall_timeout": false,
+    "science_terminal_exists": true
+  },
+  "paired_comparison_terminal": {
+    "status": "COMMON_MEASUREMENT_BRIDGE_PAIRED_SOURCE_COMPARISON_COMPLETE",
+    "completed_UTC": "2026-10-23T19:56:26.864022+00:00",
+    "output_sha256": "2049c5625dce93b6551c9709a0a18efe757677e9e445e6b7db71984a1e3b2861",
+    "n_profiles": 384,
+    "n_unavailable_route_folds": 0,
+    "wall_seconds": 4.0659435810521245,
+    "native_counts_read_or_copied": false,
+    "new_authoritative_labels": false
+  },
+  "paired_comparison_actual_exit_code": 0,
+  "paired_source_interpretation": "private_all_predeclared_programs_and_candidate_strata_retained_not_independent_identity_accuracy",
+  "production_winner_selected": false
+}

@@ -1,0 +1,82 @@
+{
+ "cohort": "holdout",
+ "units": 28,
+ "programme_genes_used": {
+  "A1": [
+   "CISH",
+   "SOCS2",
+   "SOCS1",
+   "PIM1",
+   "BCL2",
+   "MYC",
+   "LTA",
+   "CCND2",
+   "NFIL3",
+   "BCL2L1"
+  ],
+  "A2": [
+   "SMAD7",
+   "SKIL",
+   "SKI",
+   "PMEPA1",
+   "LDLRAD4",
+   "TGIF1",
+   "KLF10",
+   "JUNB",
+   "ITGAE",
+   "SERPINE1",
+   "BHLHE40"
+  ],
+  "A3": [
+   "SOCS3",
+   "BCL3",
+   "STAT3",
+   "CEBPD",
+   "PRDM1",
+   "MAF",
+   "BATF",
+   "PIM2"
+  ],
+  "A5": [
+   "NR4A1",
+   "NR4A2",
+   "NR4A3",
+   "CREM",
+   "PDE4B",
+   "PDE4D",
+   "FOSB",
+   "RGS2",
+   "DUSP1"
+  ],
+  "C1": [
+   "STAT1",
+   "IRF1",
+   "GBP1",
+   "GBP2",
+   "GBP4",
+   "GBP5",
+   "PSMB9",
+   "TAP1",
+   "APOL6",
+   "PARP14"
+  ],
+  "C2": [
+   "NFKBIA",
+   "TNFAIP3",
+   "NFKB1",
+   "NFKB2",
+   "RELB",
+   "BIRC3",
+   "TRAF1",
+   "NFKBIE",
+   "ICAM1",
+   "TNIP1"
+  ]
+ },
+ "nperm": 10000,
+ "ngene": 1000,
+ "seed": 20261207,
+ "only": [
+  "none"
+ ]
+}

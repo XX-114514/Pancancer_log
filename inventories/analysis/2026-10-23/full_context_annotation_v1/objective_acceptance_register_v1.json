@@ -1,0 +1,135 @@
+{
+  "schema": "full_context_objective_acceptance_register_v1",
+  "objective_not_reduced": true,
+  "updated_UTC": "2026-10-27T12:59:28.338663+00:00",
+  "requirements": [
+    {
+      "id": "R1_native_scope",
+      "requirement": "all source rows/features/count origin and carried-label axes audited without copying expression",
+      "status": "complete_selected_source_native_archive_membership_and_readback_accepted_model_eligibility_pending",
+      "evidence": "technical_native_archive_membership_acceptance_v1.json",
+      "completion_requires": "qualify carried exclusion/QC evidence for modeling and intended views; source alias/clinical qualifications remain R2; upstream QC removed droplets are not reconstructed"
+    },
+    {
+      "id": "R2_source_design_alias",
+      "requirement": "study/library aliases, capture/material/phase/assay and patient/clinical roles qualified",
+      "status": "versioned_source_work_view_uploaded_preparation_protocol_and_exact_library_links_accepted_other_capture_alias_specimen_and_final_QC_review_pending",
+      "completion_requires": "explicit accepted/held/unknown source table and duplicate review",
+      "evidence": "technical_source_lineage_and_roles_v1.json",
+      "additional_evidence": [
+        "technical_source_modality_overlay_v1.json",
+        "technical_supplemental_native_context_v1.json",
+        "technical_metadata_readback_and_specificity_diagnostic_v1.json",
+        "technical_author_metadata_bridge_source_work_view_v1.json",
+        "technical_declared_author_context_protocol_source_view_v2.json",
+        "technical_source_qualified_identity_context_and_document_application_v1.json",
+        "technical_source_evidence_gap_and_native_boundary_audit_v1.json"
+      ]
+    },
+    {
+      "id": "R3_preannotation",
+      "requirement": "source-local native multi-marker coarse review and fine-group evidence; unresolved and malignancy axes retained",
+      "status": "full_current_scope_TCR_coarse_working_revision_own_subset_native_markers_and_reader_accepted_shared_fine_taxonomy_and_other_boundaries_pending",
+      "evidence": "technical_common_cell_confidence_v2.json",
+      "completion_requires": "source-qualified full archive local identities and unresolved/boundary review; references are proposals, not independent truth; final common types and state separation must be qualified",
+      "additional_evidence": [
+        "technical_supplemental_native_lineage_evidence_v1.json",
+        "technical_native_malignancy_evidence_registry_v1.json",
+        "technical_native_author_label_evidence_v1.json",
+        "technical_full_native_local_graph_launch_v1.json",
+        "technical_local_graph_preflight_marker_launch_v1.json",
+        "technical_marker_audit_followthrough_v1.json",
+        "technical_full_local_graph_marker_acceptance_v1.json",
+        "technical_full_identity_join_cell_candidate_v1.json",
+        "technical_full_candidate_audit_common_reference_launch_v1.json",
+        "technical_metadata_readback_and_specificity_diagnostic_v1.json",
+        "technical_author_metadata_bridge_source_work_view_v1.json",
+        "technical_declared_author_context_protocol_source_view_v2.json",
+        "technical_source_qualified_identity_context_and_document_application_v1.json",
+        "technical_fine_resolution_and_native_context_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_scoped_annotation_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_full_TME_native_evidence_and_own_marker_acceptance_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TCR_coarse_working_revision_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_common_space_native_and_working_reentry_v1.json"
+      ]
+    },
+    {
+      "id": "R4_ABC",
+      "requirement": "frozen same-input A/B/C benchmark, study holdout, separate engine comparison and independent evaluation",
+      "status": "ABC_graph_original_and_common_feature_holdouts_and_exact_query_paired_comparison_accepted_scope_specific_interpretation_final_production_qualification_pending",
+      "evidence": "technical_common_measurement_source_holdout_v1.json"
+    },
+    {
+      "id": "R5_resolution",
+      "requirement": "rare/unknown, within-type state and native marker preservation plus runtime/memory evaluation",
+      "status": "full845source_model_numerical_audit_and_complete_exact_failed_basis_overlay_qualified_biological_scope_specific_interpretation_retained",
+      "evidence": "technical_lineage_graph_factor_comparison_v1.json",
+      "additional_evidence": [
+        "technical_local_graph_preflight_marker_launch_v1.json",
+        "technical_common_model_structure_acceptance_v1.json",
+        "technical_whole_source_projection_query_audit_v1.json"
+      ]
+    },
+    {
+      "id": "R6_full_scale",
+      "requirement": "selected lineage-specific workflow and full mapping, model/exposure flags, confidence and version crosswalk",
+      "status": "all9439479archive_rows_selected_projection_group_registry_marker_crosswalk_unit_state_and_readonly_joins_independently_audited_final_biological_sharedtaxonomy_and_analysisnodes_pending",
+      "additional_evidence": [
+        "technical_full_native_local_graph_launch_v1.json",
+        "technical_local_graph_preflight_marker_launch_v1.json",
+        "technical_marker_audit_followthrough_v1.json",
+        "technical_full_local_graph_marker_acceptance_v1.json",
+        "technical_full_identity_join_cell_candidate_v1.json",
+        "technical_full_candidate_audit_common_reference_launch_v1.json",
+        "technical_common_reference_input_producer_and_audit_launch_v1.json",
+        "technical_common_reference_input_acceptance_cloud_v1.json",
+        "technical_common_reference_model_launch_v1.json",
+        "technical_common_model_structure_acceptance_v1.json",
+        "technical_whole_source_projection_query_audit_v1.json",
+        "technical_fine_resolution_and_native_context_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_scoped_annotation_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_full_TME_native_evidence_and_own_marker_acceptance_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TCR_coarse_working_revision_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_common_space_native_and_working_reentry_v1.json"
+      ]
+    },
+    {
+      "id": "R7_storage",
+      "requirement": "quota/peak/reserve qualification, appropriate archive delivery and native count/mask/ID readback audit",
+      "status": "readonly_source_backed_collection_delivered_all_source_group_modeljoins_and_bounded_native_count_mask_readback_accepted_standalone_countsZarr_not_qualified_by500GiBreserve_plusoutput_workspace_gate",
+      "completion_requires": "For standalone materialization, refresh physical and hard-quota minimum and qualify reserve plus measured output/workspace; current delivery is explicitly a readable source-backed collection, not standalone Zarr.",
+      "additional_evidence": [
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_scoped_annotation_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_full_TME_native_evidence_and_own_marker_acceptance_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TCR_coarse_working_revision_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_common_space_native_and_working_reentry_v1.json"
+      ]
+    },
+    {
+      "id": "R8_downstream",
+      "requirement": "qualified analysis views and new composition/communication mapping with old dated CM references preserved",
+      "status": "actual_all9439479rows2346unit_tables_and_explicit_unknown_rejected_view_gates_materialized_and_independently_audited_no_new_clinical_or_composition_eligibility_downstream_pending",
+      "additional_evidence": [
+        "technical_author_metadata_bridge_source_work_view_v1.json",
+        "technical_declared_author_context_protocol_source_view_v2.json",
+        "technical_source_qualified_identity_context_and_document_application_v1.json",
+        "technical_source_evidence_gap_and_native_boundary_audit_v1.json",
+        "inventories/analysis/2026-10-23/full_context_annotation_v1/technical_TME_scoped_annotation_v1.json"
+      ]
+    }
+  ],
+  "current_execution_gate": "accepted_current_TME_common_context_reentry_working_revision; continue_other_lineages_shared_taxonomy_state_structure_QC_specimen_duplicates_and_model_exposure_before_new_CM",
+  "TME_direct_fine_working_revision_checkpoint": {
+    "technical_receipt": "technical_TME_direct_fine_working_revision_v1.json",
+    "all_production_independent_audit_and_reader_actual_exit_code": 0,
+    "complete_objective": false,
+    "final_module_input_ready": false
+  },
+  "TME_common_reentry_working_checkpoint": {
+    "technical_receipt": "technical_TME_common_space_native_and_working_reentry_v1.json",
+    "all_production_independent_audit_and_reader_actual_exit_code": 0,
+    "complete_objective": false,
+    "final_module_input_ready": false,
+    "new_CM_started": false
+  }
+}

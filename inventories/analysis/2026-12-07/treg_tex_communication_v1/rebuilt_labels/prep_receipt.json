@@ -1,0 +1,23 @@
+{
+ "units": 102,
+ "T_cells": 276787,
+ "state_counts": {
+  "CD4_other": 78634,
+  "CD8_other": 48309,
+  "CD8_GZMK_Tem": 36567,
+  "Tex": 29555,
+  "mixed": 28880,
+  "Treg": 22183,
+  "MAIT": 16697,
+  "CD4_CXCL13_Tph": 11622,
+  "cycling_mixed": 4340
+ },
+ "myeloid_cells_used": 83507,
+ "LAMP3_det": 0.10091369599103928,
+ "CCR7_det": 0.09447113424539566,
+ "null_pool_sizes": [
+  2305,
+  2232
+ ],
+ "seed": 20261207
+}

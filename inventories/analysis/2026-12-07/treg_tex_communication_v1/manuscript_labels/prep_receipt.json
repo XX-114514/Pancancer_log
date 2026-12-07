@@ -1,0 +1,40 @@
+{
+ "label_table": "incoming_manuscript_labels/cells_phaseB_states.tsv.gz",
+ "cell_keys": {
+  "phaseA_cells": 276787,
+  "label_rows": 276787,
+  "shared_keys": 276787
+ },
+ "units": 104,
+ "T_cells": 276787,
+ "state_counts": {
+  "CD4_memory": 71314,
+  "CD8_GZMK_Tem": 29032,
+  "Tex": 26572,
+  "Treg": 24351,
+  "CD8_Tem_mixed": 19110,
+  "CD8_TRM": 16923,
+  "ambiguous": 16718,
+  "CD4_CXCL13_Tph": 15696,
+  "CD8_Temra": 14541,
+  "MAIT": 10824,
+  "CD4_naive": 6543,
+  "CD8_naive": 6016,
+  "gdT": 5761,
+  "MAIT_Th17like": 4416,
+  "CD8_ISG": 2837,
+  "CD8_ambiguous": 1977,
+  "CD4_ISG": 1403,
+  "CD4_ambiguous": 1101,
+  "CD8_cycling_other": 1094,
+  "CD4_cycling_other": 558
+ },
+ "myeloid_cells_used": 84124,
+ "LAMP3_det": 0.10023298114538193,
+ "CCR7_det": 0.09387332946062088,
+ "null_pool_sizes": [
+  2304,
+  2231
+ ],
+ "seed": 20261207
+}

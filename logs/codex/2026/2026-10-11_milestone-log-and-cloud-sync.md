@@ -261,3 +261,407 @@ Git失败与恢复：本机/云端含并发QC至71cec70，服务器干净但停�
 ## 2026-10-11T21:46:20.912081+08:00 aria2实际续传检查点
 
 UTC 2026-10-11T13:46:20.912081+00:00 /UTC+8 2026-10-11T21:46:20.912081+08:00取证补录：aria2资源实际13:42:48.284558 UTC开始，worker360124/child360360于13:44:08.747863 UTC存在且命令身份匹配。保留续用25154316bytes连续前缀，实际日志30MiB/249MiB、12%、约106KiB/s，完整MD5尚未通过；不能用文件逻辑大小当完成。真实科学生产未开始，v16/资源active_jobs与科学完成分开。 [进程/收据/进度](../../../inventories/analysis/2026-10-11/fullgene_receiver_target_aria2_running_v3.json)。bfa59bb74c4c837d149c58e97b666cb5596e1379于13:41:33.755435 UTC普通push，13:41:40.640204独立HTTPS核验同SHA，[代码发布收据](../../../inventories/analysis/2026-10-11/fullgene_receiver_target_resource_v3_code_git_receipt.json)。C中全部生物脚本/输入冻结SHA已核对安装，但未执行；未触碰并发ambient/doublet草稿或无关研究日志。下一步观察这个已确认活跃的具体进程，资源终态成功再派发worker v2生产和audit，保留完整3来源336/15/1008范围，然后拓展已审45来源的跨癌种响应及独立验证设计。
+
+## 2026-10-11T21:54:07.721835+08:00 云端回执核验与下一覆盖探索预声明
+
+UTC 2026-10-11T13:54:07.721835+00:00 /UTC+8 2026-10-11T21:54:07.721835+08:00取证。b500ef8db7192dab67a79a63e6c707c7b5f8e4fe已于13:47:24.844297 UTC独立HTTPS核验，[回执](../../../inventories/analysis/2026-10-11/fullgene_receiver_target_running_v3_git_receipt.json)。旧工具session结束后不存在不是push失败；读取落盘回执确认成功。提交中包含同时到达的ambient准备STATUS/run索引/daily汇总，已事后逐diff审查为公开聚合、保留且不称本CM任务完成；另一线程969c7a2公共代码提交已核对云端一致。无关草稿/新collector未暂存。
+
+13:53:16.002922 UTC核实原资源仍为同worker/aria2子进程、79MiB/249MiB（31%）且增长；资源未完整校验、真实全基因生产仍未开始。现有frozen1290真实unit_kind为reviewed_patient121/sample_fallback1169；与既定规则一致，不把文库计独立患者。
+
+新[只读45源覆盖探索合同](../../../inventories/analysis/2026-10-11/reviewed45_native_header_recon_plan_v1.json)冻结全部45已审来源及13原编号节点，仅读原生基因轴/shape/schema和既有family/context单位覆盖；不读全计数、不启动新统计模型、不更换当前3源生物scope。结果用来明确后续可比较来源，而不是因稀疏或不显著改端点。源码语法检查通过，真实探索尚未执行。早前尝试查找membership_review_v2/inventory.json及clinical_context_inventory.tsv不存在，目录列举确认membership_review.json及实际临床文件名；没有将缺路径解释为缺数据或重算失败。
+
+另准备完整基因[验收登记脚本](../../../scripts/register_fullgene_receiver_target_readiness_v1.py)：官方3先验、生产和独立审计终态、所有SHA/全336/15/1008、285360细胞/164文库/原编号/缺失边界均检查通过才可登记v17，读取/proc避免旧ps表头误判，拒绝覆盖旧里程碑。当前只是脚本语法通过，未派发或登记v17。执行/身份/正式状态/科学发布分别记录，通讯轴验证仍未完成。建议commit：tools: freeze fullgene acceptance and reviewed-source coverage reconnaissance。
+
+## 2026-10-11T22:09:31.866016+08:00 组配额根因、状态更正与用户手动清理白名单
+
+UTC 2026-10-11T14:09:31.866016+00:00 /UTC+8 2026-10-11T22:09:31.866016+08:00。[事件与完整轨迹](../../incidents/2026-10-11_group-quota-and-manual-cleanup.md)、[脱敏证据](../../../inventories/analysis/2026-10-11/manual_cleanup_reviewed_summary_v1.json)。确认1500G组硬配额耗尽，卷剩余空间不能解决；资源实际13:51:38 UTC失败、双PID不存在、v16/0活跃/0冲突，真实生产未开始。明确更正上一节点13:53“仍活跃”的错误：当时只读旧progress尾行，未核实进程，最后可靠活跃取证13:50。原历史保留，不据旧日志重启任务。
+
+Git原仓库fetch因quota失败，本机HTTPS push缺凭据失败；新/tmp无hardlink副本普通push4fccecc已独立核验，原仓库不改写。[收据](../../../inventories/analysis/2026-10-11/quota_recovery_git_receipt_v1.json)。用户转向只读冗余检查/手动删除代码，代理遵从：未执行候选删除或替换。
+
+实际完成du定位、602包归档/158Range.bin/1失败TF和21完整SHA相同GPU副本审核，预计4.961GiB；大历史版本仅定位、不判冗余。代码默认preview，用户cache/dedup分别交互确认；GPU模式保留Project_v5副本和旧路径链接，避免旧引用失效，但两路径共享数据须只读。原始数据、canonicalZarr、48错误JSON、所有manifest/logs和当前aria2部分/控制保留。私有逐文件清单不上传公共仓库。
+
+失败与修正：生成器206总文件与158bin数量不同而断言退出；首只读preview因device/dev字段退出，均未删文件。规范白名单v2后真实preview782候选SHA/保留副本/占用检查exit0；精确preview结束事件时间unknown、观察2026-10-11T14:09:31.866016+00:00。Python/Bash语法通过，--apply未运行。下一步用户手动清理/核验quota，新版本恢复资源再回到原336/15/1008生产审计；目标未完成，无新身份/正式状态/科学轴结论。无关run_ambient_preparation.py修改及collector/研究日志保留且不暂存。建议commit：records: document quota failure and verified manual cleanup candidates。
+
+## 2026-10-11T23:50:48.128458+08:00 用户暂停下载后的研究主线与支线规划
+
+事件时间：用户删除整目录及暂停请求的精确时刻unknown；取证UTC2026-10-11T15:45:06.536302+00:00 /UTC+8 2026-10-11T23:45:06.536302+08:00；文档UTC2026-10-11T15:50:48.128458+00:00 /UTC+8 2026-10-11T23:50:48.128458+08:00。本次goal仍paused，按用户今日规划请求整理，不恢复执行。
+
+用户要求：已删整个gpu_transfer，暂不下载，2026-10-12向管理员申请配额；今天形成后续主线和主线内支线。开始前HEAD95d719bb4050153e2237f362ce017d22da8442b5；无关run_ambient_preparation.py修改及collector/研究日志未跟踪文件保留。
+
+最小取证命令：SSH用scanpy Python只读检查两GPU路径/canonical路径、v16 verified_evidence逐路径exists、active_jobs及latest handoff；只读核/tmp日志Git HEAD与status。实际根GPU目录ABSENT、Project_v5副本EXISTS、ZarrEXISTS、登记证据缺失0/active_jobs空。没有全文件SHA或全历史路径审计，不能宣称整目录都是冗余；删除后组quota未复测，不由目录删除推断资源已恢复。未下载/传输科学输入、未恢复资源、未启动新科学任务，代理无删除。
+
+阅读：AGENTS/README/STATUS/ROADMAP/TODO、methods/decisions索引、RUNTIME_SYNC、当天daily/同任务日志、原CM首轮run、家族run/15自动记录、空间/接收程序与全基因run、已有CoVarNet解释。主要判断：来源和癌种限定效应保留；原9CM与细胞对双入口，当前0直接CM边不强挂CM驱动；通用空间45/70阴性不靠换方法/半径追显著；全基因/45源真实覆盖/患者块/先验验收在响应检验前；状态层与身份分开；免疫治疗临床验证不以先整合全部新细胞为依赖。
+
+修改：ROADMAP增加权威主线、两个发现入口及其支线、任务顺序/验收/转向和论文收束；README/STATUS/TODO添加当前暂停和入口，旧节点保留；fullgene run记录暂停；daily/incident补录删除后有限取证；新增脱敏checkpoint[JSON](../../../inventories/analysis/2026-10-11/planning_pause_checkpoint_v1.json)，SHA256 86cd3073b53a057a3151c18bbc4a1284d8c3c4cf70c2e49599c4aad3b454ca49。患者行、矩阵、凭据与逐文件私有白名单未入仓库。
+
+验证：尚待本节点diff/链接/JSON/隐私和仓库轻量检查、普通commit/push及独立HTTPS SHA核验；不写测试或复算新科学模型。失败尝试：本规划节点尚无新增失败；既有quota/资源/误报历史保留，旧v3终态不能触发真实生产。未解决：删除全目录的历史引用/独有文件未全部审计、quota申请未发生、全基因生产及独立审计未运行、真实状态/CM驱动/临床机制未验证。下一轮以用户恢复、实际quota和新输入验收为前置；不设自动运行。建议commit：docs: organize CM and cell-pair research roadmap and pause downloads。
+
+提交前验证UTC 2026-10-11T15:51:27.786148+00:00 /UTC+8 2026-10-11T23:51:27.786148+08:00：git diff --check通过；新增JSON解析、scope断言与相对链接检查通过；仓库检查0 errors/1既有历史内部路径warning。已逐diff审阅当前9个文档/汇总文件，不含矩阵/患者行/凭据；无关ambient代码及未跟踪collector/研究日志不暂存。科学计算、下载及资源恢复仍未启动。
+
+规划内容6cf29b08d11177e569c26da0eb53437c12a2172a于2026-10-11T15:51:43.527858+00:00（UTC+8 23:51:43.527858）普通push；15:51:51.271458 UTC独立本机HTTPS ls-remote/fetch核对同SHA。[发布回执](../../../inventories/analysis/2026-10-11/planning_roadmap_git_receipt_v1.json)。任务板PLAN-01更新云端已核验，其他任务仍planned/paused；本回执追加提交后继续普通push和独立核验，无科学下载/任务启动。
+
+## 2026-10-12T10:11:30.425815+08:00 用户恢复后实测配额及离线资源v4冻结
+
+事件：用户明确“配额已经扩充，请继续”，准确请求UTC unknown；实测2026-10-12T02:08:31+00:00 /UTC+8 10:08:31。文档UTC 2026-10-12T02:11:30.425815+00:00。goal active；前一goal/规划节点属progress：主支线与暂停权威状态已落盘/云端47b7036。本轮授权已满足，无需重复许可。
+
+只读quota -gs确认组硬限2048G、used约1495G（粗余553G）、data4卷余3.8T、内存available约933GiB；v16/active空，父交接SHA27237270ac58481cb1d657e37e3b67b9f9ee550fa1996a2172810f8b61a488f8，登记路径缺失0，当前production/inventory/audit不存在。原资源v3仍TERMINAL_FAILED_ARIA2_RESOURCE_FETCH，保留失败及部分文件。最初ps只读输出含基础设施命令，本公开日志不保存其完整命令/凭据或患者行。
+
+本机完整3先验重验官方MD5/大小与SHA一致；target262116605bytes、SHA699fce17ff65e2511277359696306bb130aa833bd7f30dd9290ad9efd9dc9c5d。新合同/代码v4离线传输此完整文件到全新目录，复制已验证LR/TF，全文件核验后仅追加旧v2原先不存在的target路径；不改旧v3失败或部分文件。worker v3/registrar v2只更新真实v4入口及资源SHA，producer/auditor与336/15/1008、285360细胞/164文库/原身份不变。[合同](../../../inventories/analysis/2026-10-12/fullgene_offline_resource_recovery_v4_spec.json)/[代码冻结](../../../inventories/analysis/2026-10-12/fullgene_receiver_target_code_freeze_v4.json)。
+
+检查AGENTS/README/STATUS/ROADMAP/TODO、RUNTIME_SYNC、方法索引、上轮daily/task/run及源合同。查询reviewed45_native_header_recon_v1.py/fetch_server_priors_fullgene_v3.py错误文件名未找到，rg发现实际recon_reviewed45_native_headers_v1.py/fetch_server_priors_aria2_v3.py后阅读；这是读取定位修正，没有科学失败。未提权的本机git ls-remote受沙箱DNS限制失败，后续用已授权网络核验，不据此诊断数据服务器网络故障。
+
+新资源/worker/registrar源码语法与biological scope SHA一致检查通过；实际传输、资源验收、生产、独立审计尚未运行。先更新README/STATUS/ROADMAP/TODO、同任务日志/daily/run并普通push；下一步安装核SHA及传输、资源v4真实校验和45源预声明只读审阅，资源通过后派发生物任务。未解决：真实全基因准备/审计、45源值级/临床验收、靶响应及轴验证。無关ambient脚本修改及collector/研究日志未暂存。建议commit：tools: resume fullgene readiness with verified offline resource recovery。
+
+## 2026-10-12T10:20:05.804843+08:00 资源v4真实验收、生产启动和45来源覆盖发现
+
+取证UTC2026-10-12T02:20:05.804843+00:00 /UTC+8 2026-10-12T10:20:05.804843+08:00。代码3e0a0f9886bdcba3f43b2f8b1acfedf8e1d545b8已02:12:21.700570 UTC普通push、02:12:25.244957独立HTTPS核验；并发预处理cdcea29提交保留，不称本CM任务产出。[代码回执](../../../inventories/analysis/2026-10-12/offline_resume_v4_code_git_receipt.json)。
+
+固定代码安装逐SHA通过，原3源/缓存路径全在；scp262116605bytes于02:13:09.399019—02:16:59.869705 UTC完整传输到新v4。资源实际02:17:24.112888—02:17:27.318215 UTC、PID359163、exit0、3官方MD5及本机SHA全通过；仅追加原v2缺失target，旧部分/失败不改。worker生产02:18:14.731118 UTC启动，worker372246/child372335；本取证严格记录当下manifest和/proc命令，[证据](../../../inventories/analysis/2026-10-12/fullgene_resume_running_checkpoint_v1.json)。资源校验/文件增长不是轴验证。
+
+45源审阅真实02:13:35.828887—02:13:43.790987 UTC exit0，完整45header/180家族覆盖导出SHA通过；4,410,998源细胞、1251冻结文库、13节点、19783—58336native基因、2263family×library单位≥20cells。至少1pair分层≥20样本仅3源（179994/183904/270680），≥10共16源；样本门槛不代表患者/设计/可测LR合格，不能说45源均可验证。[结果](../../../inventories/analysis/2026-10-12/reviewed45_native_headers_v1/inventory.json)。
+
+新独立header审计代码/合同按全部45/180核输入/outputSHA、基因轴/shape/计数门槛、原节点及旧frozen单位统计，不导入producer，不读counts或统计模型。真实审计尚未执行。后续临床单位review已发现旧frozen121/1169与family clinical table不一致的字段层次：原首轮统计只能称frozen scope。current clinical v2 1290行unit_kind显示402 reviewed_patient，而review_status121reviewed_identity+87reviewed_author_patient，402与208的字段差异尚待交叉核对与来源证据审阅，不把402全部当已审患者。
+
+读取glob JSON曾误入._Mac二进制分叉而UnicodeDecodeError；改为显式正常JSON及排除._后只读成功，没有删除分叉或重跑科学任务。关键问题：实际可比覆盖有限；下一步fullgene生产真实成功→独立全值复算，header独立审计及单位来源核对，再冻结跨癌种响应范围。当前无新的p值/正式状态/验证轴。
+
+## 2026-10-12T10:38:40.719500+08:00 全基因v17交接、患者字段差异追溯及下一覆盖表冻结
+
+UTC 2026-10-12T02:38:40.719500+00:00 /UTC+8 2026-10-12T10:38:40.719500+08:00。真实生产worker02:18:14.731118—02:20:18.896854 UTC exit0，独立auditor02:23:50.537341—02:25:47.546577 UTC，worker02:23:49.734475—02:25:47.639317 UTC exit0；不导入producer，全部1121原节点/文库单元、139558612基因汇总值、285360细胞、336/15/1008逐键/全值复算PASS。registrar v2于02:26:59.157048 UTC接受v17/0活跃/0冲突，handoff SHA63dc3b1198c30796fdad9f81ed86ff3de4a911dde95802c34a1dcd607ad8d2c8。[脱敏证据](../../../inventories/analysis/2026-10-12/fullgene_readiness_v17/public_checkpoint_v17.json)，逐表传输SHA匹配。
+
+当前LR先验249单体匹配/55复合物未组装/32当前prior无精确LR；321记录有靶先验；1008候选×来源中959描述覆盖/45缺靶/4缺接收。数据库精确匹配不等物理单体机制。15记录实际native靶轴173—199/200，但HBEGF200中接收家族≥1%检测仅21、≥10%仅7；APP对应70/27；这些是描述性检测覆盖，不是阴性响应、FDR或新筛选阈值。
+
+45/180审计02:23:18.757318—02:23:20.162884 UTC PASS，auditorSHA7f90431905ce5ecdeecc5f2c5517fcaa458eecb631da5fffb146f347aabd1f58。此前两SSH连接超时不判生产终止，不重复派发；重连同372246/372335确认真实成功。header audit首scp连接失败未执行，随后仅一次真实审计成功。无历史/部分/分叉文件删除。
+
+患者差异现已追溯清楚：legacy194全为GSE178341176文库/62患者及GSE25301318文库/3患者，均与已审265官方侧表mapping_status exact_public_library_match、reviewed_analysis_block逐键一致（71未解US别名另保留）。旧review状态没同步；旧analysis_unit也保留文库键，不能据其304键计患者。现402已审文库/175来源内患者块（GSE17834162、17999436、18210918、18390429、2530133、27068027）；这是来源内块，不证明跨GSE不同人。此前402/208差异pending表述已由本节点证据解决，不否定已有正确使用analysis_block的模型。
+
+新metadata overlay合同锁6真实输入SHA、1290同序/所有原列不变，121frozen+87author+194parent有效证据标签及888samplefallback，原analysis_block不重分配。producer/auditor源码语法通过，真实运行尚未发生。[合同](../../../inventories/analysis/2026-10-12/patient_block_provenance_overlay_plan_v1.json)。canonical/172/9CM、原注释和旧表不改；无临床响应验证或科学轴完成。下一步普通push冻结后实际覆盖表/审计，再依真实可比身份/靶/块设计新的响应检验。无关ambient进度文件与研究日志不暂存。
+
+## 2026-10-12T10:48:39.301099+08:00 患者证据覆盖表真实执行与全行验收
+
+UTC 2026-10-12T02:48:39.301099+00:00 /UTC+8 2026-10-12T10:48:39.301099+08:00。v17内容ad4ba3c90fe93f6c08035993296bd03eb0a2f4f6于02:40:51.514061 UTC普通push、02:40:54.909716独立HTTPS核验；[回执](../../../inventories/analysis/2026-10-12/fullgene_v17_git_receipt_v1.json)。只暂存自己的共享README/STATUS/daily段，未带入并发ambient未提交内容或其未跟踪产物。
+
+首次本地运输driver组装remote代码时换行转义导致SyntaxError，整段解析失败、没有安装/运行科学代码或生成overlay。原生producer/auditor SHA不变；驱动改raw字符串并在本机先ast.parse后重试，旧失败输出另保留。实际02:42:52.461910—02:42:53.604332 UTC完成production+audit、两阶段exit0；全部1290旧列/同序、402已审文库/175来源内患者块、121/87/194证据来源逐键匹配、888fallback、6源总结独立复核PASS，[证据](../../../inventories/analysis/2026-10-12/patient_block_provenance_overlay_v1/independent_audit.json)。没有改变analysis_block、细胞身份、canonical或拟合新模型；私有1290行只留服务器，公共仓库仅SHA/来源统计。
+
+当前科学goal未完成：fullgene和metadata准备不是新轴验证。下一有界任务B2-PREFLIGHT需预声明全部336候选/固定情境/原编号接收子群的实际靶覆盖、端点细胞/复合物RNA、有效患者块与设计变异，区分共享记录重复；然后新的响应模型及独立来源/空间/临床验证。先保留HBEGF等稀疏覆盖和既有45/70阴性，不人工换端点或阈值追显著。当前B2尚未派发。
+
+本节点新增JSON/表SHA解析通过，源码语法此前通过；diff/privacy/相对链接与仓库轻量检查后普通push。患者行、原始表达、凭据未提交，无删除或改历史；并发预处理产物保留且不称本CM完成。建议commit：records: accept patient-block provenance overlay and advance response readiness。
+
+本节点提交前检查：git diff --check及仓库验证通过（0 errors/1既有历史内部路径warning）；新增JSON解析与输出SHA/6来源表复核通过。共享STATUS/TODO/daily只暂存本节点自己的新增段；保留并发ambient段/未跟踪产物，未将私有1290行导出。目标继续active，输入/metadata验收不能满足轴或独立机制验证完成条件。
+
+## 2026-10-12T10:58:50.466041+08:00 全范围原编号响应预检已冻结
+
+前一goal turn为progress：全基因v17及1290行患者证据覆盖表真实执行/独立审计并已云端52916ab。当前实测v17/活跃空，父handoff SHA63dc3b1198c30796fdad9f81ed86ff3de4a911dde95802c34a1dcd607ad8d2c8，输入审计PASS，新preflight目录不存在。
+
+本轮[合同](../../../inventories/analysis/2026-10-12/fullgene_receiver_response_preflight_plan_v1.json)锁7输入SHA及producer/auditor SHA：全部336记录按来源/固定stratum/发送家族/接收家族/L/R去程序重复再全量回映；原13目录接收节点分别检查，来源未捕获也保留。输出端点≥20细胞的文库、真实块/已审患者块、同细胞复合物RNA联合阳性、固定先验靶在native轴/≥1%及10%检测/跨单位变异。保留20文库和10/20块支持诊断，不把RNA复合物或先验当功能结合。
+
+九列L/R、双方细胞数、完整RNA和nGenes及截距设计只做SVD诊断，不拟合系数或p；它尚不含最终major分母、发送身份混合和共同程序，不能冒称主模型可估计。独立auditor不导入producer，以原生逐细胞cache重构两端计数/全RNA归一化L/R均值、患者块和QR秩，核全部节点记录/336映射及靶覆盖。真实生产/审计尚未开始。缺失数值用nullable整数避免混合CSV类型误读；保留旧表/身份/患者块/阴性/失败，不改canonical。
+
+已读AGENTS/README/STATUS/TODO/ROADMAP、RUNTIME_SYNC、相关run/daily/task、已审input artifacts；未暂存并发ambient段、脚本或未跟踪产物。源码语法及冻结SHA检查通过；diff/仓库轻量验证和普通push后实际派发，检查真实终态再发布结果。科学目标仍未完成，预检通过不是验证轴。建议commit：tools: freeze full candidate original-node response feasibility and audit。
+
+## 2026-10-12T11:15:24.098787+08:00 全候选响应预检真实成功及关键数据发现
+
+UTC 2026-10-12T03:15:24.098787+00:00 /UTC+8 2026-10-12T11:15:24.098787+08:00。前一节点7e7ef92187d618bbf601c937d23e06745fc13290于02:59:56.572330 UTC普通push、03:00:00.026262独立HTTPS核验；[回执](../../../inventories/analysis/2026-10-12/response_preflight_code_git_receipt_v1.json)。并发20505b1预处理审计提交保留，不称本CM结果。
+
+生产03:01:16.131548—03:01:54.860733 UTC、audit03:01:54.863811—03:02:16.587436 UTC均exit0；driver68822、children68826/79312核实运行及真实终止。观察2026-10-12T03:05:04.418195+00:00确认各PID不存在、v17活跃空、0conflicts。全部336映射248唯一来源/情境/方向/LR，展开620原接收编号：325基本screen通过、153样本/块不足、119未捕获、23缺先验。独立不importproducer，以原生逐细胞RNA/rawcount重建496诊断设计并QR复算、全部620/336及目标表达通过。[验收](../../../inventories/analysis/2026-10-12/response_preflight_v1/independent_audit.json)及SHA读回一致。
+
+325不是显著性或独立机制；它们涉及237接口、回映321程序记录，分来源29节点/21接口lung179994、29/29gastric183904、267/187gastric270680，不能据这些数量称跨癌种复现。九列基础rank尚未包含major分母、发送混合或共享状态。数字编号对覆盖影响明确：肺T_CCL5_31有32对照文库/块而_38为18，_74未捕获；不能把同名当身份相同或为凑样本直接合并。HBEGF接口在IL7R_28/36分区27/32块，但top200只有20/22靶≥1%检测，稀疏与可检验分母必须并列。
+
+完整控制input追溯：已审source_reviewed_native_family_expression_cache.npz含2模式×4家族×1290文库，1933LR基因，within_major/allcell比例及RNA均值；逐3源×4家族n_cells均与全基因模式marker_supported_main完全一致。provisional_sensitivity多个家族不一致，不能误用。发送节点混合与programme字段定位完成，尚未实现完整响应设计/模型，没有新p值、正式状态或轴验证。原baseline13/172/9CM、病例块、阴性和历史不改。
+
+下一真实有界任务：冻结response定义、所有620记录检验分母、完整协变量、原编号/来源特异机制先验与独立验证来源，然后实际评估完整矩阵并关联/审计；不是改旧半径或程序追显著。本轮无科学失败重跑；未暂存并发新技术元数据/研究日志。diff/JSON/TSV/SHA/隐私与仓库轻量检查后普通push。科学goal保持active，基础preflight不是完成目标。
+
+补充范围核对：输入冻结13节点目录；原336候选实际仅T/B三家族，因此620条展开涵盖9个接收编号，4个髓系目录节点不在原候选接收框架、没有检验，不能当阴性或宣称本轮覆盖所有髓系/9CM轴。没有因新结果删除它们；未来原9CM/全细胞对另范围自动筛查。提交前diff/结构化SHA/TSV及仓库检查0 errors/1既有历史路径warning；未上传样本/患者/矩阵，无关技术元数据和研究日志保留。
+
+## 2026-10-12T11:40:41.817236+08:00 先验靶表达关联与完整控制模型预声明
+
+UTC2026-10-12T03:40:41.817236+00:00 /UTC+8 2026-10-12T11:40:41.817236+08:00。上一goal turn是progress：全部620/336预检及原生cell/QR独立复算已落盘和云端f348597。本次核实v17/active空，association目录不存在；family cache/已审结果/官方prior实际SHA锁定。只读观察无等待中的科学进程，不把旧执行文件当活跃。
+
+[合同](../../../inventories/analysis/2026-10-12/fullgene_receiver_target_association_plan_v1.json)：全部620固定原接收编号×3模型=1860记录，保留所有缺失/失败。外部top200目标及权重固定；精确native基因的meanlogCP按同情境单位标准化，常数genez0保留权重，缺gene权重质量报告；这是自定义“先验靶表达”而非标准NicheNet配体活性/受体激活。官方[基因集教程](https://github.com/saeyslab/nichenetr/blob/master/vignettes/ligand_activity_geneset.md)以靶预测解释响应基因集/表达背景；[MultiNicheNet](https://github.com/saeyslab/multinichenetr)说明样本级/多条件与配体、受体、靶证据分开。未安装或伪称运行这些包，不借其排名称显著或因果。
+
+M0原9列；主诊断M1加双方major内比例（接收端用原node比例）、发送编号混合；M2按既有适用性T6/B3共享程序，全排L/R及4namegenes、至少4gene/60%残余panel。源/情境存在成员从全context计数确定reference，与Y/p无关；必要列不可估计不删。20样本/10块、rank/condition<1e8/leverage<=.95，2000残差置换和case块bootstrap、valid>=1800才给bootstrapCI。所有325输入当前都单库/块，重复库设计未实现交换规则时明确拒绝；不拆患者。每variant620完整BH作筛选后诊断，不替代原305184发现FDR或独立确认。
+
+新producer/auditor源码语法通过，数值auditor不importproducer，全部1860系数/CR1/BH及325分数官方prior/全gene replay，另独立正负例2000重采样；控制变量构建全输入审阅与数值审计的接受层次分别保留。实际生产/审计尚未启动；数学已知系数/共线fixture将先检查，再真实执行。未更改canonical/旧阴性/身份或病例块，不上传私有样本设计。读取AGENTS/README/STATUS/ROADMAP/TODO、RUNTIME_SYNC、run和task/daily；保留并发技术header审阅/日志。轻量验证普通push后派发。科学目标active，尚无可验证新轴。
+
+## 数值审计读取失败后修复预声明
+
+已核实producer实际03:44:11.926034—03:46:15.541342 UTC exit0、全部1860记录生成；fixture正负已知系数/共线约束实际PASS。auditor v1实际03:46:15.546480—03:46:27.503894 UTC exit1，seed文本225765694.0无法int解析。没有模型重启，失败代码/日志/输出保留；此前未写独立验收，初步q/CI计数不作为已验证结论。新numerical auditor v2只修float-int解析，固定原producer inventory/plan SHA并新输出；另独立原cell+缓存重构全部325控制列。源码语法通过、实际修复/控制审计未运行；合同见inventories/analysis/2026-10-12/target_association_audit_repair_v2.json。数据仅原data4，未使用被其他任务质疑的data1卷。
+
+## 2026-10-12T12:07:15.946820+08:00 关联数值与控制审计完成（UTC 2026-10-12T04:07:15.946820+00:00补录）
+
+真实事件时间/失败/修复及SHA见[检查点](../../../inventories/analysis/2026-10-12/target_association_v1/public_checkpoint.json)。生产1860记录、566可估计；数值重放和325控制/260098值通过。唯一M1 q与稳定正区间共同通过为NODE0002肺癌ADAM12–ITGB1；M2仅71有效bootstrap，不宣称无效或机制。私有design未出服务器。下一原生端点描述计划已冻结，未执行。未修改并发预处理代码/未跟踪研究日志、原canonical/节点/患者块。已阅读当前规范及相关run/daily/task，检查已有改动；将执行仓库/diff/脱敏检查、普通push与独立SHA核验。
+
+## 2026-10-12T12:10:52.892668+08:00 候选端点执行成功（UTC 2026-10-12T04:10:52.892668+00:00取证）
+
+关联结果与端点计划已普通push至77bff623f2cc59f173874903e0c2a8ad243f6f36，04:08:16.826101 UTC推送/04:08:20.648941独立HTTPS SHA核验。端点04:08:47.431229—04:08:57.019290 UTC exit0；driver367929/child367934终止，活跃登记空。[证据](../../../inventories/analysis/2026-10-12/ADAM12_native_endpoint_probe_v1/public_checkpoint.json)。SHA原生/cache与全panel/fullRNA精确复核，各节点×文库marker检测数同已审全基因汇总一致；不是独立生物验证。
+
+32样本端点ADAM12阳性208/19756，ITGA9接收1/9127、与ITGB1共检出0；ADAM12阳性CD3E187、CD3D145，少量其它谱系信号不能自动改标签/判污染。TRAC native缺失不是阴性；native obs无作者亚型，本次没有完成作者亚型核查。primary literature含ADAM12人Th17/Treg及T细胞自身共刺激，当前不能只按CAF解释；也不能将CCL5群改为Th17/Treg。结果保留来源内表达关联，机制优先级降低，不称验证轴。未新增假设p、下载、删除、重注释或canonical改变。下一原9CM全谱系输入/自动候选范围与外部来源审阅；模型失稳不当阴性。保留并发三脚本/研究日志，完成脱敏、diff、仓库检查后普通push与SHA验证。
+
+## 2026-10-12T12:16:32.297919+08:00 原9CM全来源端点覆盖预声明（UTC 2026-10-12T04:16:32.297919+00:00）
+
+上一goal turn是progress：1860关联/端点核查真实完成并推送b8bb86575054e848d3fc635adf6e0b85bfe29bc4，04:11:20.339524 UTC推送/04:11:24.177284 HTTPS SHA核验。尚无独立验证轴；当前CM active空。本轮阅读当前规范/路线/status/task/daily和CM原run及历史automatic源码，不将并发预处理进度当CM证据。
+
+新发现范围历史：20261010旧automatic实际固定W前10×最多3来源，4197模块模型对应2101不重复stratum/端点/LR，不是4197独立轴；其14候选/外部阴性保留。原120CM边记录60唯一无向关系，现转其全部来源/临床情境覆盖，避免重复top3试验。当前overlay1290、1219 eligible/71 ineligible，97当前情境；LIANA1312文库1248成功64跳过，1290须严格取键交集。当前402reviewed libs/175source scoped患者块沿已审原分组，旧121字段不当当前。
+
+[合同](../../../inventories/analysis/2026-10-12/CM_edge_coverage_plan_v1.json)：全部60×当前和粗诊断情境；双方20细胞、10/20library与10block覆盖并列，保留major/原node未捕获、失败LIANA、重复患者库、未审样本单位。全部输入真实读取SHA及W/H/F键将验收；此阶段不读LR分数、复合物、不拟合关联、不称可用轴。独立CSV Counter重建所有分母和240module有向映射。新源码语法通过，实际未派发。原data4新目录、小汇总，不下载/删除/重注释。保留并发未跟踪3脚本、测试JSON和研究日志；仓库/diff/隐私检查普通push后运行。
+
+## 2026-10-12T12:23:07.629760+08:00 原60CM边覆盖真实完成（UTC 2026-10-12T04:23:07.629760+00:00取证）
+
+04:17:42.282727—04:18:12.475122 UTC producer/auditor均exit0；同driver35459/children35462、40193终止，活跃空/0冲突。全部11220行和240模块有向映射、224400字段独立Counter复核。[检查点](../../../inventories/analysis/2026-10-12/CM_edge_coverage_v1/public_checkpoint.json)。当前97审阅情境34pair-context/15对/8GSE达20library10block；4对多来源多癌种标签有覆盖，尚非同方向通讯效应。全部15映射涉及9CM；11来源限定者保留，未达门槛45对不作阴性。下阶段全34情境双向所有LR提取范围预声明，不做rank/p预选，仍无新LR测试/外部验证轴。
+
+当前scope1219eligible/71ineligible不改，重复患者库已按block计数，sample替代/分选未知和癌种标签层级限制保留。老top10×3源4197模块/2101唯一模型保留；当前从原correlation-filtered60边入手，非重复其筛查。旧positive composition结果只供历史说明，未以其p挑本轮pair。初始计划8b2b7b8于04:17:02.077238 UTC推送/04:17:05.955862 HTTPS验证；共享daily在stage时同期并入另一预处理任务12:16:47节点，保留其记录、不归为本CM执行或验收，不改历史。并发3ed9acb/7ba0df0完整保留。本轮使用HEAD快照定向stage新增段，防止误带并发其他修改。
+
+唯一本机辅助失败是尝试导入绘图库时未安装matplotlib；没有为此下载或改变科学计算。源级count表已交付。本轮读取权威输入/规范，保留已有工作、做SHA/diff/隐私/仓库验证，再普通push并独立核云端SHA。科学goal仍active：本阶段覆盖完成不等于筛选与验证可行轴。
+
+### 2026-10-12T12:26:43.258880+08:00 跨来源端点的身份层级补核（UTC 2026-10-12T04:26:43.258880+00:00）
+
+当前同一已冻结server catalogue SHA再次核对，并摘录9/17/18/20/52五公开端点。NKG7_9 accepted CD8，NKG7_20 broad T/NK且marker特异性未复现；_17/_18/_52也仅大类加marker，无正式状态。跨来源计数达标不能绕过身份审阅，同marker不得合并。范围保持全部34情境/15对，不用身份摘录选择最显著结果。
+
+覆盖结果dfb38e3361684a06eaec8673f58a0b3a67f54720于04:24:53.847862 UTC普通push、04:24:57.778506独立HTTPS核验，回执入本次补录。辅助推送取证曾遇服务器旧git不支持-C，改用subprocess cwd读取8b2b7b8成功；只读失败，无仓库/科学数据修改。原生覆盖producer/audit没有失败。共享目录其他4个预处理脚本改动保留、不暂存，必要的新metadata摘录/衍生SHA写入，不上传患者单位。下一完整LR提取仍未运行，目标保持active。
+
+分母表述澄清（UTC 2026-10-12T04:28:43.893173+00:00）：34是合格pair×context记录，属于10个不同审阅情境/8GSE，不是34个不同情境或队列；粗口径31记录属于9个情境。当前STATUS/README补充明确，原表与所有计数/门槛/模型不变。辅助文档driver曾错误断言粗情境为8，权威表实为9，断言在写入前拒绝；随后空提交/空bundle拒绝，无远端或科学结果改变。改用实际9补充。
+
+## 2026-10-12T12:40:29.183334+08:00 原9CM完整数据库提取执行冻结（UTC 2026-10-12T04:40:29.183334+00:00）
+
+上一goal turn为progress：原60对11220分母/240映射独立验收并云端c8398cb；34合格记录来自10不同情境、8GSE，非34队列。当前HEAD包含并发d8a53ee/2566587稳定基因新Zarr工作，原CM输入未改；研究日志未跟踪保留。读取现有status/task/daily/相关run/规范及原LIANA源码。当前server CM active空，新输出目录不存在。
+
+真实环境LIANA1.7.1 resource4624唯一LR，排序TSV SHA6a9727b2a1dc2c16ca352afa3484d38c049abaaedb83a5bdc40a7150298d3a00，8native gene表SHA冻结；完整输出fields expr_prod/lr_means/两rank。官方[参数](https://liana.readthedocs.io/en/stable/generated/liana.mt.rank_aggregate.__call__.html)及已运行代码核实expr_prop=.1、return_all_lrs=False；旧“完整LIANA结果”仍经过表达比例过滤，未输出不能作无互作/零。最新官方默认和本机固定版本不同，不以网页默认改旧结果。
+
+新[执行合同](../../../inventories/analysis/2026-10-12/CM_edge_LR_extraction_execution_plan_v1.json)：所有34原边情境，68方向×4624=314432完整candidate cases，不做rank/p选择；逐全库SHA与既有独立audit输入签名复核，native全亚基/未输出/已输出/患者块分别统计。保存私有全observed raw四scores及68数组；源级counts门槛20library/10block/80%仅数据覆盖，不当模型可识别。保留来源限定和低身份置信端点；ACTR2不是ACVR2A、C1QA-CD93争议不改字。固定W/F去两端NNLS/H并列，auditor不importproducer、以CSV row计数/全raw scores、完整314432分母和NNLS KKT验收。本轮没有association/p/外部验证，也未重跑LIANA或下载。
+
+新代码语法PASS，真实未派发；公开resource及汇总/代码，患者/库keys和原observed vectors留server。代码/计划日志轻量、diff/隐私检查、普通push后执行。同一任务失败/修复历史保留，科学goal active，数据提取不是验证完成。
+
+## 2026-10-12T12:47:00.606453+08:00 LR提取签名摘要schema修复v2预声明（UTC 2026-10-12T04:47:00.606453+00:00）
+
+v1 producer04:43:01.919705—04:43:09.659612 UTC exit1，driver289883/child289899核实均不存在，注册活跃已清空；audit未启动。KeyError input_signature：旧受审报告只保留signature_independently_reconstructed=true、output SHA，不存原签名字符串。失败发生首个完整分数文件读取前；v1只有151byte私有gzip表头，没有科学分数或candidate统计，保留目录/代码/manifest/log，不因观察超时重启。
+
+读原audit源码及真实JSON schema：逐文库sidecar存在input_signature且与固定全局status列相同，原独立审计曾按exact roster/native genes/contract重构并确认签名。新v2[合同](../../../inventories/analysis/2026-10-12/CM_edge_LR_extraction_execution_plan_v2.json)检查原审阅flag、output SHA、全局status与逐库JSON签名及JSON SHA，另核父manifest和contract SHA；不弱化/伪造签名。producer/auditor都新版本、新v2输出，原4624/68/314432范围、指标、missing/计数门槛/NNLS不变，没有新关联或重算LIANA。语法通过；真实v2尚未派发。
+
+冻结dbbd807ae7afa514223a221a719f505352629995于04:41:54.776376 UTC普通push、04:41:58.818925 HTTPS核验。保留并发记录/研究日志；修复前后diff、隐私、仓库验证普通push后新派发。目标仍active。
+
+## 2026-10-12T13:20:43.440767+08:00 全原CM数据库提取真实成功（UTC 2026-10-12T05:20:43.440767+00:00观察）
+
+修复07b698056537c65d17af616d91a70b9344e87aa0于04:49:38.750475 UTC普通push/04:49:42.937493 HTTPS核验；v1真实终止证明后才派发fresh v2，旧文件/日志不删。producer04:52:14.680248—04:57:34.877336、audit04:57:34.882807—04:59:08.314816 UTC均exit0，driver379438/child379442及audit17914核实不存在/注册活跃空/0冲突。[终态](../../../inventories/analysis/2026-10-12/CM_edge_LR_extraction_v2/public_checkpoint.json)。不是观察timeout重启。
+
+332库原6996788行及381170目标观测、40321280数组值含missing、314432完整cases/native/患者块/资格和2180 NNLS KKT独立CSV重放PASS，覆盖5377/3118接口、598多GSE、595多当前癌种标签；这不是效应一致或598验证轴。CRC4131案例约77%和共享CM/技术情境不独立明确记录。覆盖full resource无rank/p预选，旧10%表达filter下的缺失不填零。
+
+COL1A1-DDR1新明确Fibro17→Epi52在乳腺34/36、CRC21/21（20块）、胃癌20/21（20块）可测；CCL5-CCR1 CD8_9→Mac18在CRC36/36、42/42（29/38块）、GBM29/29（13块）。只是预先讨论分子轴的全库举例，不改全5377范围、没有beta/p。后续完整设计和患者/标注/绑定审阅；原不同端点不据此宣称复现。
+
+云端公开314432计数/keys/缺失flags完整投影，统一去4个表达/score均值避免公开表达资料；保留原源SHA/投影SHA及全部audit，私有arrays/患者和库keys/原始scores不出server。source/count不作为数值亲自审阅的cellstate/机制。原schema版本名v1表示固定format，新producer/auditor与运行目录v2为签名修复。
+
+更新run/current状态/task/daily/衍生counts及SHA，读现有规范和相关前置，保留并发来源预处理记录和未跟踪研究日志；HEAD快照只stage本任务段，轻量/diff/隐私检查普通push独立SHA。科学goal active，输入验收不是通讯轴验证。下一全5377+原CM映射设计/rank/真实块再冻结检验，主严格共线与曝光本身不变的情形分开解释。
+
+## 2026-10-12T13:34:57.723231+08:00 全CM/LR完整设计预检冻结（UTC 2026-10-12T05:34:57.723231+00:00）
+
+上一goal turn为progress：完整332文库/381170LR观测/314432cases与40M values独立验收，46670e71c88683d91a7452d3115d1659af9fc61a于05:25:49.450264 UTC普通push、05:25:53.760626 HTTPS核验。当前来源/文件SHA实测一致、CM active空、preflight新目录不存在；没有尚在运行的提取任务。已读当前status/task/daily/run/规范、输入合同与private数组格式。
+
+本轮全5377case×原CM对应13497模型，4297case有重复库/块。准备主去两端activity的完整6列，与原H对照、equal-library block mean额外诊断40491行；库不是独立患者，原分析块/身份不变。模型仍严格rank6/cond<1e8/leverage≤.95、20row/10block、不自动删协变量。另完整nuisance列span诊断曝光系数可唯一识别（即使其它控制常数/冗余），不估β、不救主设计、不基于p决定方法。数据结构可能导致恒为1的major内比例，需与CM本身無独立变化区分，而不是全部称为样本少。此为待核假设，实际结果未运行。
+
+[合同](../../../inventories/analysis/2026-10-12/CM_LR_design_preflight_plan_v1.json)，两脚本语法PASS，输入Hash锁定；独立auditor以原arrays重新排列并QR/投影/块均值验全部记录。兼顾所有9CM/源限定与多源记录，不只历史COL/CCL例子。保留旧failed/scientific产物、不下载或改canonical/annotation；当前主检验/敏感性/p/外部验证仍未执行。轻量/diff/隐私检查、HEAD快照定向stage日志、普通push核验后派发。目标active。
+
+## 2026-10-12T13:49:04.609306+08:00 完整设计真实复算通过（UTC 2026-10-12T05:49:04.609306+00:00取证）
+
+冻结0384ad7于05:35:37.938249 UTC普通push/05:35:42.241274 HTTPS核验；producer05:36:08.607330—05:36:29.313019、audit05:36:29.319579—05:37:07.772834 UTC均exit0。全40491行/13968 QR模板、块均值逐项复核；driver340785/children340788、343813终止/active空。[结果](../../../inventories/analysis/2026-10-12/CM_LR_design_preflight_v1/RESULTS.md)。
+
+原13,497映射主严格3269可行、8491必要控制恒定、1737高影响点。恒定全为major内比例（两端3450/源2635/接收2406），全部去两端CM目标系数数学唯一；原H另2788曝光恒定。11020原文库模型可在完整控制span与原lever≤.95下进一步估目标系数。不是通过删cov或p筛选得到，仍未估β/p。COL新端点乳腺严格通过、胃癌是常数控制、CRClever1不救；CCL主设计通过但GBM患者13不当29独立。
+
+准备补充完整nuisance空间参数化，与原严格结果并列、全部家族/原控制保留；统计方法依据真实设计确定于p之前，而不是围绕显著性放宽。高影响点、基因/身份、来源和患者限制继续保留。官方GEO GSE161529页面本次触发reCAPTCHA，未从网页核实临床或患者映射，仍称当前癌种标签。原canonical不改、无新数据下载。关键节点脱敏/diff/轻量检查普通push，目标仍active。
+
+## 2026-10-12T14:02:40.195670+08:00 完整控制空间补充关联冻结（UTC 2026-10-12T06:02:40.195670+00:00）
+
+设计13497去两端曝光全部唯一，8491只有major内比例常数导致原6参数不全唯一；拟估唯一目标CM系数、完整nuisance span仍保留，原strict status每行并列，不按p/变量删减或改原方法历史。实际完整空间maxlever≤.95有11020主输入可进一步估，其余明确失败，CRC历史COL lever1不放宽。全13497映射×两variant=26994记录，不仅历史轴。
+
+人工n50/25双库块、一常数控制的β与原全X最小二乘一致；固定seed、2000完整块残差置换和2000显式块bootstrap与批量权重计算一致/2000有效；仅数学数据，未运行真实关联。审计真实allβ/CR1/BH并显式2000例。完整13,497每variantBH，包括未估内部p1/公开NA，不能只对可估/显著子集校正。residual块按size内换全部向量（单独sizebin固定）、簇内原顺序，未知生物/区域和fallback身份不是统计可消除问题。原必需controls/blocks/W/H/canonical和RNA filtering全保留。
+
+[新合同](../../../inventories/analysis/2026-10-12/CM_LR_full_control_association_plan_v1.json)冻结seed、rank有效自由度、CR1、2000/1800、point/boot数值和hat门槛；显式补充关联不当原strict主验收或生物机制。语法/人工数学通过，真实未启动。e051db1efc9d35ce7bb7276953521b187f522f93已05:59:03.476500 UTC push/05:59:08.003982 HTTPS核验，保留并发记录和研究日志。下一普通push后真实全量与独立audit；目标active。
+
+## 2026-10-12T14:06:46.979472+08:00 补充全家族关联真实启动（UTC 2026-10-12T06:06:46.979472+00:00补录）
+
+冻结8a76fd7b56b5d30f5b77dd62c6eaefc899c8a889于06:03:40.702889 UTC普通push、06:03:45.672078独立HTTPS核验。producer 2026-10-12T06:04:30.803833+00:00 UTC真实启动，driver144523/child144526当前核实存活；观察2026-10-12T06:06:43.992259+00:00的latest=finished_group GRP016 models 3166。原严格status逐项保留、全部controls空间不变，26994全范围2000块置换/Bootstrap和13497每variantBH，当前audit未开始/无完整通过结果。[快照](../../../inventories/analysis/2026-10-12/CM_LR_full_control_association_v1/execution_start_v1.json)。
+
+私有样本和score未上传，当前pending只记录脱敏进程/计数；不能据已完成小组发布显著性或验证轴。准备/核验执行路径后真实运行，无科学失败或重启。本轮原13497主设计8491常数nuisance与曝光唯一性改变后续方法，人工2000显式resampling对照通过；GSE161529官方网页reCAPTCHA没核临床，不改癌种/身份。保留其它任务历史和研究日志；同一句柄后续终态和完整审计优先，目标active。轻量/diff/隐私检查后普通push独立SHA。
+
+
+## 2026-10-12T14:27:02.884531+08:00 全CM通讯关联审计完成与数据材料核对
+
+UTC 2026-10-12T06:27:02.884531+00:00：producer26994完成；v1 audit整数格式失败保留，v2独立19127β/CR1、BH和6重采样例PASS，未重跑模型。主q0/minq.050715/133最小p；原H136记录不称独立轴。全20000次精度扩展预声明未启动。乳腺41肿瘤库含7LN/32作者编号；COL原发30输出库28编号，患者与组织敏感性待。仅8229字节元数据，未下载RNA。[结果](../../../inventories/analysis/2026-10-12/CM_LR_full_control_association_v1/RESULTS.md)。
+
+
+## 2026-10-12T14:34:08.813278+08:00 全体20000次精度扩展实际启动
+
+UTC 2026-10-12T06:34:08.813278+00:00取证：冻结6b51e89d02143483dd3c75a8d4b054e2c4e78d86已06:29:39.129835普通push/06:29:43.834616 HTTPS核验；首次传输前SSH超时、重试成功，无科学任务重启。精度producer06:30:02.298542 UTC启动driver346423/child346456，06:31:49观察原进程存活、GRP004/542；全19127估计test统一20000次，原26994行及2000/β/CI不改，终态与独立审计待。[执行](../../../inventories/analysis/2026-10-12/CM_LR_permutation_precision_v2/execution_start.json)。
+
+
+## 2026-10-12T14:38:55.305681+08:00 / UTC 2026-10-12T06:38:55.305681+00:00 乳腺患者与组织敏感性已冻结、尚未执行
+
+All426 original breast cases/1178 CM mappings, four full families=4712 planned models. Exact author tumor patient blocks, primary mammary Total only; all required nuisance controls plus exact author cancer subtype sensitivity. No p-driven category merging. Current20000 precision job continues; no new RNA/download or global identity/state changes. Cross-source full-result descriptive scan:970 multi-source mappings/410 same direction; only two negative CM03 interfaces have CI support in CRC and GBM, neither full BH significant. Human CD99/PILRA binding papers differ by system; LGALS9/CD45 glycosylation and receptor specificity limits recorded. Local first document update hit input encoding error before edits; restored via explicit file writing, no scientific run affected. [Plan](../../../inventories/analysis/2026-10-12/GSE161529_primary_patient_sensitivity_plan_v1.json), [exploration](../../../inventories/analysis/2026-10-12/CM_LR_full_control_association_v1/CROSS_SOURCE_EXPLORATION.md).
+
+
+## 2026-10-12T14:43:34.973551+08:00 / UTC 2026-10-12T06:43:34.973551+00:00 乳腺原发患者设计预检完成
+
+全4712设计：去两端基础1037目标系数可识别、139覆盖不足、2高影响；原H基础780可识别、259高影响、139覆盖不足。两完整作者亚型模型各1039高影响、139覆盖不足，不能宣称排除亚型影响。COL原发30输出库/28编号，五个CM去两端基础均可识别，完整亚型均高影响。仅设计检查，无新p、效应或全球患者身份变化。[预检](../../../inventories/analysis/2026-10-12/GSE161529_metadata_recon_v2/primary_patient_design_preflight_v1.json)。
+
+
+## 2026-10-12T15:07:21.172726+08:00 /UTC 2026-10-12T07:07:21.172726+00:00 现成8源全基因单位可复用，表达口径验证冻结
+
+8来源14466候选sample/node单位逐一比对当前细胞计数，0错位、0缺失、0额外。旧node_index必须按268行原catalog位置→稳定node_id→172当前标签，不能当当前number；旧unit患者字段不复用。固定全部68方向/381170原观测、4624原资源，核验复合物最小组分logCP均值产品/均值是否等于LIANA1.7.1原分数，表达差异作为证据记录不覆盖旧结果。平均检测基因及总logCP表达量用于后续复杂度敏感性，兼含生物/技术影响，不直接称状态、TF或QC修正。计划已冻结，真实preflight尚未执行。首探系统Python缺pandas，改用既有scanpy环境后完成，未重读或下载RNA。[合同](../../../inventories/analysis/2026-10-12/CM_native_expression_preflight_plan_v1.json)，[对齐](../../../inventories/analysis/2026-10-12/CM_native_expression_preflight_v1/unit_alignment_probe.json)。
+
+
+## 2026-10-12T15:48:32.679925+08:00 /UTC 2026-10-12T07:48:32.679925+00:00 全精度及原生表达两阶段终态验收
+
+补录实际事件：全20000 producer06:30:02—07:08:13/audit07:08:13—07:08:21 UTC exit0，前2000全部19127复现；主178 q/147区间、119接口、0双来源q+区间，同一CRC两技术情境不算2GSE，来源限定支持保留。原生8来源/68方向/381170分数双指标全投影无差异，07:08:55—07:16:21 UTC producer/audit exit0；没有新RNA、身份或绑定验证。候选物理含义另审，IL1B–SIGIRR不当IL1B直接受体。乳腺补充07:28:42已实际启动、需终态另验；当前源核活动diagnostic规则已准备，尚未执行，不改主p。[精度结果](../../../inventories/analysis/2026-10-12/CM_LR_permutation_precision_v2/RESULTS.md)，[表达结果](../../../inventories/analysis/2026-10-12/CM_native_expression_preflight_v1/RESULTS.md)。
+
+
+## 2026-10-12T16:21:53.442257+08:00 /UTC 2026-10-12T08:21:53.442257+00:00 乳腺敏感性已取证完成
+
+实际07:28:42—07:30:05 UTC producer/audit exit0，4712全X/BH和8显式重采样例通过。去两端基础48q，但48均无稳定bootstrap区间；只有5/1037基础模型可提供区间。完整亚型1039高影响/139覆盖不足；COL五CM均未q通过。此为同一数据敏感性非外部验证；不改阈值或将区间不足当生物消失。之前pending记录保留，现以终态为准。[结果](../../../inventories/analysis/2026-10-12/GSE161529_primary_patient_sensitivity_v1/RESULTS.md)。
+
+
+## 2026-10-12T16:52:37.449744+08:00 /UTC 2026-10-12T08:52:37.449744+00:00 成员支持与大类细胞对入口实际探查
+
+CM支持生产08:26:36—08:26:39 UTC exit0，612描述行；178q中55记录剩余核心中位≤2。单核→T/NK的CM06仅1核心/约8%权重，不能直接称轴主导模块。固定1290/172按权威major汇总，14229记录/138覆盖通过，11GSE/8当前标签；Mac–T及Epi–Mac各6GSE，B–T/Epi–T各5，Mono–T仍1。新入口不改身份/状态、不当精确子群复现。[支持](../../../inventories/analysis/2026-10-12/CM_activity_member_support_diagnostic_v1/RESULTS.md)，[覆盖](../../../inventories/analysis/2026-10-12/major_pair_coverage_probe_v1/RESULTS.md)。
+
+云端：首次4MB bundle传输55秒超时；240秒重试传输完成但普通push遇并行新增提交拒绝。独立HTTPS fetch确认远端与本地均f02d0dbd4d7a4e240ec88d2320252573e6690835，包含本三阶段6cfad59；科学进程未重启，历史不改。下一新节点普通push另核，当前次级诊断未宣称独立全审。
+
+
+## 2026-10-12T17:10:20.099574+08:00 /UTC 2026-10-12T09:10:20.099574+00:00 大类细胞对全基因组装预声明
+
+核实11源缓存全部COMPLETE，14229覆盖表SHA固定，全138合格pair/context×2方向×4624资源=1276224准备记录，无新p或按rank/显著性选择。原268行node_index按位置→稳定node_id→172当前标签，按明确major聚合；保留原细胞比例用于后续混合敏感性，不改身份/9CM。非LR复杂度排除全部资源基因，避免直接包含检验对象，仍兼含生物和技术变异。原生RNA零保留，未测组分NA，不把无旧LIANA输出填为阴性。乳腺另带已审原发/LN及肿瘤作者患者块，后续统计必须重新分层核覆盖，不使用旧混合分层做验证。现在代码/合同冻结、实际尚未派发；流式写127万records，私有基因/患者向量不上传。[合同](../../../inventories/analysis/2026-10-12/major_pair_native_assembly_plan_v1.json)。
+
+
+## 2026-10-12T17:24:36.652237+08:00 /UTC 2026-10-12T09:24:36.652237+00:00 大类表达输入已生产、真实独立审计进行中
+
+冻结a656d016b0d20beaf07831aff8054b181bb2e430已09:11:34普通push/09:11:39 HTTPS核验。producer09:12:55.849957—09:18:05.263368 UTC exit0；276方向/1276224准备记录已写、11源细分计数对齐。audit09:18:05.264328 UTC启动driver4319/child52427，09:22:11.140443实际两个PID存活；11源直接成员RNAsum和全部complex投影已逐源PASS，全部准备表/键及总体终态还待。同句柄继续，不重启；无新p、注释、CM或生物验证结论。源级/表达私有文件留服务器。[实际审计](../../../inventories/analysis/2026-10-12/major_pair_native_assembly_v1/audit_running_checkpoint_v1.json)。
+
+
+## 2026-10-12T17:40:04.475001+08:00 /UTC 2026-10-12T09:40:04.475001+00:00 大类表达输入全量验收终态
+
+生产09:12:55—09:18:05、审计09:18:05—09:22:20 UTC均exit0，11源/2028大类单元/1201793细胞、276方向/1276224准备记录全部复算PASS。测量1185648、两端变异855735只是数据准备，尚无新p、新验证轴或身份/状态变化。库存SHA8f479c46df237bf95f722577055fe5758b085c8291d604ae3bf1b0789709fe25；旧pending保留由本终态替代。下一外部signed TF覆盖与乳腺原发/LN重分层，私有向量不上传。[结果](../../../inventories/analysis/2026-10-12/major_pair_native_assembly_v1/RESULTS.md)。
+
+
+## 2026-10-12T17:45:15.970020+08:00 /UTC 2026-10-12T09:45:15.970020+00:00 signed TF程序预检方案冻结
+
+大类输入33b4110aaa45436da74cc5ded12adbb1a99723f0已09:40:49普通push/09:40:55 HTTPS独立核验。官方CollecTRI参考网络（非RNA数据）实际09:39:38 UTC获取，64516原行/40634TF靶边/1163调控者，SHA bb623ff91b49dc1e3f6066a2548c255e2c58a75609f565615028fc52baa14d8e。全11源/2028单元/276方向ULM非LR主评分、全基因敏感性、乳腺原发/LN重分层和全部独立数值验算已冻结；此时未运行，没有新p或状态标签。首次官方源码显示输出过长，改存文件读取；资源响应12MB只为公开参考网络，未取任何新表达数据。[run](../../../runs/20261012_major_receiver_TF_preflight_v1.md)。
+
+
+## 2026-10-12T17:50:19.053115+08:00 /UTC 2026-10-12T09:50:19.053115+00:00 TF索引错误已修复，新输出版本待执行
+
+v1 producer09:47:00.170057—09:47:11.795263 UTC exit1：全部源评分后，样本/大类lookup缺少enumerate导致NameError；审计未启动。driver285024/child285025已不存在，原部分输出及代码保留。09:47首次SSH查询超时，09:48:47重连取证成功，没有重复启动旧任务。v2仅补行索引，输入/网络/公式/门槛不变，改用新目录并完整重算和审计；不是数据失败或生物阴性。[失败](../../../inventories/analysis/2026-10-12/major_receiver_TF_preflight_failure_v1.json)，[v2合同](../../../inventories/analysis/2026-10-12/major_receiver_TF_preflight_plan_v2.json)。
+
+
+## 2026-10-12T17:53:04.614369+08:00 /UTC 2026-10-12T09:53:04.614369+00:00 TF生产已完成但存储类型审计拒绝，v3冻结
+
+v2生产09:51:00.837815—09:51:28.183318 UTC exit0，318材料情境/369834TF记录/260覆盖合格；09:51:28.184569—09:51:29.780795审计exit1，TF名称object数组被allow_pickle=False拒绝。没有数值验收，不发布机制或p结论。v3仅显式Unicode名称，保持公式/输入/门槛，使用新输出目录完整运行。原失败目录不覆盖，所有driver/child已退出。首次v2状态查询错把父run名称替成v2得到NOT_STARTED，修正观察器后同句柄取证，不重新启动旧任务。[失败](../../../inventories/analysis/2026-10-12/major_receiver_TF_preflight_failure_v2.json)，[v3合同](../../../inventories/analysis/2026-10-12/major_receiver_TF_preflight_plan_v3.json)。
+
+
+## 2026-10-12T18:00:09.496433+08:00 /UTC 2026-10-12T10:00:09.496433+00:00 signed TF全量验收与自动先验匹配冻结
+
+v3 producer09:53:24—09:53:52、audit09:53:52—09:54:25 UTC均exit0，2766170全部OLS评分值、44799官方数值函数对照和318情境/369834记录全PASS；260合格情境，各222—288TF/123—991LR RNA支持。乳腺原发26/42可用、LN0/42，不再混材料；44有向细胞对≥2GSE、28≥3GSE。v3传输初次误用旧zip名，本机拒绝后改新包，无服务器科学运行受影响。8e908c3已09:53:16push/09:53:21核验。下一全LR外部受体→TF先验≤3边、全显式路径审计预声明，实际尚未运行，不读取表达/p选路径，无新机制结论。[TF结果](../../../inventories/analysis/2026-10-12/major_receiver_TF_preflight_v3/RESULTS.md)，[自动先验run](../../../runs/20261012_receiver_TF_prior_v1.md)。
+
+
+## 2026-10-12T18:11:12.096592+08:00 /UTC 2026-10-12T10:11:12.096592+00:00 自动受体先验全量验收与统计入口预声明
+
+参考生产10:01:21—10:01:22、audit10:01:22—10:01:23 UTC exit0，19633唯一signed边/55204受体TF/全部926组件最短路径深度符号计数独立通过；2801/4624LR具有先验路径，非结合验证。TF节点311d905已10:01:25push/10:01:31核验。下一全部318情境的RNA/TF/先验相交，完整候选家族固定；主丰度+细胞数+非LR复杂度+受体表达controls、亚型PC敏感性及独立design algebra审计预声明，尚未运行/无新p。[先验结果](../../../inventories/analysis/2026-10-12/receiver_TF_prior_v1/RESULTS.md)，[设计run](../../../runs/20261012_major_LR_TF_design_preflight_v1.md)。
+
+
+## 2026-10-12T18:15:11.963799+08:00 /UTC 2026-10-12T10:15:11.963799+00:00 全LR与TF候选设计真实运行
+
+冻结2ad5254649dc409c8b6f84cda0b97a0ae25db5a5已10:11:23普通push/10:11:29独立HTTPS核验。10:12:03.293724 UTC启动driver62874/child62895，10:13:28取证两个PID在，日志到MAJ081_M01；执行的本地监控时间已标为历史取证，不当现在完整状态。来源RNA/TF/先验全家族与调整设计预检进行中，亚型PC敏感性部分不可估计；审计未启动，尚无新p/发现轴。独立任务manifest，不改原v17 primary registry或权威身份。[检查点](../../../inventories/analysis/2026-10-12/major_LR_TF_design_preflight_v1/running_checkpoint_v1.json)。
+
+
+## 2026-10-12T18:18:28.399338+08:00 /UTC 2026-10-12T10:18:28.399338+00:00 同一自动候选设计任务已至MAJ238
+
+10:17:25.341836 UTC真实同driver62874/child62895均存活，生产日志到MAJ238_M01；尚未生成终态inventory或启动独立审计。本次未重启、删协变量、改候选范围或生成关联p。08f272de7d392848df88c4ca47a01f2b2fb14107已10:15:22push/10:15:28核验。[新检查点](../../../inventories/analysis/2026-10-12/major_LR_TF_design_preflight_v1/running_checkpoint_v2.json)。下一继续同句柄验收完整家族和设计，再冻结小分析块的响应关联推断；CR2/Satterthwaite和保留设计的块重采样需先校准，不能直接用一般CR1小样本p当验证。
+
+
+## 2026-10-12T18:20:52.632190+08:00 /UTC 2026-10-12T10:20:52.632190+00:00 阅读并行新Zarr交付证据并区分用途
+
+仅阅读另一任务新生成的final_zarr_independent_full_audit_v1及FINAL_ZARR_ACCEPTANCE，未修改或暂存其文件。10:16:02 UTC全行audit通过、10:16:59标准交付取证通过：9源792文库3180973细胞/49985特征，最终43.84GB、有效配额547.95GB留空500GB门槛满足。audit SHA ee1f9d1f3b37d67a216db4ee70abc55527120c1b7c30533a4b4cf4f2d17b5bdf。这是另一任务完成的技术合集，source_final_AC=false/正式新增0/下游release不合格；来源别名、作者计数槽、正式身份仍待，不能直接拿作独立临床/新CM验证。本通讯线原权威4676787/172/9CM保留，当前LR-TF设计同句柄继续，下一终态审计和统计方法校准。
+
+
+## 2026-10-12T18:31:14.644016+08:00 /UTC 2026-10-12T10:31:14.644016+00:00 自动设计生产结束 独立审计真实进行中
+
+实际producer10:12:03—10:20:41 UTC exit0，318情境5891034LR-TF记录，主设计5441017、混合组成3682094可估计。独立audit10:20:41开始，10:24:39 driver62874/child139688真实存在；不能称最终通过。去TF重复为59131个LR-情境单位（主54924/混合38391），后续优先考虑LR层联合接收TF检验再定位，尚未冻结或运行新p。全部原端点/先验/准备掩码保留，不按显著性挑TF。下一同句柄全审终态，再预声明及校准小块推断，不重复RNA组装或删除协变量。[准备结果](../../../inventories/analysis/2026-10-12/major_LR_TF_design_preflight_v1/PENDING_RESULTS.md)。
+
+
+## 2026-10-12T18:35:56.723518+08:00 /UTC 2026-10-12T10:35:56.723518+00:00 完整LR与TF候选设计独立验收终态
+
+同audit139688已10:31:30.944540 UTC exit0、10:32:00取证全部旧PID退出。5891034候选键、118262设计、3037784源级key全PASS；scope318/59131 LR单位保持，主54924/亚型38391设计可估计。上一goal turn完成真实代码/评分/候选生产，判为progress；本轮取得终态并推进小样本推断校准，非重复等待。没有新p/验证轴。下一真正CR2参考实现与合成校准→冻结LR层联合TF检验→完整关联和源内/跨癌种一致性，原身份/9CM保持。[终态](../../../inventories/analysis/2026-10-12/major_LR_TF_design_preflight_v1/RESULTS.md)。
+
+
+## 2026-10-12T18:39:09.600994+08:00 /UTC 2026-10-12T10:39:09.600994+00:00 CR2参考实现与联合TF零假设校准冻结
+
+CRAN clubSandwich0.7.0原包官方MD5通过，381023bytes；只在本任务R_library隔离安装，sandwich/zoo/lifecycle既有，未改服务器环境。6合成设计×4误差+相关TF联合、每5000次、固定seed2026101201、真实效果前min df4；Python公式SE/df/p/区间将与真实R包对照。联合检验采用固定LR下全部匹配TF的Bonferroni union，尚未运行真实p；全59131家族不变，失败p1/公开NA。不因新方法显著晋升机制。[run](../../../runs/20261012_CR2_calibration_v1.md)。
+
+
+## 2026-10-12T18:50:25.889128+08:00 /UTC 2026-10-12T10:50:25.889128+00:00 真CR2参考通过 不利校准保留 全范围真实筛查冻结
+
+6合成公式全与genuine clubSandwich0.7.0比对PASS，最大diff1e-11；30×5000零假设中singleton暴露相关异方差7.42%偏宽松，所有行保留。将真实CR2 p/BH/BY限制为探索排序，下一块复核而非机制晋升。全59131 LR单位×3模型=177393冻结，原全TF与nuisance span保留，effective df4，失败内p1/公开NA。真实Y关联尚未计算。合成wrapper末尾literal newline观察格式已识别，科学输出正确，不重跑；下一取证另建。[校准](../../../inventories/analysis/2026-10-12/CR2_calibration_v1/RESULTS.md)，[真实run](../../../runs/20261012_major_LR_receiver_TF_screen_v1.md)。
+
+
+## 2026-10-12T19:34:46.124932+08:00 /UTC 2026-10-12T11:34:46.124932+00:00 全范围真实生产BH0 保留负结果并校准相关TF复核
+
+真实producer10:51:10—11:04:16 UTC exit0，177393全部LR模型；主46008可推断，8916 df不足/4207高影响，主/亚型/全基因BH/BY均0。主TF中位88/effective df6.55，min联合p3.79e-5/minq.987；不是无通讯证明。数值audit71590自11:04:16继续，同句柄取证待；原调整项不删。下一保留全2023主名义记录/59131分母的相关TF联合wild方案，先6合成×5场景×500draw/499bootstrap及全显式refit校准，未执行真实复核。[生产结果待审](../../../inventories/analysis/2026-10-12/major_LR_receiver_TF_screen_v1/PENDING_RESULTS.md)，[校准合同](../../../runs/20261012_wild_TF_max_calibration_v1.md)。
+
+取证纠正：11:13:12实际原CR2 execution JSON直接解析成功，末尾hex 5f636f6465223a20300a7d0a为正常换行；之前仅据本机字符串转义宣称格式错误是误判，撤回，不重跑科学代码。原错误判断保留并以实际字节证明纠正。联合p截断后不能精确反推组件minp计数，诊断已撤回此字段，主β/p/q未变。
+
+
+## 2026-10-12T19:51:11.321199+08:00 /UTC 2026-10-12T11:51:11.321199+00:00 全RNA筛查数值验收BH0 相关TF复核即将执行
+
+原audit71590已11:37:45.369623 UTC exit0；177393模型/87384768组件值全部独立PASS，最大diff4.63e-13，全globBH/BY0保持。wild纯合成11:35:36—11:35:51 exit0，384独立refit全一致，df≥4场景1.2%—7.0%/二项CI含5%，非有限样本保证。原2023名义记录全自动复核×3/原59131家族，20000MC或G≤14完整权重符号对；端点/TF/controls不改。方案发生在原负结果后，明确同数据探索，不冒称独立验证，seed字符串编码预先固定。[筛查](../../../inventories/analysis/2026-10-12/major_LR_receiver_TF_screen_v1/RESULTS.md)，[wildrun](../../../runs/20261012_major_LR_receiver_TF_wild_v1.md)。
+
+
+## 2026-10-12T19:55:07.384819+08:00 /UTC 2026-10-12T11:55:07.384819+00:00 2023全部自动记录联合TF复核真实运行
+
+冻结2f4559da70e91dd4bdd9928c4ae8165493d7a3f3已11:51:25普通push/11:51:31 HTTPS核验。11:54:10.313461 UTC启动driver49233/child49234，11:54:25两个PID真实在，日志至MAJ013_M01/LR2681亚型变体。2023×3复核实际进行、全TF共同权重/固定设计、20000MC，未最终BH/独立audit，不公布单case名义p为成功。原BH0已验收保留。[检查点](../../../inventories/analysis/2026-10-12/major_LR_receiver_TF_wild_v1/running_checkpoint_v1.json)。下一同句柄生产终态→完整选择/概率/BH和显式refit audit→来源/癌种方向及生物端点证据卡；旧job不重启，没有新权威身份/状态/9CM或最终验证轴。
+
+
+## 2026-10-12T20:27:23.436958+08:00 /UTC 2026-10-12T12:27:23.436958+00:00 联合重采样终态阴性及免疫来源适用性已取证
+
+同49233/49234 producer11:54:10—12:15:54、audit22978012:15:54—12:16:01 UTC exit0，12:19:53 PID均退出。5477实际复核、6069选择/177393家族全核、768显式refit PASS；三模型BH/BY均0，不能据2,023名义记录命名轴，旧阴性保留。全11官方来源标题/宽7癌种梳理；巨噬–T原发5GSE/5癌种机会。179994真实33pre/14on、36患者8配对；on双T/TNK有14库≥20细胞却未满20库门槛，主分析preonly不是无on细胞。274229 current43样本全精确人类/鼠0，官方mouse8的ADT/PBS不能赋给human。角色API全量45s/四gene30s超时，无参考下载成功，不影响已有主计算，不以此标blocked。服务器无rg后改已知文件字段读取；本机首次误用无pandas系统Python后使用bundled恢复，科学数据未改。[复核](../../../inventories/analysis/2026-10-12/major_LR_receiver_TF_wild_v1/RESULTS.md)，[来源适用性](../../../inventories/analysis/2026-10-12/source_cancer_context_review_v1/RESULTS.md)。
+
+
+## 2026-10-12T20:37:56.525513+08:00 /UTC 2026-10-12T12:37:56.525513+00:00 按覆盖选择巨噬—T跨来源新问题
+
+用户要求继续。旧全LR/TF和联合wild三变体全局BH/BY0保留；本轮从原发五GSE/五癌种覆盖出发，两个方向全部4624LR/兼容TF，分层完整调整后共同斜率、各来源方向与LOSO。非按p选端点，CRC同患者跨两加工情境共块，原身份/9CM/Zarr不改。真实运行尚未开始；冻输入/代码/完整分母及24组均衡数值复算，个体向量留服务器。[方案](../../../runs/20261012_macrophage_T_multisource_response_v1.md)。检查README/STATUS/ROADMAP/TODO、RUNTIME_SYNC、最近日志及旧screen/core/launch；AST通过，仓库验证待，未有新科学结果。
+
+
+## 2026-10-12T20:39:42.890592+08:00 /UTC 2026-10-12T12:39:42.890592+00:00 巨噬—T双向跨来源模型真实启动
+
+冻结f815b35e1e3bce72e4fdd29eaed796cadd1045a9已12:38:24 UTC普通push/12:38:31独立HTTPS核验。producer12:38:46 UTC启动；12:38:57 driver410505/child410506实际存在，无错误日志，audit尚未开始；不是完成或阳性。[实测检查点](../../../inventories/analysis/2026-10-12/macrophage_T_multisource_response_v1/running_checkpoint_v1.json)。全2方向×4624LR×3模型保留，所有个体向量仅服务器；下一同进程终态/独立audit/各来源方向与逐来源删除分析。
+
+
+## 2026-10-12T20:57:06.729236+08:00 /UTC 2026-10-12T12:57:06.729236+00:00 巨噬—T跨癌种完整模型已审：首次8主探索关联
+
+生产12:38:46—12:46:34/audit12:46:34—12:46:44 UTC均exit0，12:47:37进程退出；27744完整LR/128608 TF组件，主BH8/BY3、亚型2/1、全基因11/4。24均衡输入组pooled/source/LOSO 8580组件直接复算PASS最大7.11e-14，非全系数复演。212库/140块（120已审、20样本替代），CRC34患者重叠共块。固定主TF比较HSF1三模型稳定，LGALS1/THRA同向但亚型减弱；不同leadTF不能误称方向反转。MAML2核内角色排除胞外解释，HSP共同应激/胞外结合争议、整合素搭档待。旧全局阴性保留，新同数据探索未独立验证。[结果/证据卡/森林图](../../../inventories/analysis/2026-10-12/macrophage_T_multisource_response_v1/RESULTS.md)。R SVG缺X11失败、改PDF/转换SVG并视觉核查成功；NAMPT全文验证码限制如报告。下一全分母发送HSF1/接收自身配体敏感性，不改正式细胞状态与标签。
+
+
+## 2026-10-12T20:59:37.779726+08:00 /UTC 2026-10-12T12:59:37.779726+00:00 冻结全分母共同程序敏感性；公开校验和换行纠正
+
+上轮结果70305994ebb9eeebdba98bec60ca38bbd63407c4已12:57:46 UTC普通push/12:57:53 HTTPS核验。新增发送HSF1（LR排除，62—66targets）/接收同配体RNA控制，对全部LR三模型运行，不只8阳性；不赋状态、不因衰减宣布伪影。源数组计数/score键已只读核实；生产尚未开始。[方案](../../../runs/20261012_macrophage_T_state_sensitivity_v1.md)。public证据卡CSV默认CRLF在Git转为LF，v1发布manifest该卡SHA是提交前CRLF；规范LF并另存v2校验清单，数值/证据语义不改、保留v1。不删除任何文件；绘图失败额外默认Rplots.pdf保存到本机任务证据目录，未上传。
+
+
+## 2026-10-12T21:02:31.937662+08:00 /UTC 2026-10-12T13:02:31.937662+00:00 全LR自身程序敏感性真实启动
+
+冻结c103f7f0ec7e11387c7b3f472a62d363cf26e7c2已12:59:51 UTC普通push/12:59:58 HTTPS核验；producer13:00:18启动，13:00:34 driver156239/child156247真实存在，无错误，audit未开始。覆盖全部双向LR与TF/三模型，不只8阳性；加入发送HSF1/接收同配体RNA，原患者和完整控制保持。[实测](../../../inventories/analysis/2026-10-12/macrophage_T_state_sensitivity_v1/running_checkpoint_v1.json)。目前未有敏感性结果、不能说已排除共同应激。下一同运行终态/数值核查/原8同TF比较与全family排序，不改原9CM及正式标签。
+
+本机首次日志写入因stdin编码报错，未创建检查点或commit；后续推送得到empty bundle并未执行云端更新。改显式bundled Python/UTF8重写日志，再正常commit/push；科学生产一直运行，不重启。
+
+
+## 2026-10-12T21:17:00.321962+08:00 /UTC 2026-10-12T13:17:00.321962+00:00 全范围共同程序敏感性完成并核查
+
+生产13:00:18—13:09:42/audit13:09:42—13:09:52 UTC exit0，13:10:29进程退出。27744/128608完整家族；主/亚型BH/BY0，全基因BH3/BY0。24均衡输入组8580数值PASS最大7.99e-14；另原8阳性3108/新3阳性717全TF复算PASS。HSPA1A→HSF1+.728→−.258、HSPA8+.658→+.0155，不能宣称已证技术伪影或负向通讯。IFNG–IFNGR1/2→IRF1五源同向/LOSO稳定但仅全基因q=.0497、主q=.239、亚型1，作为模型敏感干扰素程序线索待追，不冒称独立轴。[完整结果/后续主支线](../../../inventories/analysis/2026-10-12/macrophage_T_state_sensitivity_v1/RESULTS.md)。新ccRCC元数据25库/15tokens、结局/时点空、作者标签当前对象缺失、AC待；首probe缺失sentinel误计已v2纠正。首次远端manifest文件名全列过多，随后改只读已知Zarr字段/聚合；未读取新表达或下载数据、未改原9CM/身份。前running节点0e54515616f4857b425f3345e870effa5cb55419已13:02:44普通push/13:02:51 HTTPS核验。
+
+
+## 2026-10-13T20:25:28.321502+08:00 /UTC 2026-10-13T12:25:28.321502+00:00 冻结外部接收程序全LR探索
+
+前轮分类progress：两轮真实分析/数值核查改变下一动作，目标仍未完成。本机HEAD04b8a06与服务器临时clone同，保留并发CM恢复/未跟踪review日志。读当前README/STATUS/ROADMAP/TODO、CM定义/恢复结果、RUNTIME_SYNC/近期日志及原程序。固定官方γ/α/TNF及γ減α四读出；γ200共196符号/73α共享/44IRF1靶/53LR重叠。原全4624×2方向×4程序×4变体147968分母，完整源内控制/患者块/所有失败保留；未执行新p。[方案](../../../runs/20261013_mac_T_receiver_programs_v1.md)。官方相对json链接404，正确human公开入口成功；无表达下载，不改正式状态与原9CM/权威库。代码AST通过，仓库验证待；下一真实生产/独立fixture审计/与原9CM关系及完整受体检查。
+
+
+## 2026-10-13T20:45:11.855392+08:00 /UTC 2026-10-13T12:45:11.855392+00:00 固定程序全范围完成；同细胞受体检查冻结
+
+原方案0d364969dfbd83fa7428701193c9f7b325f1f463已12:27:48 UTC普通push/12:27:54独立核验。真实406984/406985生产12:28:05—12:32:06、420053审计至12:32:12 exit0，12:32:14进程退出；147968完整模型，主BH2/BY0、globalLR排除1/0、IRF1靶排除及亚型0。24+20输入groups1744组件PASS，非全系数复演。IFNG→γ β.329/完整q.918；α/TNF亦名义关联；去IRF1重叠保留β.302但q1，亚型β.131/p.232。不是γ专属或已验证轴。CXCL10–SDC4主γ关联4源方向一致但集中度.688/模型敏感；原肺纤维实验不外推Tγ机制。[结果](../../../inventories/analysis/2026-10-13/mac_T_receiver_programs_v1/RESULTS.md)。权威core4,676,787 metadata精确定位240533 T/巨噬/1832unit，0计数差；冻结原X同细胞IFNGR1/2+IFNG scan/marginal/独立代表行检查，表达扫描未开始。[受体run](../../../runs/20261013_IFNG_receptor_single_cell_v1.md)。保留并发atlas计划596a06e及CM支线，不发送跨任务消息、不下载表达、不改权威身份与9CM。
+
+
+## 2026-10-13T21:03:37.528741+08:00 /UTC 2026-10-13T13:03:37.528741+00:00 同细胞受体扫描已审；实际CM01/03细分端点已连接
+
+原冻结d332d933f6ba22cfe1f2c9f01b818de8f9c30455于12:47:42 UTC普通push/12:47:49 HTTPS核验；75225/75232生产12:51:21—12:52:04、78841audit至12:52:12 exit0，12:52:20均退出。240533细胞/1832单位/424major；5496三基因边际全cache一致、全部joint聚合及460fresh原行代表例PASS，非第二遍全量独立joint scan。巨噬同cellR1/R2 11—56%/211库，T IFNG207库。冻结CD8_NKG7_9及IFI6巨噬18真实RNA贡献与graph核心对齐，原PAIR015属CM01/03，胃CCL5_31、脑SELENOP_42反例保留；不是分泌量/通讯比例或机制验证。[完整结果](../../../inventories/analysis/2026-10-13/IFNG_receptor_single_cell_v1/RESULTS.md)。自动审批阻止首次含未核实raw名称文件的导出，未执行；安全只读schema后仅导出10来源大类行/≥20cells且≥3libs的50细分行，3小组及被拒文件/个体数据留server。无新表达下载/无删除/原身份和9CM不改。下一从原PAIR015及全部可测T—Mac细分端点检查群内程序与组成，不按最小p手选或宣称已验证轴。

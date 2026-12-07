@@ -10,3 +10,45 @@
 *.pdf binary
 # Preserve structurally meaningful trailing empty fields in the exact V9 TSV snapshot.
 releases/annotation_v9_candidate_20260919/manual_review_decisions_L3_pilot_TEMPLATE_v2.tsv whitespace=-blank-at-eol
+
+# Preserve empty final TSV fields in SHA-bound DIALOGUE exports.
+inventories/analysis/2026-10-16/state_after_DIALOGUE_completed_public_v1/**/*.tsv whitespace=-blank-at-eol
+inventories/analysis/2026-10-16/state_after_DIALOGUE_programme_bridge_v2/*.tsv whitespace=-blank-at-eol
+
+# Preserve missing final fields in manifest-bound aggregate LR exports.
+inventories/analysis/2026-10-16/state_DLG_LR_receiver_function_v1/**/*.tsv whitespace=-blank-at-eol
+
+# Preserve Matplotlib SVG path formatting and the server-bound figure SHA.
+inventories/analysis/2026-10-16/state_DLG_LR_receiver_function_v1/figures_v1/*.svg whitespace=-blank-at-eol
+
+# Preserve source SHA and missing fields in reviewed spatial aggregates.
+inventories/analysis/2026-10-16/state_spatial_calibration_completed_v2/**/*.tsv whitespace=-blank-at-eol
+inventories/analysis/2026-10-16/state_spatial_calibration_completed_v2/*.tsv whitespace=-blank-at-eol
+inventories/analysis/2026-10-16/state_spatial_calibration_completed_v2/*.svg whitespace=-blank-at-eol
+
+# Preserve reviewed spatial descriptor figure SHA.
+inventories/analysis/2026-10-16/GSE273952_spatial_RNA_completed_v1/figures_v1/*.svg whitespace=-blank-at-eol
+
+# Preserve SHA-bound WEHI R4 archive bytes and meaningful empty table fields.
+inventories/analysis/2026-11-19/WEHI_R4_CM_validation/** -text
+inventories/analysis/2026-11-19/WEHI_R4_CM_validation/**/*.tsv whitespace=-blank-at-eol
+inventories/analysis/2026-11-19/WEHI_R4_CM_validation/**/statistical_analysis_*.txt whitespace=-blank-at-eol
+
+inventories/analysis/2026-11-20/WEHI_R4_melanoma_all24/** -text
+# Preserve csv-writer CRLF and SHA-bound missing fields in reviewed aggregates.
+inventories/analysis/2026-11-20/WEHI_R4_melanoma_all24/*.tsv whitespace=cr-at-eol,-blank-at-eol
+
+inventories/analysis/2026-11-20/WEHI_R4_integrated_evidence_v2/** -text
+inventories/analysis/2026-11-20/WEHI_R4_integrated_evidence_v2/*.tsv whitespace=cr-at-eol,-blank-at-eol
+
+inventories/analysis/2026-11-20/WEHI_R4_direct_markers/** -text
+inventories/analysis/2026-11-20/WEHI_R4_direct_markers/*.tsv whitespace=cr-at-eol,-blank-at-eol
+
+inventories/analysis/2026-11-20/WEHI_R4_histology_geometry/** -text
+inventories/analysis/2026-11-20/WEHI_R4_histology_geometry/*.tsv whitespace=cr-at-eol,-blank-at-eol
+
+inventories/analysis/2026-11-20/WEHI_R4_external_LIHC/** -text
+
+inventories/analysis/2026-11-20/WEHI_R4_spatialGE_bridge/** -text
+
+inventories/analysis/2026-11-20/WEHI_R4_breast_image_scope/** -text
