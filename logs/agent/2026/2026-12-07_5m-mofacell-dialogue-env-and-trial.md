@@ -45,3 +45,13 @@
 - 两个新文件已 `git add`，**未提交、未 push**。
   - 提交被仓库 pre-commit 检查拦截：既有文件中的 3 个失效相对链接（`STATUS.md` 与 `logs/daily/2026/2026-10-11.md` 指向不存在的 methods / codex 日志文件），与本次新增文件无关；未使用 `--no-verify`。
   - push：服务器 SSH 密钥对 GitHub 返回 `Permission denied (publickey)`；待用户提供认证方式。
+
+## 2026-12-08 补记：主模型完成与记录仓库提交
+
+- MOFAcell 主模型（2000 HVG，15 因子，medium）于 2026-12-07 23:12 CST 在第 461 轮收敛；每视图总 R² 为 36.0%–50.0%。
+- 15 个因子中 14 个的 eta²(gse_id) 为 0.44–0.85，Factor14 为 0.25；结论与轻量版一致，因子由数据集、技术批次、环境 RNA 和器官身份主导，不构成多细胞程序证据。
+- Factor2（增殖、CXCL9/10、MMP9/11 对 CFD、ZBTB16、PDK4）与轻量版 Factor3 对应，是唯一的生物学候选，批次与肿瘤/正常比例未排除。解读来自载荷基因，未做检验。
+- 结果说明：`${PANCANCER_ROOT}/Project_v5/runs/20261207_5M_mofacell_trial_v1/RESULTS_main.md`。
+- 记录仓库：修正 2026-10-11 daily log 指向任务日志的相对路径；撤下 STATUS 与该 daily log 中指向未入库方法文档的两个链接。
+- 提交时把 conda Python 置于 PATH 前，因为发布检查调用的系统 `python` 为 2.7；服务器无 `rg`，发布检查中的内部路径扫描未实际执行。
+- 推送未完成：服务器 SSH 密钥被 GitHub 拒绝。
