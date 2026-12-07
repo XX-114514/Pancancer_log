@@ -366,4 +366,4 @@ Git 状态：
 
 ## 2026-10-11 21:46 UTC+8 新增公共队列追加预处理
 
-用户授权双细胞、环境RNA处理与整合准备。两个完整原始文库试运行经全细胞独立验收，正式Louvain/DecontX方法已冻结。9分支792文库准备进入全量处理；尚未完成全量处理或来源排重，最终新增AC仍0。CAR-T产品、T富集snRNA及排序文库保留独立上下文。见[方法](methods/doublet-ambient-preintegration-v1.md)和[运行](runs/20261011_doublet_ambient_preparation_v1.md)。
+用户授权双细胞、环境RNA处理与整合准备。两个完整原始文库试运行经全细胞独立验收，正式Louvain/DecontX方法已冻结。9分支792文库准备进入全量处理；尚未完成全量处理或来源排重，最终新增AC仍0。CAR-T产品、T富集snRNA及排序文库保留独立上下文。见方法（方法文档 `methods/doublet-ambient-preintegration-v1.md` 未入库，链接已于2026-12-08撤下）和[运行](runs/20261011_doublet_ambient_preparation_v1.md)。
