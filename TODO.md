@@ -7,7 +7,8 @@
 - [x] 带应答队列的可行性核查：见[任务日志](logs/codex/2026/2026-12-08_vascular-niche-response-cohort-feasibility.md)。单细胞 ICI 图谱多为免疫分选，不可用；首选 JAVELIN Renal 101 的公开 bulk 数据。
 - [x] JAVELIN Renal 101 补充表已下载并核对：726 名患者有表达，886 名有 PFS 和治疗臂，无 ORR；ESM1 不在论文的血管新生特征里。数据在 Mac 本地。
 - [x] JAVELIN Renal 101：ESM1 读数 × 治疗臂交互不成立（置换 p=0.045，匹配基因 p=0.21），见[运行记录](runs/20261208_vascular_niche_javelin101_v1.md)。
-- [ ] 待用户决定：血管线是否继续找 ESM1 不普遍高表达的癌种的治疗队列，还是就此收束。
+- [x] 用户决定换癌种再找队列；清点见[任务日志](logs/codex/2026/2026-12-08_vascular-niche-response-cohort-other-cancers.md)。首选 I-SPY2（GSE194040，乳腺癌），次选 ICON7（GSE140082，卵巢癌）。
+- [ ] 待用户同意：下载 GSE194040 基因级矩阵并核对基因，然后写冻结计划。
 - [ ] 待用户决定：是否申请 IMmotion150 / 151 的 EGA 受控数据。
 
 ## 2026-12-08 Treg–Tex 通讯补充分析的后续
