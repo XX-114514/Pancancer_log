@@ -1,0 +1,17 @@
+query_cancer	series_found	already_held	to_screen	to_screen_with_ge8_samples	samples_upper_bound_to_screen
+bladder	6	0	4	0	11
+breast	32	0	24	13	330
+cervical_endometrial	3	0	1	0	4
+colorectal	21	2	16	6	171
+gastric	4	0	4	2	34
+glioma	27	0	22	14	278
+head_neck	14	1	13	7	1254
+kidney	7	0	7	1	43
+liver	8	1	6	4	77
+lung	23	0	20	11	250
+melanoma	13	0	12	8	162
+ovarian	13	0	13	6	114
+pancreatic	22	1	21	11	394
+prostate	4	0	4	2	79
+skin_scc	3	1	2	2	129
+thyroid	3	0	3	1	35
