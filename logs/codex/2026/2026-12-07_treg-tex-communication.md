@@ -131,3 +131,15 @@
 
 建议的提交信息：`records: Treg–Tex phase 2 on TNBC Xenium - patient-level CXCL9/10–Tex covariation replicates, local enrichment not supported (2026-12-08)`
 
+## 2026-12-08 补记：肾癌方向性重复
+
+用户要求继续。补做计划里列为探索性的肾癌 Xenium 重复。
+
+- 先把执行细则（未治疗患者、切片效应取患者内中位数、只报方向、不做 S3）追加到运行目录的 README，再启动预处理和检验。
+- 新脚本 `p2_prep_rcc.py`（分型照搬血管线 `sp_typing.py`）；`p2_test_v2_replicate_mode.py` 在原检验脚本上加了一个只跑 S1、S2 的模式，原脚本保留不动。
+- 结果：S1 8 名患者中 6 名为正，均值 +1.68 个百分点；S2 4 / 8，均值 −0.91。已写入[阶段 2 运行记录](../../../runs/20261208_treg_tex_spatial_v1.md)。
+- 切片级的 p 没有用于判定，原因写在运行记录里。
+- 未验证：仍没有独立复算。
+
+建议的提交信息：`records: Treg–Tex phase 2 - direction-only replication on RCC Xenium (2026-12-08)`
+
