@@ -25,9 +25,35 @@
 
 **信息来源**：切片数、矩阵形状和文件体积来自盘点清单；癌种归属在文件名或 codex 报告没有写明时标为"待确认"，没有靠记忆补。
 
+## 2026-12-08 下午复核：重新统计与未解决问题
+
+逐个打开盘上全部 224 个空间对象重新数了一遍（脚本 `recount_20261208b.py`，输出 `recount_20261208b_output.txt`，只读）。223 个 RNA 对象全部带 `obsm['spatial']` 和整数计数；剩下 1 个是 NeoTRIP 蛋白对象。
+
+| 层级 | 对象 / 切片 | 规模 | 癌种 |
+| --- | --- | --- | --- |
+| spot 级（Visium / legacy ST） | 12 个数据集 154 张切片 | 377,328 spots | 12 个 |
+| 细胞级 RNA（Xenium / CosMx / MERFISH，肿瘤） | 13 组 | 11,719,085 细胞 | 乳腺、肾、肺、结直肠、胰腺、卵巢、黑色素瘤 |
+| 细胞级 RNA（非病变结肠） | 2 个对象 | 546,806 细胞 | — |
+| Visium HD 8 µm | 结直肠 3 例肿瘤 + 2 例癌旁；前列腺 1 例 | 1,595,565 + 923,325；552,642 bins | 结直肠、前列腺 |
+| 细胞级蛋白（IMC / CODEX） | 4 个数据集 | 1,833,940 细胞 | 乳腺、黑色素瘤、肝 |
+
+spot 级上一轮写的是 152 张 / 约 37.2 万，这次逐个对象数是 154 张 / 37.7 万，以这次为准；差的 2 张没能还原上一轮是怎么排除的。细胞级 RNA 的 1,172 万里含 GSE303070 的 9 个正常结肠样本。
+
+**仍未解决**
+
+1. **GSE316387 作者 rds 没下完**：15:43 为 14.46 / 34.85 GB。服务器整个外网出口从上午 9 点起被限到每连接约 17 KB/s（NCBI、AWS、清华镜像都一样），早上 8 点时是 3–7 MB/s。续传循环还在跑，限速解除后会自己接上。组装不依赖它。
+2. **乳腺六供者 Xenium 5K**：原生矩阵只在 WEHI，服务器上对应目录是空的，需要在 WEHI 端发起回传。
+3. **TNBC GSE348499（44 人）还是每人一套原生矩阵**，没有合并成统一格式的对象。
+4. **患者键缺失**：GSE310352、GSE316387、GSE320142 公开信息里就没有患者对应（`unknown_<切片>`）。另有 11 组旧对象（Wu、GSE203612、GSE175540、GSE144239、10x 乳腺 Xenium、GSE210041、GSE238264、GSE301720、前列腺 HD、Manley CosMx、Thrane）里没有单独的患者列，只有 `sample_id`，跨数据集按患者汇总前要先补一张样本—患者对照表。
+5. **坐标限制**：GSE273952 只有像素坐标，无 scalefactors；GSE326101 是由条码还原的阵列坐标，无图像配准。
+6. **非独立切片**：NSCLC CosMx 的 Lung5 ×3、Lung9 ×2；10x 结肠 Base / Add-on。
+7. **在盘未组装（B / C 级）**：GSE327192 MERFISH、GSE299786 / GSE299886 / GSE300007 三套 TMA、GSE287472、10x 肺 Prime 5K、Manley 的原始 Rds、GSE271689 GeoMx、GSE195665。HNSCC CosMx（Dryad）没有到盘，目录里只有一个占位文件。
+8. **可清理的残留**：`T/inputs/GSE316387/` 下旧的 749 个分块 2.92 GB（已被新下载取代），另有 NeoTRIP 和 Chakraborty 的 3 个 `.part` 共约 75 MB。未删，等确认。
+9. **存储**：组配额已用 1,818.8 / 2,048 GiB，剩 229.2 GiB；rds 下完后约剩 210 GiB。`/home` 仍是 99%（剩 2.2 G）。
+
 ## 2026-12-08 第二轮：补坐标、取回、组装
 
-这一节是最新状态，与下文旧表不一致处以这里和 [spatial_datasets.tsv](spatial_datasets.tsv) 为准。新对象都在 `P/Project_v5/data_expansion_20260909/processed/<数据集>/`，`X` 与 `layers['counts']` 为原始整数计数，带 `obsm['spatial']`、`patient_key`、`section_key` 和 `assembly_receipt.json`。脚本在 `assemble_20261208/`，复核输出见 `check_new_objects_20261208_output.txt`。
+与下文旧表不一致处以这里、上一节和 [spatial_datasets.tsv](spatial_datasets.tsv) 为准。新对象都在 `P/Project_v5/data_expansion_20260909/processed/<数据集>/`，`X` 与 `layers['counts']` 为原始整数计数，带 `obsm['spatial']`、`patient_key`、`section_key` 和 `assembly_receipt.json`。脚本在 `assemble_20261208/`，复核输出见 `check_new_objects_20261208_output.txt`。
 
 | 数据集 | 癌种 / 平台 | 规模 | 级别 | 要注意的 |
 | --- | --- | --- | --- | --- |
@@ -53,7 +79,7 @@
 
 | 层级 | 规模 | 癌种 |
 | --- | --- | --- |
-| spot 级肿瘤切片 | 152 张，约 37.2 万 spots | 12 个（新增结直肠） |
+| spot 级肿瘤切片 | 154 张，377,328 spots（下午复核更正） | 12 个（新增结直肠） |
 | 细胞级 RNA（肿瘤） | 约 1,172 万细胞；另有非病变结肠 54.7 万 | 乳腺、肾、肺、结直肠、胰腺、卵巢、黑色素瘤 7 个 |
 | Visium HD 8 µm bin | 结直肠 3 例 159.6 万 bins（另 2 例癌旁）；前列腺 55.3 万 bins（基因子集） | 结直肠、前列腺 |
 | 细胞级蛋白 | 约 183 万细胞（不纳入转录组分析） | 乳腺、黑色素瘤、肝 |
