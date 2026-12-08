@@ -1,0 +1,29 @@
+{
+ "NPERM": 1000,
+ "RAD": 50.0,
+ "EDGES": [
+  25.0,
+  50.0,
+  100.0,
+  200.0
+ ],
+ "MIN_V": 100,
+ "MIN_T": 50,
+ "MIN_E": 30,
+ "BMAX": 5,
+ "TARGETS": [
+  "T50",
+  "ALL50",
+  "T100",
+  "Tshare50"
+ ],
+ "tumour": [
+  "GSM8594567_P1CRC",
+  "GSM8594568_P2CRC",
+  "GSM8594569_P5CRC"
+ ],
+ "nat": [
+  "GSM8594570_P3NAT",
+  "GSM8594571_P5NAT"
+ ]
+}

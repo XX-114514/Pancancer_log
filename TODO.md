@@ -76,7 +76,8 @@
 - [x] I-SPY2：ESM1 读数 × 臂的两个交互都不成立；bulk 上 ESM1 读数与 CD8 T 得分负相关。见[运行记录](runs/20261208_vascular_niche_ispy2_v1.md)。
 - [x] ICON7：ESM1 读数 × 贝伐珠单抗的交互不成立，见[运行记录](runs/20261208_vascular_niche_icon7_v1.md)。治疗队列方向三次都不成立。
 - [x] 用更多数据补“静脉型血管旁 T 细胞更多”：TNBC 和肾癌都成立，见[运行记录](runs/20261208_vascular_niche_vein_side_v1.md)。
-- [ ] 待用户决定下一步：结直肠 Visium HD（全转录组，3 例肿瘤 + 2 例癌旁）上重复静脉与 ESM1 两个对比并补肿瘤对癌旁；或就此整理血管线的总结。
+- [x] 结直肠 Visium HD：静脉对比没有重复，ESM1 对比同向未达标准，肿瘤对癌旁 ESM1 描述性支持。见[运行记录](runs/20261208_vascular_niche_crc_hd_v1.md)。
+- [ ] 待用户决定：整理血管线总结（哪些结论在几个癌种成立、哪些没有重复）。
 - [ ] 待用户决定：是否申请 IMmotion150 / 151 的 EGA 受控数据。
 
 ## 2026-12-08 Treg–Tex 通讯补充分析的后续
