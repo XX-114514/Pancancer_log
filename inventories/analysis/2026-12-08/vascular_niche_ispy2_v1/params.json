@@ -1,0 +1,200 @@
+{
+ "n_clinical_in_three_arms": 363,
+ "n_unmatched_to_matrix": 0,
+ "NPERM": 5000,
+ "NRAND": 1000,
+ "PANEC": [
+  "PECAM1",
+  "CDH5",
+  "VWF",
+  "CLDN5",
+  "ERG",
+  "TIE1",
+  "EMCN",
+  "ROBO4"
+ ],
+ "TIP": [
+  "ESM1",
+  "ANGPT2",
+  "APLN",
+  "DLL4",
+  "PDGFB"
+ ],
+ "CD8": [
+  "CD8A",
+  "CD8B",
+  "CD3E",
+  "CD3D",
+  "CD2"
+ ],
+ "IMM": [
+  "CD8A",
+  "CXCL9",
+  "CXCL10",
+  "CXCL13",
+  "GZMB",
+  "PDCD1",
+  "CD274",
+  "STAT1",
+  "IDO1"
+ ],
+ "comparisons": [
+  {
+   "comparison": "A_AMG386_vs_control_sameBatch (primary)",
+   "note": "",
+   "n": 254,
+   "genes": 18623,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "ComBat Adjust": 254
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 299,
+   "ESM1_corr_with_panEC": 0.19797952028736782,
+   "ESM1_corr_decile": 4,
+   "ESM1_expr_tertile": 0,
+   "missing_genes": [
+    "CXCL9"
+   ]
+  },
+  {
+   "comparison": "B_pembro_vs_control_sameBatch (primary)",
+   "note": "",
+   "n": 109,
+   "genes": 19106,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "Linear Adjustment Factor": 109
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 796,
+   "ESM1_corr_with_panEC": 0.11832962065556359,
+   "ESM1_corr_decile": 4,
+   "ESM1_expr_tertile": 1,
+   "missing_genes": []
+  },
+  {
+   "comparison": "B_pembro_vs_allControls_batchStratified",
+   "note": "",
+   "n": 248,
+   "genes": 18757,
+   "strata": [
+    "hr",
+    "batch"
+   ],
+   "batches": {
+    "ComBat Adjust": 139,
+    "Linear Adjustment Factor": 109
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 355,
+   "ESM1_corr_with_panEC": 0.15847304090850034,
+   "ESM1_corr_decile": 4,
+   "ESM1_expr_tertile": 0,
+   "missing_genes": [
+    "CXCL9"
+   ]
+  },
+  {
+   "comparison": "A_platformStratified",
+   "note": "",
+   "n": 254,
+   "genes": 18623,
+   "strata": [
+    "hr",
+    "platform"
+   ],
+   "batches": {
+    "ComBat Adjust": 254
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 299,
+   "ESM1_corr_with_panEC": 0.19797952028736782,
+   "ESM1_corr_decile": 4,
+   "ESM1_expr_tertile": 0,
+   "missing_genes": [
+    "CXCL9"
+   ]
+  },
+  {
+   "comparison": "A_HRneg_only",
+   "note": "",
+   "n": 121,
+   "genes": 18805,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "ComBat Adjust": 121
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 610,
+   "ESM1_corr_with_panEC": 0.2264341994009297,
+   "ESM1_corr_decile": 5,
+   "ESM1_expr_tertile": 0,
+   "missing_genes": [
+    "CXCL9"
+   ]
+  },
+  {
+   "comparison": "A_HRpos_only",
+   "note": "",
+   "n": 133,
+   "genes": 18860,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "ComBat Adjust": 133
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 279,
+   "ESM1_corr_with_panEC": 0.17385331454249986,
+   "ESM1_corr_decile": 4,
+   "ESM1_expr_tertile": 0,
+   "missing_genes": [
+    "CXCL9"
+   ]
+  },
+  {
+   "comparison": "B_HRneg_only",
+   "note": "",
+   "n": 46,
+   "genes": 19121,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "Linear Adjustment Factor": 46
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 922,
+   "ESM1_corr_with_panEC": 0.09999135972822155,
+   "ESM1_corr_decile": 3,
+   "ESM1_expr_tertile": 1,
+   "missing_genes": []
+  },
+  {
+   "comparison": "B_HRpos_only",
+   "note": "",
+   "n": 63,
+   "genes": 19119,
+   "strata": [
+    "hr"
+   ],
+   "batches": {
+    "Linear Adjustment Factor": 63
+   },
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 491,
+   "ESM1_corr_with_panEC": 0.20147073771007662,
+   "ESM1_corr_decile": 5,
+   "ESM1_expr_tertile": 1,
+   "missing_genes": []
+  }
+ ]
+}
