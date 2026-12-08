@@ -1,0 +1,45 @@
+test	patient	n_neighbour_cells	n_state_cells	status	n_pos_anchor	n_neg_anchor
+S1	P10	180	4	too_few_state_cells		
+S1	P102	111	10	too_few_state_cells		
+S1	P103	760	99	eligible	287.0	552.0
+S1	P104	1709	417	eligible	1590.0	602.0
+S1	P105	869	205	eligible	480.0	329.0
+S1	P106	1251	192	eligible	1759.0	253.0
+S1	P107	74	3	too_few_state_cells		
+S1	P108	551	86	eligible	560.0	184.0
+S1	P11	896	153	eligible	1341.0	480.0
+S1	P12	214	73	eligible	222.0	181.0
+S1	P23	163	2	too_few_state_cells		
+S1	P27	1243	99	eligible	956.0	1323.0
+S1	P28	1075	18	too_few_state_cells		
+S1	P31	1650	43	eligible	547.0	535.0
+S1	P35	105	0	too_few_state_cells		
+S1	P4	37	1	too_few_state_cells		
+S1	P40	590	16	too_few_state_cells		
+S1	P45	493	16	too_few_state_cells		
+S1	P47	513	1	too_few_state_cells		
+S1	P49	483	5	too_few_state_cells		
+S1	P53	187	2	too_few_state_cells		
+S1	P54	1849	120	eligible	679.0	167.0
+S1	P59	1740	11	too_few_state_cells		
+S1	P64	4439	193	eligible	2075.0	1948.0
+S1	P65	669	5	too_few_state_cells		
+S1	P66	4320	80	eligible	1293.0	945.0
+S1	P69	2866	40	eligible	905.0	806.0
+S1	P7	170	15	too_few_state_cells		
+S1	P71	17	0	too_few_state_cells		
+S1	P72	128	1	too_few_state_cells		
+S1	P73	785	18	too_few_state_cells		
+S1	P77	1985	49	eligible	652.0	594.0
+S1	P78	495	2	too_few_state_cells		
+S1	P80	810	29	eligible	183.0	179.0
+S1	P81	140	2	too_few_state_cells		
+S1	P84	768	7	too_few_state_cells		
+S1	P87	1380	74	eligible	244.0	245.0
+S1	P88	910	9	too_few_state_cells		
+S1	P89	22	0	too_few_state_cells		
+S1	P9	225	35	eligible	186.0	331.0
+S1	P90	2858	26	eligible	124.0	968.0
+S1	P92	1065	95	eligible	608.0	404.0
+S1	P93	38	0	too_few_state_cells		
+S1	P99	628	11	too_few_state_cells		

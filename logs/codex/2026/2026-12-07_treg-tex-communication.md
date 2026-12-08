@@ -105,3 +105,29 @@
 
 建议的提交信息：`methods: frozen spatial test plan for the Treg–Tex communication supplement, phase 2 (2026-12-08)`
 
+## 2026-12-08 补记：阶段 2 执行
+
+用户确认按冻结的计划执行。结果见[运行记录](../../../runs/20261208_treg_tex_spatial_v1.md)。
+
+执行顺序（服务器时钟 UTC+8，2026-12-08 下午；关键时点的 UTC 见哈希文件）：
+
+1. 写 `p2_prep.py`（分型规则照搬血管线的 `sp_typing_tnbc.py`）和 `p2_test.py`，本机语法检查后上传。
+2. 预处理第一次启动后发现 7 名患者因面板缺 TNFRSF4 被跳过。停掉，改为缺失的可选标记视为未检出，重跑，44 名患者全部进入。停进程时用的匹配命令把自己的远程 shell 也结束了，确认状态后重新启动。
+3. 关口模式（只数合格人数，不算效应）：S1 19 名、S2 23 名、S3 40 名。
+4. 合成检验：无效应 0/5 被判为支持，植入 2/2 检出。汇总文件里“植入是否都检出”一栏第一版写成了否，查表发现两个植入种子都满足判定条件，是汇总那一行对全部行取 all 的代码错误；改正并保留原文件。
+5. 把关口数字和六处补充、偏离写入运行目录的 README，记哈希（2026-12-08T08:20:16Z），然后才启动真实检验（96 秒）。
+6. 读回结果表；补算了一个事后读数（S3 未校正深度的相关及其置换 p），在运行记录中标明为事后、不进入判定。
+7. 取回汇总表和脚本入库。入库前检查不含主机路径和账户名。
+
+已观察事实与解释的区分、结论边界写在运行记录里。只解释了置换 p 和基因零分布 p。
+
+未验证与未做：
+
+- 肾癌 Xenium 上的方向性重复没有做。
+- 没有第二个人或第二个会话独立复算这些数字。
+- 事后补算的那个读数没有基因零分布。
+
+本次修改：新增运行记录、`inventories/analysis/2026-12-08/treg_tex_spatial_v1/`、`scripts/treg_tex_spatial_v1/`；更新 `STATUS.md`、`TODO.md`、`runs/README.md`、`logs/daily/2026/2026-12-08.md`、本日志。
+
+建议的提交信息：`records: Treg–Tex phase 2 on TNBC Xenium - patient-level CXCL9/10–Tex covariation replicates, local enrichment not supported (2026-12-08)`
+

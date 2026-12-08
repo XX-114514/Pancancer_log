@@ -1,0 +1,102 @@
+{
+ "MIN_TX": 40,
+ "MIN_MARK": 3,
+ "MARGIN": 1.5,
+ "MARKERS": {
+  "Endothelial": [
+   "PECAM1",
+   "CD34",
+   "CLDN5",
+   "PLVAP",
+   "KDR",
+   "EGFL7",
+   "ERG",
+   "TIE1",
+   "TEK",
+   "CDH5",
+   "ENG"
+  ],
+  "Mural": [
+   "RGS5",
+   "PDGFRB",
+   "NOTCH3",
+   "KCNJ8",
+   "MCAM",
+   "CSPG4"
+  ],
+  "Fibroblast": [
+   "PDGFRA",
+   "FAP",
+   "COL5A1",
+   "POSTN",
+   "THY1",
+   "PDPN",
+   "TWIST2",
+   "PRRX1"
+  ],
+  "Myeloid": [
+   "CD68",
+   "CD163",
+   "MRC1",
+   "CSF1R",
+   "CD14",
+   "FCGR3A",
+   "MSR1",
+   "ITGAM",
+   "ITGAX",
+   "CD86"
+  ],
+  "T_NK": [
+   "CD3E",
+   "CD3G",
+   "CD2",
+   "CD8A",
+   "CD8B",
+   "CD5",
+   "CD6",
+   "CD247",
+   "ITK",
+   "KLRD1",
+   "KLRF1",
+   "GZMK"
+  ],
+  "B_Plasma": [
+   "MS4A1",
+   "CD79A",
+   "CD79B",
+   "CD19",
+   "MZB1",
+   "XBP1",
+   "PRDM1",
+   "IRF4"
+  ],
+  "Tumour_breast": [
+   "EPCAM",
+   "CDH1",
+   "KRT19",
+   "KRT17",
+   "TACSTD2",
+   "CLDN4",
+   "MUC1",
+   "GATA3"
+  ]
+ },
+ "TGENES": [
+  "CD3E",
+  "CD8A",
+  "CD8B",
+  "CD4",
+  "HAVCR2",
+  "ENTPD1",
+  "LAG3",
+  "TOX",
+  "FOXP3",
+  "IL2RA",
+  "CTLA4",
+  "TNFRSF4",
+  "TNFRSF18",
+  "CCR8",
+  "GZMK",
+  "IFNG"
+ ]
+}

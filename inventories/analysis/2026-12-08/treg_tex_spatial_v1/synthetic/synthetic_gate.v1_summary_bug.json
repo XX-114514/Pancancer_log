@@ -1,0 +1,13 @@
+{
+ "gene_null": {
+  "matching": "det",
+  "value_CXCL9": 0.3577634216974827,
+  "value_CXCL10": 0.21408654104669653,
+  "n_candidates_CXCL9": 160,
+  "n_candidates_CXCL10": 384,
+  "n_pairs": 200
+ },
+ "null_runs_called_supported": 0,
+ "planted_all_detected": false,
+ "pass": false
+}

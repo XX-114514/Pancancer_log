@@ -1,0 +1,27 @@
+{
+ "typing_gate_pass": 44,
+ "typing_gate_total": 44,
+ "edges": [
+  {
+   "test": "S1",
+   "which": "tex",
+   "radius_um": 30.0,
+   "pos_min": 2,
+   "tex_min": 2,
+   "T_definition": "typed",
+   "n_patients_gate1": 44,
+   "n_eligible": 19
+  },
+  {
+   "test": "S2",
+   "which": "treg",
+   "radius_um": 30.0,
+   "pos_min": 2,
+   "tex_min": 2,
+   "T_definition": "typed",
+   "n_patients_gate1": 44,
+   "n_eligible": 23
+  }
+ ],
+ "S3_eligible": 40
+}

@@ -1,3 +1,5 @@
+[Treg–Tex 通讯补充分析阶段 2 空间检验](20261208_treg_tex_spatial_v1.md)：TNBC Xenium 5K 44 人；患者层面髓系 CXCL9/10 与 Tex 代理共变重现（偏相关 0.63，n=40），切片内 30 µm 局部富集未支持（S1 基因零 p=0.14，S2 p=0.33）。
+
 [CM07肿瘤细胞DDR1单细胞检验](20261206_CM07_tumour_DDR1_scrna_v1.md)：冻结后主分析未通过（β=+0.02，置换P=0.61，基因对照P=0.56）；CM07胶原—DDR1线停止。
 
 [2026-11-20 WEHI R4全部24模型参数敏感性](20261120_WEHI_R4_all24_sensitivity.md)
