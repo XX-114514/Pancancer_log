@@ -70,3 +70,12 @@
 ## 建议的 commit message
 
 `records: ICI atlas v2 - new-data check and full-integration preparation; smoke test passed, full run not started (2026-12-09)`
+
+## 流程核查与文献对照(2026-12-09,服务器时间 05:15)
+
+- 用户要求核查现有流程并和其他泛癌文献的整合流程对照。
+- 新增只读核查脚本 `scripts/ici_atlas_v2_full_integration_prep_v1/audit_first_pass_scope.py`。
+- 事实:first_pass 5,499,898 细胞里外周血 877,523、正常/癌旁 415,784、淋巴结 221,257、组织未登记 2,003,657;旧来源带入体外刺激 66,730、环境 RNA 待复核 70,519、残留双细胞 833;共享面板缺 CD4、CD1C、LILRA4、RGS5、ACKR1。
+- 对照六篇文献的结论和建议见 `docs/ICI_ATLAS_V2_INTEGRATION_PIPELINE_REVIEW_20261209.md`。
+- 全量运行状态:计数汇集完成,Harmony 和 scVI 两条支路已运行约 1 小时 45 分,均无输出文件;未中断。
+- 未改 TODO.md / STATUS.md:TODO.md 有其他会话未提交的改动,为避免混入没有动它。
