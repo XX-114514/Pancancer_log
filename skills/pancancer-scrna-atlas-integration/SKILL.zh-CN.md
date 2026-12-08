@@ -125,9 +125,8 @@ python scripts/readback_check.py --store demo/atlas/atlas.zarr --shards demo/sha
 | 肝、肺或脑的 marker 在一个池的多数簇里都检出 | 残留的环境 RNA | 只做簇与簇之间的相对比较；要求多个特异 marker 同时出现 |
 | 换种子后亚型标签变了 | 该分辨率下的 Leiden 分区不稳定 | 多种子共识；合并互相交换的标签；报告每个细胞的稳定性 |
 | 标签转移的验证准确率是 1.0 | 读错了标签列，或有信息泄漏 | 按列名读取；每个标签留出深度最低的细胞做验证 |
-| 小文件有几十万个，超出配额 | Zarr 的分块太小 | 用约 400 万元素的分块重写 |
+| 小文件有几十万个，拷贝和遍历都很慢 | Zarr 的分块太小 | 用约 400 万元素的分块重写 |
 | `sc.pp.neighbors` 报 `'csr_array' object has no attribute 'getnnz'`，或 anndata 拒绝写入字符串列 | 旧版 scanpy 或 anndata 与较新的 scipy、scikit-learn、umap-learn、pynndescent 或 pandas 3 混装 | 安装一套互相匹配的版本，见 `scripts/requirements-tested.txt` |
-| 作业排队好几天 | 申请的内存远高于实际用量 | 先测一次峰值内存，再按约 1.5 倍申请 |
 
 ## 相关 skill
 
@@ -145,4 +144,3 @@ python scripts/readback_check.py --store demo/atlas/atlas.zarr --shards demo/sha
 - Nofech-Mozes I 等. Pan-cancer classification of single cells in the tumour microenvironment (scATOMIC). Nat Commun 2023.
 - Tirosh I 等 Science 2016；Neftel C 等 Cell 2019（CNV 分数和相关性）。
 - Lodi F 等. Cell Rep Med 2025, doi:10.1016/j.xcrm.2025.102416（分谱系两轮注释的设计）。
-- 案例的记录和代码：https://github.com/XX-114514/Pancancer_log

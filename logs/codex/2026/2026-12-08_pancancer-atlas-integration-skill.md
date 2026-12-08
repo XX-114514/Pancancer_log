@@ -69,3 +69,14 @@
 ## 建议的 commit message
 
 skills: add public pan-cancer scRNA atlas integration skill 0.2-draft (EN + zh-CN, six references, six scripts tested on synthetic data) (2026-12-08)
+
+## 补充：去除目录、服务器和个人信息（同日）
+
+用户要求：skill 里不要提及任何目录、服务器和用户本人的信息。
+
+- 删除了参考文献末尾指向本仓库的链接（含 GitHub 用户名）。
+- 删除或改写了描述计算环境的内容：内存申请量与排队、用户级配额、inode 配额、数组作业、节点类型、测试机的操作系统与架构。保留了与环境无关的事实（峰值内存约 66 GB、文件数 319,665 → 16,164、各方法耗时）。
+- 中英文各改 5 个文件，脚本目录改 2 个文件；常见错误表删去“作业排队”一行。
+- 复查：对 skill 目录检索 github、用户名、quota、queue、job、server、node 及其中文对应词，无命中。
+- 保留未动：脚本自身必需的相对输出布局（`shards/`、`atlas.zarr`）和演示命令中的 `demo/`；“公开仓库里不要放主机名和绝对路径”这一条给读者的通用建议。
+- 上一个提交（`aa01e77b`）的历史中仍含原文，按仓库规则不改写历史。

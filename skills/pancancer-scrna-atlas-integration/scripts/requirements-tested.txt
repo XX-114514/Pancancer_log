@@ -1,5 +1,5 @@
 # The scripts in this folder ran end to end on synthetic data (6 sources, about 10,000 cells)
-# with each of the two sets below, on Python 3.13, macOS arm64, CPU only.
+# with each of the two sets below, on Python 3.13, CPU only.
 # They have not been run at atlas scale in this packaged form.
 #
 # Set A (current releases, 2026-12). Install this one:

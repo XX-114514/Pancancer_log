@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Read-back validation of an integrated store. Only reads; run it as a separate job.
+"""Read-back validation of an integrated store. Only reads; run it separately from the step that wrote the store.
 
 Checks unique cell IDs, integer raw counts, agreement of shapes, finite
 embeddings, the number of HVGs, the measured mask, and (with --shards) that

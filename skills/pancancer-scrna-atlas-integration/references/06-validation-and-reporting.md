@@ -38,11 +38,11 @@ State the limits next to the numbers:
 
 ## What to record per run
 
-- Code commit and whether the working tree was clean, written as the first line of the job log and into `uns`.
+- Code commit and whether the working tree was clean, written as the first line of the run log and into `uns`.
 - Random seeds. Use a different, recorded seed per stage.
 - Package versions (at least scanpy, anndata, zarr, harmonypy, numpy), and the R packages used for ambient correction and CNV.
 - Cell and gene filters with per-source counts before and after.
-- Wall time, peak memory, node type.
+- Wall time, peak memory, hardware.
 - Failures and reruns. Keep the failed attempt in the record and give the rerun a new identifier.
 
 Store the recipe as text in `uns`, for example:

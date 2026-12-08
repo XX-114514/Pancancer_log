@@ -131,9 +131,8 @@ Details and how to run your own comparison: [references/04-batch-integration-and
 | Liver, lung or brain markers detected in most clusters of a pool | Residual ambient RNA | Compare detection between clusters only; require several specific markers to co-occur |
 | Subtype labels change when the seed changes | Leiden partition at that resolution is unstable | Multi-seed consensus; merge labels that swap; report per-cell stability |
 | Label transfer validation gives accuracy 1.0 | Wrong label column read, or leakage | Read columns by name; hold out the lowest-depth cells per label |
-| Tens of thousands of small files, quota exceeded | Zarr chunks too small | Rewrite with chunks of about 4 million elements |
+| Hundreds of thousands of small files; copying and listing the store is slow | Zarr chunks too small | Rewrite with chunks of about 4 million elements |
 | `'csr_array' object has no attribute 'getnnz'` in `sc.pp.neighbors`, or anndata refuses to write string columns | Old scanpy or anndata installed next to newer scipy, scikit-learn, umap-learn, pynndescent or pandas 3 | Install a consistent set; see `scripts/requirements-tested.txt` |
-| Jobs queue for days | Memory request far above real use | Measure peak memory once, then request about 1.5 times that |
 
 ## Related skills
 
@@ -151,4 +150,3 @@ Details and how to run your own comparison: [references/04-batch-integration-and
 - Nofech-Mozes I et al. Pan-cancer classification of single cells in the tumour microenvironment (scATOMIC). Nat Commun 2023.
 - Tirosh I et al. Science 2016 and Neftel C et al. Cell 2019, for CNV score and correlation.
 - Lodi F et al. Cell Rep Med 2025, doi:10.1016/j.xcrm.2025.102416, for the per-lineage two-round annotation design.
-- Case-study records and code: https://github.com/XX-114514/Pancancer_log

@@ -74,13 +74,13 @@ After centring for PCA, free the expression matrix before building the neighbour
 
 ## Zarr chunking and file counts
 
-Default chunking produced 319,665 files for the integrated store. Rewriting the data arrays with chunks of 4,194,304 elements (about 16 MiB) reduced it to 16,164 files with identical values. Do this before copying to a filesystem with an inode quota or slow small-file performance.
+Default chunking produced 319,665 files for the integrated store. Rewriting the data arrays with chunks of 4,194,304 elements (about 16 MiB) reduced it to 16,164 files with identical values. Do this before moving the store to storage that handles many small files poorly.
 
 Verify a rechunked store value by value against the original before deleting the original.
 
-## Memory and scheduling
+## Memory
 
-Measure, then request. In the case study the integration job asked for 480 GB and used about 66 GB; per-lineage annotation jobs asked for 480 GB and peaked at 15 to 111 GB, which made three of them queue behind a per-user memory quota. Requests of about 1.5 times the measured peak cleared the queue.
+Measure peak memory on the first run and plan later runs from it, with a margin of about 1.5 times. In the case study the whole integration step peaked at about 66 GB and per-lineage annotation runs at 15 to 111 GB, several times less than first assumed.
 
 ## Index width
 

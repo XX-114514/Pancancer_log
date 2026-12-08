@@ -34,7 +34,7 @@ Outcome: about 5.07M cells before the contamination filter and 4.72M after; amon
 
 Correction does not remove the problem. During annotation, hepatocyte, surfactant and similar transcripts were still detected in most clusters of the liver and lung macrophage pools. Treat detection rates as relative between clusters, and require several specific markers together before naming a tissue-specific population.
 
-Run one array task per source, write to a `.part` file and rename on success, and skip sources whose output already exists. That makes reruns safe.
+Process each source as its own task, write to a temporary file and rename on success, and skip sources whose output already exists. That makes reruns safe.
 
 ## Malignant-cell separation
 
