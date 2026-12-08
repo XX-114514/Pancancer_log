@@ -1,0 +1,68 @@
+{
+ "A_all": [
+  "CXCL9",
+  "CXCL10",
+  "CXCL11",
+  "CCL19",
+  "CCL21",
+  "CXCL12",
+  "CX3CL1",
+  "ICAM1",
+  "VCAM1",
+  "SELE",
+  "SELP"
+ ],
+ "A_chemokine": [
+  "CXCL9",
+  "CXCL10",
+  "CXCL11",
+  "CCL19",
+  "CCL21",
+  "CXCL12",
+  "CX3CL1"
+ ],
+ "A_adhesion": [
+  "ICAM1",
+  "VCAM1",
+  "SELE",
+  "SELP"
+ ],
+ "B_all": [
+  "CD274",
+  "PDCD1LG2",
+  "LGALS9",
+  "NECTIN2",
+  "PVR",
+  "FASLG",
+  "IDO1",
+  "NT5E",
+  "ENTPD1"
+ ],
+ "B_checkpoint": [
+  "CD274",
+  "PDCD1LG2",
+  "LGALS9",
+  "NECTIN2",
+  "PVR",
+  "FASLG"
+ ],
+ "B_metabolic": [
+  "IDO1",
+  "NT5E",
+  "ENTPD1"
+ ],
+ "C_EC_receptor": [
+  "KDR",
+  "FLT1",
+  "TEK",
+  "APLNR",
+  "NOTCH1",
+  "NOTCH4"
+ ],
+ "C_EC_ligand_poscontrol": [
+  "ANGPT2",
+  "APLN",
+  "DLL4",
+  "PDGFB"
+ ]
+}

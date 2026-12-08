@@ -1,0 +1,48 @@
+{
+ "ADHESION": [
+  "ICAM1",
+  "VCAM1",
+  "SELE",
+  "SELP"
+ ],
+ "CHEMOKINE": [
+  "CXCL9",
+  "CXCL10",
+  "CXCL11",
+  "CCL2",
+  "CX3CL1"
+ ],
+ "MHC_II": [
+  "HLA-DRA",
+  "HLA-DRB1",
+  "HLA-DPA1",
+  "HLA-DPB1",
+  "HLA-DQA1",
+  "CD74"
+ ],
+ "MHC_I": [
+  "HLA-A",
+  "HLA-B",
+  "HLA-C",
+  "B2M",
+  "TAP1"
+ ],
+ "INHIBITORY": [
+  "CD274",
+  "PDCD1LG2",
+  "IDO1",
+  "FASLG",
+  "LGALS1",
+  "LGALS9"
+ ],
+ "ANGIO_poscontrol": [
+  "KDR",
+  "ANGPT2",
+  "PGF",
+  "APLN",
+  "DLL4",
+  "INSR",
+  "COL4A1",
+  "COL4A2"
+ ]
+}

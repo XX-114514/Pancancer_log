@@ -1,0 +1,125 @@
+{
+ "MIN_TX": 40,
+ "MIN_MARK": 3,
+ "MARGIN": 1.5,
+ "MARKERS": {
+  "Endothelial": [
+   "PECAM1",
+   "CD34",
+   "CLDN5",
+   "PLVAP",
+   "KDR",
+   "EGFL7",
+   "ERG",
+   "TIE1",
+   "TEK",
+   "CDH5",
+   "ENG"
+  ],
+  "Mural": [
+   "RGS5",
+   "PDGFRB",
+   "NOTCH3",
+   "KCNJ8",
+   "MCAM",
+   "CSPG4"
+  ],
+  "Fibroblast": [
+   "PDGFRA",
+   "FAP",
+   "COL5A1",
+   "POSTN",
+   "THY1",
+   "PDPN",
+   "TWIST2",
+   "PRRX1"
+  ],
+  "Myeloid": [
+   "CD68",
+   "CD163",
+   "MRC1",
+   "CSF1R",
+   "CD14",
+   "FCGR3A",
+   "MSR1",
+   "ITGAM",
+   "ITGAX",
+   "CD86"
+  ],
+  "T_NK": [
+   "CD3E",
+   "CD3G",
+   "CD2",
+   "CD8A",
+   "CD8B",
+   "CD5",
+   "CD6",
+   "CD247",
+   "ITK",
+   "KLRD1",
+   "KLRF1",
+   "GZMK"
+  ],
+  "B_Plasma": [
+   "MS4A1",
+   "CD79A",
+   "CD79B",
+   "CD19",
+   "MZB1",
+   "XBP1",
+   "PRDM1",
+   "IRF4"
+  ],
+  "Tumour_ccRCC": [
+   "CA9",
+   "ANGPTL4",
+   "EGLN3",
+   "CP",
+   "CD70",
+   "PAX8"
+  ],
+  "Epithelial_normal": [
+   "CUBN",
+   "LRP2",
+   "UMOD",
+   "EPCAM",
+   "CDH16",
+   "CDH1"
+  ]
+ },
+ "lead": {
+  "Endothelial": [
+   "PECAM1",
+   "CD34",
+   "PLVAP"
+  ],
+  "Mural": [
+   "RGS5",
+   "PDGFRB"
+  ],
+  "Fibroblast": [
+   "COL5A1",
+   "PDGFRA"
+  ],
+  "Myeloid": [
+   "CD68",
+   "CD163"
+  ],
+  "T_NK": [
+   "CD3E",
+   "CD2"
+  ],
+  "B_Plasma": [
+   "MS4A1",
+   "MZB1"
+  ],
+  "Tumour_ccRCC": [
+   "CA9",
+   "ANGPTL4"
+  ],
+  "Epithelial_normal": [
+   "CUBN",
+   "EPCAM"
+  ]
+ }
+}
