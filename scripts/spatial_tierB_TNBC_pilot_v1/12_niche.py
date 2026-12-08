@@ -61,6 +61,8 @@ def main():
     ap.add_argument('--usable'); ap.add_argument('--nperm', type=int, default=10000)
     ap.add_argument('--nsplit', type=int, default=20); ap.add_argument('--ninit-split', type=int, default=10)
     ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--robust', action='store_true'); ap.add_argument('--merge-epi', action='store_true'); ap.add_argument('--cm-strat', action='store_true')
+    ap.add_argument('--prob05', action='store_true'); ap.add_argument('--class-file')
     ap.add_argument('--kmin', type=int, default=6); ap.add_argument('--kmax', type=int, default=20)
     a = ap.parse_args()
     os.environ.setdefault('OMP_NUM_THREADS', str(a.threads))
@@ -78,13 +80,17 @@ def main():
         print(s, flush=True); logf.write(s + '\n'); logf.flush()
 
     d = pd.read_pickle(a.cells or out / 'annot/cells_pred_PRIVATE.pkl').reset_index(drop=True)
-    if a.tag == 'prob05':
+    if a.tag == 'prob05' or a.prob05:
         d.loc[(d.pred != 'low_depth') & (d.prob < 0.5), 'pred'] = 'low_depth'
     if a.usable:
         usable = [l.strip() for l in open(a.usable)]
     else:
         fl = pd.read_csv(Path(a.s0) / 'gate/TNBC_Xenium5K/final_labels.tsv', sep='\t')
         usable = fl.label[fl.status == 'usable'].tolist()
+    if a.merge_epi:
+        EPI = 'Epithelial_or_malignant'
+        d['pred'] = d.pred.replace({'Malignant': EPI, 'Epithelial_nonmalignant': EPI})
+        usable = [EPI] + [l for l in usable if l not in ('Malignant', 'Epithelial_nonmalignant')]
     usable = [l for l in usable if (d.pred == l).any()]
     feats = usable + ['unreliable']
     code = d.pred.map({l: i for i, l in enumerate(usable)}).fillna(len(usable)).astype(int).to_numpy()
@@ -144,7 +150,7 @@ def main():
             log(f'niche {j}: {summ.top_labels[j]}')
         # robustness to the neighbourhood definition (same k)
         rob = {}
-        if a.tag == 'main':
+        if a.tag == 'main' or a.robust:
             base = pd.Series(niche[idx], index=idx)
             for mode, val in (('radius', 80.0), ('knn', 20)):
                 p2, _ = build(d, feats, mode, val, lambda s: None)
@@ -186,7 +192,9 @@ def main():
     # CM adjacency (H1), independent of the clustering
     cmn = pd.read_csv(a.cm, sep='\t')
     if synthetic:
-        known, class8 = set(usable), np.array(['x'] * len(usable))
+        known = set(usable)
+        cf = dict(l.split() for l in open(a.class_file)) if a.class_file else {}
+        class8 = np.array([cf.get(l, 'x') for l in usable])
         cmn['label'] = cmn.subCluster
     else:
         ro = pd.read_csv(Path(a.s0) / 'reference/ref_obs.tsv.gz', sep='\t', usecols=['label', 'class8']).drop_duplicates()
@@ -211,7 +219,7 @@ def main():
     cd.mkdir(exist_ok=True)
     Emed = pd.DataFrame(np.nanmedian(np.stack(E_list), 0), index=usable, columns=usable)
     Emed.to_csv(cd / 'pair_enrichment_median_log2.tsv', sep='\t')
-    test, dpat = N.cm_test(E_list, member, class8, a.nperm)
+    test, dpat = N.cm_test(E_list, member, class8, a.nperm, strat=a.cm_strat)
     test.update(labels_with_cm=int((member.sum(1) > 0).sum()), cms=len(cms), unmatched_cm_nodes=unmatched,
                 supported=bool(test['n_patients'] >= 20 and test['p'] < 0.05 and test['frac_positive'] >= 0.60))
     rows = []

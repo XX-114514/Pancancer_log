@@ -114,9 +114,32 @@ def same_cm_matrix(member):
     return S
 
 
-def cm_test(E_list, member, class8, n_perm=10000, seed=SEED):
+def cm_statistic_strat(E_list, same, class8):
+    """As cm_statistic but within strata of the pair's (class, class) combination; strata weighted by same-CM pairs."""
+    n = same.shape[0]
+    iu = np.triu_indices(n, 1)
+    s = same[iu]
+    key = np.array(['|'.join(sorted((class8[i], class8[j]))) for i, j in zip(*iu)])
+    strata = [np.where(key == k)[0] for k in np.unique(key)]
+    d = []
+    for E in E_list:
+        e = E[iu]
+        m = ~np.isnan(s) & ~np.isnan(e)
+        num = den = 0.0
+        for ix in strata:
+            mm = m[ix]
+            a, b = e[ix][mm & (s[ix] == 1)], e[ix][mm & (s[ix] == 0)]
+            if len(a) >= 1 and len(b) >= 1:
+                num += len(a) * (a.mean() - b.mean())
+                den += len(a)
+        d.append(num / den if den >= 2 else np.nan)
+    return np.array(d)
+
+
+def cm_test(E_list, member, class8, n_perm=10000, seed=SEED, strat=False):
+    stat = (lambda S: cm_statistic_strat(E_list, S, class8)) if strat else (lambda S: cm_statistic(E_list, S))
     S = same_cm_matrix(member)
-    d = cm_statistic(E_list, S)
+    d = stat(S)
     obs = np.nanmedian(d)
     rng = np.random.default_rng(seed)
     has = member.sum(1) > 0
@@ -126,7 +149,7 @@ def cm_test(E_list, member, class8, n_perm=10000, seed=SEED):
         for c in np.unique(class8[has]):
             j = np.where(has & (class8 == c))[0]
             P[j] = member[rng.permutation(j)]
-        null[i] = np.nanmedian(cm_statistic(E_list, same_cm_matrix(P)))
+        null[i] = np.nanmedian(stat(same_cm_matrix(P)))
     p = (1 + np.sum(null >= obs)) / (n_perm + 1)
     return dict(stat=float(obs), p=float(p), n_patients=int(np.sum(~np.isnan(d))),
-                frac_positive=float(np.nanmean(d > 0)), null_mean=float(np.nanmean(null))), d
+                frac_positive=float(np.nanmean(d > 0)), null_mean=float(np.nanmean(null)), stratified=bool(strat)), d

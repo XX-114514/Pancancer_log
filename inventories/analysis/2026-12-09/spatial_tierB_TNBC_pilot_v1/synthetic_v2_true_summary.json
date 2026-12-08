@@ -1,0 +1,36 @@
+{
+ "tag": "main",
+ "k_chosen": 3,
+ "fit_cells": 80000,
+ "features": [
+  "L0",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "unreliable"
+ ],
+ "eligible_cells": 160000,
+ "ari_radius80": 0.981527053211498,
+ "ari_knn20": 0.9825709116383043,
+ "niches": 3,
+ "recurrent": 3,
+ "patient_specific": 0,
+ "ari_vs_truth": 0.9821532334133389,
+ "cm_test": {
+  "stat": 1.865865997810973,
+  "p": 0.031484257871064465,
+  "n_patients": 8,
+  "frac_positive": 1.0,
+  "null_mean": 0.02481549694056557,
+  "stratified": true,
+  "labels_with_cm": 9,
+  "cms": 3,
+  "unmatched_cm_nodes": [],
+  "supported": false
+ }
+}
