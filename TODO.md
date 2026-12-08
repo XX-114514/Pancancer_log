@@ -4,7 +4,9 @@
 - [x] 肿瘤对癌旁（S-BIAD4387）：ESM1 肿瘤特有成立；黏附分子更低、T 更少两条不成立，见[运行记录](runs/20261208_vascular_niche_tumour_vs_normal_v1.md)。
 - [ ] 待用户决定：血管线的表述是否收窄为“肿瘤内部，ESM1⁺ 新生血管旁 T 细胞相对更少”。
 - [ ] 核对外部正常组织候选（糖尿病肾病 Xenium 5K、SenNet 正常肝、滑膜 Xenium 5K）的面板与数据可得性。
-- [ ] 带应答的抗血管或免疫治疗队列：尚无计划。
+- [x] 带应答队列的可行性核查：见[任务日志](logs/codex/2026/2026-12-08_vascular-niche-response-cohort-feasibility.md)。单细胞 ICI 图谱多为免疫分选，不可用；首选 JAVELIN Renal 101 的公开 bulk 数据。
+- [ ] 核对 JAVELIN Renal 101 补充表能否下载、有无逐患者治疗臂和 PFS；可用则先写冻结计划。
+- [ ] 待用户决定：是否申请 IMmotion150 / 151 的 EGA 受控数据。
 
 ## 2026-12-08 Treg–Tex 通讯补充分析的后续
 
