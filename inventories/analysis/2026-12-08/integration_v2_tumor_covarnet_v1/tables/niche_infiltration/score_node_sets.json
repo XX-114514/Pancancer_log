@@ -1,0 +1,92 @@
+{
+ "VASC_triad": [
+  "Str_Pericyte_RGS5",
+  "Endo_tip_ESM1",
+  "Mye_Mac_FOLR2"
+ ],
+ "node:Str_Pericyte_RGS5": [
+  "Str_Pericyte_RGS5"
+ ],
+ "node:Endo_tip_ESM1": [
+  "Endo_tip_ESM1"
+ ],
+ "node:Mye_Mac_FOLR2": [
+  "Mye_Mac_FOLR2"
+ ],
+ "CM01": [
+  "B_naive_FCER2",
+  "CD4T_Tm_IL7R",
+  "CD8T_Temra_GZMH",
+  "ILC_NK-CD56dim_FCGR3A",
+  "Mye_Mono_VCAN"
+ ],
+ "CM02": [
+  "CD4T_Treg_FOXP3",
+  "CD8T_Tex_LAG3",
+  "ILC_NK-CD56bright_XCL1"
+ ],
+ "CM03": [
+  "B_atypical_ZEB2",
+  "CD4T_Treg_FOXP3",
+  "CD8T_prolif_MKI67",
+  "Endo_capven_COL15A1",
+  "ILC_NK-CD56bright_XCL1",
+  "Str_CAF-inflam_CXCL8"
+ ],
+ "CM04": [
+  "CD4T_Tm_IL7R",
+  "CD8T_Tem_GZMK",
+  "Endo_venous_ACKR1",
+  "ILC_NK-CD56bright_XCL1",
+  "Str_SMC_MYH11"
+ ],
+ "CM05": [
+  "Endo_tip_ESM1",
+  "Mye_Mac_FOLR2",
+  "Str_Pericyte_RGS5"
+ ],
+ "CM06": [
+  "Endo_capven_COL15A1"
+ ],
+ "CM07": [
+  "Endo_capillary_CA4",
+  "Mye_Mac_FOLR2"
+ ],
+ "CM08": [
+  "ILC_NK-CD56bright_XCL1",
+  "Mye_Mast_TPSAB1",
+  "Plasma_IgA_IGHA1"
+ ],
+ "CM09": [
+  "B_mem_GPR183",
+  "CD4T_Tm_IL7R",
+  "CD8T_Tem_GZMK",
+  "ILC_NK-CD56bright_XCL1"
+ ],
+ "CM10": [
+  "CD4T_Treg_FOXP3",
+  "Mye_Mac_FOLR2",
+  "Mye_Mac_MARCO",
+  "Str_CAF-matrix_COL11A1"
+ ],
+ "CM11": [
+  "CD4T_Treg_FOXP3",
+  "CD8T_Tex_LAG3",
+  "ILC_NK-CD56bright_XCL1",
+  "Plasma_IgG_IGHG1"
+ ],
+ "CM12": [
+  "B_GC_RGS13",
+  "Endo_arterial_GJA5",
+  "Mye_Neutrophil_G0S2"
+ ],
+ "CM13": [
+  "Endo_lymphatic_CCL21",
+  "ILC_NK-CD56bright_XCL1",
+  "Mye_cDC1_CLEC9A",
+  "Mye_cDC2_CD1C",
+  "Mye_pDC_LILRA4",
+  "Str_Fib_CCL19",
+  "Str_Fib_PI16"
+ ]
+}
