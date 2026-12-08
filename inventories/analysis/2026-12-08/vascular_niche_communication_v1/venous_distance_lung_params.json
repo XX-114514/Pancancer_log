@@ -1,0 +1,80 @@
+{
+ "NPERM": 1000,
+ "TILE": 200.0,
+ "RAD": 50.0,
+ "MIN_N": 200,
+ "NRAND": 1000,
+ "NBIN": 10,
+ "EDGES": [
+  25.0,
+  50.0,
+  100.0,
+  200.0
+ ],
+ "TSET": [
+  "CD8 T",
+  "CD4 T",
+  "Treg",
+  "TCF7+ CD4 T",
+  "TCF7+ CD8 T",
+  "CXCL13+ CD4 T",
+  "CXCL13+ CD8 T",
+  "TCF7+PD1+ CD8 T"
+ ],
+ "CD8SET": [
+  "CD8 T",
+  "TCF7+ CD8 T",
+  "CXCL13+ CD8 T",
+  "TCF7+PD1+ CD8 T"
+ ],
+ "CONTRASTS": {
+  "ESM1_ge2_vs_0": 2,
+  "ESM1_ge1_vs_0": 1,
+  "ESM1_ge3_vs_0": 3
+ },
+ "SETS": {
+  "EC_adhesion": [
+   "ICAM1",
+   "VCAM1",
+   "SELE",
+   "SELP"
+  ],
+  "EC_angio_poscontrol": [
+   "ANGPT2",
+   "APLN",
+   "DLL4",
+   "PDGFB",
+   "KDR"
+  ],
+  "gene:ICAM1": [
+   "ICAM1"
+  ],
+  "gene:VCAM1": [
+   "VCAM1"
+  ],
+  "gene:SELE": [
+   "SELE"
+  ],
+  "gene:SELP": [
+   "SELP"
+  ],
+  "gene:ANGPT2": [
+   "ANGPT2"
+  ],
+  "gene:APLN": [
+   "APLN"
+  ],
+  "gene:DLL4": [
+   "DLL4"
+  ],
+  "gene:PDGFB": [
+   "PDGFB"
+  ],
+  "gene:KDR": [
+   "KDR"
+  ],
+  "gene:ACKR1": [
+   "ACKR1"
+  ]
+ }
+}

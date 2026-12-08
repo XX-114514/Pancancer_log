@@ -42,3 +42,10 @@ records: communication step 1 - angiogenic endothelium lacks venous adhesion mol
 - 未验证：没有逐切片检查转录本串扰；没有用作者注释的乳腺细胞类型重跑；S2 只用了 50 µm 一个半径。
 
 建议的 commit message：records: communication step 2 - ESM1+ endothelium carries fewer adhesion transcripts in RCC and TNBC Xenium, nearby T cells are not more exhausted (2026-12-08)
+
+## 补充：第 3 步静脉距离检验，肺癌 MERFISH（同日）
+
+- 做了什么：先核对 SCP2510 的面板、作者标签和内皮内若干基因的检出率（只看边缘分布），写计划 `methods/vascular-niche-venous-distance-test-plan-v1-20261208.md` 并提交（`0c8f663`），之后运行 `vein_dist.py`。
+- 结果：前提不成立，ESM1⁺ 内皮旁 T 细胞倍数 1.00（3 人，2 高 1 低，置换 p=0.90），所以“扣除静脉距离后是否消失”没有可检验的对象。黏附集合在全部内皮内 0.81，限定到非静脉内皮后 0.97。详见运行记录第 3 步。
+- 失败与偏离：1 名患者 ESM1⁺ 内皮只有 25 个，未纳入；T3 用了预设的 400 µm 备选方块；队列汇总按置换方案分组，使一个敏感性对比被拆行。
+- 未验证：没有逐切片看图核对作者标签；没有处理转录本串扰；ACKR1 检出率 0.7% 下的静脉定义没有外部验证。
