@@ -159,3 +159,15 @@ S0 和 S1 不涉及任何邻域统计，可以先跑；S2 之前需要把邻域�
 - 三个空间环境能否正常导入、scANVI 在 GPU 上的可用性。
 - GSE348499 作者注释的类别清单及其与八大类的映射。
 - 其他会话是否已开始同类工作：本次在服务器 `runs/` 下没有看到 niche 发现或参考映射的运行目录，但启动前应再查一次。
+
+## 更正与进展（2026-12-08，S0 启动后）
+
+用户指示先做 S0。摸底后对上文有三处更正，原文保留：
+
+- R4 标签表是 41 个节点；44 是浆细胞细分后进入 CoVarNet 的节点数。S0 用 41 个节点。
+- `tme_v1` 里有非恶性上皮（34,036 个）和非恶性黑色素细胞（15,309 个）的标签，已加入参考。“设计要点 1.3”里的待核对项由此解决。
+- `celltypist_reference_20261114_v2` 是把 CellTypist 官方模型应用到 `tme_v1` 的脚本，不是训练好的参考分类器。方法 A 的分类器需要自己训练。
+
+另有一条新的限制：参考里有跨来源一致测量的基因只有约 1.28 万个，5K 面板 5,001 个基因中 3,775 个可用。
+
+S0 的冻结方案见 [methods/spatial-reference-annotation-S0-plan-v1-20261208.md](../methods/spatial-reference-annotation-S0-plan-v1-20261208.md)，运行记录见 [runs/20261208_spatial_reference_annotation_S0_v1.md](../runs/20261208_spatial_reference_annotation_S0_v1.md)。
