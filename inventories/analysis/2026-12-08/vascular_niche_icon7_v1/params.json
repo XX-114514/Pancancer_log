@@ -1,0 +1,143 @@
+{
+ "n": 380,
+ "genes_total": 20819,
+ "NPERM": 5000,
+ "NRAND": 1000,
+ "PANEC": [
+  "PECAM1",
+  "CDH5",
+  "VWF",
+  "CLDN5",
+  "ERG",
+  "TIE1",
+  "EMCN",
+  "ROBO4"
+ ],
+ "PANEC4": [
+  "PECAM1",
+  "CDH5",
+  "CLDN5",
+  "TIE1"
+ ],
+ "TIP": [
+  "ESM1",
+  "ANGPT2",
+  "APLN",
+  "DLL4",
+  "PDGFB"
+ ],
+ "CD8": [
+  "CD8A",
+  "CD8B",
+  "CD3E",
+  "CD3D",
+  "CD2"
+ ],
+ "STROMA": [
+  "COL1A1",
+  "COL5A1",
+  "FAP",
+  "POSTN",
+  "COL11A1",
+  "THBS2",
+  "INHBA"
+ ],
+ "analyses": [
+  {
+   "analysis": "all380_unstratified (primary)",
+   "endpoint": "pfs",
+   "n": 380,
+   "genes": 20819,
+   "stratified_by_highrisk": false,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 733,
+   "ESM1_corr_with_panEC": -0.004054156407008638,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 129,
+   "missing_genes": []
+  },
+  {
+   "analysis": "all380_riskStratified",
+   "endpoint": "pfs",
+   "n": 380,
+   "genes": 20819,
+   "stratified_by_highrisk": true,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 733,
+   "ESM1_corr_with_panEC": -0.004054156407008638,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 129,
+   "missing_genes": []
+  },
+  {
+   "analysis": "manuscript359",
+   "endpoint": "pfs",
+   "n": 359,
+   "genes": 20819,
+   "stratified_by_highrisk": false,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 605,
+   "ESM1_corr_with_panEC": -0.04374786436400352,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 121,
+   "missing_genes": []
+  },
+  {
+   "analysis": "highrisk_only",
+   "endpoint": "pfs",
+   "n": 129,
+   "genes": 20819,
+   "stratified_by_highrisk": false,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 556,
+   "ESM1_corr_with_panEC": -0.12456653881929612,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 129,
+   "missing_genes": []
+  },
+  {
+   "analysis": "serous_only",
+   "endpoint": "pfs",
+   "n": 277,
+   "genes": 20819,
+   "stratified_by_highrisk": false,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 644,
+   "ESM1_corr_with_panEC": -0.042429899958519916,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 106,
+   "missing_genes": []
+  },
+  {
+   "analysis": "all380_OS",
+   "endpoint": "os",
+   "n": 380,
+   "genes": 20819,
+   "stratified_by_highrisk": false,
+   "match_rule": "corr_decile_x_expr_tertile",
+   "n_candidate_null_genes": 733,
+   "ESM1_corr_with_panEC": -0.004054156407008638,
+   "ESM1_probe": "ILMN_1773262",
+   "ESM1_alt_probes": [
+    "ILMN_2212878"
+   ],
+   "n_highrisk": 129,
+   "missing_genes": []
+  }
+ ]
+}
