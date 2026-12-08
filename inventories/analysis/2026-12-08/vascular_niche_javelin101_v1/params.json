@@ -1,0 +1,42 @@
+{
+ "n": 726,
+ "n_combo": 354,
+ "n_sunitinib": 372,
+ "events_combo": 157,
+ "events_sunitinib": 201,
+ "genes": 22953,
+ "missing_genes": [],
+ "match_rule": "corr_decile_x_expr_tertile",
+ "n_candidate_null_genes": 1149,
+ "ESM1_corr_with_panEC": 0.6164329543223521,
+ "ESM1_corr_decile": 9,
+ "ESM1_expr_tertile": 2,
+ "ESM1_mean_expr": 4.574187327823691,
+ "ESM1_sd_expr": 1.5703684041841532,
+ "NPERM": 5000,
+ "NRAND": 1000,
+ "PANEC": [
+  "PECAM1",
+  "CDH5",
+  "VWF",
+  "CLDN5",
+  "ERG",
+  "TIE1",
+  "EMCN",
+  "ROBO4"
+ ],
+ "TIP": [
+  "ESM1",
+  "ANGPT2",
+  "APLN",
+  "DLL4",
+  "PDGFB"
+ ],
+ "CD8": [
+  "CD8A",
+  "CD8B",
+  "CD3E",
+  "CD3D",
+  "CD2"
+ ]
+}

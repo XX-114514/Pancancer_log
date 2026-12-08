@@ -6,7 +6,8 @@
 - [ ] 核对外部正常组织候选（糖尿病肾病 Xenium 5K、SenNet 正常肝、滑膜 Xenium 5K）的面板与数据可得性。
 - [x] 带应答队列的可行性核查：见[任务日志](logs/codex/2026/2026-12-08_vascular-niche-response-cohort-feasibility.md)。单细胞 ICI 图谱多为免疫分选，不可用；首选 JAVELIN Renal 101 的公开 bulk 数据。
 - [x] JAVELIN Renal 101 补充表已下载并核对：726 名患者有表达，886 名有 PFS 和治疗臂，无 ORR；ESM1 不在论文的血管新生特征里。数据在 Mac 本地。
-- [ ] 写 JAVELIN Renal 101 的冻结计划（ESM1 读数定义、与论文血管新生特征的关系、治疗臂交互、置换与匹配基因零分布），之后才看表达与 PFS 的关系。
+- [x] JAVELIN Renal 101：ESM1 读数 × 治疗臂交互不成立（置换 p=0.045，匹配基因 p=0.21），见[运行记录](runs/20261208_vascular_niche_javelin101_v1.md)。
+- [ ] 待用户决定：血管线是否继续找 ESM1 不普遍高表达的癌种的治疗队列，还是就此收束。
 - [ ] 待用户决定：是否申请 IMmotion150 / 151 的 EGA 受控数据。
 
 ## 2026-12-08 Treg–Tex 通讯补充分析的后续
