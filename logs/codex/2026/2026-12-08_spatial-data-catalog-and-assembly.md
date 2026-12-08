@@ -114,3 +114,10 @@
 - 11 组旧对象没有单独的患者列，只有 `sample_id`：Wu、GSE203612、GSE175540、GSE144239、10x 乳腺 Xenium、GSE210041、GSE238264、GSE301720、前列腺 HD、Manley CosMx、Thrane。
 - 乳腺六供者 Xenium 5K 在这台服务器上的对应目录是空的。
 - 可清理但未删：`T/inputs/GSE316387/` 下旧的 749 个分块 2.92 GB，另 3 个 `.part` 约 75 MB。
+
+## 清理残留（2026-12-08 16:00，用户确认后执行）
+
+- 删除 `T/inputs/GSE316387/` 整个旧分块目录（749 个文件，约 3.0 GiB；已被 `E/raw/spatial/GSE316387/` 的新下载取代），以及 `NeoTRIP_QUICHE/nt_preprocessed.h5ad.part`、`NeoTRIP_QUICHE/transport_256k.part`、`Melanoma_IMC_15124735/Melanoma_singlecell.csv.relay.part`（约 75 MB）。
+- 删除前确认没有进程使用这些文件；删除后 `nt_preprocessed.h5ad`（216,137,983 字节）和 `Melanoma_singlecell.csv`（89,904,235 字节）完好，rds 续传循环仍在跑。
+- 两个 `*.suffix_ranges` 续传目录（144 MB + 77 MB）未动。
+- 项目组配额清理后剩 227.4 GiB。

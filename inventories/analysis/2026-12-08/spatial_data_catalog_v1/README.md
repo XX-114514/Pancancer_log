@@ -48,8 +48,8 @@ spot 级上一轮写的是 152 张 / 约 37.2 万，这次逐个对象数是 154
 5. **坐标限制**：GSE273952 只有像素坐标，无 scalefactors；GSE326101 是由条码还原的阵列坐标，无图像配准。
 6. **非独立切片**：NSCLC CosMx 的 Lung5 ×3、Lung9 ×2；10x 结肠 Base / Add-on。
 7. **在盘未组装（B / C 级）**：GSE327192 MERFISH、GSE299786 / GSE299886 / GSE300007 三套 TMA、GSE287472、10x 肺 Prime 5K、Manley 的原始 Rds、GSE271689 GeoMx、GSE195665。HNSCC CosMx（Dryad）没有到盘，目录里只有一个占位文件。
-8. **可清理的残留**：`T/inputs/GSE316387/` 下旧的 749 个分块 2.92 GB（已被新下载取代），另有 NeoTRIP 和 Chakraborty 的 3 个 `.part` 共约 75 MB。未删，等确认。
-9. **存储**：组配额已用 1,818.8 / 2,048 GiB，剩 229.2 GiB；rds 下完后约剩 210 GiB。`/home` 仍是 99%（剩 2.2 G）。
+8. **残留已清理（12-08 16:00，经确认）**：删除了 `T/inputs/GSE316387/` 整个旧分块目录（749 个文件，约 3.0 GiB）和 NeoTRIP、Chakraborty 的 3 个 `.part`（约 75 MB）。两个 `*.suffix_ranges` 续传目录未动。
+9. **存储**：组配额已用 1,818.8 / 2,048 GiB，清理后剩 227.4 GiB；rds 下完后约剩 208 GiB。`/home` 仍是 99%（剩 2.2 G）。
 
 ## 2026-12-08 第二轮：补坐标、取回、组装
 
