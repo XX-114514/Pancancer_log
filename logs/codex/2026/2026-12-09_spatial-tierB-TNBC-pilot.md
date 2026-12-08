@@ -67,3 +67,9 @@
 - 层 A [冻结方案](../../../methods/spatial-tierA-visium-coarse-niche-plan-v1-20261209.md)写定：13 个大类节点。尚未执行任何计算。
 - [Visium 候选清单](../../../inventories/analysis/2026-12-09/visium_supplement_candidates_v1/README.md)：只查询了 GEO 元数据，203 个系列，未筛选，未下载任何数据。
 - Li 等 2026 的 421 个样本的样本表在其 Zenodo 记录中（约 19 KB），尚未取用，需用户同意后下载。
+
+## 节点 7：v2 高置信度子集（12 月 9 日 06:58）
+
+- 分层 CM 相邻性：p = 0.021，但差值为正的患者只有 55%，按标准未得到支持。
+- 血管周 niche 与 RD 的关联在该子集上没有重现（p = 0.19–0.24）。
+- v2 的换邻域稳健性仍在运行。
