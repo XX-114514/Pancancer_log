@@ -68,3 +68,14 @@
 ## 建议的 commit message
 
 `records: spatial test of the vascular niche on RCC Xenium - H1 falsified, H2 supported in the primary dataset (2026-12-08)`
+
+## 补充：黑色素瘤 Xenium 上重复 H2（同日）
+
+用户要求：“重复 H2”。
+
+- `sp_typing.py` 加了环境变量 `TUMOUR_SET=melanoma`，只替换肿瘤类标记；没有 `region` 列时用 `genotype` 列占位。`sp_h1h2.py` 的肿瘤邻居改为匹配任何以 `Tumour` 开头的类。其余规则、阈值、置换方案不变。
+- 15 个区域全部分型。内皮和 T 细胞过关口；壁细胞类在 6 个区域不过。
+- 主对比 4 个区域达标：T 细胞 0.97，2 / 2，p=0.44。敏感性对比 5 个区域：0.94，1 / 4，p=0.013。
+- 判定：重复没有定论（功效不足）。运行记录的摘要句和文末补充已更新。
+- 新增结果表 `cohort_stats_ESM1_centres_melanoma.tsv`。
+- 未验证：没有为黑色素瘤单独做两张切片的试跑，直接全量分型后看的关口；肾癌结果没有用改过的脚本重跑（改动不影响肾癌的类名匹配结果，但未实测）。

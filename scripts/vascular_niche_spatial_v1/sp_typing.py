@@ -28,13 +28,16 @@ h = h5py.File(H5, 'r'); X = h['X']; o = h['obs']
 genes = pd.Index([g.decode() for g in h['var'][h['var'].attrs['_index']][:]])
 def cat(k):
     a = o[k]; return np.asarray(pd.Categorical.from_codes(a['codes'][:], [c.decode() for c in a['categories'][:]]))
-sec, pat, reg, trt = cat('section_key'), cat('patient_key'), cat('region'), cat('treatment')
+sec, pat, trt = cat('section_key'), cat('patient_key'), cat('treatment')
+reg = cat('region') if 'region' in o else cat('genotype')
 indptr = X['indptr'][:].astype(np.int64); XY = h['obsm']['spatial']
 starts = np.r_[0, np.flatnonzero(sec[1:] != sec[:-1]) + 1, len(sec)]
+if os.environ.get('TUMOUR_SET') == 'melanoma':   # replication dataset: swap the tumour class markers only
+    MARKERS.pop('Tumour_ccRCC'); MARKERS['Tumour_melanoma'] = ['MLANA', 'SOX10', 'MITF', 'DCT', 'PRAME', 'ERBB3']
 classes = list(MARKERS); midx = {c: genes.get_indexer(MARKERS[c]) for c in classes}
 assert all((v >= 0).all() for v in midx.values()); kidx = genes.get_indexer(KEEP); assert (kidx >= 0).all()
 lead = {'Endothelial': ['PECAM1', 'CD34', 'PLVAP'], 'Mural': ['RGS5', 'PDGFRB'], 'Fibroblast': ['COL5A1', 'PDGFRA'], 'Myeloid': ['CD68', 'CD163'],
-        'T_NK': ['CD3E', 'CD2'], 'B_Plasma': ['MS4A1', 'MZB1'], 'Tumour_ccRCC': ['CA9', 'ANGPTL4'], 'Epithelial_normal': ['CUBN', 'EPCAM']}
+        'T_NK': ['CD3E', 'CD2'], 'B_Plasma': ['MS4A1', 'MZB1'], 'Tumour_ccRCC': ['CA9', 'ANGPTL4'], 'Tumour_melanoma': ['MLANA', 'SOX10'], 'Epithelial_normal': ['CUBN', 'EPCAM']}
 qc = []
 for a, b in zip(starts[:-1], starts[1:]):
     s = sec[a]

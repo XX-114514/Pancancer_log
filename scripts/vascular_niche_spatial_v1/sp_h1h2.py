@@ -19,7 +19,7 @@ def one(f):
     ec = lab == 'Endothelial'; mye = lab == 'Myeloid'; mur = lab == 'Mural'
     targets = {'FOLR2pos_Mac': mye & (g('FOLR2') >= 2), 'FOLR2neg_Mac': mye & (g('FOLR2') == 0), 'RGS5pos_pericyte': mur & (g('RGS5') >= 2),
                'Mural_all': mur, 'T_cell': lab == 'T_NK', 'CD8_T': (lab == 'T_NK') & (g('CD8A') >= 1), 'B_Plasma': lab == 'B_Plasma',
-               'Fibroblast': lab == 'Fibroblast', 'Tumour': lab == 'Tumour_ccRCC', 'Endothelial_other': ec, 'ESM1pos_EC': ec & (g('ESM1') >= 3), 'ESM1neg_EC': ec & (g('ESM1') == 0), 'All_QC_cells': lab != 'low_quality'}
+               'Fibroblast': lab == 'Fibroblast', 'Tumour': np.char.startswith(lab.astype(str), 'Tumour'), 'Endothelial_other': ec, 'ESM1pos_EC': ec & (g('ESM1') >= 3), 'ESM1neg_EC': ec & (g('ESM1') == 0), 'All_QC_cells': lab != 'low_quality'}
     trees = {k: cKDTree(xy[m]) for k, m in targets.items() if m.sum() > 0}
     meta = dict(section=s, patient=str(z['patient']), region=str(z['region']), treatment=str(z['treatment']))
     rows, nulls = [], {}
