@@ -2,7 +2,7 @@
 
 [冻结方案 v1](../methods/spatial-tierB-TNBC-pilot-plan-v1-20261209.md) · [修订方案 v2](../methods/spatial-tierB-TNBC-pilot-plan-v2-20261209.md) · [脚本](../scripts/spatial_tierB_TNBC_pilot_v1/) · [任务日志](../logs/codex/2026/2026-12-09_spatial-tierB-TNBC-pilot.md) · [上级计划 v2](../docs/T3_SPATIAL_DISCOVERY_PLAN_v2_20261209.md) · [S0 运行记录](20261208_spatial_reference_annotation_S0_v1.md)
 
-状态：v1 全部完成；v2 主分析完成，v2 的稳健性和高置信度子集两项补充运行中（2026-12-09）。[结果表](../inventories/analysis/2026-12-09/spatial_tierB_TNBC_pilot_v1/)（只含汇总，不含每患者行和每细胞行）。
+状态：完成（2026-12-09）。v1、v2 及全部敏感性分析均已跑完。[结果表](../inventories/analysis/2026-12-09/spatial_tierB_TNBC_pilot_v1/)（只含汇总，不含每患者行和每细胞行）。
 
 **v2 修订后：6 个 niche（上皮/恶性、T 细胞、CAF 与髓系、浆细胞、血管周、B 细胞），与深度的相关降到 0.31 以内；分层后的 CM 相邻性仍未得到支持（p = 0.327）；血管周 niche 在 RD 中占比更高（探索性，q = 0.016）。**
 
@@ -130,7 +130,7 @@ python 12_niche.py ${RUN_ROOT} ${S0_RUN_ROOT} ${CM_NODES_TSV} --threads 8
 | 3 B 细胞 | 177,578 | 22 | 0.21 | B 细胞四个亚型合计约 0.27 | −0.15 |
 
 - 与深度的秩相关绝对值最大为 0.31（v1 为 0.56）。v1 中与深度相关的混合 niche 不再出现。
-- 换邻域定义的稳健性：补跑中，待补。
+- 换邻域定义的稳健性（补跑，相同种子，k 与 CM 检验结果与 v2 运行一致）：80 µm 半径下与主分析的调整兰德指数 0.682，20 近邻下 0.496（v1 为 0.616 和 0.486）。按固定半径定义的 niche 较稳，换成固定近邻数后差别大，说明结果依赖于“按距离”还是“按邻居数”定义邻域。
 
 ### 修改 2：分层后的 CM 相邻性（未得到支持）
 
