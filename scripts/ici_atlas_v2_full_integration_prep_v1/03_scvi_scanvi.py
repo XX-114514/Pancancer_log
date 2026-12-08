@@ -16,13 +16,16 @@ A.obs["batch"] = np.where(n >= a.min_lib, A.obs.library_key, A.obs.source.astype
 hold = [s for s in a.holdout.split(",") if s]
 A.obs["label_train"] = np.where(A.obs.source.isin(hold), UNL, A.obs.broad_lineage)
 acc = "gpu" if torch.cuda.is_available() else "cpu"
+from lightning.pytorch.callbacks import Callback
+class Tick(Callback):
+    def on_train_epoch_end(self, trainer, pl_module): print("epoch", trainer.current_epoch + 1, round(time.time() - t0), "s", flush=True)
 scvi.model.SCVI.setup_anndata(A, batch_key="batch", labels_key="label_train")
 m = scvi.model.SCVI(A, n_latent=30, n_layers=2, n_hidden=256, gene_likelihood="nb", dispersion="gene")
-m.train(max_epochs=a.epochs, batch_size=a.batch_size, accelerator=acc, devices=1, train_size=0.9, early_stopping=True, enable_progress_bar=False)
+m.train(max_epochs=a.epochs, batch_size=a.batch_size, accelerator=acc, devices=1, train_size=0.9, early_stopping=True, enable_progress_bar=False, callbacks=[Tick()])
 A.obsm["X_scVI"] = m.get_latent_representation(batch_size=8192); m.save(str(out/"scvi_model"), overwrite=True, save_anndata=False)
 print("scVI done", round(time.time() - t0), "s", flush=True)
 s = scvi.model.SCANVI.from_scvi_model(m, unlabeled_category=UNL, labels_key="label_train")
-s.train(max_epochs=a.scanvi_epochs, n_samples_per_label=200, batch_size=a.batch_size, accelerator=acc, devices=1, enable_progress_bar=False)
+s.train(max_epochs=a.scanvi_epochs, n_samples_per_label=200, batch_size=a.batch_size, accelerator=acc, devices=1, enable_progress_bar=False, callbacks=[Tick()])
 A.obsm["X_scANVI"] = s.get_latent_representation(batch_size=8192)
 P = s.predict(soft=True, batch_size=8192); A.obs["pred_lineage"] = P.idxmax(1).to_numpy(); A.obs["pred_prob"] = P.max(1).to_numpy()
 s.save(str(out/"scanvi_model"), overwrite=True, save_anndata=False)
