@@ -86,3 +86,22 @@
 本次修改：`STATUS.md`、`TODO.md`、`logs/daily/2026/2026-12-08.md`、本日志。
 
 建议的提交信息：`records: Treg–Tex communication - independent check of manuscript-label file and rerun, status and phase-2 TODO (2026-12-08)`
+
+## 2026-12-08 补记：阶段 2 空间检验计划冻结
+
+用户要求起草阶段 2 方案。只写计划，没有执行任何空间检验。
+
+- 计划文件：[空间检验计划 v1](../../../methods/treg-tex-spatial-test-plan-v1-20261208.md)，sha256 `429e2209c58e60c7a490221a053573dd4f4a3490bd2ddf79ece52fc2d2df8edb`，冻结时间 2026-12-08T07:41:05Z。
+- 写计划前检查过的内容：2026-12-03 Tex 空间验证的说明和可测性表、血管线的空间计划与 TNBC 分型脚本、一名患者矩阵的基因名（核对 CXCL9/10、耗竭和 Treg 标记是否在面板内）。
+- 关键设计决定及理由：
+  - 状态用标记代理而非标签转移，因为 12 月 4 日的校准显示 Tex 标签在该面板上召回只有 1%–5%。
+  - 纳入门槛直接定为每类 30 个锚点。血管线在同一队列上按 200 的门槛只有 2 名患者达标，事后才下调。
+  - 除方块内置换外加随机基因对零分布，因为 CXCL9/10 和耗竭标记的检出都依赖局部深度。
+  - S2（Treg 是否在同一位置富集）列为主检验，因为它决定对耦联的解读。
+- 冻结前看过和没看过的内容写在计划文件末尾。没有计算或读取任何 CXCL9/10 与 T 细胞状态之间的空间统计量。
+- 未做：四道关口、合成检验、S1–S3。
+
+本次修改：新增计划文件；更新 `TODO.md`、`logs/daily/2026/2026-12-08.md`、本日志。
+
+建议的提交信息：`methods: frozen spatial test plan for the Treg–Tex communication supplement, phase 2 (2026-12-08)`
+
