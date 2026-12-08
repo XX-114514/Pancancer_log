@@ -79,3 +79,13 @@
 - 对照六篇文献的结论和建议见 `docs/ICI_ATLAS_V2_INTEGRATION_PIPELINE_REVIEW_20261209.md`。
 - 全量运行状态:计数汇集完成,Harmony 和 scVI 两条支路已运行约 1 小时 45 分,均无输出文件;未中断。
 - 未改 TODO.md / STATUS.md:TODO.md 有其他会话未提交的改动,为避免混入没有动它。
+
+## 按文献流程修改(2026-12-09,服务器时间 05:30–06:20)
+
+- 用户确认按文献流程修改。
+- 新增脚本 05–08 和 `run_v2.sh`,以及只读核查脚本 `audit_panel_markers.py`;设计和事实见 `runs/20261209_ici_atlas_v2_freeze_candidate_v2.md`。
+- 查清 CD4 掉出面板的原因(GSE294273 重复映射);新面板 16,788 基因。
+- 组织类型:从另一会话已下载的 GEO 样本特征表和作者样本表补齐;直接抓 GEO 页面被验证码拦住,没有绕过。
+- 小样本三步都跑通。一次出错:07 里对分类列做大小比较报 TypeError,已改为字符串计数。
+- 全量 05 已启动,v2 链挂起等待;首轮全量运行保留。
+- 我在自己的运行目录下新建了 `smoke/qc_v2`、`smoke/v2_assemble`、`smoke/v2_map`、`smoke/v2_bench` 和 `v2_candidate`;没有改动其他会话的目录。
