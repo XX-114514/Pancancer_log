@@ -77,7 +77,8 @@
 - [x] ICON7：ESM1 读数 × 贝伐珠单抗的交互不成立，见[运行记录](runs/20261208_vascular_niche_icon7_v1.md)。治疗队列方向三次都不成立。
 - [x] 用更多数据补“静脉型血管旁 T 细胞更多”：TNBC 和肾癌都成立，见[运行记录](runs/20261208_vascular_niche_vein_side_v1.md)。
 - [x] 结直肠 Visium HD：静脉对比没有重复，ESM1 对比同向未达标准，肿瘤对癌旁 ESM1 描述性支持。见[运行记录](runs/20261208_vascular_niche_crc_hd_v1.md)。
-- [ ] 待用户决定：整理血管线总结（哪些结论在几个癌种成立、哪些没有重复）。
+- [x] 血管线总结已写：[docs/VASCULAR_NICHE_SUMMARY_20261208.md](docs/VASCULAR_NICHE_SUMMARY_20261208.md)。
+- [ ] 待用户决定：血管线是否就此收束；总结里列了三项可做的后续（蛋白层面、更多带 ACKR1 的细胞级数据、黑色素瘤患者键）。
 - [ ] 待用户决定：是否申请 IMmotion150 / 151 的 EGA 受控数据。
 
 ## 2026-12-08 Treg–Tex 通讯补充分析的后续
