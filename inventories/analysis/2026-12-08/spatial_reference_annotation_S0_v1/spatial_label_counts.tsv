@@ -1,0 +1,74 @@
+dataset	column	label	cells
+TNBC_Xenium5K	author_celltype	Tumor	1051286
+TNBC_Xenium5K	author_celltype	unannotated	988040
+TNBC_Xenium5K	author_celltype	Mye	437601
+TNBC_Xenium5K	author_celltype	T	340239
+TNBC_Xenium5K	author_celltype	Fibro	171980
+TNBC_Xenium5K	author_celltype	B	146860
+TNBC_Xenium5K	author_celltype	Endo	72172
+TNBC_Xenium5K	author_celltype	Peri	43704
+CRC_CosMx1k	Manual_toplevel_pred	Epi	249964
+CRC_CosMx1k	Manual_toplevel_pred	Endo	103602
+CRC_CosMx1k	Manual_toplevel_pred	Fibro	59996
+CRC_CosMx1k	Manual_toplevel_pred	Macro	51216
+CRC_CosMx1k	Manual_toplevel_pred	QC_fail	43360
+CRC_CosMx1k	Manual_toplevel_pred	Peri	38564
+CRC_CosMx1k	Manual_toplevel_pred	SmoothMuscle	32397
+CRC_CosMx1k	Manual_toplevel_pred	Schwann	29829
+CRC_CosMx1k	Manual_toplevel_pred	DC	29630
+CRC_CosMx1k	Manual_toplevel_pred	Plasma	26865
+CRC_CosMx1k	Manual_toplevel_pred	Granulo	21966
+CRC_CosMx1k	Manual_toplevel_pred	Mono	21595
+CRC_CosMx1k	Manual_toplevel_pred	B	21584
+CRC_CosMx1k	Manual_toplevel_pred	ILC	20478
+CRC_CosMx1k	Manual_toplevel_pred	TCD8	19940
+CRC_CosMx1k	Manual_toplevel_pred	TCD4	19296
+CRC_CosMx1k	Manual_toplevel_pred	Mast	15841
+CRC_CosMx1k	Manual_toplevel_pred	TZBTB16	15127
+CRC_CosMx1k	Manual_toplevel_pred	Tgd	13685
+CRC_CosMx1k	Manual_toplevel_pred	NK	11534
+NSCLC_MERFISH479	type_lvl1	Epithelial	766743
+NSCLC_MERFISH479	type_lvl1	Myeloid	274239
+NSCLC_MERFISH479	type_lvl1	Lymphocyte	123664
+NSCLC_MERFISH479	type_lvl1	Fibroblast	115007
+NSCLC_MERFISH479	type_lvl1	Endothelial	75806
+NSCLC_MERFISH479	type_lvl1	Plasma	44010
+NSCLC_MERFISH479	type_lvl1	Pericyte	41967
+NSCLC_MERFISH479	type_lvl1	SmoothMuscle	12706
+NSCLC_MERFISH479	type_lvl1	Mast	5072
+NSCLC_MERFISH479	type_lvl2	Epithelial	766735
+NSCLC_MERFISH479	type_lvl2	MARCO+ Macrophage	57935
+NSCLC_MERFISH479	type_lvl2	RSPO3+	56445
+NSCLC_MERFISH479	type_lvl2	SPP1+ Macrophage	51490
+NSCLC_MERFISH479	type_lvl2	FN+	49899
+NSCLC_MERFISH479	type_lvl2	Plasma	44010
+NSCLC_MERFISH479	type_lvl2	Pericyte	41967
+NSCLC_MERFISH479	type_lvl2	MERTK+ Macrophage	40030
+NSCLC_MERFISH479	type_lvl2	Venous	39275
+NSCLC_MERFISH479	type_lvl2	Treg	33429
+NSCLC_MERFISH479	type_lvl2	Arterial	32269
+NSCLC_MERFISH479	type_lvl2	FOLR2+CD14+ Macrophage	29584
+NSCLC_MERFISH479	type_lvl2	CD8 T	22850
+NSCLC_MERFISH479	type_lvl2	FCN1+LYZ+ Macrophage	21952
+NSCLC_MERFISH479	type_lvl2	ILC	18163
+NSCLC_MERFISH479	type_lvl2	CXCL10+ Macrophage	18039
+NSCLC_MERFISH479	type_lvl2	NCAM1+ S100B+ SEPP1+ Myeloid	17012
+NSCLC_MERFISH479	type_lvl2	CD4 T	15291
+NSCLC_MERFISH479	type_lvl2	MMP1+SOX4+ Myeloid	13584
+NSCLC_MERFISH479	type_lvl2	SmoothMuscle	12706
+NSCLC_MERFISH479	type_lvl2	TCF7+ CD4 T	9936
+NSCLC_MERFISH479	type_lvl2	B	8492
+NSCLC_MERFISH479	type_lvl2	CD1C+ITGAX+ DC	8326
+NSCLC_MERFISH479	type_lvl2	TCF7+ CD8 T	5896
+NSCLC_MERFISH479	type_lvl2	LAMP3+CCL19+ mreg DC	5811
+NSCLC_MERFISH479	type_lvl2	IL6+	5579
+NSCLC_MERFISH479	type_lvl2	Mast	5080
+NSCLC_MERFISH479	type_lvl2	LAMP3+CD1C+ DC	4522
+NSCLC_MERFISH479	type_lvl2	CXCL13+ CD4 T	4364
+NSCLC_MERFISH479	type_lvl2	Lymphatic	4262
+NSCLC_MERFISH479	type_lvl2	FLT3+ DC	3457
+NSCLC_MERFISH479	type_lvl2	CCL19+	3084
+NSCLC_MERFISH479	type_lvl2	CXCL13+ CD8 T	3020
+NSCLC_MERFISH479	type_lvl2	PLA2G7+ CCL18+ Macrophage	2497
+NSCLC_MERFISH479	type_lvl2	TCF7+PD1+ CD8 T	1346
+NSCLC_MERFISH479	type_lvl2	NK	877
