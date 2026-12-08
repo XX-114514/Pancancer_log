@@ -1,0 +1,40 @@
+target	accession	verdict	reason
+NSCLC	GSE316275	conditional	GEO protocol: Miltenyi dissociation, Ficoll viable-cell enrichment, cryopreserved; no lineage sorting. Supplementary files are integrated RDS objects - confirm raw counts
+NSCLC	GSE241934	conditional	GEO design: FACS of 7AAD-/CD235a- live non-erythroid cells only; count matrix + metadata on GEO, raw reads at GSA. All patients treated
+NSCLC	GSE123902	conditional	GEO design: all viable cells (scatter + DAPI exclusion), 10x; per-sample files in RAW.tar
+NSCLC	GSE205335	conditional	UMI matrix RDS on GEO; mostly metastatic lymph-node biopsies; mixed 3'/5'
+NSCLC	GSE353299	conditional	10x 5'; no protocol detail on GEO; cell scope to confirm
+NSCLC	GSE200972	conditional	4 patients (rule minimum is 3); 10x tumour dissociation protocol
+NSCLC	GSE233203	fail	pleural effusion cells after short-term culture
+NSCLC	GSE291670	fail	nuclear suspensions
+NSCLC	GSE292700	fail	2 patients (<3)
+NSCLC	GSE119911	fail	STRT-seq on manually picked cells
+NSCLC	GSE183219	fail	focused stromal-cell sequencing
+Prostate cancer	GSE181294	conditional	GEO protocol: FACS of DAPI-/CD235- live non-erythroid cells only; 10x 3' v2
+Prostate cancer	GSE324131	conditional	GEO extract protocol describes liver tissue digestion - read the paper for prostate handling; replicates to merge
+Prostate cancer	GSE221603	conditional	small; per-patient mapping from sample names
+Prostate cancer	GSE137829	conditional	6 CRPC patients; collagenase digestion, no sorting stated
+Prostate cancer	GSE141445	conditional	unchanged from v3
+Prostate cancer	GSE271675	fail	nuclei (multiome)
+Prostate cancer	GSE237602	fail	organoids
+Ovarian cancer	GSE307231	conditional	count matrix RDS + metadata; overnight digestion, cryopreserved suspensions. DECIDER cohort: check patient overlap with existing GSE165897 (ASSUMPTION, not verified) and with GSE300897
+Ovarian cancer	GSE192898	conditional	raw UMI matrix on GEO; low cell number per patient
+Ovarian cancer	GSE241221	conditional	reanalyses GSE192898 samples; use one of the two
+Ovarian cancer	GSE300897	conditional	UMI counts on GEO; overlaps DECIDER cohort
+Ovarian cancer	GSE180661	fail	lineage-sorted CD45+/CD45- fractions (no-enriched-data rule)
+Ovarian cancer	GSE189955	fail	multi-omics single-cell assay, not droplet scRNA
+Ovarian cancer	GSE235931	not_taken	Drop-seq; mixed histotypes
+Ovarian cancer	GSE217517	not_taken	patient labels not in GEO
+Ovarian cancer	GSE118828	not_taken	old low-throughput data from frozen tissue
+Cervical cancer	GSE224327	conditional	treatment timing to confirm from the paper
+Cervical cancer	GSE236738	conditional	3 patients (rule minimum)
+Papillary thyroid carcinoma	GSE193581	conditional	10x 3'; drop cell-line bulk samples; protocol detail sparse on GEO
+Papillary thyroid carcinoma	GSE281736	conditional	collagenase digestion; paediatric cohort
+Papillary thyroid carcinoma	GSE232237	conditional	dead-cell removal stated; sorting to check
+Hepatocellular carcinoma	GSE326201	conditional	filtered 10x h5 per sample; collagenase P digestion, no sorting stated
+Hepatocellular carcinoma	GSE151530	conditional	unchanged from v1
+Nasopharyngeal carcinoma	GSE206245	conditional	unchanged from v1
+Nasopharyngeal carcinoma	GSE150430	conditional	unchanged from v1
+Esophageal cancer	GSE188900	conditional	unchanged from v1
+Bladder cancer	GSE135337	conditional	unchanged from v1
+Bladder cancer	GSE301651	conditional	unchanged from v1

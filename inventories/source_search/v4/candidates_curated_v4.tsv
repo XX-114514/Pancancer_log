@@ -1,0 +1,41 @@
+target	accession	priority	note
+NSCLC	GSE316275	A	56 surgical NSCLC patients (CMC 36 + SMC 20; LUAD and LUSC) + 19 normal; no publication yet
+NSCLC	GSE241934	A	45 patients after neoadjuvant immunochemotherapy (NEOTIDE); all treated
+NSCLC	GSE123902	A	17 samples: 8 primary LUAD, 5 metastases, 4 normal; chemotherapy recorded
+NSCLC	GSE205335	B	26 lung cancer patients on ICI with RECIST; 18/33 samples are LN metastases, includes SCLC and effusion; better suited to the ICI atlas
+NSCLC	GSE353299	B	25 EGFR-mutant biopsies, 11 treatment-naive; cell type field says 'Tumor cells' - check whether non-tumour cells were kept
+NSCLC	GSE200972	B	4 multiple-primary lung cancer patients, 19 samples incl. normal
+NSCLC	GSE233203	C	pleural effusion, short-term cultured cells
+NSCLC	GSE291670	C	nuclear suspensions; 6 treated patients
+NSCLC	GSE292700	C	2 patients
+NSCLC	GSE119911	C	STRT-seq, manually picked cells
+NSCLC	GSE183219	C	focused stromal-cell sequencing (sorted)
+Prostate cancer	GSE181294	A	20 tumours + matched adjacent normal + healthy prostate; grade and Gleason recorded
+Prostate cancer	GSE324131	A	36 localized + 2 metastatic patients, 38 samples (technical replicates present)
+Prostate cancer	GSE221603	B	about 6 patients incl. 2 mHSPC; tumour and normal
+Prostate cancer	GSE137829	B	6 CRPC patients
+Prostate cancer	GSE141445	B	13 tumours in one GSM (pending since v3)
+Prostate cancer	GSE271675	C	nuclei, multiome
+Prostate cancer	GSE237602	C	organoids
+Ovarian cancer	GSE307231	A	52 treatment-naive HGSC samples (DECIDER) + fallopian tube; 6 ascites samples to drop
+Ovarian cancer	GSE192898	B	9 Korean HGSOC patients, 10x 5'; 18,299 cells; GSE241221 extends the same cohort
+Ovarian cancer	GSE241221	B	same cohort as GSE192898 plus post-chemotherapy samples
+Ovarian cancer	GSE300897	B	9 treatment-naive HGSC (DECIDER); 5 of 9 previously published
+Ovarian cancer	GSE180661	C	41 patients, CD45+ and CD45- sorted fractions (same design as excluded GSE160269)
+Ovarian cancer	GSE189955	C	single-cell multi-omics, not droplet scRNA
+Ovarian cancer	GSE235931	C	Drop-seq, 8 patients of mixed histotypes
+Ovarian cancer	GSE217517	C	8 individuals; samples not labelled per patient in GEO
+Ovarian cancer	GSE118828	C	frozen tissue, dead-cell depletion, 2018 low-throughput
+Cervical cancer	GSE224327	B	6 advanced CSCC patients, 'all cells'; sampling time relative to CRT unclear
+Cervical cancer	GSE236738	B	3 patients, paired before/after CCRT
+Papillary thyroid carcinoma	GSE193581	A	7 PTC + 10 ATC + 6 normal, mostly untreated; would add anaplastic thyroid carcinoma
+Papillary thyroid carcinoma	GSE281736	B	6 PTC patients (5 children/young adults), tumour + adjacent
+Papillary thyroid carcinoma	GSE232237	B	7 PTC + 5 ATC; cell type field 'thyroid cells' - check sorting
+Hepatocellular carcinoma	GSE326201	A	10 treatment-naive HCC patients, tumour + non-tumour; viral status recorded
+Hepatocellular carcinoma	GSE151530	B	pending since v1: likely contains GSE125449 samples
+Nasopharyngeal carcinoma	GSE206245	B	pending since v1: GEO scRNA is a subset; includes PBMC and spatial
+Nasopharyngeal carcinoma	GSE150430	B	pending since v1: raw data only at CNGB
+Esophageal cancer	GSE188900	B	pending since v1: 6 patients, 7 tumours
+Bladder cancer	GSE135337	B	pending since v1: 7 patients
+Bladder cancer	GSE301651	B	pending since v1: 11 tumour samples; treatment status unclear
+Endometrial cancer	none	-	no new qualifying series on GEO

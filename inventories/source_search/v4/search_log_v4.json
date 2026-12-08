@@ -1,0 +1,28 @@
+{
+ "run_date": "2026-12-07",
+ "repository": "GEO (E-utilities esearch/esummary, db=gds)",
+ "query_template": "\"Homo sapiens\"[Organism] AND gse[Entry Type] AND (\"single cell\" OR \"single-cell\" OR scRNA-seq OR \"scRNA seq\") AND <cancer terms>",
+ "row_filter": "gdsType contains high throughput sequencing; taxon == Homo sapiens; n_samples >= 3",
+ "rows_kept_by_target": {
+  "NSCLC": 317,
+  "Prostate": 123,
+  "Ovarian": 119,
+  "Cervical": 25,
+  "Endometrial": 13,
+  "NPC": 13,
+  "Esophageal": 41,
+  "Bladder": 39,
+  "Thyroid": 25,
+  "HCC": 116,
+  "PDAC": 148
+ },
+ "total_rows": 979,
+ "evidence_level": "GEO series and sample records only (overall design, characteristics, extract protocol, supplementary file names). Papers were not read; no data were downloaded; depth, gene-count and stromal-fraction criteria are not assessed.",
+ "column_seen": "'seen' = accession string already present anywhere in this repository or its parent workspace tables on 2026-12-07; not the same as 'already in the atlas'",
+ "not_searched": [
+  "GSA",
+  "EGA",
+  "ArrayExpress",
+  "CELLxGENE"
+ ]
+}
