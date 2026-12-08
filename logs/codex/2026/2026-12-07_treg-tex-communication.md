@@ -59,3 +59,30 @@
 - 内容提交 `d883f909ee4575fffeabfb430443f7b7ac9aa2eb`，普通 push 到 origin main（此前远端为 `8c1385bb`，无需合并），推送时间 2026-12-07T11:19:27Z。
 - 核验：推送后 `git ls-remote origin refs/heads/main` 返回同一 SHA。
 - 推送前检查：`git diff --check` 通过；`validate_repository.sh` 0 错误；`validate_releases.sh` 0 错误（其中依赖 `rg` 的一步因本机没有该命令未执行）；单元测试 656 项中 4 项报错，原因是本机线程数上限、缺少 `ATLAS_SYMPHONY_WHEEL` 和缺少一个配置文件，均为注释相关的既有测试，与本次新增文件无关。
+
+## 2026-12-08 补记：另一会话的独立核验
+
+用户要求把上一轮发现同步到本仓库并检查文件是否传好。取证时间 2026-12-08（UTC+8 下午；服务器文件时间为服务器本地时钟）。本节由完成阶段 0 和重建标签阶段 1 的会话撰写。
+
+已观察事实：
+
+- 开始时本仓库已有上面的记录（提交 `d883f909`、`ac7507d3`），所以这次没有重复入库结果表，只补核验和状态。
+- 旧服务器运行目录的 `incoming_manuscript_labels/cells_phaseB_states.tsv.gz`：1,549,255 字节，`gzip -t` 通过，含表头 276,788 行，sha256 `6f079f81766059620160cca0823809d1b61a7b488820c471fdff0b5054e48d65`，与上文和运行记录一致。列为 `row, leiden_fine, lineage, state, cycling, stress_flag, ct_Low, ct_Low_mv, subcluster`。
+- 换标签重跑的产物齐全：`phase1_inputs_manuscript/`、`phase1_results_manuscript/`（发现集与留出集的结果表、基线耦联表、收据）和日志。
+- 从 `02_discovery_manuscript.log`、`02_holdout_manuscript.log` 和两张 `baseline_coupling_*.tsv` 逐项读回，运行记录中的数值与之一致：发现集合并 r=0.457（n=76，置换 p=0.0003），留出集合并 r=0.573（n=28，p=0.0008）；E2_B2b 发现集 r=0.480、q=0.0007 / 0.007，留出集 r=0.851、q=0.0001 / 0.003；E3_A3 发现集衰减 0.071、q=0.008 / 0.033，留出集衰减 0.001、p=0.45。收据显示置换 10,000 次、基因零分布 1,000 次、种子 20261207，留出集只跑了这两项。
+- 行号对齐检查（本次新增）：标签表的键是图谱行号，不是条形码，所以另外核对了它与参考细胞表是否同序。标签表前几行的 `row` 与 `subcluster` 同参考细胞表逐行相同。原稿标签与重建标签按行号连接后，谱系一致率 76.2%；原稿 Treg 24,351 个中 20,795 个（85%）在重建标签中也是 Treg；原稿 Tex 26,572 个中 15,993 个（60%）在重建标签中也是 Tex，其余主要落在 GZMK Tem 和其他 CD8。重建标签的 Tex 中有 5,713 个在原稿标签里是 CD8 TRM。
+
+解释：
+
+- 行号若错位，Treg 的一致率不会到 85%，所以两套结果的差异来自 Tex 的划界不同，不是键没对上。这与“重建标签的 Tex 有来源偏倚”的既有说明一致。
+- 只解释置换 p 和基因零分布 p，未使用模型标准误。
+
+未验证：
+
+- 没有重跑任何检验，只读回已有输出。
+- 没有取得原稿的 `phaseB_results.tsv`，所以原稿标签下的基线耦联（发现集 0.46）没有同原稿表逐层对账，只能说与正文报告的范围相符。
+- 服务器运行目录的 `README.md` 仍是换标签前的结论，换标签的结果在同目录 `RESULTS_manuscript_labels.md`。
+
+本次修改：`STATUS.md`、`TODO.md`、`logs/daily/2026/2026-12-08.md`、本日志。
+
+建议的提交信息：`records: Treg–Tex communication - independent check of manuscript-label file and rerun, status and phase-2 TODO (2026-12-08)`
