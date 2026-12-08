@@ -1,0 +1,23 @@
+{
+ "NPERM": 1000,
+ "RAD": 50.0,
+ "EDGES": [
+  25.0,
+  50.0,
+  100.0,
+  200.0
+ ],
+ "MIN_V": 100,
+ "MIN_T": 50,
+ "MIN_E": 30,
+ "BMAX": 5,
+ "TARGETS": [
+  "T50",
+  "CD8_50",
+  "ALL50",
+  "T100",
+  "Tshare50"
+ ],
+ "n_jobs": 101,
+ "tnbc_ackr1_measured": 37
+}
