@@ -1,0 +1,29 @@
+{
+ "tag": "main",
+ "k_chosen": null,
+ "fit_cells": 80000,
+ "features": [
+  "L0",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "unreliable"
+ ],
+ "eligible_cells": 160000,
+ "cm_test": {
+  "stat": -0.0019333233311565746,
+  "p": 0.8695652173913043,
+  "n_patients": 8,
+  "frac_positive": 0.375,
+  "null_mean": -3.7733221173288376e-05,
+  "labels_with_cm": 9,
+  "cms": 3,
+  "unmatched_cm_nodes": [],
+  "supported": false
+ }
+}

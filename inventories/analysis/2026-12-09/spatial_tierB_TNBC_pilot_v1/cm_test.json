@@ -1,0 +1,21 @@
+{
+ "stat": 0.2662502700853857,
+ "p": 0.1473852614738526,
+ "n_patients": 44,
+ "frac_positive": 0.9090909090909091,
+ "null_mean": 0.213951939780523,
+ "labels_with_cm": 20,
+ "cms": 15,
+ "unmatched_cm_nodes": [
+  "CD4T_Tm",
+  "CD4T_naive",
+  "CD4T_prolif",
+  "CD8T_Tem",
+  "CD8T_Tex",
+  "CD8T_naive",
+  "CD8T_prolif",
+  "Mye_Mac_FOLR2",
+  "Str_Fib_subepithelial"
+ ],
+ "supported": false
+}

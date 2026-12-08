@@ -1,0 +1,17 @@
+{
+ "evaluated_cells": 2060796,
+ "mean_class_recall": 0.8699255322883734,
+ "min_class_recall": 0.6820326877799521,
+ "min_class": "T",
+ "patient_acc_median": 0.8855483693222999,
+ "patients_ge065": 44,
+ "patients": 44,
+ "overall_acc": 0.8837949025522177,
+ "spearman_acc_depth": -0.18662344115697668,
+ "frac_cells_predicted": 0.8106235097091469,
+ "frac_prob_ge05": 0.47981185500134294,
+ "pass_a": true,
+ "pass_b": true,
+ "pass_c": true,
+ "gate_A_pass": true
+}
