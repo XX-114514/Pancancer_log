@@ -1,0 +1,17 @@
+cancer	held_visium_tumour_slides	recommend_series	recommend_series_with_ge8	recommend_samples	recommend_matrix_plus_spatial_gb	recommend_series_total_gb	optional_series	optional_samples	optional_matrix_plus_spatial_gb
+pancreatic	1	6	3	201	5.32	13.42	5	25	6.73
+breast	9	6	5	125	3.84	45.4	5	28	1.61
+glioma	0	4	4	79	2.05	2.26	6	41	4.32
+ovarian	2	6	5	75	2.19	2.42	2	5	0.14
+lung	0	7	4	63	5.97	7.22	3	10	0.46
+head_neck	8	4	3	58	6.18	28.79	4	17	0.44
+prostate	0	1	1	48	1.74	1.74	1	1	0.14
+liver	8	3	2	29	0.54	0.61	1	2	0.04
+colorectal	0	4	1	25	0.99	1.08	6	15	45.01
+gastric	0	3	1	20	1.1	1.22	0	0	0.0
+melanoma	0	2	1	19	4.16	4.23	4	19	2.29
+thyroid	0	1	1	12	1.27	1.27	1	4	0.1
+skin_scc	0	1	1	11	0.47	0.51	1	3	0.38
+bladder	12	1	0	2	0.04	0.06	1	4	0.0
+kidney	45	0	0	0	0.0	0.0	2	8	0.39
+cervical_endometrial	1	0	0	0	0.0	0.0	1	4	0.6

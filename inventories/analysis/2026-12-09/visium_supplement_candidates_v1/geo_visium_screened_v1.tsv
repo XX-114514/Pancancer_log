@@ -1,0 +1,173 @@
+accession	query_cancer	verdict	n_usable_tumour_samples	per_cancer_split	n_gsm_in_series	n_gsm_with_coordinate_files	series_total_gb	matrix_plus_spatial_gb	platforms	note	title
+GSE171351	bladder	optional	4		4	0	0.07	0.00	GPL24676	MIBC treatment-naive; combined h5ad provided	A new epithelial cell subpopulation predicts response to surgery, chemotherapy, and immunotherapy in bladder cancer
+GSE247629	bladder	exclude	0		4	0	0.25	0.25	GPL24676	no coordinate files	Spatial transcriptomic reveals the cellular landscape of bladder cancer
+GSE318916	bladder	exclude	0		2		0.37		GPL34284	Visium HD	Epigenetic Subtypes of High-Grade T1 Bladder Cancer Reveal Intra-Tumor Heterogeneity and Distinct Interactions with Tumo
+GSE299573	bladder	exclude	0		1		0.61		GPL24676	Visium HD	Spatial transcriptomics of bladder cancer with squamous differentiation
+GSE210616	breast	recommend	43		43	43	37.69	0.57	GPL24676	primary TNBC, 43 sections from 22 patients; total 37.7G but matrices + spatial files 0.6G	Spatial transcriptomics of triple negative breast cancer
+GSE351843	breast	recommend	33		40	40	4.47	1.58	GPL34284|GPL24676|GPL30173	33 primary breast tumours FFPE, 32 patients (+7 uninvolved lymph nodes to drop)	A cellular and vascular atlas of the breast tumor microenvironment with multi-resolution spatial transcriptomics [10x Vi
+GSE242311	breast	recommend	16		16	16	0.70	0.64	GPL18573	16 sections from 6 patients	Spatial heterogeneity of integrins and their ligands in primary breast tumors
+GSE213688	breast	recommend	15		15	15	0.65	0.65	GPL24676	breast cancer frozen, plasticity subtypes	Spatial transcriptomics of human plastic and non-plastic breast cancer subtypes
+GSE289326	breast	recommend	14		14	14	1.82	0.33	GPL30173	6 patients pre/post endocrine therapy, CytAssist	CITEgeist: Cellular Indexing of Transcriptomes and Epitopes for Guided Exploration of Intrinsic Spatial Trends
+GSE243022	breast	recommend	4		4	4	0.07	0.07	GPL28038	4 patients, different subtypes	Cancer-associated Fibroblast Spatial Heterogeneity and EMILIN1 Expression in Cancer Stroma Modulate TGF-b Activity and C
+GSE283412	breast	optional	8		8	8	1.80	0.12	GPL24676	metaplastic breast cancer, 4 cases	Integrated Methylation and Spatial Transcriptomic Profiling of Metaplastic Breast Cancer to Investigate Intra-tumoral He
+GSE298286	breast	optional	7		16	12	0.41	0.36	GPL24676	7 primary ER+ breast tumours (+ bone metastases to drop); 12 samples have files	In silico reconstruction of primary and metastatic tumor architecture using GIS-augmented spatial transcriptomics
+GSE352711	breast	optional	7		14	7	0.59	0.59	GPL30173	TNBC chemo response; 7 of 14 samples have standard Visium files	Ecotypes of triple-negative breast cancer in response to chemotherapy [Visium]
+GSE190811	breast	optional	4		4	4	0.49	0.07	GPL24676	primary + lymph-node metastasis	 Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients (10x Visium)
+GSE310362	breast	optional	2		4	4	0.49	0.47	GPL24676	2 primary (+2 PDX to drop)	Translational profiling of ET-insensitive cell populations in ER+ breast cancer reveals new therapeutic vulnerabilities
+GSE348919	breast	exclude	0		14		0.58		GPL24676	DCIS (pre-invasive)	A single cell and spatial atlas of preinvasive breast cancer [Visium ST]
+GSE351850	breast	exclude	0		50		165.0		GPL34284|GPL24676|GPL30173	superseries of GSE351843 (165G)	A cellular and vascular atlas of the breast tumor microenvironment with multi-resolution spatial transcriptomics
+GSE351849	breast	exclude	0		4		5.0		GPL24676	Visium HD	A cellular and vascular atlas of the breast tumor microenvironment with multi-resolution spatial transcriptomics [10x Vi
+GSE190870	breast	exclude	0		36		0.47		GPL24676	superseries of GSE190811	 Single cell profiling of primary and paired metastatic lymph node tumors in breast cancer patients
+GSE225600	breast	exclude	0		12		0.58		GPL24676	single-cell part	Single-cell profiling and spatial transcriptome of primary tumors and paired metastatic lymph nodes in breast cancer pat
+GSE243280	breast	exclude	0		7		32.0		GPL24676|GPL33762	10x demonstration dataset, mostly Xenium	High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis
+GSE268427	breast	exclude	0		3		8.9		GPL24676	3 samples, 8.9G, mostly liver metastasis	snPATHO-seq: unlocking the FFPE archives for single nucleus RNA profiling [Visium]
+GSE240212	breast	exclude	0		2		0.11		GPL24676	cell-line xenograft	Spatial Transcriptomics reveals that cells that experience intratumoral hypoxia retain hypoxia-associated transcriptiona
+GSE300692	breast	exclude	0		1		26.0		GPL34284	Visium HD	Thor: a platform for cell-level investigation of spatial transcriptomics and histology [Bladder Cancer]
+GSE293199	breast	exclude	0		1		14.0		GPL33762	Xenium PDX	A visual–omics foundation model to bridge histopathology image with transcriptomics
+GSE189042	breast	exclude	0		1		0.03		GPL24676	single lymph node	Spatial transcriptome analysis reveals the lymph node atlas of breast cancer metastases
+GSE348584	breast	exclude	0		15		115.0		GPL33762	Xenium	A single cell and spatial atlas of preinvasive breast cancer
+GSE328422	breast	exclude	0		6		66.0		GPL33762	Xenium	Spatio-temporal mapping of immune cell dynamics during human sequential lymph node metastasis
+GSE225690	cervical_endometrial	optional	4		4	0	0.60	0.60	GPL24676	endometrial metastasis biopsies pre/on treatment, 2 patients	Netrin-1 blockade induces tumor growth inhibition and EMT reversion in endometrial cancer [visium data]
+GSE283052	colorectal	recommend	12		12	12	0.70	0.66	GPL24676	12 primary CRC, 12 patients, frozen	Spatial transcriptomics of 12 tumor tissues from colorectal cancer
+GSE322553	colorectal	recommend	7	colorectal:4;lung:2;liver:1	7	7	0.21	0.18	GPL24676	CRC 4 + NSCLC 2 + HCC 1 (TLS study)	Dendritic cell-mediated antigen presentation regulates tertiary lymphoid structure development in cancer.
+GSE311294	colorectal	recommend	5		5	5	0.19	0.17	GPL34281	5 primary CRC, CytAssist	Collagen Alignment and Spatial Transcriptomics Analysis (CASTA) reveals gene programs associated with collagen alignmet 
+GSE285505	colorectal	recommend	4		4	4	0.07	0.06	GPL24676	4 primary CRC FFPE, CMS typed	Fibroblast-Derived Thrombospondin 2 Shapes the Immune-Exclusionary Environment at Invasive Fronts in Colorectal Cancer [
+GSE226997	colorectal	optional	4		4	0	44.19	44.19	GPL30173	4 primary CRC; archives total 44G	Visium Spatial transcriptomics analysis of human primary colorectal cancer
+GSE217414	colorectal	optional	4		4	4	0.12	0.12	GPL27644	liver metastases (already hold 8 CRC liver mets)	Liver metastases originating from 4 colorectal cancer patients (CRC-LM).
+GSE334323	colorectal	optional	3		6	6	0.21	0.19	GPL30173	3 tumour + 3 adjacent normal; custom probe set added	Custom Probe-Based Spatial Transcriptomics Enables Microbiome Detection in FFPE Colorectal Cancer Tissue
+GSE267401	colorectal	optional	2		4	4	0.38	0.36	GPL24676	2 primary + 2 metastasis from 2 patients	Spatial transcriptomics of colorectal cancer tissues
+GSE284061	colorectal	optional	1		1	1	0.07	0.07	GPL24676	single sample	Spatial Transcriptomics of Colorectal Carcinoma Sample with Different Level of Differentiation
+GSE280313	colorectal	optional	1		3	3	0.14	0.08	GPL24676	1 tumour + 2 adjacent normal	Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spa
+GSE312204	colorectal	exclude	0		20		5.1		GPL24676	normal colon	Clonal biases dictate availability of colonic cancer driver mutations for transformation
+GSE216189	colorectal	exclude	0		34		5.8		GPL24247|GPL24676|GPL25526	mouse	Fragment-sequencing unveils local tissue microenvironments at single cell resolution
+GSE280312	colorectal	exclude	0		16		0.03		GPL24676	single-cell	Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spa
+GSE280311	colorectal	exclude	0		12		0.52		GPL24676	single-cell Flex	Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spa
+GSE295932	colorectal	exclude	0		6		0.35		GPL26167|GPL21311	cell line long-read	Single cell and spatial alternative splicing analysis with Nanopore long read sequencing
+GSE266826	colorectal	exclude	0		2		0.07		GPL16791	PDX	Spatial Transcriptomics Reveals Distribution of KRT17-Positive Cells at the Tumor-Stromal Boundaries
+GSE251950	gastric	recommend	10		10	0	0.67	0.67	GPL24676	9 gastric cancer + 1 metastasis	Spatial transcriptomics of gastric cancers (Visium 10X platform)
+GSE246011	gastric	recommend	7	gastric:4;bladder:2;lung:1	7	0	0.20	0.13	GPL24676	4 gastric + 2 bladder + 1 lung; counts and spot coordinates as csv	METI: Deep profiling of tumor ecosystems by integrating cell morphology and spatial transcriptomics
+GSE338506	gastric	recommend	6		6	6	0.44	0.36	GPL24676	gastric cancer FFPE	Spatial transcriptomic profiling of human gastric cancer FFPE specimens
+GSE318562	glioma	recommend	22		22	22	0.71	0.71	GPL24676	IDH-wt GBM core-edge, 9 patients	Mapping the spatial architecture of glioblastoma from core to edge delineates niche-specific tumor cell states and inter
+GSE235672	glioma	recommend	20		20	20	0.49	0.42	GPL20795	GBM, 20 patients, treatment annotated	Siglec-9 acts as an immune checkpoint molecule on macrophages in glioblastoma, restricting T cell priming and immunother
+GSE237183	glioma	recommend	19	glioma:19	19	19	0.53	0.46	GPL24676	13 GBM + 6 IDH-mutant	Integrative spatial analysis reveals a multi-layered organization of glioblastoma
+GSE341225	glioma	recommend	18		18	18	0.53	0.46	GPL24676	IDH-mutant glioma	Spatial analysis reveals the evolving organization of IDH-mutant glioma
+GSE242352	glioma	optional	17		17	17	10.65	0.60	GPL24676|GPL30173	11 gliomas; RAW 9.9G	Resolving spatial subclonal genomic heterogeneity of loss of heterozygosity and extrachromosomal DNA in gliomas
+GSE194329	glioma	optional	11		11	0	2.61	2.61	GPL11154	diffuse midline glioma + GBM; archives only	Spatial multi-omics reveals vulnerabilities of radial glia-like cancer-initiating cells within distinct ecosystems of pe
+GSE318238	glioma	optional	4		4	3	6.21	0.18	GPL24676	IDH-mutant astrocytoma, 2 patients longitudinal; 5.8G	Spatially resolved gene expression and tumour-microenvironment interactions across malignant transformation in IDH-mutan
+GSE273432	glioma	optional	4		4	4	0.43	0.40	GPL28038|GPL34284	GBM FFPE, 3 patients; part may be HD platform	The roles of glioma-associated macrophages/microglia in human GBM
+GSE350810	glioma	optional	3		3	3	0.49	0.36	GPL24676	glioma	Longitudinal multi-region proteomics reveals preferential inflammatory-matrix remodeling at the infiltrative edge during
+GSE338314	glioma	optional	2		4	0	0.17	0.17	GPL30882	2 GBM + 2 brain metastasis	Benchmarking cell-type deconvolution in cross-platform transcriptomic data [Visium]
+GSE286477	glioma	exclude	0		18		0.37		GPL24676	no processed files deposited	Dendritic Cell Immunotherapy with Homologous Antigenic Loading as Adjuvant Treatment for Glioblastoma: Phase I Trial Ana
+GSE331374	glioma	exclude	0		8	4	0.13	0.13	GPL21697	ex vivo treated slices from one patient	Glioma-intrinsic MAPK/ERK signaling promotes immunotherapy efficacy through T cell infiltration and interferon responses
+GSE232316	glioma	exclude	0		30		2.41		GPL24676	paediatric low-grade glioma	Multi-pronged analysis of Pediatric Low-Grade Glioma
+GSE281796	glioma	exclude	0		23		0.14		GPL30173|GPL24676	PDX	A blueprint for local and distal glioblastoma invasion programs
+GSE354769	glioma	exclude	0		18		5.0		GPL24676	medulloblastoma	Medulloblastoma Spatial Transcriptomics Reveals Tumor Microenvironment Heterogeneity With High-Density Progenitor Cell R
+GSE195661	glioma	exclude	0		14		4.13		GPL24676	ependymoma	Spatial transcriptomics reveal unnresolved wound repair as potential driver of PFA Ependymoma progression
+GSE306506	glioma	exclude	0		7		0.92		GPL11154	medulloblastoma	Unveiling Transcriptional Heterogeneity and Discovering Footprints in Pediatric Medulloblastoma via Spatial RNA-Seq and 
+GSE287107	glioma	exclude	0		6		0.08		GPL24676	medulloblastoma	Single Cell multi-omics identifies VEGFA-mediated angiogenesis results in relapse in Sonic Hedgehog Medulloblastoma [Vis
+GSE338999	glioma	exclude	0		4		0.1		GPL34284	peritumoral brain	Ultrasound-Mediated BBB Opening Promotes Microglial Reprogramming and Enhanced Endothelial Interactions in the Human Per
+GSE279771	glioma	exclude	0		4		0.68		GPL24247|GPL18573	method development, mouse	A unified molecular approach for spatial epigenome, transcriptome, and cell lineages
+GSE305509	glioma	exclude	0		15		0.56		GPL24676	not Visium	The Role and Therapeutic Targeting of Diazepam Binding Inhibitor in Epilepsy and Glioma
+GSE316917	glioma	exclude	0		9		89.0		GPL33762	Xenium	Mapping the spatial architecture of glioblastoma from core to edge delineates niche-specific tumor cell states and inter
+GSE268014	head_neck	recommend	28		39	28	26.75	4.14	GPL24676	HNSCC HPV+/HPV-; total 26.8G but matrices + spatial files 4.1G	Spatial transcriptomic analysis of tumor heterogeneity in HPV+ and HPV- Head and Neck Squamous Cell Carcinoma
+GSE330644	head_neck	recommend	14		14	14	1.61	1.61	GPL24676	HPV-negative HNSCC FFPE, standard-definition Visium	Integrated spatial analyses reveal a prognostic tumor-immune interface niche in head and neck cancer
+GSE208253	head_neck	recommend	12		12	12	0.16	0.16	GPL24676	OSCC frozen, 12 patients	Spatial transcriptomics reveals distinct and conserved tumor core and edge architectures that predict survival and targe
+GSE220978	head_neck	recommend	4		4	0	0.27	0.27	GPL24676	OSCC, 4 patients	Spatial Multi-omics Reveals the Heterogeneity of Tumor Microenvironment in the OSF-Associated OSCC
+GSE181300	head_neck	optional	8		8	8	0.36	0.32	GPL24676	8 sections from only 2 patients	Visium Analysis of head and neck squamous carcinoma (HNSCC) spatial transcriptome evolution
+GSE281978	head_neck	optional	6		6	6	0.10	0.07	GPL24676	primary HNSCC + lymph-node metastases	Deciphering head and neck cancer microenvironment: Single‐cell and spatial transcriptomics reveals human papillomavirus‐
+GSE200310	head_neck	optional	2		2	2	0.03	0.03	GPL24676	nasopharyngeal carcinoma	Spatial transcriptome sequencing of primary nasopharyngeal carcinoma tissues
+GSE299776	head_neck	optional	1		1	1	0.02	0.02	GPL24676	nasopharyngeal carcinoma	Virus-Human Chromatin Interactions Reorganise 3D Genome and Hijack KDM5B for Promoting Metastasis in Nasopharyngeal Carc
+GSE252265	head_neck	exclude	0		8	0	0.04	0.04	GPL24676	no expression matrices	Multiparameter imaging reveals clinically relevant cancer cell – stroma interaction dynamics in head and neck cancer
+GSE310797	head_neck	exclude	0		19	0	0.23	0.23	GPL29480	only text matrices, no Visium files	Single cell and Spatial RNA-seq in Oral Squamous Cell Carcinoma with Different Stage
+GSE342687	head_neck	exclude	0		6		0.19		GPL24676	adenoid cystic carcinoma	Spatial transcriptomic dissection of intratumoral heterogeneity and microenvironment in sinonasal and skull base adenoid
+GSE228685	head_neck	exclude	0		1		0.26		GPL24676	lacrimal adenoid cystic carcinoma	Spatial transcriptomics of adenoid cystic carcinoma of the lacrimal gland
+GSE148321	head_neck	exclude	0		1134		64.0		GPL16791|GPL15207|GPL11180	mouse / xenograft	Dietary palmitic acid promotes a prometastatic epigenetic memory related to tumor innervation
+GSE250163	kidney	optional	5		5	5	0.31	0.29	GPL24676	ccRCC stage III FFPE (kidney already well covered)	Role of copper in progression of clear cell renal cell carcinoma [Spatial transcriptomics]
+GSE294006	kidney	optional	3		3	3	0.11	0.10	GPL24676	ccRCC after ICI/TKI	Hypoxia shapes both therapeutic response and resistance in metastatic clear cell renal cell carcinoma [Spatial Transcrip
+GSE235896	kidney	exclude	0		23		1.9		GPL24247|GPL24676	method development, mouse	Decoder-seq enhances mRNA capture efficiency in spatial RNA sequencing
+GSE282057	kidney	exclude	0		4		0.37		GPL30173|GPL30172	alveolar soft part sarcoma, HD	GPNMB as a viable CAR Target for MITF pathognomonic fusion-driven cancers: A first-in-person GCAR1 Trial
+GSE299165	kidney	exclude	0		3		0.71		GPL28038	angiomyolipoma	Profiling the Microenvironment in Tuberous Sclerosis Complex-Associated Angiomyolipoma: Insights from Spatial Gene Expre
+GSE178349	kidney	exclude	0		3		0.03		GPL24676	Wilms tumour	Transcriptome profiling between unfavorable and favorable Wilms Tumors and against human fetal kidney
+GSE325706	kidney	exclude	0		2		0.1		GPL30173	alveolar soft part sarcoma	GPNMB as a viable CAR Target for MITF pathognomonic fusion-driven cancers: A first-in-person GCAR1 Trial [ASPS-02_Visium
+GSE281759	liver	recommend	16		17	17	0.49	0.44	GPL24676	16 tumour sectors + 1 adjacent normal, only 4 patients	Multi-region spatial transcriptome analysis reveals cellular networks and pathways associated with hepatocellular carcin
+GSE316402	liver	recommend	12		12	12	0.09	0.07	GPL24676	biliary tract cancer, pre/post pembrolizumab biopsies	A Phase II Trial of Pembrolizumab plus Granulocyte Macrophage Colony Stimulating Factor in Advanced Biliary Cancer [Spat
+GSE245908	liver	optional	2		2	2	1.06	0.04	GPL24676	HCC; 1.0G	Identification of TREM1+CD163+ myeloid cells as a deleterious immune subset in HCC [Spatial Transcriptomics]
+GSE320081	liver	exclude	0		36		0.0		GPL21697	cell lines	Molecular and cellular consequences of tumor-autonomous IL-6 signaling in intrahepatic cholangiocarcinoma
+GSE245905	liver	exclude	0		9		0.0		GPL24676	single-cell	Identification of TREM1+CD163+ myeloid cells as a deleterious immune subset in HCC [bulk_RNA-seq]
+GSE278621	liver	exclude	0		1		0.02		GPL21697	non-tumour liver	Spatial transcriptome profile of liver tissue from a patient with metabolic dysfunction-associated steatotic liver disea
+GSE292299	lung	recommend	16	lung:16	18	18	3.30	3.30	GPL34281|GPL24676	16 pre-treatment NSCLC with ICI response; mixed biopsy sites; +2 DLBCL excluded	Conserved principles of spatial biology define tumor heterogeneity and immunotherapy sensitivity
+GSE273378	lung	recommend	16		16	16	0.72	0.66	GPL30173	stage I LUAD FFPE, 14 patients, has passed-QC flag	Vascular invasion-associated gene expression is detectable in pre-surgical biopsies of stage I lung adenocarcinoma [Spat
+GSE302960	lung	recommend	15		15	15	0.92	0.55	GPL24676	NSCLC after neoadjuvant durvalumab +/- SBRT, frozen	Multi-modal single-cell, spatial, and genomic analyses of NSCLC patients treated with neoadjuvant durvalumab with or wit
+GSE300676	lung	recommend	8		8	8	1.65	0.85	GPL28038	LUAD, 8 sections from 4 patients	Identification of key molecules promoting lepidic–filigree micropapillary–conventional/overt micropapillary progression 
+GSE343118	lung	recommend	5		10	10	0.54	0.54	GPL24676	5 primary LUAD FFPE (+LN TMA slides excluded)	Spatial transcriptomic profiling of primary lung adenocarcinomas and lymph node metastases
+GSE263196	lung	optional	5		5	5	0.24	0.24	GPL24676	small cell lung cancer (different histology)	Spatial transcriptomic sequencing data of human small cell lung cancer
+GSE318867	lung	optional	3		3	0	0.17	0.17	GPL24676	small cell lung cancer FFPE	Vascular STING activation facilitates NK cell anti-tumor immunity in small cell lung cancer [Spatial_Transcriptome]
+GSE277206	lung	optional	2		2	0	0.05	0.05	GPL24676	minimally invasive adenocarcinoma	Multi-omics analysis of molecular changes during early progression of precancerous lesion to lung adenocarcinoma in neve
+GSE288479	lung	exclude	0		38	1	0.63	0.30	GPL20301|GPL16791	coordinates for 1 of 17 samples only	Multiomics analysis of lung adenocarcinoma manifesting as radiological part-solid features in female never-smokers
+GSE325196	lung	exclude	0		35		1.3		GPL24676	brain metastases (12 Visium) - brain parenchyma context	Single Nuclei and Spatial Transcriptomic Datasets in Brain Metastases
+GSE179572	lung	exclude	0		6		2.78		GPL24676	brain metastases	Spatial transcriptomics of human brain metastases
+GSE318663	lung	exclude	0		16		0.71		GPL24676|GPL20301	superseries of GSE318867	Vascular STING activation facilitates NK cell anti-tumor immunity in small cell lung cancer
+GSE301973	lung	exclude	0		2		3.1		GPL34284	Visium HD	The spatial transcriptomics of EGFR-mutant non-small cell lung cancer before osimertinib treatment
+GSE288758	lung	exclude	0		2		2.3		GPL34284	Visium HD	Spatial dynamics of the tumor microenvironment associated with emerging resistance to targeted therapy in EGFR-mutated n
+GSE344730	lung	exclude	0		4		2.3		GPL34281	Visium HD	Integrated spatial analysis with atomic force microscopy and transcriptomics (SAM-T) to dissect biophysical properties o
+GSE311609	lung	exclude	0		41		186.8		GPL33762	Xenium	Single-Cell Spatial Transcriptomics of Archival Human Lung and Breast Tumor FFPE Samples
+GSE270431	lung	exclude	0		12		2.2		GPL34290|GPL34284|GPL16791	mouse / cell lines	Neutrophils recruited by NKX2-1 suppression via activation of CXCLs/CXCR2 axis promote lung adenocarcinoma progression
+GSE172416	lung	exclude	0		2		0.03		GPL24676	normal lung	Cell type inference in human lung tissue by domain adaptation of single-cell and spatial transcriptomic data
+GSE320041	melanoma	recommend	15		17	17	3.91	3.86	GPL34281	15 standard (CytAssist) Visium sections from 13 metastatic melanoma patients; 2 Visium HD samples dropped	High-resolution and noninvasive profiling of the tumor microenvironment with spatial ecotypes [Visium]
+GSE300445	melanoma	recommend	4		4	4	0.32	0.30	GPL24676	cutaneous melanoma, anti-PD-1 adjuvant cohort	Spatial tumour-immune ecosystems shape the efficacy of anti-PD1 immunotherapy in primary cutaneous melanoma [Spatial Tra
+GSE298774	melanoma	optional	11		11	11	1.40	1.35	GPL24676	slides containing both nevus and melanoma	Spatial gene expression and microenvironmental changes in the transition of nevus to melanoma
+GSE250636	melanoma	optional	4		9	9	0.35	0.30	GPL30173	4 extracranial metastases (+5 leptomeningeal), 2 patients	Spatial transcriptomics analysis identifies a unique tumor-promoting function of the meningeal stroma in melanoma leptom
+GSE311909	melanoma	optional	2		2	2	0.39	0.39	GPL34281	acral melanoma	A targetable developmental program co-regulates angiogenesis and immune evasion [Spatial Transcriptomics]
+GSE320042	melanoma	exclude	0		38	17	4.82	3.86	GPL24676|GPL34281	superseries of GSE320041	High-resolution and noninvasive profiling of the tumor microenvironment with spatial ecotypes
+GSE271422	melanoma	exclude	0		3		0.12		GPL30173	brain metastases	spatialGE is a User-Friendly Web Application that Facilitates Spatial Transcriptomics Data Analysis
+GSE253588	melanoma	exclude	0		3		0.09		GPL24676	sentinel lymph nodes	A Lactate-induced SREBF2-dependent genetic program drives an immunotolerant dendritic cell population during cancer prog
+GSE253593	melanoma	exclude	0		15		0.7		GPL24247|GPL24676|GPL19057	superseries, mostly mouse	A Lactate-induced SREBF2-dependent genetic program drives an immunotolerant dendritic cell population during cancer prog
+GSE207592	melanoma	exclude	0		25		3.6		GPL31136|GPL24676|GPL28457	mouse	A cellular hierarchy in melanoma uncouples growth and metastasis
+GSE182867	melanoma	exclude	0		8		0.31		GPL21103|GPL20301	mouse / xenograft	Dietary palmitic acid promotes a prometastatic memory based on Schwann Cell activation
+GSE300793	melanoma	exclude	0		57		0.04		GPL24676	bulk RNA-seq	Spatial tumour-immune ecosystems shape the efficacy of anti-PD1 immunotherapy in primary cutaneous melanoma [RNAseq]
+GSE327312	ovarian	recommend	39		39	39	0.46	0.41	GPL24676	HGSOC frozen	Spatial transcriptomics of high grade serous ovarian cancers
+GSE211956	ovarian	recommend	8		13	8	0.30	0.30	GPL24676	8 Visium (5 others are scRNA)	Spatial transcriptomics reveals ovarian cancer subclones with different microenvironments
+GSE288483	ovarian	recommend	8		8	8	0.46	0.43	GPL24676	HGSOC, 8 patients, chemo annotated	Spatial transcriptomics for high-grade serous ovarian carcinoma who were treated with Olaparib maintenance therapy
+GSE263920	ovarian	recommend	8		8	8	0.58	0.45	GPL24676	HGSOC treatment-naive, recurrence annotated	Analysis of Spatial Transcriptomics for Unveiling the novel molecular characteristics of Recurrent and Non-Recurrent Hig
+GSE213699	ovarian	recommend	8		8	0	0.35	0.35	GPL24676	ovarian tumours incl. omentum sites	Spatial transcriptomics of ovarian cancer tumors
+GSE274657	ovarian	recommend	4		4	4	0.27	0.25	GPL24676	platinum-resistant HGSOC FFPE	Spatial transcriptomics for platinum-resistant high-grade serous ovarian carcinoma
+GSE227019	ovarian	optional	3		6	6	0.09	0.09	GPL35109|GPL30173	3 patients x 2 sequencers (technical duplicates)	Comparison of the Illumina NextSeq 2000 and GeneMind Genolab M sequencing platforms for spatial transcriptomics
+GSE350589	ovarian	optional	2		2	2	2.43	0.05	GPL30173	2 HGSOC CytAssist; 2.3G	10x Genomics Visium CytAssist Spatial Gene Expression assay of high-grade serous ovarian cancer for multi-scale integrat
+GSE284100	ovarian	exclude	0		4	0	7.62	0.14	GPL24676	no coordinate files	Surgical and blood-based minimal residual disease in patients with ovarian cancer after frontline therapy: Clinical outc
+GSE322716	ovarian	exclude	0		4		0.5		GPL24676	granulosa cell tumour	Spatial transcriptomic analysis of primary and recurrent adult-type granulosa cell ovarian tumors identifies possible th
+GSE272833	ovarian	exclude	0		4		0.12		GPL28038	SCC from teratoma	Spatial transcriptome analysis for squamous cell carcinoma arising from mature teratoma
+GSE335181	ovarian	exclude	0		2		0.07		GPL34281	cell-line / PDX models	Spatial transcriptomic analysis of patient- and cell line-derived high grade serous ovarian cancer spheroids
+GSE351211	ovarian	exclude	0		12		0.0		GPL29480	not Visium	THEMIS2 promotes ovarian cancer progression and cisplatin resistance through inflammatory signaling and lipid metabolic 
+GSE282302	pancreatic	recommend	108		108	108	5.31	2.60	GPL24676	post-FOLFIRINOX PDAC, 108 captures from 14 cases; per-cancer cap applies	In situ multi-modal characterization of pancreatic cancer reveals tumor cell identity as a defining factor of the surrou
+GSE274557	pancreatic	recommend	55		57	57	6.74	1.36	GPL24676	19 primary PDAC + 36 metastases, 13 patients (+2 PDX to drop)	Spatial mapping of transcriptomic and lineage plasticity in metastatic pancreatic cancer
+GSE277116	pancreatic	recommend	22		28	0	0.56	0.56	GPL24676	22 PDAC tumour sections after neoadjuvant immunotherapy (+6 lymph node to drop)	Neoadjuvant immunotherapy promotes the formation of mature tertiary lymphoid structures in a remodeled pancreatic tumor 
+GSE235315	pancreatic	recommend	7		7	0	0.41	0.41	GPL24676	PDAC	Integrative single-cell transcriptome analysis of human pancreatic cancer reveals an intermediate cancer cell population
+GSE274103	pancreatic	recommend	5		5	5	0.19	0.19	GPL30173	treatment-naive PDAC FFPE	Spatial transcriptomics on treatment-naïve pancreatic ductal adenocarcinoma (PDAC) patients
+GSE274665	pancreatic	recommend	4		4	4	0.21	0.20	GPL30173	PDAC FFPE	Differential Activity of MAPK signalling Defines Fibroblast Subtypes in Pancreatic Cancer (Spatial Transcriptomics)
+GSE306617	pancreatic	optional	11		11	0	1.05	1.05	GPL24676	adenosquamous carcinoma (different histology)	Clinical, genomic, and spatial transcriptomic features of pancreatic adenosquamous carcinoma
+GSE322767	pancreatic	optional	8		8	0	4.13	4.13	GPL34284|GPL24676	PDAC; R objects only (4.1G), part on HD-capable slide	Myofibroblast programming blocks differentiation of TLS-organizing fibroblastic reticular cells in pancreatic cancer
+GSE333985	pancreatic	optional	3		6	6	2.22	1.44	GPL24676	3 PDAC + 3 adjacent; 2.1G	Tumour-Conditioned Nerves Establish DRAXIN+ Niche Associated with Metabolic Adaptation in Pancreatic Cancer
+GSE337859	pancreatic	optional	2		2	2	0.13	0.08	GPL30173	PDAC	Exploratory Single-nucleus Multiomics of Myeloid Cell States Associated with Neoadjuvant Chemotherapy Response in Human 
+GSE299970	pancreatic	optional	1		1	1	0.06	0.03	GPL34284	single sample	10X Visium Spatial transcriptomics of pancreatic caner patient tissue.
+GSE205354	pancreatic	exclude	0		8	0	0.19	0.19	GPL21697	no coordinate files	Spatially resolved multi-omics single-cell analyses inform mechanisms of immune-dysfunction in pancreatic cancer
+GSE202740	pancreatic	exclude	0		4	0	1.07	0.19	GPL24676	no coordinate files	Schwann Cells Shape Tumor Cells and Cancer-Associated Fibroblasts in the Pancreatic Ductal Adenocarcinoma Microenvironme
+GSE327056	pancreatic	exclude	0		4		3.0		GPL24676	one tumour among mixed tissue	Spatial transcriptomic profiling of human pancreatic ductal adenocarcinoma  using 10x Genomics Visium platform
+GSE224411	pancreatic	exclude	0		4		0.66		GPL24676	one PDAC + one HCC	Uncovering the spatial landscape of molecular interactions within the tumor microenvironment through latent spaces
+GSE277783	pancreatic	exclude	0		64		6.3		GPL24676|GPL33484	superseries of GSE274557	Spatial mapping of transcriptomic and lineage plasticity in metastatic pancreatic cancer
+GSE235452	pancreatic	exclude	0		8		0.44		GPL24676	superseries of GSE235315	Integrative single-cell transcriptome analysis of human pancreatic cancer reveals an intermediate cancer cell population
+GSE254829	pancreatic	exclude	0		14		0.33		GPL24676	PanIN precursor	PanIN and CAF Transitions in Pancreatic Carcinogenesis Revealed with Spatial Data Integration
+GSE294669	pancreatic	exclude	0		13		0.49		GPL24676	PanIN / pancreatitis	Spatial Proteomics and Transcriptomics Reveal Early Immune Cell Organization in Pancreatic Intraepithelial Neoplasia
+GSE233293	pancreatic	exclude	0		13		1.06		GPL18573	IPMN precursor	Visium Spatial Transcriptomics expression profiles from IPMN samples of the pancreas
+GSE229877	pancreatic	exclude	0		4		0.01		GPL21697|GPL24676	IPMN TMA	Identification of spatially-resolved markers of malignant transformation in Intraductal Papillary Mucinous Neoplasms. [V
+GSE211895	pancreatic	exclude	0		29		102.0		GPL25947|GPL24247|GPL24676	mostly animal tissue	Assessment of Spatial Genomics for Oncology Discovery
+GSE278936	prostate	recommend	48		52	52	1.74	1.74	GPL24676	44 primary prostate cancer + 4 metastases (+4 benign to drop)	Single cell and spatial transcriptomics highlight the interaction of club-like cells with immunosuppressive myeloid cell
+GSE230282	prostate	optional	1		1	1	0.14	0.14	GPL28038	single NEPC/ARPC sample	Spatial transcriptomics of de novo NEPC and ARPC
+GSE282726	prostate	exclude	0		25		5.4		GPL34290|GPL24247|GPL33484	mostly mouse	FOXA1 loss drives basal/squamous de-differentiation of prostate cancer and induces an immunosuppressive tumor microenvir
+GSE289717	prostate	exclude	0		1		2.42		GPL24676	Visium HD	Vesicles Secreted by Renal Cell Carcinoma Cells Cause Vascular Endothelial Cells to Express PSMA and Drive Tumor Progres
+GSE289745	skin_scc	recommend	11		11	11	0.51	0.47	GPL24676	cutaneous SCC, anti-PD-1 resistance study	Cancer-induced nerve injury promotes resistance to anti-PD-1 therapy [Spatial Transcriptomics]
+GSE221390	skin_scc	optional	5	skin_scc:3;melanoma:2	8	0	1.56	0.63	GPL21697	3 cSCC slides + 2 melanoma slides (+2 BCC), several patients per slide, needs splitting	Comparative skin cancer atlas and interactome: A multi-modal spatial approach to uncovering the cells  and interactions 
+GSE319968	skin_scc	exclude	0		105		0.0		GPL24676	GeoMx	Spatial and Bulk Transcriptomic Profiling Defines the Molecular Evolution of Cutaneous Squamous Cell Carcinoma and Revea
+GSE319969	skin_scc	exclude	0		24		0.01		GPL11154	bulk	Spatial and Bulk Transcriptomic Profiling Defines the Molecular Evolution of Cutaneous Squamous Cell Carcinoma and Revea
+GSE250521	thyroid	recommend	12		25	16	1.27	1.27	GPL24676	16 Visium sections: 12 thyroid cancer (PTC, locally advanced PTC, anaplastic) + 4 normal	A Spatially Resolved Transcriptome Landscape during Thyroid Cancer Progression
+GSE230424	thyroid	optional	4		4	4	0.27	0.10	GPL18573	papillary thyroid cancer + Hashimoto	Spatial transcriptome gene expression profile in 2 patients with Hashimoto's thyroiditis and 2 patients with papillary t
+GSE352785	thyroid	exclude	0		6		8.5		GPL24676	parathyroid tumours	Two-stage spatial transcriptomic profiling of parathyroid tumors: an exploratory pilot study
