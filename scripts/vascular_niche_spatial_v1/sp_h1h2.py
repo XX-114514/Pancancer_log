@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 from multiprocessing import Pool
 
 TYP, OUT, NPROC = sys.argv[1], sys.argv[2], int(sys.argv[3]); MODE = sys.argv[4] if len(sys.argv) > 4 else 'ec'
-NPERM, TILE, MIN_N = 1000, 200.0, 200
+NPERM, TILE, MIN_N = 1000, 200.0, int(os.environ.get('MIN_N', 200))   # 200 is the frozen rule
 RADII = (50.0, 100.0)
 os.makedirs(OUT, exist_ok=True)
 
