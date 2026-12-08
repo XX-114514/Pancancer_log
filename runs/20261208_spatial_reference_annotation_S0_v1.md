@@ -2,7 +2,7 @@
 
 [冻结方案](../methods/spatial-reference-annotation-S0-plan-v1-20261208.md) · [脚本](../scripts/spatial_reference_annotation_S0_v1/) · [任务日志](../logs/codex/2026/2026-12-08_spatial-reference-annotation-S0.md) · [上级计划](../docs/T3_SPATIAL_DISCOVERY_PLAN_20261208.md)
 
-状态：运行中（2026-12-08，服务器时钟 UTC+8）。
+状态：完成（2026-12-09）。出口条件（5K 面板第一轮不少于 20 个节点通过）达到：三个 5K 面板为 29–31 / 41。
 
 问题：用泛癌图谱的 R4 标签注释空间数据之前，先回答每个空间面板在其实际深度下能分辨哪些标签。T3 的 S0 阶段，不涉及空间邻域统计，不做显著性检验。
 
@@ -66,3 +66,28 @@ python 02_gate.py ${RUN_ROOT} <面板> --threads 8
 
 - 全量数据统计（`00b_data_stats.py`，13 个空间对象和参考集的癌种 × 大类表）已完成，汇总表见 [inventories](../inventories/analysis/2026-12-08/spatial_reference_annotation_S0_v1/)。每患者行的表只留在服务器。全量统计与此前 30 万细胞抽样的差别很小（例如肾癌每细胞转录本中位数 584 对 604，黑色素瘤 326 对 313）。
 - 三阴乳腺癌面板的三轮关口已完成：最终 34 个标签，33 个可用；CD8T_Tex 不可测（召回 0.70，精确率 0.59）；六个 T 细胞节点并为 `T_NK_other`。其余面板仍在运行，完成后补“面板 × 标签”表。
+
+## 2026-12-09 最终结果：九个面板的可测性
+
+第一轮按 41 个 R4 节点计（不含恶性、非恶性上皮、非恶性黑色素细胞三个实质类）。“不降深度”一列是面板基因在参考原始深度下的结果，只作对照，不用于判定。逐标签的召回与精确率、合并关系见 [gate 表](../inventories/analysis/2026-12-08/spatial_reference_annotation_S0_v1/gate/)。
+
+| 面板 | 可用基因 | 第一轮通过节点 | 不降深度时 | 三轮后可用标签数 | 三轮后仍不可测 |
+|---|---|---|---|---|---|
+| 肾癌 Xenium 5K | 3,775 | 31 / 41 | 38 | 37 | T_NK_other |
+| 黑色素瘤 Xenium 5K | 3,775 | 31 / 41 | 37 | 34 | CD4T_Tm、非恶性黑色素细胞、T_NK_other |
+| 三阴乳腺癌 Xenium 5K | 3,775 | 29 / 41 | 36 | 33 | CD8T_Tex |
+| 结直肠癌 CosMx 1k | 911 | 30 / 41 | 36 | 33 | CD4T_Tm、CD4T_prolif、Endothelial_other、T_NK_other |
+| 非小细胞肺癌 CosMx 960 | 811 | 30 / 41 | 36 | 31 | CD4T_Tm、CD4T_prolif、Endothelial_other、非恶性上皮、Stromal_other、T_NK_other |
+| 胰腺癌 CosMx 1k | 818 | 30 / 41 | 36 | 31 | CD4T_Tm、CD4T_prolif、Endothelial_other、恶性、Stromal_other、T_NK_other |
+| 肺 Xenium 免疫肿瘤 480 | 412 | 29 / 41 | 35 | 30 | CD4T_Tm、CD4T_prolif、Endothelial_other、非恶性上皮、T_NK_other |
+| 肺癌、卵巢癌 Xenium 380 | 343 | 25 / 41 | 31 | 27 | 非恶性上皮 |
+| 非小细胞肺癌 MERFISH 479 | 423 | 23 / 41 | 34 | 27 | B_Plasma_other、Endothelial_other、非恶性上皮 |
+
+事实：
+
+- 深度的影响大于面板大小：各面板不降深度时可多过 5–11 个节点。
+- T 细胞的细状态是各面板共同的薄弱处：CD4T_Tm 在五个面板上不可测，T 细胞“其他”类在六个面板上不可测；三阴乳腺癌面板上 CD8T_Tex 不可测。
+- 胰腺癌 CosMx 上恶性类本身不可测；四个面板上非恶性上皮不可测。
+- 此前记录中“5K 面板 32–34 / 44 个标签通过”是含三个实质类的计数；按 41 个节点计是 29–31。
+
+限制：关口是在参考细胞上稀疏化后做的交叉验证，反映“信息量是否足够”，不等于在真实空间数据上的准确率（分割误差、探针效率等没有模拟）。层 B 试点显示，过了关口的细标签在真实数据上的类别概率仍然偏低。
