@@ -38,27 +38,31 @@ def zclip(F, mu=None, sd=None):
     return np.clip((F - mu) / sd, -3, 3), mu, sd
 
 
-def kmeans(Z, k, seed):
-    return KMeans(n_clusters=k, n_init=10, random_state=seed).fit(Z)
+def kmeans(Z, k, seed, n_init=10):
+    return KMeans(n_clusters=k, n_init=n_init, random_state=seed).fit(Z)
 
 
-def select_k(Z, patient, k_range=K_RANGE, n_split=20, seed=SEED, log=print):
+def _one_k(Z, splits, k, seed, n_init):
+    ari = []
+    for i, h in enumerate(splits):
+        a = kmeans(Z[h], k, seed + i, n_init).predict(Z)
+        b = kmeans(Z[~h], k, seed + 1000 + i, n_init).predict(Z)
+        ari.append(adjusted_rand_score(a, b))
+    return dict(k=k, ari_mean=float(np.mean(ari)), ari_min=float(np.min(ari)))
+
+
+def select_k(Z, patient, k_range=K_RANGE, n_split=20, seed=SEED, log=print, n_init=10, workers=1):
     """Split-half stability: fit on each half of the patients, assign all cells, ARI between assignments."""
+    from joblib import Parallel, delayed
     rng = np.random.default_rng(seed)
     pats = np.unique(patient)
     splits = []
     for _ in range(n_split):
         perm = rng.permutation(pats)
         splits.append(np.isin(patient, perm[:len(pats) // 2]))
-    rows = []
-    for k in k_range:
-        ari = []
-        for i, h in enumerate(splits):
-            a = kmeans(Z[h], k, seed + i).predict(Z)
-            b = kmeans(Z[~h], k, seed + 1000 + i).predict(Z)
-            ari.append(adjusted_rand_score(a, b))
-        rows.append(dict(k=k, ari_mean=float(np.mean(ari)), ari_min=float(np.min(ari))))
-        log(f'k={k} split-half ARI mean {rows[-1]["ari_mean"]:.3f} min {rows[-1]["ari_min"]:.3f}')
+    rows = Parallel(n_jobs=workers)(delayed(_one_k)(Z, splits, k, seed, n_init) for k in k_range)
+    for r in rows:
+        log(f'k={r["k"]} split-half ARI mean {r["ari_mean"]:.3f} min {r["ari_min"]:.3f}')
     t = pd.DataFrame(rows)
     best = t.ari_mean.max()
     chosen = None if best < 0.50 else int(t.k[t.ari_mean >= best - 0.02].max())

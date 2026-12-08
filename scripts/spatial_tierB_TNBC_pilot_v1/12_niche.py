@@ -59,6 +59,8 @@ def main():
     ap.add_argument('--cells'); ap.add_argument('--tag', default='main')
     ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--usable'); ap.add_argument('--nperm', type=int, default=10000)
+    ap.add_argument('--nsplit', type=int, default=20); ap.add_argument('--ninit-split', type=int, default=10)
+    ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--kmin', type=int, default=6); ap.add_argument('--kmax', type=int, default=20)
     a = ap.parse_args()
     os.environ.setdefault('OMP_NUM_THREADS', str(a.threads))
@@ -95,7 +97,8 @@ def main():
     parts, graphs = build(d, feats, 'radius', 50.0, log)
     idx, F, pat = fit_sample(parts, rng)
     Z, mu, sd = N.zclip(F)
-    ktab, k = N.select_k(Z, pat, k_range=list(range(a.kmin, a.kmax + 1)), log=log)
+    ktab, k = N.select_k(Z, pat, k_range=list(range(a.kmin, a.kmax + 1)), log=log, n_split=a.nsplit,
+                          n_init=a.ninit_split, workers=a.workers)
     ktab.to_csv(nd / 'k_selection.tsv', sep='\t', index=False)
     res = dict(tag=a.tag, k_chosen=k, fit_cells=int(len(idx)), features=feats,
                eligible_cells=int(sum(len(p[1]) for p in parts)))

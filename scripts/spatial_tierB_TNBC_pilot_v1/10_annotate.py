@@ -59,9 +59,9 @@ def main():
     obs = pd.read_csv(S0 / 'reference/ref_obs.tsv.gz', sep='\t', keep_default_na=False)
     pg = [g.strip() for g in open(S0 / f'panels/{PANEL}.genes.txt')]
     used = [g for g in pg if g in rgenes]
-    keep = ((obs.label != 'Malignant') | (obs.cancer == 'Breast_cancer')).to_numpy()
-    if (obs.cancer == 'Breast_cancer').sum() == 0:
-        keep = ((obs.label != 'Malignant') | (obs.cancer == 'Breast cancer')).to_numpy()
+    cancer = obs.cancer.str.replace(' ', '_')
+    keep = ((obs.label != 'Malignant') | (cancer == 'Breast_cancer')).to_numpy()
+    assert ((obs.label == 'Malignant') & keep).sum() > 0, 'no malignant reference cells'
     X, obs = X[keep][:, rgenes.get_indexer(used)], obs[keep].reset_index(drop=True)
     depth = np.load(S0 / f'panels/{PANEL}.depth.npy')
     rng = np.random.default_rng(SEED_THIN)
