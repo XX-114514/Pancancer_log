@@ -30,3 +30,15 @@
 ## 建议的 commit message
 
 records: communication step 1 - angiogenic endothelium lacks venous adhesion molecules, no evidence for endothelial inhibitory ligands (2026-12-08)
+
+## 补充：第 2 步空间检验（同日）
+
+用户要求：做空间检验。
+
+- 计划另存 v2 并先行提交（`76e41ef`，13:43），13:47 开始运行。判定读数按第 1 步结果定为内皮黏附分子和 T 细胞耗竭集合。
+- 新脚本 `sp_comm.py`：对每张切片重读表达矩阵，按已有分型取内皮和 T 细胞；置换沿用方块 × 深度半分；另加面板内表达匹配的随机基因集。
+- 对计划的偏离：乳腺的 ACKR1 因不在两版面板的共有基因里没有算（计划写的是“另报”）；NKG7 不在面板。脚本里随机基因集的基因池要求该基因在纳入切片里合计 ≥ 200 个转录本，计划未写明。
+- 结果：EC_adhesion 肾癌 0.67（0 / 9，两种 p 都过），乳腺 0.81（5 / 14，两种 p 都过）；T_exhaustion 肾癌 0.98、乳腺 1.00，都不显著。
+- 未验证：没有逐切片检查转录本串扰；没有用作者注释的乳腺细胞类型重跑；S2 只用了 50 µm 一个半径。
+
+建议的 commit message：records: communication step 2 - ESM1+ endothelium carries fewer adhesion transcripts in RCC and TNBC Xenium, nearby T cells are not more exhausted (2026-12-08)
