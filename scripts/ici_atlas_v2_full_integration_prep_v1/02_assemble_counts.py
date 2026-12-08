@@ -13,7 +13,7 @@ p.add_argument("--hvg-cells", type=int, default=20000); p.add_argument("--seed",
 a = p.parse_args(); rng = np.random.default_rng(a.seed); prep = Path(a.prep); t0 = time.time()
 R = Reader(a.dedup)
 # technical genes never enter the HVG set: mitochondrial, ribosomal, TCR/BCR variable segments, haemoglobin
-tech = pd.Series(R.symbols).str.match(r"^(MT-|RP[SL]\d|TR[ABDG][VDJ]|IG[HKL][VDJ]|HB[ABDEGMQZ]\d?$)").to_numpy()
+tech = pd.Series(R.symbols).str.match(r"^(MT-|RP[SL]\d|TR[ABDG][VDJ]|IG[HKL][VDJ]|HB[ABDEGMQZ]\d?$|MALAT1$|ERCC-)").to_numpy()
 sel = []  # (source, shard, uid_all, rows, matrix, cols)
 for source, shard in R.pointers():
     uid, rows, M, cols = R.select(source, shard, a.mode)
@@ -27,8 +27,9 @@ for source, shard, uid, rows, M, cols in sel:
     Xs.append(R.read(M, r, cols)); src += [source] * len(r)
 h = ad.AnnData(sp.vstack(Xs, format="csr").astype(np.float32), obs=pd.DataFrame({"source": pd.Categorical(src)}), var=pd.DataFrame(index=R.panel))
 del Xs
-h = h[:, ~tech].copy(); sc.pp.normalize_total(h, target_sum=1e4); sc.pp.log1p(h)
-sc.pp.highly_variable_genes(h, n_top_genes=a.hvg, batch_key="source", flavor="seurat")
+h = h[:, ~tech].copy()
+# skill default: seurat_v3 on raw counts, ranked per source and merged (scanpy batch_key does the merge)
+sc.pp.highly_variable_genes(h, n_top_genes=a.hvg, batch_key="source", flavor="seurat_v3")
 hv = pd.Index(h.var_names[h.var.highly_variable]); nb = h.var.loc[hv, "highly_variable_nbatches"]
 gpos = R.panel.get_indexer(hv); assert len(hv) == a.hvg
 print("HVG", len(hv), "median batches", float(nb.median()), "hvg cells", h.n_obs, round(time.time() - t0), "s", flush=True); del h

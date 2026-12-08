@@ -51,6 +51,16 @@
 - 新增 `runs/20261209_ici_atlas_v2_full_integration_prep_v1.md`、本日志、`scripts/ici_atlas_v2_full_integration_prep_v1/`（5 个脚本，路径由命令行传入；三个只读检查脚本留在运行目录）。
 - `TODO.md`、`STATUS.md` 各加一节。
 
+## 追加（同日）：启动全量运行
+
+用户指示小样本通过后继续全量整合，按已有 skill 和之前的整合注释进行。
+
+- 读了工作区的泛癌图谱整合 skill，对照后改了两处：高变基因改为 `seurat_v3`（原始计数、按来源合并排名），技术基因加入 MALAT1；新增 `04_harmony_overview.py`（skill 默认的 PCA + Harmony 配方，加留一来源的近邻标签迁移和混合度诊断）。scVI/scANVI 保留为第二种方法。
+- `04_harmony_overview.py` 第一版 JSON 键名写错导致语法错误，改后在小样本上跑通。
+- 全量运行由 `run_full.sh` 驱动：先汇集计数，再并行跑 scVI/scANVI（GPU）和 Harmony（CPU 32 线程）。启动前记录了脚本 sha256。服务器当时负载约 170（192 核）。
+- QC 口径：用户没有单独回答这个问题，我采用了“初筛通过”。
+- 写本节时全量运行处于计数读取阶段；`seurat_v3` 这一改动没有在小样本上试过。
+
 ## 建议的下一步
 
 1. 用户定 QC 口径后启动全量整合（建议：初筛通过的 550 万细胞全部进入，文库级 QC 结果作为标志列保留，不作门槛；另以 203 万“QC 就绪”细胞跑一遍作敏感性对照）。
