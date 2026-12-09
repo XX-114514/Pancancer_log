@@ -1,0 +1,55 @@
+{
+ "tag": "specific_posthoc",
+ "patients": 44,
+ "SP1_stromal": {
+  "n": 43,
+  "mean_stat": 0.13195148277634947,
+  "mean_raw": 0.1378679391472941,
+  "frac_positive": 0.8837209302325582,
+  "p_signflip": 9.999000099990002e-05,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_myeloid": {
+  "n": 40,
+  "mean_stat": 0.2023493029825897,
+  "mean_raw": 0.20402994985987427,
+  "frac_positive": 0.9,
+  "p_signflip": 9.999000099990002e-05,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_T_NK": {
+  "n": 31,
+  "mean_stat": 0.0317806748950892,
+  "mean_raw": 0.03470526053729806,
+  "frac_positive": 0.6129032258064516,
+  "p_signflip": 0.098990100989901,
+  "p_gene_null": 0.03482587064676617
+ },
+ "SP1_endothelial": {
+  "n": 34,
+  "mean_stat": 0.11242262524979947,
+  "mean_raw": 0.11254505803085424,
+  "frac_positive": 0.7058823529411765,
+  "p_signflip": 0.0010998900109989002,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_supported": true,
+ "SP2_hypoxia_vs_vessel_distance": {
+  "n": 44,
+  "mean_stat": 0.45568181818181813,
+  "mean_raw": 0.6659090909090907,
+  "frac_positive": 0.6590909090909091,
+  "p_signflip": 0.00019998000199980003,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP2_descriptive": {
+  "mean_rho_f9_malignant": 0.518181818181818,
+  "mean_rho_depth": 0.1159090909090909
+ },
+ "SP2_supported": true,
+ "SP3_variance": {
+  "between_patient_var_of_means": 0.07228774990729962,
+  "mean_within_patient_var": 0.09646869613858974,
+  "between_fraction": 0.42835548864096523
+ }
+}

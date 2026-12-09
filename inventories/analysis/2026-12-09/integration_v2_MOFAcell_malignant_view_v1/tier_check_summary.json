@@ -1,0 +1,19 @@
+{
+ "reconstruction_r": 0.9999999999999991,
+ "n_common_units": 698,
+ "test1a": {
+  "n_pairs": 222,
+  "mean_lc_minus_hc_sd": -0.2101995624816824,
+  "p_signflip": 0.0001999600079984003
+ },
+ "test1b": {
+  "r": -0.06544555112973731,
+  "p": 0.0655868826234753,
+  "n": 930
+ },
+ "contamination_supported": false,
+ "coupling_retained": {
+  "hc": true,
+  "strict": true
+ }
+}

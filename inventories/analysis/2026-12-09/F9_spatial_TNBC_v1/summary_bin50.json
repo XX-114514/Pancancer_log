@@ -1,0 +1,33 @@
+{
+ "tag": "bin50",
+ "patients": 44,
+ "SP1_stromal": {
+  "n": 34,
+  "mean_stat": 0.12405446767563116,
+  "mean_raw": 0.1229412919239051,
+  "frac_positive": 0.8823529411764706,
+  "p_signflip": 9.999000099990002e-05,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_myeloid": {
+  "n": 31,
+  "mean_stat": 0.14283970284175337,
+  "mean_raw": 0.14069490230377765,
+  "frac_positive": 0.7419354838709677,
+  "p_signflip": 0.00019998000199980003,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_T_NK": {
+  "n": 21,
+  "mean_stat": 0.02472529873779356,
+  "mean_raw": 0.029592071107842677,
+  "frac_positive": 0.47619047619047616,
+  "p_signflip": 0.48485151484851513,
+  "p_gene_null": 0.1691542288557214
+ },
+ "SP1_endothelial": {
+  "n": 3,
+  "note": "fewer than 10 patients"
+ },
+ "SP1_supported": false
+}

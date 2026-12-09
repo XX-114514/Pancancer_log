@@ -1,0 +1,52 @@
+{
+ "genes_measured_all_panels": 5001,
+ "signature_sizes": {
+  "malignant": [
+   24,
+   12
+  ],
+  "stromal": [
+   25,
+   17
+  ],
+  "myeloid": [
+   33,
+   18
+  ],
+  "T_NK": [
+   23,
+   12
+  ],
+  "endothelial": [
+   24,
+   21
+  ]
+ },
+ "hypoxia_genes": [
+  "SLC2A1",
+  "ADM",
+  "HK2",
+  "NDRG1",
+  "ENO2",
+  "PGK1",
+  "CA9",
+  "BNIP3",
+  "VEGFA",
+  "P4HA1",
+  "LDHA",
+  "PDK1",
+  "EGLN3",
+  "PFKFB3",
+  "ALDOA",
+  "KDM3A"
+ ],
+ "cells_by_lineage": {
+  "malignant": 878846,
+  "myeloid": 397595,
+  "stromal": 357720,
+  "T_NK": 247873,
+  "endothelial": 81883
+ },
+ "bin_um": 50.0,
+ "edge_bins_excluded": 0
+}

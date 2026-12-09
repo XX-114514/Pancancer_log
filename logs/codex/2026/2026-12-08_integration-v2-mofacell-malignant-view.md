@@ -43,3 +43,10 @@
 - `malignancy_v1` 中 1,214,740 个 malignant 细胞里，细胞级 CNV 阳性约 96%，同时 scATOMIC 判为肿瘤的约 90%。只去掉 CNV 阴性细胞检验力有限，所以另设更严的一档：CNV 得分在来源内居上半。
 - 分档、三项检验和判定规则在运行前追加到运行目录的 `PLAN.md`（副本：`scripts/integration_v2_MOFAcell_malignant_view_v1/PLAN.md`）。
 - `/data4` 剩余 2.9 TB。本次新增的伪 bulk 约 4 GB。
+
+## 2026-12-09 F9 复查结果
+
+- 分档伪 bulk、两项投影检验和 strict 档重拟合完成，详见[运行记录](../../../runs/20261208_integration_v2_MOFAcell_malignant_view_v1.md)文末“复查”一节。
+- 正常上皮混入：按预设规则不支持。低置信细胞的负极（分化）基因反而更低。
+- 共变在 hc / strict 档保留 94–100%；只用 strict 恶性细胞重拟合，F9 以权重 r = 0.93 重现。
+- 重拟合的 4 个换种子拟合在提交时仍在运行。
