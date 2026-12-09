@@ -1,0 +1,11 @@
+factor	views_R2_ge_0.01	mean_crossview_weight_r	stress_z_T_NK	stress_p_gene_null_T_NK	stress_n_T_NK	stress_z_myeloid	stress_p_gene_null_myeloid	stress_n_myeloid	stress_z_B_plasma	stress_p_gene_null_B_plasma	stress_n_B_plasma	stress_z_stromal	stress_p_gene_null_stromal	stress_n_stromal	stress_z_endothelial	stress_p_gene_null_endothelial	stress_n_endothelial	stress_z_malignant	stress_p_gene_null_malignant	stress_n_malignant
+F1	myeloid,B_plasma	0.2534	-0.7881	0.4296	7	-4.7235	0.0001	18	-7.0154	0.0001	6	-0.1359	0.8918	11	1.6021	0.1115	10	0.768	0.4402	7
+F2	T_NK		-2.9736	0.0096	7	-6.7796	0.0001	18	-2.586	0.0121	6	-2.3206	0.0217	11	-4.0216	0.0001	10	-0.793	0.4335	7
+F3	T_NK,myeloid,B_plasma,endothelial	0.8172	3.2339	0.0009	7	3.571	0.0007	18	2.0281	0.0433	6	5.664	0.0001	11	3.8853	0.0002	10	2.137	0.0293	7
+F4	T_NK		1.9487	0.0469	7	7.001	0.0001	18	4.6821	0.0001	6	3.7849	0.0005	11	8.2767	0.0001	10	4.1897	0.0002	7
+F5	myeloid,malignant	0.0713	0.294	0.7762	7	1.3573	0.172	18	1.6605	0.0998	6	2.93	0.0054	11	0.4713	0.6344	10	1.9085	0.0577	7
+F6	myeloid,stromal,endothelial	0.2905	-2.8374	0.0053	7	3.3516	0.0016	18	-0.357	0.7229	6	7.0608	0.0001	11	6.9525	0.0001	10	1.8945	0.0569	7
+F7	myeloid,stromal,endothelial	0.2879	-1.8287	0.0655	7	-0.9503	0.3387	18	-3.7728	0.0001	6	5.1822	0.0001	11	6.0791	0.0001	10	0.1841	0.8525	7
+F8	malignant		4.1473	0.0002	7	1.2797	0.2037	18	2.8786	0.0047	6	3.3915	0.0013	11	-0.5782	0.5668	10	1.9458	0.053	7
+F9	T_NK,myeloid,stromal,endothelial,malignant	0.5326	5.8534	0.0001	7	5.3809	0.0001	18	5.3146	0.0001	6	3.7507	0.0004	11	2.5366	0.0136	10	4.0098	0.0003	7
+F10	B_plasma,stromal	0.075	1.1633	0.2491	7	-1.0139	0.305	18	0.8807	0.3622	6	1.4773	0.1356	11	2.2014	0.0274	10	1.2974	0.191	7

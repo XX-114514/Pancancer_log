@@ -1,0 +1,20 @@
+{
+ "samples": 1076,
+ "sources": 64,
+ "views": {
+  "T_NK": 969,
+  "myeloid": 977,
+  "B_plasma": 606,
+  "stromal": 543,
+  "endothelial": 446,
+  "malignant": 810
+ },
+ "converged_flag": true,
+ "n_perm": 200,
+ "sum_second_view_r2": 0.2828760015351266,
+ "p_perm_global": 0.004975124378109453,
+ "factors_passing": [
+  "F3",
+  "F8"
+ ]
+}
