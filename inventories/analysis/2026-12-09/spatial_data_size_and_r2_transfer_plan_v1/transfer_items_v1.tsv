@@ -1,0 +1,45 @@
+tier	item_id	gb	n_files	n_symlinks	source_relative_to_code_tree	batch	note
+1	o2n_spatial_run_S0	0.49	135	0	Project_v5/runs/20261208_spatial_reference_annotation_S0_v1	1	
+1	o2n_spatial_run_tierB_pilot	1.09	282	0	Project_v5/runs/20261209_spatial_tierB_TNBC_pilot_v1	1	
+1	o2n_spatial_wehi_R4_spatial	0.35	278	0	from_WEHI_20261107/spatial_CoVarNet_R4_20261115_v1	1	
+1	o2n_spatial_Eproc_COSMX_NSCLC_He2022	0.45	2	0	Project_v5/data_expansion_20260909/processed/COSMX_NSCLC_He2022	later	
+1	o2n_spatial_Eproc_GSE273952	0.99	2	0	Project_v5/data_expansion_20260909/processed/GSE273952	1	
+1	o2n_spatial_Eproc_GSE280315	3.13	6	0	Project_v5/data_expansion_20260909/processed/GSE280315	later	
+1	o2n_spatial_Eproc_GSE303070	0.51	2	0	Project_v5/data_expansion_20260909/processed/GSE303070	later	
+1	o2n_spatial_Eproc_GSE310352	0.32	2	0	Project_v5/data_expansion_20260909/processed/GSE310352	later	
+1	o2n_spatial_Eproc_GSE316387	1.55	2	0	Project_v5/data_expansion_20260909/processed/GSE316387	1	
+1	o2n_spatial_Eproc_GSE320142	0.34	2	0	Project_v5/data_expansion_20260909/processed/GSE320142	later	
+1	o2n_spatial_Eproc_GSE326101	0.30	9	0	Project_v5/data_expansion_20260909/processed/GSE326101	later	
+1	o2n_spatial_Eproc_GSE348499	3.07	2	0	Project_v5/data_expansion_20260909/processed/GSE348499	1	
+1	o2n_spatial_Eproc_S-BIAD4387	6.13	4	0	Project_v5/data_expansion_20260909/processed/S-BIAD4387	later	
+1	o2n_spatial_Eproc_SCP2510	0.23	2	0	Project_v5/data_expansion_20260909/processed/SCP2510	later	
+1	o2n_spatial_Eproc_XENIUM_10X_PUBLIC	0.70	8	0	Project_v5/data_expansion_20260909/processed/XENIUM_10X_PUBLIC	later	
+1	o2n_spatial_Eproc__assemble_20261208	0.00	16	0	Project_v5/data_expansion_20260909/processed/_assemble_20261208	later	placeholder or scripts only
+1	o2n_spatial_Eproc_highres	0.55	14	0	Project_v5/data_expansion_20260909/processed/highres	later	
+1	o2n_spatial_Eproc_highres_repaired_v2	0.20	3	0	Project_v5/data_expansion_20260909/processed/highres_repaired_v2	later	
+1	o2n_spatial_V_processed	6.11	51	0	Project_v5/spatial_expansion_20260903/processed	later	
+1	o2n_spatial_L_prepared	2.40	131	0	Project_v2/Spatial/Spatial/CM_validation_spatial_expansion_20260731/prepared	later	
+1	o2n_spatial_L_Wu2021	4.76	244	0	Project_v2/Spatial/Spatial/Wu2021_BRCA_atlas	later	
+1	o2n_spatial_L_Andersson	3.77	626	0	Project_v2/Spatial/Spatial/Andersson_et_al_2020	later	
+1	o2n_spatial_L_scbest	7.29	43	0	Project_v2/Spatial/Spatial/sc-best	later	
+1	o2n_spatial_L_CovarnetST_analysis	6.34	954	119	Project_v2/Spatial/Spatial/Covarnet_ST/analysis	later	119 symlinks (114 internal, 5 into the 10x raw packages); packing tool stops on links; old exploratory analysis incl. a non-tumour tutorial dataset; hold for user decision
+1	o2n_spatial_T_inputs	7.44	381	0	Project_v5/runs/20261203_tex_spatial_validation/inputs	later	
+2	o2n_spatial_Eraw_DRYAD_KSN02V7B1	0.00	1	0	Project_v5/data_expansion_20260909/raw/spatial/DRYAD_KSN02V7B1	later	placeholder or scripts only
+2	o2n_spatial_Eraw_GSE280315	1.12	38	0	Project_v5/data_expansion_20260909/raw/spatial/GSE280315	later	
+2	o2n_spatial_Eraw_GSE287472	0.25	4	0	Project_v5/data_expansion_20260909/raw/spatial/GSE287472	later	
+2	o2n_spatial_Eraw_GSE299786	2.21	13	0	Project_v5/data_expansion_20260909/raw/spatial/GSE299786	later	
+2	o2n_spatial_Eraw_GSE299886	1.29	7	0	Project_v5/data_expansion_20260909/raw/spatial/GSE299886	later	
+2	o2n_spatial_Eraw_GSE300007	0.57	43	0	Project_v5/data_expansion_20260909/raw/spatial/GSE300007	later	
+2	o2n_spatial_Eraw_GSE303070	3.94	354	0	Project_v5/data_expansion_20260909/raw/spatial/GSE303070	later	
+2	o2n_spatial_Eraw_GSE310352	0.12	16	0	Project_v5/data_expansion_20260909/raw/spatial/GSE310352	later	
+2	o2n_spatial_Eraw_GSE320142	0.10	10	0	Project_v5/data_expansion_20260909/raw/spatial/GSE320142	later	
+2	o2n_spatial_Eraw_GSE327192	1.69	17	0	Project_v5/data_expansion_20260909/raw/spatial/GSE327192	later	
+2	o2n_spatial_Eraw_GSE348499_meta	0.00	1	0	Project_v5/data_expansion_20260909/raw/spatial/GSE348499_meta	later	placeholder or scripts only
+2	o2n_spatial_xenium_cosmx_raw	11.56	30	0	Project_v5/xenium_cosmx_20260904	later	
+2	o2n_spatial_L_validation_raw	15.77	127	0	Project_v2/Spatial/Spatial/CM_validation_spatial_expansion_20260731/raw_data	later	
+2	o2n_spatial_V_raw	4.33	471	0	Project_v5/spatial_expansion_20260903/raw	later	
+2	o2n_spatial_gpu_transfer_spatial	2.77	28	0	Project_v5/gpu_transfer_20260903/spatial	later	
+2	o2n_spatial_spatial_expansion_20260904	0.76	47	0	Project_v5/spatial_expansion_20260904	later	
+2	o2n_spatial_L_CovST_GSE185477	1.32	4	0	Project_v2/Spatial/Spatial/Covarnet_ST/raw_data/GSE185477	later	
+2	o2n_spatial_L_CovST_GSE171406	0.76	6	0	Project_v2/Spatial/Spatial/Covarnet_ST/raw_data/GSE171406	later	
+2	o2n_spatial_L_CovST_GSE197023	0.50	21	0	Project_v2/Spatial/Spatial/Covarnet_ST/raw_data/GSE197023	later	
