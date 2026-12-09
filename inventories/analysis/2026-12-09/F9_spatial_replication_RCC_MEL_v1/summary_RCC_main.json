@@ -1,0 +1,96 @@
+{
+ "tag": "RCC_main",
+ "unit": "patient",
+ "sections": 42,
+ "SP1_stromal": {
+  "n": 10,
+  "mean_stat": 0.2073881386732097,
+  "mean_raw": 0.20226424517028577,
+  "frac_positive": 0.9,
+  "p_signflip": 0.005499450054994501,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_myeloid": {
+  "n": 10,
+  "mean_stat": 0.15907450037218324,
+  "mean_raw": 0.16631344947559262,
+  "frac_positive": 0.9,
+  "p_signflip": 0.0033996600339966003,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_T_NK": {
+  "n": 10,
+  "mean_stat": 0.09452125248461486,
+  "mean_raw": 0.09493273217712545,
+  "frac_positive": 0.9,
+  "p_signflip": 0.0082991700829917,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_endothelial": {
+  "n": 10,
+  "mean_stat": 0.22838088874574977,
+  "mean_raw": 0.22901925592804045,
+  "frac_positive": 1.0,
+  "p_signflip": 0.0015998400159984002,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_supported": true,
+ "SP1_spec_stromal": {
+  "n": 10,
+  "mean_stat": 0.18199914427541658,
+  "mean_raw": 0.18107778886405754,
+  "frac_positive": 0.9,
+  "p_signflip": 0.007099290070992901,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_myeloid": {
+  "n": 10,
+  "mean_stat": 0.12259559480439805,
+  "mean_raw": 0.12472946695189517,
+  "frac_positive": 0.9,
+  "p_signflip": 0.0038996100389961006,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_T_NK": {
+  "n": 10,
+  "mean_stat": 0.09136076103262167,
+  "mean_raw": 0.0888041659756744,
+  "frac_positive": 0.9,
+  "p_signflip": 0.012598740125987402,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_endothelial": {
+  "n": 10,
+  "mean_stat": 0.2412799224523651,
+  "mean_raw": 0.24555618354742612,
+  "frac_positive": 1.0,
+  "p_signflip": 0.0022997700229977,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_supported": true,
+ "SP2_spec": {
+  "n": 10,
+  "mean_stat": 0.1375,
+  "mean_raw": 0.22766666666666668,
+  "frac_positive": 0.6,
+  "p_signflip": 0.2802719728027197,
+  "p_gene_null": 0.1044776119402985
+ },
+ "SP2_rand": {
+  "n": 10,
+  "mean_stat": 0.15266666666666667,
+  "mean_raw": 0.22766666666666668,
+  "frac_positive": 0.7,
+  "p_signflip": 0.10918908109189081,
+  "p_gene_null": 0.07462686567164178
+ },
+ "SP2_supported_primary": false,
+ "SP2_descriptive": {
+  "mean_rho_hyp": 0.2880952380952381,
+  "nullmed_spec": 0.11666666666666665,
+  "nullmed_rand": 0.09404761904761905,
+  "mean_rho_f9_malignant": -0.007142857142857163,
+  "mean_rho_depth": -0.47142857142857136
+ },
+ "replicated": false
+}

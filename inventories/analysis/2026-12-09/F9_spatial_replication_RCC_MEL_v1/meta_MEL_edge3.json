@@ -1,0 +1,195 @@
+{
+ "cells_by_lineage": {
+  "malignant": 407280,
+  "myeloid": 156987,
+  "stromal": 125557,
+  "T_NK": 93679,
+  "endothelial": 35593
+ },
+ "signature_sizes": {
+  "malignant": [
+   24,
+   12
+  ],
+  "stromal": [
+   25,
+   17
+  ],
+  "myeloid": [
+   33,
+   18
+  ],
+  "T_NK": [
+   23,
+   12
+  ],
+  "endothelial": [
+   24,
+   21
+  ]
+ },
+ "specific_sizes": {
+  "stromal": [
+   21,
+   12
+  ],
+  "myeloid": [
+   20,
+   9
+  ],
+  "T_NK": [
+   14,
+   5
+  ],
+  "endothelial": [
+   9,
+   9
+  ]
+ },
+ "specific_genes": {
+  "stromal": [
+   [
+    "IL11",
+    "CA12",
+    "SPHK1",
+    "WNT5A",
+    "COL7A1",
+    "IL6",
+    "PDPN",
+    "PLAU",
+    "ZNF469",
+    "CTHRC1",
+    "MMP11",
+    "LOXL2",
+    "STEAP1",
+    "ADAM12",
+    "FAP",
+    "RUNX2",
+    "THBS2",
+    "SULF1",
+    "PAPPA",
+    "RSAD2",
+    "PTK7"
+   ],
+   [
+    "NDRG2",
+    "ZBTB16",
+    "RGS5",
+    "SYNPO2",
+    "SLC40A1",
+    "PLCE1",
+    "MAPK10",
+    "SGCA",
+    "SCN4B",
+    "COL4A5",
+    "RCAN2",
+    "ADAMTSL3"
+   ]
+  ],
+  "myeloid": [
+   [
+    "CXCL2",
+    "EREG",
+    "IL1RN",
+    "AQP9",
+    "MMP9",
+    "SLC39A8",
+    "CCL18",
+    "IRAK2",
+    "CLEC5A",
+    "ANPEP",
+    "ADAM8",
+    "PLAUR",
+    "IL1B",
+    "ZC3H12A",
+    "MARCO",
+    "MXD1",
+    "PLAU",
+    "PTGS2",
+    "CD300E",
+    "OSM"
+   ],
+   [
+    "CX3CR1",
+    "SLC40A1",
+    "TLR7",
+    "P2RY14",
+    "MYCL",
+    "DNASE1L3",
+    "GPR34",
+    "LPAR5",
+    "FCER1A"
+   ]
+  ],
+  "T_NK": [
+   [
+    "IL2RA",
+    "TNFRSF18",
+    "VDR",
+    "FOXP3",
+    "CXCL13",
+    "CTLA4",
+    "ZC3H12D",
+    "CSF1",
+    "GZMB",
+    "TNFRSF9",
+    "ADTRP",
+    "LAIR2",
+    "CD70",
+    "F5"
+   ],
+   [
+    "CD160",
+    "PTGDR",
+    "SMPD3",
+    "KLRG1",
+    "CX3CR1"
+   ]
+  ],
+  "endothelial": [
+   [
+    "P2RY6",
+    "PGF",
+    "ADAMTS4",
+    "SNAI1",
+    "ACKR3",
+    "SPHK1",
+    "IL6",
+    "ALPK3",
+    "GADD45G"
+   ],
+   [
+    "CD36",
+    "ABCG2",
+    "ZBTB16",
+    "NR3C2",
+    "GIMAP5",
+    "DNASE1L3",
+    "SH3BGRL2",
+    "FAM107A",
+    "NTN4"
+   ]
+  ]
+ },
+ "hypoxia_genes": [
+  "SLC2A1",
+  "ADM",
+  "HK2",
+  "NDRG1",
+  "ENO2",
+  "PGK1",
+  "CA9",
+  "BNIP3",
+  "VEGFA",
+  "P4HA1",
+  "LDHA",
+  "PDK1",
+  "EGLN3",
+  "PFKFB3",
+  "ALDOA",
+  "KDM3A"
+ ],
+ "malignant_specific_null_pool": 101,
+ "sections": 15,
+ "patients": 15
+}

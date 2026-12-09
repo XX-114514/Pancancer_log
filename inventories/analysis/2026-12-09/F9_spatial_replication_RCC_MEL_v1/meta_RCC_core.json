@@ -1,0 +1,174 @@
+{
+ "cells_by_lineage": {
+  "malignant": 881733,
+  "myeloid": 256173,
+  "stromal": 233637,
+  "endothelial": 214543,
+  "T_NK": 129832
+ },
+ "signature_sizes": {
+  "malignant": [
+   24,
+   12
+  ],
+  "stromal": [
+   25,
+   17
+  ],
+  "myeloid": [
+   33,
+   18
+  ],
+  "T_NK": [
+   23,
+   12
+  ],
+  "endothelial": [
+   24,
+   21
+  ]
+ },
+ "specific_sizes": {
+  "stromal": [
+   11,
+   9
+  ],
+  "myeloid": [
+   16,
+   11
+  ],
+  "T_NK": [
+   10,
+   5
+  ],
+  "endothelial": [
+   5,
+   11
+  ]
+ },
+ "specific_genes": {
+  "stromal": [
+   [
+    "SPHK1",
+    "COL7A1",
+    "IL6",
+    "PDPN",
+    "ZNF469",
+    "MMP11",
+    "ADAM12",
+    "FAP",
+    "THBS2",
+    "SULF1",
+    "PTK7"
+   ],
+   [
+    "NDRG2",
+    "RGS5",
+    "SYNPO2",
+    "LDB3",
+    "PLCE1",
+    "DMD",
+    "SGCA",
+    "SCN4B",
+    "COL4A5"
+   ]
+  ],
+  "myeloid": [
+   [
+    "EREG",
+    "IL1RN",
+    "MMP9",
+    "CCL18",
+    "SPHK1",
+    "CLEC5A",
+    "ADAM8",
+    "PLAUR",
+    "IL1B",
+    "KCNN4",
+    "MARCO",
+    "HBEGF",
+    "BCL2A1",
+    "PLAU",
+    "CD300E",
+    "OSM"
+   ],
+   [
+    "CX3CR1",
+    "SLC40A1",
+    "TLR7",
+    "P2RY14",
+    "MYCL",
+    "DNASE1L3",
+    "GPR34",
+    "DISC1",
+    "LPAR5",
+    "FCER1A",
+    "SPECC1"
+   ]
+  ],
+  "T_NK": [
+   [
+    "IL2RA",
+    "TNFRSF18",
+    "FOXP3",
+    "CXCL13",
+    "SLC7A5",
+    "CTLA4",
+    "ZC3H12D",
+    "GZMB",
+    "TNFRSF9",
+    "LAIR2"
+   ],
+   [
+    "CD160",
+    "PTGDR",
+    "SMPD3",
+    "KLRG1",
+    "CX3CR1"
+   ]
+  ],
+  "endothelial": [
+   [
+    "ADAMTS4",
+    "SNAI1",
+    "ACKR3",
+    "IL6",
+    "APCDD1"
+   ],
+   [
+    "F8",
+    "CD36",
+    "ABCG2",
+    "CHRM3",
+    "NDRG2",
+    "MEIS2",
+    "GIMAP5",
+    "DNASE1L3",
+    "ENPP2",
+    "TSPAN7",
+    "FAM107A"
+   ]
+  ]
+ },
+ "hypoxia_genes": [
+  "SLC2A1",
+  "ADM",
+  "HK2",
+  "NDRG1",
+  "ENO2",
+  "PGK1",
+  "CA9",
+  "BNIP3",
+  "VEGFA",
+  "P4HA1",
+  "LDHA",
+  "PDK1",
+  "EGLN3",
+  "PFKFB3",
+  "ALDOA",
+  "KDM3A"
+ ],
+ "malignant_specific_null_pool": 257,
+ "sections": 34,
+ "patients": 10
+}

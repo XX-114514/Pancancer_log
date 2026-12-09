@@ -1,0 +1,5 @@
+set -x
+cd ${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/scripts
+${CONDA_ROOT}/envs/scanpy/bin/python 10_annotate_panel.py ${PANCANCER_ROOT}/Project_v5/runs/20261208_spatial_reference_annotation_S0_v1 ${PANCANCER_ROOT}/Project_v5/data_expansion_20260909/processed/S-BIAD4387/S-BIAD4387_RCC_Xenium.raw_spatial.h5ad ${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/annot_RCC --panel RCC_Xenium5K --cancer Renal_cell_carcinoma --threads 16 > ${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/logs/annot_RCC.log 2>&1 &
+${CONDA_ROOT}/envs/scanpy/bin/python 10_annotate_panel.py ${PANCANCER_ROOT}/Project_v5/runs/20261208_spatial_reference_annotation_S0_v1 ${PANCANCER_ROOT}/Project_v5/data_expansion_20260909/processed/GSE316387/GSE316387_melanoma_Xenium.raw_spatial.h5ad ${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/annot_MEL --panel MEL_Xenium5K --cancer Cutaneous_melanoma --threads 16 > ${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/logs/annot_MEL.log 2>&1 &
+wait; echo ANNOT_ALLDONE

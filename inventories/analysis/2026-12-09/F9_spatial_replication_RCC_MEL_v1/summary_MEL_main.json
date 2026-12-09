@@ -1,0 +1,88 @@
+{
+ "tag": "MEL_main",
+ "unit": "section",
+ "sections": 15,
+ "SP1_stromal": {
+  "n": 13,
+  "mean_stat": 0.05621787189581233,
+  "mean_raw": 0.05343203251361931,
+  "frac_positive": 0.6153846153846154,
+  "p_signflip": 0.3000699930006999,
+  "p_gene_null": 0.05472636815920398
+ },
+ "SP1_myeloid": {
+  "n": 14,
+  "mean_stat": 0.2504279638298897,
+  "mean_raw": 0.24275289204255215,
+  "frac_positive": 0.8571428571428571,
+  "p_signflip": 0.0029997000299970002,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_T_NK": {
+  "n": 9,
+  "note": "fewer than 10 sections"
+ },
+ "SP1_endothelial": {
+  "n": 10,
+  "mean_stat": 0.24296124863739338,
+  "mean_raw": 0.24237181485921608,
+  "frac_positive": 0.8,
+  "p_signflip": 0.03469653034696531,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_supported": false,
+ "SP1_spec_stromal": {
+  "n": 13,
+  "mean_stat": 0.044372510833129944,
+  "mean_raw": 0.04507155790219905,
+  "frac_positive": 0.6153846153846154,
+  "p_signflip": 0.40855914408559146,
+  "p_gene_null": 0.08955223880597014
+ },
+ "SP1_spec_myeloid": {
+  "n": 14,
+  "mean_stat": 0.19044022916380274,
+  "mean_raw": 0.1920441897278971,
+  "frac_positive": 0.7857142857142857,
+  "p_signflip": 0.008399160083991601,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_T_NK": {
+  "n": 9,
+  "note": "fewer than 10 sections"
+ },
+ "SP1_spec_endothelial": {
+  "n": 10,
+  "mean_stat": 0.2375637576397827,
+  "mean_raw": 0.24061689992104976,
+  "frac_positive": 0.9,
+  "p_signflip": 0.009999000099990002,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP1_spec_supported": false,
+ "SP2_spec": {
+  "n": 15,
+  "mean_stat": 0.5999999999999999,
+  "mean_raw": 0.7266666666666666,
+  "frac_positive": 0.8,
+  "p_signflip": 0.041195880411958805,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP2_rand": {
+  "n": 15,
+  "mean_stat": 0.8633333333333332,
+  "mean_raw": 0.7266666666666666,
+  "frac_positive": 0.8666666666666667,
+  "p_signflip": 0.0027997200279972004,
+  "p_gene_null": 0.004975124378109453
+ },
+ "SP2_supported_primary": true,
+ "SP2_descriptive": {
+  "mean_rho_hyp": 0.7266666666666666,
+  "nullmed_spec": 0.12666666666666665,
+  "nullmed_rand": -0.13666666666666663,
+  "mean_rho_f9_malignant": 0.10666666666666663,
+  "mean_rho_depth": -0.08666666666666668
+ },
+ "replicated": false
+}

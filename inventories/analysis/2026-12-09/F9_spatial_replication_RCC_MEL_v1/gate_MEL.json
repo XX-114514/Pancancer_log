@@ -1,0 +1,58 @@
+{
+ "cells": 1118184,
+ "predicted": 1037739,
+ "by_lineage": {
+  "malignant": 407280,
+  "other_predicted": 218643,
+  "myeloid": 156987,
+  "stromal": 125557,
+  "T_NK": 93679,
+  "endothelial": 35593
+ },
+ "gate": {
+  "malignant": {
+   "markers": [
+    "MLANA",
+    "SOX10"
+   ],
+   "rate_in_lineage": 0.792,
+   "rate_in_other": 0.218,
+   "passes": true
+  },
+  "stromal": {
+   "markers": [
+    "PDGFRB"
+   ],
+   "rate_in_lineage": 0.474,
+   "rate_in_other": 0.031,
+   "passes": true
+  },
+  "myeloid": {
+   "markers": [
+    "CD68",
+    "CD163"
+   ],
+   "rate_in_lineage": 0.508,
+   "rate_in_other": 0.128,
+   "passes": true
+  },
+  "T_NK": {
+   "markers": [
+    "CD3E",
+    "CD2"
+   ],
+   "rate_in_lineage": 0.681,
+   "rate_in_other": 0.054,
+   "passes": true
+  },
+  "endothelial": {
+   "markers": [
+    "PECAM1",
+    "CDH5"
+   ],
+   "rate_in_lineage": 0.675,
+   "rate_in_other": 0.056,
+   "passes": true
+  }
+ }
+}
