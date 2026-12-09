@@ -55,7 +55,8 @@
 - [x] 层 A [冻结方案](methods/spatial-tierA-visium-coarse-niche-plan-v1-20261209.md)（13 个大类节点）和 [Visium 候选清单](inventories/analysis/2026-12-09/visium_supplement_candidates_v1/README.md)（GEO 203 个系列，未筛选，未下载）。
 - [x] Li 等 2026 的样本质控表已取用（用户 12/09 同意）：只有样本代号和质控指标，没有登录号；按癌种汇总已入候选清单目录。
 - [x] 层 A：GEO 候选人工筛选完成（2026-12-09）。172 个系列中建议 45 个（约 767 个肿瘤样本，只取矩阵和坐标约 36 GB），备选 42，排除 85。见[筛选结果](inventories/analysis/2026-12-09/visium_supplement_candidates_v1/README.md)。
-- [ ] 层 A 下一步：用户决定下载范围（全部 45 个建议系列约 36 GB，或只补缺口癌种约 25 GB；组配额已用约 89%）。下载后做 A1 盘点和质控。论文补充表 S1（含登录号）尚未取得。
+- [ ] 层 A 下载：用户选了全部 45 个系列（清单 4,031 个文件，约 32.8 GB），启动后按用户指示暂停，改到另一台服务器下载和运行。等用户提供新服务器的访问方式和路径；[清单和脚本](inventories/analysis/2026-12-09/visium_supplement_candidates_v1/download_v1/)可复用。原服务器已下约 2.1 GB（3 个系列），未核对，是否删除待定。原服务器组配额实测 93%。
+- [ ] 层 A：下载后做 A1 盘点和质控。论文补充表 S1（含登录号）尚未取得。
 - [ ] S3（用户 12/09 指示，试点完成后做）：层 A，全量 Visium 的 niche 发现，第一轮按约 12 个大类节点；细状态第二轮在 niche 内比较。见计划 v2 第六节。
 
 说明：12/08 的 Treg–Tex 空间检验和血管线 H1、H2、H4 是假设检验，不属于 T3 的模块发现。
