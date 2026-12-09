@@ -31,3 +31,14 @@
   - 第一次运行因变量定义顺序报错（NameError），日志改名为 `specific_posthoc.attempt1_nameerror.log` 保留，修正后重跑。
 - 事后检验结果：基质、髓系、内皮的局部共变仍成立，T/NK 不再显著；缺氧梯度仍显著，效应约为原来的三分之二。
 - 逐患者表只留在服务器（`*_PRIVATE.tsv`），记录仓库只放队列汇总。
+
+## 重复检验：肾癌与黑色素瘤（用户要求，2026-12-09）
+
+- 运行目录：`${PANCANCER_ROOT}/Project_v5/runs/20261209_F9_spatial_replication_RCC_MEL_v1/`。
+- 方案在读取两个数据集的表达或标签之前写定，[PLAN.md](../../../scripts/F9_spatial_replication_RCC_MEL_v1/PLAN.md)。
+  - 第一次写定后做了两处修改，同样在读数据前：修正一个格式错误的链接；PMEL、COL1A1 不在面板上，标记改为 SOX10 / PDGFRB。两次哈希都记在 `logs/plan_frozen_sha256.txt`。
+- 与 TNBC 的不同：
+  - 两个数据集没有作者标签，注释关口改为谱系标记检出率；
+  - 肾癌按切片计算、汇总到患者；
+  - SP2 主检验改用恶性特异基因零分布。
+- 注释复用 T3 层 B 试点的注释器和 S0 的参考，只把面板和恶性参考癌种参数化；S0 关口中恶性类在两个面板都可用。
