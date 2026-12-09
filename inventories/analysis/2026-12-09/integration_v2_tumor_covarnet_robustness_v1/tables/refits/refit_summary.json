@@ -1,0 +1,680 @@
+{
+ "observed": {
+  "max_mal_share": 0.7700995689159742,
+  "n_mal_dominated": 1,
+  "mixing": 0.4857577595896004,
+  "mal_tme_global_edges": 1,
+  "mal_mal_global_edges": 9,
+  "global_edges": 53,
+  "mal_tme_module_edges": 1,
+  "mal_mal_module_edges": 11,
+  "module_edges": 76,
+  "cophenetic": 0.883684935467429,
+  "modules_cos_ge0.9_vs_R4K15": 7,
+  "R4_modules_recovered_ge0.9": 7
+ },
+ "permblock": {
+  "n": 200,
+  "mixing": {
+   "observed": 0.4857577595896004,
+   "null": {
+    "median": 0.4025003429945083,
+    "q05": 0.3399376021720661,
+    "q95": 0.45834950277506853,
+    "min": 0.26760415198440507,
+    "max": 0.5092776345840044
+   },
+   "p_perm": 0.014925373134328358,
+   "side": "observed >= null"
+  },
+  "max_mal_share": {
+   "observed": 0.7700995689159742,
+   "null": {
+    "median": 0.8450107538172322,
+    "q05": 0.7379178733667688,
+    "q95": 0.9167867691560045,
+    "min": 0.5499727674553092,
+    "max": 0.9605913936525583
+   },
+   "p_perm": 0.07960199004975124,
+   "side": "observed <= null"
+  },
+  "mal_tme_global_edges": {
+   "observed": 1,
+   "null": {
+    "median": 0.0,
+    "q05": 0.0,
+    "q95": 1.0,
+    "min": 0.0,
+    "max": 2.0
+   },
+   "p_perm": 0.23383084577114427,
+   "side": "observed >= null"
+  },
+  "mal_tme_module_edges": {
+   "observed": 1,
+   "null": {
+    "median": 0.0,
+    "q05": 0.0,
+    "q95": 1.0,
+    "min": 0.0,
+    "max": 2.0
+   },
+   "p_perm": 0.1691542288557214,
+   "side": "observed >= null"
+  },
+  "cophenetic": {
+   "observed": 0.883684935467429,
+   "null": {
+    "median": 0.8949091220392724,
+    "q05": 0.8819368177845442,
+    "q95": 0.9055710118222441,
+    "min": 0.873915827352454,
+    "max": 0.910572484792723
+   },
+   "p_perm": 0.900497512437811,
+   "side": "observed >= null"
+  },
+  "n_mal_dominated_null_counts": {
+   "1": 44,
+   "2": 134,
+   "3": 22
+  },
+  "cosine_to_observed_module": {
+   "CM01": {
+    "median": 0.9981102094961231,
+    "q05": 0.9550033223002946,
+    "q95": 0.9995205800791205,
+    "min": 0.9522743545020544,
+    "max": 0.9998238286355998
+   },
+   "CM02": {
+    "median": 0.8381900486430272,
+    "q05": 0.7514817980232654,
+    "q95": 0.9359854574889512,
+    "min": 0.6069952541526492,
+    "max": 0.9743901331598984
+   },
+   "CM03": {
+    "median": 0.6417890285168695,
+    "q05": 0.5270932773085811,
+    "q95": 0.7648433480937369,
+    "min": 0.4561332962889465,
+    "max": 0.890472689407009
+   },
+   "CM04": {
+    "median": 0.8566662036028401,
+    "q05": 0.7763923656044819,
+    "q95": 0.9199798468824687,
+    "min": 0.6872343742313868,
+    "max": 0.9754211253691695
+   },
+   "CM05": {
+    "median": 0.9897103637125892,
+    "q05": 0.9274248723689679,
+    "q95": 0.9956767040375374,
+    "min": 0.8923523318140296,
+    "max": 0.997002235766838
+   },
+   "CM06": {
+    "median": 0.8801427115431811,
+    "q05": 0.7987091020656846,
+    "q95": 0.9604579048600935,
+    "min": 0.5977777263903463,
+    "max": 0.9821142509100559
+   },
+   "CM07": {
+    "median": 0.715809887138062,
+    "q05": 0.43718818096020806,
+    "q95": 0.9186204669251334,
+    "min": 0.3862907320107359,
+    "max": 0.9647515255404594
+   },
+   "CM08": {
+    "median": 0.979813597907151,
+    "q05": 0.9572319327593565,
+    "q95": 0.9931458155504109,
+    "min": 0.8819750581624752,
+    "max": 0.9956939908560793
+   },
+   "CM09": {
+    "median": 0.995406423244006,
+    "q05": 0.9869968054982078,
+    "q95": 0.9975682440180005,
+    "min": 0.9812105781698004,
+    "max": 0.9990828202096522
+   },
+   "CM10": {
+    "median": 0.8958382406510392,
+    "q05": 0.7901355202995017,
+    "q95": 0.9595079115178717,
+    "min": 0.3907090602647775,
+    "max": 0.9785640063253737
+   },
+   "CM11": {
+    "median": 0.9941134510215002,
+    "q05": 0.9719161719359198,
+    "q95": 0.9969722008301197,
+    "min": 0.9566228894384174,
+    "max": 0.9986253396022458
+   },
+   "CM12": {
+    "median": 0.5406898631839678,
+    "q05": 0.3796640045213929,
+    "q95": 0.7992811974758771,
+    "min": 0.2971055576289672,
+    "max": 0.9733720277101349
+   },
+   "CM13": {
+    "median": 0.46851394396417034,
+    "q05": 0.38177947119076483,
+    "q95": 0.8755801857676375,
+    "min": 0.34831737160694004,
+    "max": 0.9231376723790637
+   }
+  }
+ },
+ "permall": {
+  "n": 100,
+  "cophenetic": {
+   "observed": 0.883684935467429,
+   "null": {
+    "median": 0.872541101487864,
+    "q05": 0.8475656386297936,
+    "q95": 0.8894865024112972,
+    "min": 0.824669954192706,
+    "max": 0.911013465550234
+   },
+   "p_perm": 0.18811881188118812
+  },
+  "global_edges": {
+   "observed": 53,
+   "null": {
+    "median": 5.0,
+    "q05": 2.95,
+    "q95": 7.049999999999997,
+    "min": 2.0,
+    "max": 10.0
+   },
+   "p_perm": 0.009900990099009901
+  },
+  "module_edges": {
+   "observed": 76,
+   "null": {
+    "median": 9.0,
+    "q05": 3.0,
+    "q95": 17.049999999999997,
+    "min": 2.0,
+    "max": 22.0
+   },
+   "p_perm": 0.009900990099009901
+  },
+  "best_cosine_to_observed_module": {
+   "CM01": {
+    "median": 0.9457688456503524,
+    "q05": 0.815735333412247,
+    "q95": 0.9566207412258868,
+    "min": 0.6812779275941573,
+    "max": 0.9826080120865336
+   },
+   "CM02": {
+    "median": 0.6512579722750089,
+    "q05": 0.48070071659615066,
+    "q95": 0.8401379501464761,
+    "min": 0.46133961559283454,
+    "max": 0.9536928625554912
+   },
+   "CM03": {
+    "median": 0.6023436653016648,
+    "q05": 0.4551380920162776,
+    "q95": 0.755834082908879,
+    "min": 0.38075127977901824,
+    "max": 0.8256366547526902
+   },
+   "CM04": {
+    "median": 0.8605913972584656,
+    "q05": 0.7399383171940992,
+    "q95": 0.946728370437618,
+    "min": 0.6731897896511121,
+    "max": 0.9582299991981004
+   },
+   "CM05": {
+    "median": 0.9780711016602346,
+    "q05": 0.7932790223237265,
+    "q95": 0.9886175016282954,
+    "min": 0.780462689084923,
+    "max": 0.9908506783693085
+   },
+   "CM06": {
+    "median": 0.2676805083982443,
+    "q05": 0.17653901262806568,
+    "q95": 0.41657516516901905,
+    "min": 0.13896632700980602,
+    "max": 0.605086865250048
+   },
+   "CM07": {
+    "median": 0.7694999231467543,
+    "q05": 0.4632790386288637,
+    "q95": 0.866770598959133,
+    "min": 0.3685334981374263,
+    "max": 0.9192498027549901
+   },
+   "CM08": {
+    "median": 0.9210373106915232,
+    "q05": 0.8458872646845672,
+    "q95": 0.9661283383029113,
+    "min": 0.8055232215346981,
+    "max": 0.9774315190435905
+   },
+   "CM09": {
+    "median": 0.9492383854503381,
+    "q05": 0.9068108272917016,
+    "q95": 0.9823357176605538,
+    "min": 0.8787897353170429,
+    "max": 0.9867985576810202
+   },
+   "CM10": {
+    "median": 0.8480759691586344,
+    "q05": 0.7322919541712457,
+    "q95": 0.9238808863665533,
+    "min": 0.6681783457346663,
+    "max": 0.959955626848381
+   },
+   "CM11": {
+    "median": 0.9725492740823652,
+    "q05": 0.9454518594898748,
+    "q95": 0.9834817483398078,
+    "min": 0.9244125236098777,
+    "max": 0.9892932657351682
+   },
+   "CM12": {
+    "median": 0.4608657024105882,
+    "q05": 0.26905439177232937,
+    "q95": 0.7204479120295563,
+    "min": 0.22019742016454943,
+    "max": 0.8495267429885338
+   },
+   "CM13": {
+    "median": 0.5068544393152843,
+    "q05": 0.3021651745782184,
+    "q95": 0.767408976689172,
+    "min": 0.2756753142522467,
+    "max": 0.8017581024342939
+   }
+  }
+ },
+ "unitmask": {
+  "n": 50,
+  "mal_tme_global_edges": {
+   "median": 3.5,
+   "q05": 2.0,
+   "q95": 6.0,
+   "min": 2.0,
+   "max": 6.0
+  },
+  "mal_tme_module_edges": {
+   "median": 3.0,
+   "q05": 2.0,
+   "q95": 5.549999999999997,
+   "min": 1.0,
+   "max": 7.0
+  },
+  "max_mal_share": {
+   "median": 0.7900945010937352,
+   "q05": 0.6793099215424268,
+   "q95": 0.8551510531773788,
+   "min": 0.6036613243548518,
+   "max": 0.8890942782244902
+  },
+  "mixing": {
+   "median": 0.4723283231691541,
+   "q05": 0.42883747757048907,
+   "q95": 0.526047665735978,
+   "min": 0.39176464278117107,
+   "max": 0.5430307137930691
+  },
+  "modules_cos_ge09_vs_R4K15": {
+   "median": 7.0,
+   "q05": 5.0,
+   "q95": 10.0,
+   "min": 5.0,
+   "max": 11.0
+  }
+ },
+ "dropnode": {
+  "n": 69,
+  "refits_with_any_module_below0_8": 69,
+  "mal_node_drops_with_any_module_below0_8": 25
+ },
+ "dropmal": [
+  {
+   "tag": "K12",
+   "rank": 12,
+   "cophenetic": 0.899567928649677,
+   "modules_cos_ge0.9_vs_R4K15": 7,
+   "R4_modules_recovered_ge0.9": 7
+  },
+  {
+   "tag": "K13",
+   "rank": 13,
+   "cophenetic": 0.893443599205787,
+   "modules_cos_ge0.9_vs_R4K15": 7,
+   "R4_modules_recovered_ge0.9": 7
+  },
+  {
+   "tag": "K14",
+   "rank": 14,
+   "cophenetic": 0.902861131017615,
+   "modules_cos_ge0.9_vs_R4K15": 10,
+   "R4_modules_recovered_ge0.9": 10
+  },
+  {
+   "tag": "K15",
+   "rank": 15,
+   "cophenetic": 0.91083679077207,
+   "modules_cos_ge0.9_vs_R4K15": 12,
+   "R4_modules_recovered_ge0.9": 12
+  }
+ ],
+ "comembership": {
+  "pairs": 1100,
+  "permutations": 200,
+  "pairs_p_le_0_05": 89,
+  "expected_under_null": 55.0,
+  "pairs_at_floor": 7,
+  "prespecified": [
+   {
+    "malignant_state": "Mal_MP18_InterferonMHCIIII",
+    "tme_node": "CD8T_Tex_LAG3",
+    "comembership": 0.4607,
+    "null_mean": 0.0574,
+    "null_q95": 0.2906,
+    "p_perm_block": 0.005,
+    "unitmask_median": 0.1206,
+    "unitmask_q05": 0.0011,
+    "unitmask_share_above_null_q95": 0.3,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP17_InterferonMHCIII",
+    "tme_node": "CD4T_Tfh-like_CXCL13",
+    "comembership": 0.4761,
+    "null_mean": 0.0548,
+    "null_q95": 0.2482,
+    "p_perm_block": 0.005,
+    "unitmask_median": 0.3252,
+    "unitmask_q05": 0.0149,
+    "unitmask_share_above_null_q95": 0.54,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP17_InterferonMHCIII",
+    "tme_node": "CD8T_Tex_LAG3",
+    "comembership": 0.6984,
+    "null_mean": 0.0577,
+    "null_q95": 0.2993,
+    "p_perm_block": 0.005,
+    "unitmask_median": 0.2276,
+    "unitmask_q05": 0.0091,
+    "unitmask_share_above_null_q95": 0.36,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP13_EMTII",
+    "tme_node": "Str_CAF-inflam_CXCL8",
+    "comembership": 0.5551,
+    "null_mean": 0.0764,
+    "null_q95": 0.3952,
+    "p_perm_block": 0.0149,
+    "unitmask_median": 0.6473,
+    "unitmask_q05": 0.0881,
+    "unitmask_share_above_null_q95": 0.86,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP06_Hypoxia",
+    "tme_node": "Str_Pericyte_RGS5",
+    "comembership": 0.3313,
+    "null_mean": 0.0941,
+    "null_q95": 0.2736,
+    "p_perm_block": 0.0199,
+    "unitmask_median": 0.2807,
+    "unitmask_q05": 0.106,
+    "unitmask_share_above_null_q95": 0.52,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP06_Hypoxia",
+    "tme_node": "Endo_tip_ESM1",
+    "comembership": 0.3313,
+    "null_mean": 0.0925,
+    "null_q95": 0.2674,
+    "p_perm_block": 0.0199,
+    "unitmask_median": 0.2873,
+    "unitmask_q05": 0.1522,
+    "unitmask_share_above_null_q95": 0.6,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP18_InterferonMHCIIII",
+    "tme_node": "CD4T_Tfh-like_CXCL13",
+    "comembership": 0.3309,
+    "null_mean": 0.0599,
+    "null_q95": 0.2417,
+    "p_perm_block": 0.0299,
+    "unitmask_median": 0.1151,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.34,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP12_EMTI",
+    "tme_node": "Str_CAF-inflam_CXCL8",
+    "comembership": 0.5307,
+    "null_mean": 0.0585,
+    "null_q95": 0.3579,
+    "p_perm_block": 0.0448,
+    "unitmask_median": 0.7149,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.66,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP14_EMTIII",
+    "tme_node": "Str_CAF-matrix_COL11A1",
+    "comembership": 1.0,
+    "null_mean": 0.231,
+    "null_q95": 1.0,
+    "p_perm_block": 0.0597,
+    "unitmask_median": 1.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.58,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP06_Hypoxia",
+    "tme_node": "Str_CAF-inflam_CXCL8",
+    "comembership": 0.1398,
+    "null_mean": 0.0354,
+    "null_q95": 0.1885,
+    "p_perm_block": 0.0945,
+    "unitmask_median": 0.2345,
+    "unitmask_q05": 0.0868,
+    "unitmask_share_above_null_q95": 0.64,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP06_Hypoxia",
+    "tme_node": "Str_CAF-matrix_COL11A1",
+    "comembership": 0.3962,
+    "null_mean": 0.1935,
+    "null_q95": 0.5345,
+    "p_perm_block": 0.1393,
+    "unitmask_median": 0.3681,
+    "unitmask_q05": 0.0253,
+    "unitmask_share_above_null_q95": 0.22,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP15_EMTIV",
+    "tme_node": "Str_Pericyte_RGS5",
+    "comembership": 0.1307,
+    "null_mean": 0.0591,
+    "null_q95": 0.2621,
+    "p_perm_block": 0.1841,
+    "unitmask_median": 0.1494,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.14,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP15_EMTIV",
+    "tme_node": "Endo_tip_ESM1",
+    "comembership": 0.1307,
+    "null_mean": 0.0587,
+    "null_q95": 0.2581,
+    "p_perm_block": 0.1841,
+    "unitmask_median": 0.1139,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.14,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP13_EMTII",
+    "tme_node": "Str_CAF-matrix_COL11A1",
+    "comembership": 0.4449,
+    "null_mean": 0.2908,
+    "null_q95": 0.8021,
+    "p_perm_block": 0.3383,
+    "unitmask_median": 0.5302,
+    "unitmask_q05": 0.1792,
+    "unitmask_share_above_null_q95": 0.32,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP12_EMTI",
+    "tme_node": "Str_Pericyte_RGS5",
+    "comembership": 0.0,
+    "null_mean": 0.0207,
+    "null_q95": 0.1345,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.02,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP12_EMTI",
+    "tme_node": "Str_CAF-matrix_COL11A1",
+    "comembership": 0.0,
+    "null_mean": 0.3091,
+    "null_q95": 0.9696,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.02,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP14_EMTIII",
+    "tme_node": "Str_Pericyte_RGS5",
+    "comembership": 0.0,
+    "null_mean": 0.0046,
+    "null_q95": 0.0007,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.0,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP14_EMTIII",
+    "tme_node": "Str_CAF-inflam_CXCL8",
+    "comembership": 0.0,
+    "null_mean": 0.0546,
+    "null_q95": 0.6807,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.16,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP14_EMTIII",
+    "tme_node": "Endo_tip_ESM1",
+    "comembership": 0.0,
+    "null_mean": 0.005,
+    "null_q95": 0.0061,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.06,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP13_EMTII",
+    "tme_node": "Str_Pericyte_RGS5",
+    "comembership": 0.0,
+    "null_mean": 0.0091,
+    "null_q95": 0.063,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.0,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP13_EMTII",
+    "tme_node": "Endo_tip_ESM1",
+    "comembership": 0.0,
+    "null_mean": 0.0108,
+    "null_q95": 0.0854,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.14,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP12_EMTI",
+    "tme_node": "Endo_tip_ESM1",
+    "comembership": 0.0,
+    "null_mean": 0.0219,
+    "null_q95": 0.1345,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.1,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP15_EMTIV",
+    "tme_node": "Str_CAF-matrix_COL11A1",
+    "comembership": 0.0,
+    "null_mean": 0.2083,
+    "null_q95": 0.8083,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.0,
+    "prespecified_in_plan": true
+   },
+   {
+    "malignant_state": "Mal_MP15_EMTIV",
+    "tme_node": "Str_CAF-inflam_CXCL8",
+    "comembership": 0.0,
+    "null_mean": 0.0311,
+    "null_q95": 0.3276,
+    "p_perm_block": 1.0,
+    "unitmask_median": 0.0,
+    "unitmask_q05": 0.0,
+    "unitmask_share_above_null_q95": 0.0,
+    "prespecified_in_plan": true
+   }
+  ]
+ },
+ "reproduction_same_seed": {
+  "max_abs_diff_W": 0.0,
+  "min_diag_cosine": 0.9999999999999998
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "pairs": 1100,
+ "permutations": 5000,
+ "observed_max_abs_r": 0.24080684678793637,
+ "null_max_abs_r_q95": 0.36436355080967453,
+ "null_max_abs_r_median": 0.170428640766766,
+ "pairs_maxT_below_0_05": 0,
+ "pairs_maxT_below_0_05_positive": 0,
+ "observed_pairs_r_gt_0_2": 1,
+ "null_pairs_r_gt_0_2_mean": 0.2888,
+ "null_pairs_r_gt_0_2_q95": 1.0,
+ "p_count_r_gt_0_2": 0.2623475304939012,
+ "minP_permutations": 50000,
+ "pairs_minP_below_0_05": 12,
+ "pairs_minP_below_0_05_positive": 6,
+ "pairs_minP_below_0_10": 17,
+ "null_minP_median": 0.0006599868002639947
+}

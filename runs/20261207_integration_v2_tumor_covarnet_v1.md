@@ -93,3 +93,8 @@
 ## 产物
 
 运行目录下 `outputs/gavish2023/`：`malignant_states/`（细胞级状态表为 PRIVATE，不进仓库）、`covarnet/<design>/{rank,export,summary}/`、`niche_infiltration/`、`endo_expression/`、`figures/`。进入本仓库的只有汇总表、图和脚本；单元级行、矩阵、细胞级表不进仓库。
+
+## 2026-12-09 追加：更正与后续
+
+- 更正：“13 个模块中 6 个与 R4 模块余弦 ≥ 0.9”按本运行的 `cosine_vs_R4K15.tsv` 应为 7 个（CM01 为 0.9008）。上文原文保留。
+- 遮蔽重拟合、节点置换、MP 取舍与打分方法敏感性、细胞对账已完成，见 [20261209 运行记录](20261209_integration_v2_tumor_covarnet_robustness_v1.md)。其中“恶性状态自成增殖模块、恶性–TME 只有 1 条边”在恶性块置换下也会出现，不能作为恶性与 TME 无关的证据。

@@ -1,0 +1,260 @@
+{
+ "verification": {
+  "old_units": 1046,
+  "new_units": 1046,
+  "identical": false,
+  "cells_differing": 13,
+  "old_total": 1214740,
+  "new_total": 1214740
+ },
+ "units_malignant_defined": 901,
+ "variants": {
+  "base24_srcz": {
+   "units": 901,
+   "nodes": 69,
+   "malignant_nodes": 25,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17475262196025487
+  },
+  "all41_srcz": {
+   "units": 901,
+   "nodes": 86,
+   "malignant_nodes": 42,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.09491166834055025
+  },
+  "nocc21_srcz": {
+   "units": 901,
+   "nodes": 66,
+   "malignant_nodes": 22,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.19438233696099577
+  },
+  "lomo_MP01": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17998007804139157
+  },
+  "lomo_MP02": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.1788201590463803
+  },
+  "lomo_MP03": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17723463457200717
+  },
+  "lomo_MP04": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.19499728336928068
+  },
+  "lomo_MP05": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18751090768394882
+  },
+  "lomo_MP06": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.1816314602301727
+  },
+  "lomo_MP08": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17701895055732092
+  },
+  "lomo_MP09": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.1782455504881703
+  },
+  "lomo_MP10": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.1776083771012727
+  },
+  "lomo_MP11": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.20195679733934835
+  },
+  "lomo_MP12": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.1794318125689448
+  },
+  "lomo_MP13": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17655218400645406
+  },
+  "lomo_MP14": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.177906383258969
+  },
+  "lomo_MP15": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17979156033389862
+  },
+  "lomo_MP17": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18084528376442696
+  },
+  "lomo_MP18": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17680655942835505
+  },
+  "lomo_MP19": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18271070352503416
+  },
+  "lomo_MP20": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17869914549615556
+  },
+  "lomo_MP21": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18713716515468332
+  },
+  "lomo_MP22": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17842007343135158
+  },
+  "lomo_MP23": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18055962592818217
+  },
+  "lomo_MP24": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.18257404876763753
+  },
+  "lomo_MP38": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.19220820916410095
+  },
+  "lomo_MP39": {
+   "units": 901,
+   "nodes": 68,
+   "malignant_nodes": 24,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.17714078732897576
+  },
+  "gavish24": {
+   "units": 901,
+   "nodes": 69,
+   "malignant_nodes": 25,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.6419406621993183
+  },
+  "gavish24_f5": {
+   "units": 901,
+   "nodes": 69,
+   "malignant_nodes": 25,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.7086001942802576
+  },
+  "gavish41": {
+   "units": 901,
+   "nodes": 86,
+   "malignant_nodes": 42,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.608587845958806
+  },
+  "gavscore24_srcz": {
+   "units": 901,
+   "nodes": 69,
+   "malignant_nodes": 25,
+   "dropped_constant_nodes": [],
+   "unassigned_share_cells": 0.08168003029454862
+  },
+  "posfrac24": {
+   "units": 901,
+   "nodes": 69,
+   "malignant_nodes": 25,
+   "dropped_constant_nodes": []
+  }
+ },
+ "cell_label_agreement_vs_base": {
+  "gavish24": {
+   "cells": 1211236,
+   "same_label": 0.3592990961299037,
+   "both_assigned": 0.3409913509836233,
+   "same_label_given_both_assigned": 0.5938705295856627,
+   "unassigned_base": 0.1748982031577661,
+   "unassigned_variant": 0.6409048277957392
+  },
+  "gavscore24_srcz": {
+   "cells": 1211236,
+   "same_label": 0.4528721075001073,
+   "both_assigned": 0.7772044424042879,
+   "same_label_given_both_assigned": 0.5426449311541166,
+   "unassigned_base": 0.1748982031577661,
+   "unassigned_variant": 0.07902341079690497
+  }
+ },
+ "gavish_score_quantiles_24": {
+  "0.5": -0.02736349031329155,
+  "0.9": 0.4787547111511231,
+  "0.99": 1.3974934244155897
+ },
+ "gavish_max_score_ge1_share": 0.3590951722042608
+}

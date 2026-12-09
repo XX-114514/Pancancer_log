@@ -1,0 +1,39 @@
+{
+ "base24_reproduction": {
+  "min_tme_cos": 0.9999993826788692,
+  "cos_malignant_module": 0.9999999677930961,
+  "mal_tme_global_edges": 1
+ },
+ "leave_one_MP_out": {
+  "n": 24,
+  "base_modules_tme_cos_ge09": {
+   "min": 6,
+   "median": 7.0,
+   "max": 9
+  },
+  "mal_tme_global_edges": {
+   "0": 1,
+   "1": 20,
+   "2": 3
+  },
+  "max_mal_share": {
+   "min": 0.6308262419004718,
+   "max": 0.8048999077326999
+  },
+  "n_mal_dominated": {
+   "1": 19,
+   "2": 4,
+   "3": 1
+  },
+  "mixing": {
+   "min": 0.4253026690151535,
+   "max": 0.5361818612530168
+  },
+  "base_BH_pairs_sign_flips": 0
+ },
+ "rank_selected": {
+  "all41_srcz": 16,
+  "gavish24": 18,
+  "posfrac24": 6
+ }
+}

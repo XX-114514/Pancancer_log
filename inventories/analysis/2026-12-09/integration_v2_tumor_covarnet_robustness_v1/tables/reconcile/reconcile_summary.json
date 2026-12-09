@@ -1,0 +1,45 @@
+{
+ "integration_v2": 4720931,
+ "tme_v1": 3347659,
+ "difference": 1373272,
+ "integration_v2_only": 1373272,
+ "tme_v1_only": 0,
+ "duplicate_ids_integration_v2": 0,
+ "duplicate_ids_tme_v1": 0,
+ "duplicate_ids_malignancy_v1": 0,
+ "malignancy_v1_rows_not_in_integration_v2": 0,
+ "reasons": {
+  "malignant_call": 1211710,
+  "whole_source_absent": 135954,
+  "whole_sample_absent": 25608
+ },
+ "malignant_called_cells_inside_tme_v1": 0,
+ "malignant_inside_tme_v1_by_source": {},
+ "tme_v1_obs_flags": {
+  "malignancy_call": {
+   "non_malignant": 2980723,
+   "uncertain": 366936
+  },
+  "scope_excluded": {
+   "": 3347659
+  },
+  "tme_flag": {
+   "non_malignant": 2980723,
+   "uncertain_malignancy_kept": 366936
+  },
+  "covarnet_v1_include": {
+   "True": 2980723,
+   "False": 366936
+  },
+  "compartment": {
+   "T_NK": 1454517,
+   "myeloid": 707683,
+   "B_plasma": 354587,
+   "unresolved": 353834,
+   "stromal": 272416,
+   "endothelial": 155277,
+   "epithelial_nonmalignant": 34036,
+   "melanocytic_nonmalignant": 15309
+  }
+ }
+}
