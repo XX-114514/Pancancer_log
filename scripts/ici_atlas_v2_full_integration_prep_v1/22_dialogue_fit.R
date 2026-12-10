@@ -6,7 +6,7 @@ suppressPackageStartupMessages({library(DIALOGUE); library(rhdf5)})
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 views <- c("CD8T", "CD4T", "Myeloid", "Fibroblast")
 rA <- lapply(views, function(v) {
-  f <- file.path(inp, paste0(v, ".h5")); rd <- function(x) rhdf5::h5read(f, x)
+  f <- file.path(inp, paste0(v, ".h5")); rd <- function(x) { y <- rhdf5::h5read(f, x); if (length(dim(y)) == 1L) as.vector(y) else y }   # 1-D arrays break DIALOGUE set.field
   fit <- as.logical(rd("fit")); cells <- rd("cells")[fit]; genes <- rd("genes")
   tpm <- rd(paste0("tpm_", variant)); X <- rd(paste0("X_", variant))       # rhdf5 returns transposed: genes x cells, PCs x cells
   tpm <- tpm[, fit, drop = FALSE]; X <- t(X[, fit, drop = FALSE])

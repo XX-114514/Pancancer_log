@@ -114,3 +114,11 @@
 - 新增只读脚本 `audit_t_nk_conflict.py`,发现 scANVI 把 26–41% 的骨架作者 T 细胞(CD3、CD8A 阳性)判成 NK,并查明 GSE236581、GSE246613 的作者 B 类混有浆细胞;写入运行记录第七节。
 - 新增 `docs/ICI_ATLAS_V2_INTEGRATION_PARAMETERS_20261211.md`(完整参数与流程)。
 - 本地日志仓库工作区有其他会话未提交的改动(TODO.md、DIALOGUE 脚本),快进合并会覆盖它们,所以这次在临时 worktree 里基于远端最新提交,没有动工作区。
+
+## 2026-12-11 DIALOGUE 试点结果
+
+- 两个版本(来源中心化/不中心化)k=5 拟合完成,导出 MCP 基因(23_dialogue_export.R),按预登记跑检验(24_dialogue_tests.py)。
+- 主版本:主对比无一 q<0.1(最小 MCP5|CD4T p=0.008,q=0.16,仅 GSE286827 单独显著);判定规则无一满足;应答无关联(最小 q=0.14)。
+- 敏感性对比 MCP2 在 T 细胞下降(q=0.011),仅来自 GSE236581,基因像应激/热休克,不当作治疗效应。
+- 不中心化版本的程序与 CoVarNet CM01 相关达 ±0.7,主要反映来源/组成;两版本基因重叠低(Jaccard 0.20–0.35)。
+- 详见 docs/ICI_ATLAS_V2_DIALOGUE_PILOT_PLAN_20261211.md「结果」。
