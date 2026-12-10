@@ -18,13 +18,13 @@ def lab(r):
 M = M[M.source.isin(CON)]; M["bin"] = M.apply(lab, axis=1); M["cr"] = np.where(M.response.eq("CR"), "R", "NR")
 pat = M.groupby(["source", "patient"]).agg(bin=("bin", lambda s: "|".join(sorted(set(s) - {""}))), cr=("cr", "first"), raw=("response", "first")).reset_index()
 assert not pat.bin.str.contains(r"\|").any(), "conflicting labels"
-pat["key"] = pat.source + "::" + pat.patient
-rows = []
+pat["key"] = pat.source + "::" + pat.patient.str.split("::").str[-1]
+rows, unlabelled = [], []
 for s, (t0, t1) in CON.items():
     u = U[U.source.eq(s)]
     for pt, g in u.groupby("patient"):
-        tp = dict(zip(g.timepoint, g.index)); lr = pat[pat.key.eq(pt)]
-        if lr.empty: continue
+        tp = dict(zip(g.timepoint, g.index)); lr = pat[pat.key.eq(s + "::" + pt.split("::")[-1])]
+        if lr.empty: unlabelled.append(pt); continue
         for m in H.index:
             rows.append(dict(source=s, patient=pt, module=m, resp=lr.bin.iat[0], cr=lr.cr.iat[0],
                              pre=H.at[m, tp[t0]] if t0 in tp else np.nan, post=H.at[m, tp[t1]] if t1 in tp else np.nan))
@@ -57,4 +57,4 @@ R.to_csv(f"{a.out}/response_tests.tsv", sep="\t", index=False)
 pd.set_option("display.width", 250)
 print(R[R.module.eq(a.primary)].round(4).to_string())
 print(R[R.value.eq("delta") & R.label.eq("resp") & R.source.eq("ALL_equal_weight")].round(4).to_string())
-json.dump(dict(primary=a.primary, perm=a.perm, seed=a.seed, patients=D.groupby("source").patient.nunique().to_dict()), open(f"{a.out}/receipt.json", "w"), indent=1)
+json.dump(dict(unlabelled_patients=unlabelled, primary=a.primary, perm=a.perm, seed=a.seed, patients=D.groupby("source").patient.nunique().to_dict()), open(f"{a.out}/receipt.json", "w"), indent=1)
