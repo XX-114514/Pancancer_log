@@ -141,3 +141,42 @@
 ## 建议的 commit message
 
 `records: five-workstream recheck 2026-12-09 - board updated for T2 (labels v4, integration running) and T5 (tme_v1 MOFAcell sensitivity and follow-ups done)`
+
+---
+
+# 追加（2026-12-11）：五条线复核与看板更新
+
+- 执行者：Claude Code。取证时间：服务器时钟 2026-12-11 06:04（UTC+8，即 2026-12-10 22:04 UTC）；记录仓库以当时的 `origin/main`（`cd26d0ec`）为准。
+- 用户要求：全面检查五条线的推进进度；随后同意把看板和 STATUS 补到最新并推送。
+- 性质：只读核对加记录更新。没有启动、修改或停止任何服务器任务；没有打开私有患者级表。
+
+## 做法
+
+- 读 12/09 07:30 之后远端的全部提交（20 个），以及 T2、T4、T5 的运行记录和预登记文档。
+- 服务器只读：`${RUN_ROOT}` 目录列表、进程表、DIALOGUE 试点日志末尾、`20261210_ici_cohort_reconciliation_v1` 回执、`quota -gs`。
+- 本地 Mac 检出落后远端 19 个提交，且有其他会话未提交的改动（`TODO.md`、MOFAcell 任务日志、12/09 daily log、Lin–Chandra 复核日志、T5 汇总、T2 的 6 个脚本）。为不碰这些改动，本次在基于 `origin/main` 的临时工作树里修改和提交。
+
+## 已观察事实
+
+- T1：12/07 之后没有相关提交或运行目录。
+- T2：整合两条链已于 12/10 正常结束；CoVarNet 试点与 K=8 拆分完成；DIALOGUE 试点两版拟合在服务器上运行（12/11 06:04 已约 1 小时 14 分，日志处于 Step II）。`20261210_ici_cohort_reconciliation_v1` 只有服务器回执，本仓库没有对应记录。
+- T3：12/09 之后没有新的计算；层 A 下载暂停，等新服务器。
+- T4：12/09 的稳健性和调整检验已提交。
+- T5：恶性视图与 F9 空间检验已提交；F10 与 Tex/Treg 的后验检验只在本地未提交的日志追加（约 470 行）和 `inventories/analysis/2026-12-10/` 汇总里。
+- 配额：1,929 / 2,048 GB；`/home` 100%（剩约 1.7 GB）。
+
+## 修改的文件
+
+- `TODO.md`：五线看板中 T2 一节（标题与整合、试点、标签问题等条目）、T3 标题、T5 一节末尾的 12/11 补充、“共用”的配额数字。T5 一节原有条目没有改，以免与负责会话未提交的同处改动冲突。
+- `STATUS.md`：新增 12/11 复核一节。
+- 本日志。
+
+## 未验证
+
+- T5 的 F10–Tex/Treg 数字照录自未提交的本地日志，没有打开结果表复核。
+- scANVI 的 T→NK 误判对 CoVarNet 试点和 DIALOGUE 试点有无影响，没有核查。
+- 第二批空间上传进程的来源没有核查。
+
+## 建议的 commit message
+
+`records: five-workstream recheck 2026-12-11 - board and status updated for T2 (integration, CoVarNet pilot, DIALOGUE pilot, T/NK label issue), T3, T5 and quota`
