@@ -89,3 +89,10 @@
 - 小样本三步都跑通。一次出错:07 里对分类列做大小比较报 TypeError,已改为字符串计数。
 - 全量 05 已启动,v2 链挂起等待;首轮全量运行保留。
 - 我在自己的运行目录下新建了 `smoke/qc_v2`、`smoke/v2_assemble`、`smoke/v2_map`、`smoke/v2_bench` 和 `v2_candidate`;没有改动其他会话的目录。
+
+## 全量结果读回与治疗前后 CoVarNet 方案(2026-12-10)
+
+- v2 链和首轮运行都已正常结束;结果写进 `runs/20261209_ici_atlas_v2_freeze_candidate_v2.md` 第六节。
+- 新增只读脚本 `09_paired_timepoint_audit.py`:肿瘤档 120 个患者有 ≥2 个时间点(6 个来源)。
+- 用户提出用 CoVarNet 找治疗前后共变模块,再评估免疫效果和通讯;方案草案写在 `docs/ICI_ATLAS_V2_COVARNET_PREPOST_PLAN_20261210.md`,未冻结,未开始分析。
+- 本地检出里 TODO.md 有其他会话未提交的改动,无法快进合并;这次在临时 worktree(基于 origin/main)里提交,没有动那份检出。
