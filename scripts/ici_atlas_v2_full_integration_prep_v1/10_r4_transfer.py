@@ -63,7 +63,7 @@ else:
     C = pd.read_csv(scope_f, sep="\t", dtype=str, keep_default_na=False, usecols=["source", "shard", "cell_uid", "scope"])
     C["pointer"] = C.source + "__" + C.shard; C["row"] = C.groupby("pointer", sort=False).cumcount()   # same order as the cached counts (05)
     C = C[C.scope.isin(a.scopes.split(","))]
-    S = pd.read_csv(scanvi, sep="\t", index_col=0, usecols=[0, "pred_lineage"], dtype=str)
+    S = pd.read_csv(scanvi, sep="\t", index_col=0, dtype=str)[["pred_lineage"]]
     res = []
     for ptr, d in C.groupby("pointer", sort=False):
         dd = qc/"counts_panel"/ptr; ip = np.load(dd/"indptr.npy")

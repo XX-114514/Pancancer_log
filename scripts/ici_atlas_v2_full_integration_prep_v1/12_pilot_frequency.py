@@ -29,6 +29,8 @@ zero = F.fillna(0.0).where(pc >= a.min_parent, 0.0)                         # au
 L = np.log(cnt.astype(float) + 0.5); cls_of = M.reindex(cnt.index)
 clr = L - L.groupby(cls_of.to_numpy()).transform("mean")
 clr = clr.where(pc >= a.min_parent); clr = clr.sub(clr.min(1), axis=0).fillna(0.0)
+const = zero.index[zero.max(1) <= zero.min(1)]                              # nodes with no variation (e.g. untrained plasma subtypes) cannot be min-max scaled
+zero, masked, clr = zero.drop(index=const), masked.drop(index=const), clr.drop(index=const)
 for name, X in (("frequency_author_zero.tsv", zero), ("frequency_masked.tsv", masked), ("frequency_clr_shift.tsv", clr)):
     o = X.copy(); o.columns = "unit:" + o.columns; o.insert(0, "majorCluster", M.reindex(o.index).to_numpy()); o.to_csv(out/name, sep="\t")
 par.to_csv(out/"parent_counts.tsv", sep="\t")
@@ -36,7 +38,7 @@ meta = S.groupby("unit").agg(source=("source", "first"), patient=("patient_key",
                              response=("response", lambda s: "|".join(sorted(set(s) - {""}))), cells=("source", "size"),
                              unassigned=("node", lambda s: int((~s.isin(M.index)).sum())))
 meta.to_csv(out/"unit_metadata.tsv", sep="\t")
-info = dict(units=int(len(meta)), nodes=int(len(M)), sources=meta.source.value_counts().to_dict(), min_parent=a.min_parent,
+info = dict(units=int(len(meta)), nodes_in_mapping=int(len(M)), sources=meta.source.value_counts().to_dict(), min_parent=a.min_parent,
             parent_lt_min_fraction=round(float((pc < a.min_parent).mean()), 4), unassigned_fraction=round(float(meta.unassigned.sum() / meta.cells.sum()), 4),
-            constant_nodes=[n for n in zero.index if zero.loc[n].max() <= zero.loc[n].min()])
+            constant_nodes_dropped=list(const), nodes_kept=int(len(zero)))
 json.dump(info, open(out/"frequency_summary.json", "w"), indent=1); print(json.dumps(info, indent=1))

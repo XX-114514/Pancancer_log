@@ -14,6 +14,7 @@ H = pd.read_csv(a.H, sep="\t", index_col=0); H.columns = H.columns.str.replace("
 if H.shape[0] > H.shape[1]: H = H.T                                          # modules x units
 H = H / H.sum(0)
 U = pd.read_csv(a.meta, sep="\t", index_col=0, dtype=str, keep_default_na=False)
+dropped_units = sorted(set(U.index) - set(H.columns)); U = U.loc[U.index.isin(H.columns)]   # all-zero units are dropped by the fit
 CON = {"main": {"GSE246613": ("Base", "PD1"), "GSE286827": ("pre", "post"), "GSE236581": ("I", "II")},
        "sens": {"GSE246613": ("Base", "RTPD1"), "GSE236581": ("I", "LAST")}}
 ORDER = {"GSE236581": ["I", "II", "III", "IV"]}
@@ -52,4 +53,4 @@ cons = per.assign(sig=per.perm_p < 0.05, sign=np.sign(per.mean_delta)).groupby("
                              same_sign_up=int((d.sign > 0).sum()), same_sign_down=int((d.sign < 0).sum()))), include_groups=False)
 cons["treatment_effect_rule"] = np.where(cons.sig_up >= 2, "up", np.where(cons.sig_down >= 2, "down", "none"))
 cons.to_csv(out/"direction_consistency_main.tsv", sep="\t"); print(cons.to_string()); print(R[R.source == "ALL_equal_weight"].sort_values("perm_p").head(10).to_string())
-json.dump(dict(perm=a.perm, contrasts=CON, modules=int(H.shape[0]), units=int(H.shape[1])), open(out/"receipt.json", "w"), indent=1)
+json.dump(dict(dropped_units_not_in_H=dropped_units, perm=a.perm, contrasts=CON, modules=int(H.shape[0]), units=int(H.shape[1])), open(out/"receipt.json", "w"), indent=1)
