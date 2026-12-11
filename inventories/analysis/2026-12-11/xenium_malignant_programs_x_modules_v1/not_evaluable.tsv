@@ -1,0 +1,310 @@
+cohort	target	program	n_genes
+GSE313662	Lymphoid	MP1  Cell Cycle - G2/M	1
+GSE313662	Lymphoid	MP2  Cell Cycle - G1/S	3
+GSE313662	Lymphoid	MP4  Chromatin	4
+GSE313662	Lymphoid	MP5 Stress	2
+GSE313662	Lymphoid	MP9 Unfolded protein response	4
+GSE313662	Lymphoid	MP17 Interferon/MHC-II (I)	4
+GSE313662	Lymphoid	MP18 Interferon/MHC-II (II)	4
+GSE313662	Lymphoid	MP21 Respiration	3
+GSE313662	Lymphoid	MP23 Secreted II	3
+GSE313662	Lymphoid	MP28 Oligo normal	2
+GSE313662	Lymphoid	MP34 Platelet-activation	4
+GSE313662	Lymphoid	MP35 Hemato-related-I	1
+GSE313662	Lymphoid	MP36 IG	0
+GSE313662	Lymphoid	MP37 Hemato-related-II	4
+GSE313662	Lymphoid	MP38 Glutathione	4
+GSE313662	Lymphoid	MP41 Unassigned	2
+GSE313662	Vascular	MP5 Stress	3
+GSE313662	Vascular	MP12 EMT-I	0
+GSE313662	Vascular	MP15 EMT IV	3
+GSE313662	Vascular	MP17 Interferon/MHC-II (I)	2
+GSE313662	Vascular	MP18 Interferon/MHC-II (II)	3
+GSE313662	Vascular	MP21 Respiration	3
+GSE313662	Vascular	MP23 Secreted II	2
+GSE313662	Vascular	MP25 Astrocytes	2
+GSE313662	Vascular	MP26 NPC Glioma	4
+GSE313662	Vascular	MP28 Oligo normal	1
+GSE313662	Vascular	MP31 Alveolar	2
+GSE313662	Vascular	MP34 Platelet-activation	4
+GSE313662	Vascular	MP35 Hemato-related-I	2
+GSE313662	Vascular	MP36 IG	1
+GSE313662	Vascular	MP38 Glutathione	3
+GSE343070	Lymphoid	MP1  Cell Cycle - G2/M	1
+GSE343070	Lymphoid	MP2  Cell Cycle - G1/S	3
+GSE343070	Lymphoid	MP4  Chromatin	4
+GSE343070	Lymphoid	MP5 Stress	1
+GSE343070	Lymphoid	MP9 Unfolded protein response	4
+GSE343070	Lymphoid	MP17 Interferon/MHC-II (I)	4
+GSE343070	Lymphoid	MP18 Interferon/MHC-II (II)	2
+GSE343070	Lymphoid	MP19 Epithelial Senescence	3
+GSE343070	Lymphoid	MP21 Respiration	3
+GSE343070	Lymphoid	MP23 Secreted II	3
+GSE343070	Lymphoid	MP25 Astrocytes	4
+GSE343070	Lymphoid	MP28 Oligo normal	2
+GSE343070	Lymphoid	MP35 Hemato-related-I	1
+GSE343070	Lymphoid	MP36 IG	0
+GSE343070	Lymphoid	MP38 Glutathione	4
+GSE343070	Lymphoid	MP41 Unassigned	2
+GSE343070	Vascular	MP5 Stress	3
+GSE343070	Vascular	MP12 EMT-I	0
+GSE343070	Vascular	MP14 EMT-III	4
+GSE343070	Vascular	MP15 EMT IV	2
+GSE343070	Vascular	MP17 Interferon/MHC-II (I)	2
+GSE343070	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE343070	Vascular	MP21 Respiration	3
+GSE343070	Vascular	MP23 Secreted II	2
+GSE343070	Vascular	MP25 Astrocytes	1
+GSE343070	Vascular	MP26 NPC Glioma	4
+GSE343070	Vascular	MP28 Oligo normal	1
+GSE343070	Vascular	MP31 Alveolar	2
+GSE343070	Vascular	MP34 Platelet-activation	4
+GSE343070	Vascular	MP35 Hemato-related-I	2
+GSE343070	Vascular	MP36 IG	1
+GSE343070	Vascular	MP38 Glutathione	3
+GSE343070	Vascular	MP39 Metal-response	4
+GSE316387	Lymphoid	MP5 Stress	2
+GSE316387	Lymphoid	MP9 Unfolded protein response	3
+GSE316387	Lymphoid	MP14 EMT-III	4
+GSE316387	Lymphoid	MP17 Interferon/MHC-II (I)	2
+GSE316387	Lymphoid	MP18 Interferon/MHC-II (II)	4
+GSE316387	Lymphoid	MP19 Epithelial Senescence	0
+GSE316387	Lymphoid	MP21 Respiration	2
+GSE316387	Lymphoid	MP23 Secreted II	1
+GSE316387	Lymphoid	MP28 Oligo normal	4
+GSE316387	Lymphoid	MP30 PDAC-classical	2
+GSE316387	Lymphoid	MP31 Alveolar	4
+GSE316387	Lymphoid	MP34 Platelet-activation	4
+GSE316387	Lymphoid	MP35 Hemato-related-I	3
+GSE316387	Lymphoid	MP36 IG	0
+GSE316387	Lymphoid	MP37 Hemato-related-II	4
+GSE316387	Lymphoid	MP38 Glutathione	3
+GSE316387	Lymphoid	MP40 PDAC-related	4
+GSE316387	Lymphoid	MP41 Unassigned	3
+GSE316387	Lymphoid	MP40 minus MP6 genes	4
+GSE326226	Lymphoid	MP5 Stress	4
+GSE326226	Lymphoid	MP9 Unfolded protein response	2
+GSE326226	Lymphoid	MP17 Interferon/MHC-II (I)	3
+GSE326226	Lymphoid	MP18 Interferon/MHC-II (II)	1
+GSE326226	Lymphoid	MP19 Epithelial Senescence	3
+GSE326226	Lymphoid	MP21 Respiration	2
+GSE326226	Lymphoid	MP26 NPC Glioma	3
+GSE326226	Lymphoid	MP28 Oligo normal	2
+GSE326226	Lymphoid	MP30 PDAC-classical	4
+GSE326226	Lymphoid	MP32 Skin-pigmentation	1
+GSE326226	Lymphoid	MP35 Hemato-related-I	1
+GSE326226	Lymphoid	MP36 IG	0
+GSE326226	Lymphoid	MP41 Unassigned	2
+GSE326226	Vascular	MP9 Unfolded protein response	4
+GSE326226	Vascular	MP12 EMT-I	0
+GSE326226	Vascular	MP14 EMT-III	3
+GSE326226	Vascular	MP15 EMT IV	1
+GSE326226	Vascular	MP16 MES (glioma)	4
+GSE326226	Vascular	MP17 Interferon/MHC-II (I)	2
+GSE326226	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE326226	Vascular	MP19 Epithelial Senescence	4
+GSE326226	Vascular	MP21 Respiration	2
+GSE326226	Vascular	MP23 Secreted II	2
+GSE326226	Vascular	MP24 Cilia	4
+GSE326226	Vascular	MP25 Astrocytes	0
+GSE326226	Vascular	MP28 Oligo normal	3
+GSE326226	Vascular	MP29 NPC/OPC	4
+GSE326226	Vascular	MP30 PDAC-classical	3
+GSE326226	Vascular	MP31 Alveolar	4
+GSE326226	Vascular	MP32 Skin-pigmentation	2
+GSE326226	Vascular	MP35 Hemato-related-I	2
+GSE326226	Vascular	MP36 IG	1
+GSE326226	Vascular	MP38 Glutathione	4
+GSE326226	Vascular	MP39 Metal-response	2
+GSE326226	Vascular	MP41 Unassigned	3
+GSE332850	Lymphoid	MP4  Chromatin	4
+GSE332850	Lymphoid	MP5 Stress	3
+GSE332850	Lymphoid	MP9 Unfolded protein response	3
+GSE332850	Lymphoid	MP12 EMT-I	4
+GSE332850	Lymphoid	MP14 EMT-III	2
+GSE332850	Lymphoid	MP17 Interferon/MHC-II (I)	0
+GSE332850	Lymphoid	MP18 Interferon/MHC-II (II)	2
+GSE332850	Lymphoid	MP19 Epithelial Senescence	3
+GSE332850	Lymphoid	MP21 Respiration	3
+GSE332850	Lymphoid	MP23 Secreted II	3
+GSE332850	Lymphoid	MP25 Astrocytes	3
+GSE332850	Lymphoid	MP28 Oligo normal	3
+GSE332850	Lymphoid	MP29 NPC/OPC	4
+GSE332850	Lymphoid	MP30 PDAC-classical	3
+GSE332850	Lymphoid	MP32 Skin-pigmentation	2
+GSE332850	Lymphoid	MP34 Platelet-activation	2
+GSE332850	Lymphoid	MP35 Hemato-related-I	0
+GSE332850	Lymphoid	MP36 IG	0
+GSE332850	Lymphoid	MP41 Unassigned	3
+GSE332850	Vascular	MP4  Chromatin	0
+GSE332850	Vascular	MP5 Stress	3
+GSE332850	Vascular	MP12 EMT-I	0
+GSE332850	Vascular	MP13 EMT-II	2
+GSE332850	Vascular	MP14 EMT-III	2
+GSE332850	Vascular	MP15 EMT IV	1
+GSE332850	Vascular	MP16 MES (glioma)	3
+GSE332850	Vascular	MP17 Interferon/MHC-II (I)	2
+GSE332850	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE332850	Vascular	MP19 Epithelial Senescence	3
+GSE332850	Vascular	MP21 Respiration	3
+GSE332850	Vascular	MP23 Secreted II	1
+GSE332850	Vascular	MP25 Astrocytes	1
+GSE332850	Vascular	MP28 Oligo normal	3
+GSE332850	Vascular	MP30 PDAC-classical	3
+GSE332850	Vascular	MP32 Skin-pigmentation	3
+GSE332850	Vascular	MP34 Platelet-activation	2
+GSE332850	Vascular	MP35 Hemato-related-I	1
+GSE332850	Vascular	MP36 IG	2
+GSE332850	Vascular	MP37 Hemato-related-II	4
+GSE332850	Vascular	MP39 Metal-response	1
+GSE332850	Vascular	MP40 PDAC-related	4
+GSE332850	Vascular	MP41 Unassigned	3
+GSE332850	Vascular	MP40 minus MP6 genes	3
+GSE343063	Lymphoid	MP5 Stress	4
+GSE343063	Lymphoid	MP9 Unfolded protein response	4
+GSE343063	Lymphoid	MP14 EMT-III	3
+GSE343063	Lymphoid	MP17 Interferon/MHC-II (I)	2
+GSE343063	Lymphoid	MP18 Interferon/MHC-II (II)	2
+GSE343063	Lymphoid	MP19 Epithelial Senescence	3
+GSE343063	Lymphoid	MP21 Respiration	3
+GSE343063	Lymphoid	MP23 Secreted II	4
+GSE343063	Lymphoid	MP25 Astrocytes	4
+GSE343063	Lymphoid	MP28 Oligo normal	3
+GSE343063	Lymphoid	MP29 NPC/OPC	4
+GSE343063	Lymphoid	MP35 Hemato-related-I	1
+GSE343063	Lymphoid	MP36 IG	0
+GSE343063	Lymphoid	MP41 Unassigned	2
+GSE343063	Vascular	MP4  Chromatin	2
+GSE343063	Vascular	MP5 Stress	4
+GSE343063	Vascular	MP12 EMT-I	0
+GSE343063	Vascular	MP13 EMT-II	4
+GSE343063	Vascular	MP14 EMT-III	4
+GSE343063	Vascular	MP15 EMT IV	1
+GSE343063	Vascular	MP17 Interferon/MHC-II (I)	1
+GSE343063	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE343063	Vascular	MP19 Epithelial Senescence	2
+GSE343063	Vascular	MP21 Respiration	3
+GSE343063	Vascular	MP23 Secreted II	1
+GSE343063	Vascular	MP25 Astrocytes	0
+GSE343063	Vascular	MP28 Oligo normal	3
+GSE343063	Vascular	MP29 NPC/OPC	4
+GSE343063	Vascular	MP34 Platelet-activation	2
+GSE343063	Vascular	MP35 Hemato-related-I	3
+GSE343063	Vascular	MP36 IG	0
+GSE343063	Vascular	MP37 Hemato-related-II	3
+GSE343063	Vascular	MP39 Metal-response	3
+GSE343063	Vascular	MP41 Unassigned	3
+GSE347080	Lymphoid	MP5 Stress	4
+GSE347080	Lymphoid	MP9 Unfolded protein response	4
+GSE347080	Lymphoid	MP17 Interferon/MHC-II (I)	3
+GSE347080	Lymphoid	MP18 Interferon/MHC-II (II)	4
+GSE347080	Lymphoid	MP19 Epithelial Senescence	3
+GSE347080	Lymphoid	MP21 Respiration	3
+GSE347080	Lymphoid	MP23 Secreted II	4
+GSE347080	Lymphoid	MP35 Hemato-related-I	1
+GSE347080	Lymphoid	MP36 IG	0
+GSE347080	Lymphoid	MP41 Unassigned	2
+GSE348499	Lymphoid	MP5 Stress	3
+GSE348499	Lymphoid	MP9 Unfolded protein response	3
+GSE348499	Lymphoid	MP17 Interferon/MHC-II (I)	2
+GSE348499	Lymphoid	MP18 Interferon/MHC-II (II)	4
+GSE348499	Lymphoid	MP19 Epithelial Senescence	3
+GSE348499	Lymphoid	MP21 Respiration	3
+GSE348499	Lymphoid	MP23 Secreted II	2
+GSE348499	Lymphoid	MP28 Oligo normal	4
+GSE348499	Lymphoid	MP30 PDAC-classical	2
+GSE348499	Lymphoid	MP32 Skin-pigmentation	3
+GSE348499	Lymphoid	MP35 Hemato-related-I	1
+GSE348499	Lymphoid	MP36 IG	0
+GSE348499	Lymphoid	MP41 Unassigned	2
+GSE348499	Vascular	MP4  Chromatin	2
+GSE348499	Vascular	MP9 Unfolded protein response	4
+GSE348499	Vascular	MP12 EMT-I	0
+GSE348499	Vascular	MP13 EMT-II	3
+GSE348499	Vascular	MP15 EMT IV	1
+GSE348499	Vascular	MP16 MES (glioma)	3
+GSE348499	Vascular	MP17 Interferon/MHC-II (I)	3
+GSE348499	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE348499	Vascular	MP19 Epithelial Senescence	4
+GSE348499	Vascular	MP21 Respiration	3
+GSE348499	Vascular	MP23 Secreted II	2
+GSE348499	Vascular	MP25 Astrocytes	0
+GSE348499	Vascular	MP28 Oligo normal	3
+GSE348499	Vascular	MP30 PDAC-classical	1
+GSE348499	Vascular	MP32 Skin-pigmentation	3
+GSE348499	Vascular	MP34 Platelet-activation	3
+GSE348499	Vascular	MP36 IG	2
+GSE348499	Vascular	MP39 Metal-response	2
+GSE348499	Vascular	MP41 Unassigned	3
+GSE350571	Lymphoid	MP5 Stress	3
+GSE350571	Lymphoid	MP9 Unfolded protein response	3
+GSE350571	Lymphoid	MP17 Interferon/MHC-II (I)	2
+GSE350571	Lymphoid	MP18 Interferon/MHC-II (II)	4
+GSE350571	Lymphoid	MP21 Respiration	3
+GSE350571	Lymphoid	MP23 Secreted II	4
+GSE350571	Lymphoid	MP28 Oligo normal	4
+GSE350571	Lymphoid	MP29 NPC/OPC	4
+GSE350571	Lymphoid	MP30 PDAC-classical	2
+GSE350571	Lymphoid	MP32 Skin-pigmentation	3
+GSE350571	Lymphoid	MP35 Hemato-related-I	0
+GSE350571	Lymphoid	MP36 IG	0
+GSE350571	Lymphoid	MP41 Unassigned	2
+GSE350571	Vascular	MP4  Chromatin	2
+GSE350571	Vascular	MP9 Unfolded protein response	4
+GSE350571	Vascular	MP12 EMT-I	0
+GSE350571	Vascular	MP13 EMT-II	3
+GSE350571	Vascular	MP15 EMT IV	2
+GSE350571	Vascular	MP16 MES (glioma)	3
+GSE350571	Vascular	MP17 Interferon/MHC-II (I)	3
+GSE350571	Vascular	MP18 Interferon/MHC-II (II)	1
+GSE350571	Vascular	MP21 Respiration	3
+GSE350571	Vascular	MP23 Secreted II	4
+GSE350571	Vascular	MP25 Astrocytes	0
+GSE350571	Vascular	MP27 Oligo Progenitor	4
+GSE350571	Vascular	MP28 Oligo normal	3
+GSE350571	Vascular	MP29 NPC/OPC	4
+GSE350571	Vascular	MP30 PDAC-classical	1
+GSE350571	Vascular	MP32 Skin-pigmentation	3
+GSE350571	Vascular	MP34 Platelet-activation	3
+GSE350571	Vascular	MP35 Hemato-related-I	3
+GSE350571	Vascular	MP36 IG	0
+GSE350571	Vascular	MP39 Metal-response	2
+GSE350571	Vascular	MP41 Unassigned	3
+S-BIAD4387	Lymphoid	MP1  Cell Cycle - G2/M	0
+S-BIAD4387	Lymphoid	MP2  Cell Cycle - G1/S	0
+S-BIAD4387	Lymphoid	MP3  Cell Cylce HMG-rich	1
+S-BIAD4387	Lymphoid	MP4  Chromatin	3
+S-BIAD4387	Lymphoid	MP9 Unfolded protein response	3
+S-BIAD4387	Lymphoid	MP17 Interferon/MHC-II (I)	4
+S-BIAD4387	Lymphoid	MP18 Interferon/MHC-II (II)	3
+S-BIAD4387	Lymphoid	MP19 Epithelial Senescence	3
+S-BIAD4387	Lymphoid	MP21 Respiration	3
+S-BIAD4387	Lymphoid	MP23 Secreted II	4
+S-BIAD4387	Lymphoid	MP28 Oligo normal	4
+S-BIAD4387	Lymphoid	MP29 NPC/OPC	2
+S-BIAD4387	Lymphoid	MP30 PDAC-classical	1
+S-BIAD4387	Lymphoid	MP35 Hemato-related-I	2
+S-BIAD4387	Lymphoid	MP36 IG	0
+S-BIAD4387	Lymphoid	MP41 Unassigned	2
+S-BIAD4387	Vascular	MP4  Chromatin	0
+S-BIAD4387	Vascular	MP5 Stress	4
+S-BIAD4387	Vascular	MP9 Unfolded protein response	4
+S-BIAD4387	Vascular	MP12 EMT-I	0
+S-BIAD4387	Vascular	MP14 EMT-III	4
+S-BIAD4387	Vascular	MP15 EMT IV	1
+S-BIAD4387	Vascular	MP17 Interferon/MHC-II (I)	4
+S-BIAD4387	Vascular	MP18 Interferon/MHC-II (II)	0
+S-BIAD4387	Vascular	MP19 Epithelial Senescence	2
+S-BIAD4387	Vascular	MP21 Respiration	3
+S-BIAD4387	Vascular	MP23 Secreted II	3
+S-BIAD4387	Vascular	MP25 Astrocytes	1
+S-BIAD4387	Vascular	MP28 Oligo normal	4
+S-BIAD4387	Vascular	MP30 PDAC-classical	0
+S-BIAD4387	Vascular	MP31 Alveolar	4
+S-BIAD4387	Vascular	MP34 Platelet-activation	4
+S-BIAD4387	Vascular	MP35 Hemato-related-I	3
+S-BIAD4387	Vascular	MP36 IG	2
+S-BIAD4387	Vascular	MP37 Hemato-related-II	3
+S-BIAD4387	Vascular	MP40 PDAC-related	3
+S-BIAD4387	Vascular	MP41 Unassigned	3
+S-BIAD4387	Vascular	MP40 minus MP6 genes	2

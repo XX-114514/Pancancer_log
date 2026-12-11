@@ -1,0 +1,69 @@
+var	target	program	n_cancers	n_up	n_down	up	down	median	pancancer
+main	Lymphoid	MP1  Cell Cycle - G2/M	5	2	1	Breast,HCC	Bladder	0.06976124229280814	False
+main	Lymphoid	MP10 Protein maturation	7	0	0			0.0027382019268270396	False
+main	Lymphoid	MP11 Translation initiation	7	0	0			0.041105909441547614	False
+main	Lymphoid	MP12 EMT-I	6	1	2	Bladder	Breast,PDAC	-0.08960659997507667	False
+main	Lymphoid	MP13 EMT-II	7	1	1	RCC	Breast	-0.10337001124734696	False
+main	Lymphoid	MP14 EMT-III	5	1	2	RCC	Breast,PDAC	-0.13149110472635817	False
+main	Lymphoid	MP15 EMT IV	7	0	0			-0.03881234321107415	False
+main	Lymphoid	MP16 MES (glioma)	7	1	1	RCC	Breast	-0.06911262275490912	False
+main	Lymphoid	MP19 Epithelial Senescence	2	0	1		PDAC	-0.1204703491516089	False
+main	Lymphoid	MP2  Cell Cycle - G1/S	5	1	1	Breast	Bladder	0.05125120263191744	False
+main	Lymphoid	MP20 MYC	7	0	0			0.019740989150963402	False
+main	Lymphoid	MP22 Secreted I	7	1	2	RCC	Lung,PDAC	-0.1396736108283907	False
+main	Lymphoid	MP23 Secreted II	1	0	0			0.3279823381717324	False
+main	Lymphoid	MP24 Cilia	7	0	0			0.01722917443107355	False
+main	Lymphoid	MP25 Astrocytes	6	0	0			-0.04284800204771793	False
+main	Lymphoid	MP26 NPC Glioma	6	0	0			0.008952793000401962	False
+main	Lymphoid	MP27 Oligo Progenitor	7	0	0			0.01596706727075014	False
+main	Lymphoid	MP28 Oligo normal	1	0	0			0.03596713766756645	False
+main	Lymphoid	MP29 NPC/OPC	5	0	0			0.058347727064211215	False
+main	Lymphoid	MP3  Cell Cylce HMG-rich	6	0	0			0.062090360918201006	False
+main	Lymphoid	MP30 PDAC-classical	2	0	0			-0.06687075684686761	False
+main	Lymphoid	MP31 Alveolar	6	0	0			0.04472169991671364	False
+main	Lymphoid	MP32 Skin-pigmentation	4	0	0			0.011337006409555433	False
+main	Lymphoid	MP33 RBCs	7	0	0			0.011240955410872293	False
+main	Lymphoid	MP34 Platelet-activation	5	0	1		Bladder	0.011565258591732006	False
+main	Lymphoid	MP37 Hemato-related-II	6	0	0			-0.01831675209869807	False
+main	Lymphoid	MP38 Glutathione	5	0	1		RCC	-0.11394409676414965	False
+main	Lymphoid	MP39 Metal-response	7	0	3		Breast,Lung,PDAC	-0.17263033244940745	True
+main	Lymphoid	MP4  Chromatin	4	0	0			0.05473209911914793	False
+main	Lymphoid	MP40 PDAC-related	6	1	2	RCC	Breast,PDAC	-0.1303794905249137	False
+main	Lymphoid	MP40 minus MP6 genes	6	1	2	RCC	Breast,PDAC	-0.10135730528878158	False
+main	Lymphoid	MP5 Stress	1	1	0	RCC		0.11704386448884145	False
+main	Lymphoid	MP6 Hypoxia	7	0	3		Breast,Lung,PDAC	-0.27552824893399464	True
+main	Lymphoid	MP7 Stress (in vitro)	7	0	1		Lung	-0.026605254731395425	False
+main	Lymphoid	MP8 Proteasomal degradation	7	0	0			0.021458516199504292	False
+main	Vascular	MP1  Cell Cycle - G2/M	6	1	0	Breast		0.015209901376022348	False
+main	Vascular	MP10 Protein maturation	6	1	0	HCC		0.0005625658439549781	False
+main	Vascular	MP11 Translation initiation	6	0	0			0.0014611405890099455	False
+main	Vascular	MP13 EMT-II	3	0	1		PDAC	-0.1404336588474011	False
+main	Vascular	MP14 EMT-III	2	0	0			-0.07522216397125314	False
+main	Vascular	MP16 MES (glioma)	3	0	1		PDAC	-0.09145752068420632	False
+main	Vascular	MP19 Epithelial Senescence	2	0	1		PDAC	-0.2159870154122357	False
+main	Vascular	MP2  Cell Cycle - G1/S	6	0	0			0.005594772973366165	False
+main	Vascular	MP20 MYC	6	0	0			-0.016034879318812884	False
+main	Vascular	MP22 Secreted I	6	0	1		PDAC	-0.018804613696452255	False
+main	Vascular	MP24 Cilia	5	0	0			-0.01670793963161985	False
+main	Vascular	MP26 NPC Glioma	5	0	0			-0.0034706015265611716	False
+main	Vascular	MP27 Oligo Progenitor	6	0	0			0.041690000318056565	False
+main	Vascular	MP29 NPC/OPC	4	1	0	PDAC		-0.019436580475338198	False
+main	Vascular	MP3  Cell Cylce HMG-rich	6	1	0	PDAC		-0.00995484735086568	False
+main	Vascular	MP30 PDAC-classical	2	0	0			-0.03312935255717473	False
+main	Vascular	MP31 Alveolar	3	0	0			0.03604257367247558	False
+main	Vascular	MP32 Skin-pigmentation	3	0	0			-0.021246374755884943	False
+main	Vascular	MP33 RBCs	6	2	0	HCC,PDAC		0.005951341532759063	False
+main	Vascular	MP34 Platelet-activation	1	0	0			-0.2540768768803743	False
+main	Vascular	MP35 Hemato-related-I	1	0	0			-0.0040218725734647255	False
+main	Vascular	MP37 Hemato-related-II	3	0	0			0.018654740663185756	False
+main	Vascular	MP38 Glutathione	4	0	0			-0.012264794927609287	False
+main	Vascular	MP39 Metal-response	2	0	0			0.021489149627670304	False
+main	Vascular	MP4  Chromatin	2	0	0			0.03450770266451517	False
+main	Vascular	MP40 PDAC-related	4	0	3		Bladder,Breast,PDAC	-0.1926903948715291	True
+main	Vascular	MP40 minus MP6 genes	4	0	1		PDAC	-0.15219228366704518	False
+main	Vascular	MP41 Unassigned	1	0	0			0.096006835933993	False
+main	Vascular	MP5 Stress	2	0	0			-0.13905438259488093	False
+main	Vascular	MP6 Hypoxia	6	0	3		Bladder,Breast,PDAC	-0.22263867389534164	True
+main	Vascular	MP7 Stress (in vitro)	6	0	0			-0.041656947936668284	False
+main	Vascular	MP8 Proteasomal degradation	6	0	0			0.011094618578497101	False
+main	Vascular	MP9 Unfolded protein response	3	0	0			0.02085722054511717	False

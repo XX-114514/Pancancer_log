@@ -1,0 +1,103 @@
+var	target	program	n_cancers	n_up	n_down	up	down	median	pancancer
+ecfar	Lymphoid	MP1  Cell Cycle - G2/M	5	2	0	Breast,Lung		0.11905283480882645	False
+ecfar	Lymphoid	MP10 Protein maturation	7	0	0			-0.023827421478927135	False
+ecfar	Lymphoid	MP11 Translation initiation	7	0	0			0.03968393320573496	False
+ecfar	Lymphoid	MP12 EMT-I	6	1	1	Bladder	Breast	-0.045725274831056595	False
+ecfar	Lymphoid	MP13 EMT-II	7	0	2		Breast,Lung	-0.14775799959897995	False
+ecfar	Lymphoid	MP14 EMT-III	5	0	2		Breast,PDAC	-0.13179679214954376	False
+ecfar	Lymphoid	MP15 EMT IV	7	1	0	Bladder		-0.012059694922081306	False
+ecfar	Lymphoid	MP16 MES (glioma)	7	0	0			-0.07970727980136871	False
+ecfar	Lymphoid	MP19 Epithelial Senescence	2	0	1		PDAC	-0.16115130484104156	False
+ecfar	Lymphoid	MP2  Cell Cycle - G1/S	5	2	0	Breast,HCC		0.13518176972866058	False
+ecfar	Lymphoid	MP20 MYC	7	0	0			0.029322119429707527	False
+ecfar	Lymphoid	MP22 Secreted I	7	0	3		Breast,Lung,PDAC	-0.11717222385237609	True
+ecfar	Lymphoid	MP23 Secreted II	1	0	0			0.3067888617515564	False
+ecfar	Lymphoid	MP24 Cilia	7	0	0			-0.015135522284351409	False
+ecfar	Lymphoid	MP25 Astrocytes	6	0	0			-0.07395195960998535	False
+ecfar	Lymphoid	MP26 NPC Glioma	6	0	0			-0.04787880554795265	False
+ecfar	Lymphoid	MP27 Oligo Progenitor	7	0	0			0.03955007530748844	False
+ecfar	Lymphoid	MP28 Oligo normal	1	0	0			0.04564942792057991	False
+ecfar	Lymphoid	MP29 NPC/OPC	5	0	0			0.03984085384120887	False
+ecfar	Lymphoid	MP3  Cell Cylce HMG-rich	6	1	0	Breast		0.07341691106557846	False
+ecfar	Lymphoid	MP30 PDAC-classical	2	0	0			0.03189668303821236	False
+ecfar	Lymphoid	MP31 Alveolar	6	0	0			0.03962297365069389	False
+ecfar	Lymphoid	MP32 Skin-pigmentation	4	0	0			0.016748876660130918	False
+ecfar	Lymphoid	MP33 RBCs	7	0	0			0.021868799813091755	False
+ecfar	Lymphoid	MP34 Platelet-activation	5	0	0			0.04280325397849083	False
+ecfar	Lymphoid	MP37 Hemato-related-II	6	0	0			-0.009325042366981506	False
+ecfar	Lymphoid	MP38 Glutathione	5	0	0			-0.09298716485500336	False
+ecfar	Lymphoid	MP39 Metal-response	7	0	2		Breast,Lung	-0.16504015706217473	False
+ecfar	Lymphoid	MP4  Chromatin	4	0	0			0.028296788751947296	False
+ecfar	Lymphoid	MP40 PDAC-related	6	0	2		Breast,PDAC	-0.15373016893863678	False
+ecfar	Lymphoid	MP5 Stress	1	0	0			-0.04103889318627195	False
+ecfar	Lymphoid	MP6 Hypoxia	7	0	5		Breast,Lung,Melanoma,PDAC,RCC	-0.3462725877761841	True
+ecfar	Lymphoid	MP7 Stress (in vitro)	7	0	1		Lung	-0.02826754252162081	False
+ecfar	Lymphoid	MP8 Proteasomal degradation	7	0	0			0.023663613950981176	False
+ecmatch	Lymphoid	MP1  Cell Cycle - G2/M	5	2	1	Breast,HCC	Bladder	0.06306994706392288	False
+ecmatch	Lymphoid	MP10 Protein maturation	7	0	0			-0.002110350487076418	False
+ecmatch	Lymphoid	MP11 Translation initiation	7	0	0			0.04003388900309801	False
+ecmatch	Lymphoid	MP12 EMT-I	6	0	1		Breast	-0.0519132986664772	False
+ecmatch	Lymphoid	MP13 EMT-II	7	1	1	RCC	Breast	-0.09193237125873566	False
+ecmatch	Lymphoid	MP14 EMT-III	5	1	1	RCC	Breast	-0.04608442634344101	False
+ecmatch	Lymphoid	MP15 EMT IV	7	0	0			-0.014078881125897169	False
+ecmatch	Lymphoid	MP16 MES (glioma)	7	1	1	RCC	Breast	-0.05177558958530426	False
+ecmatch	Lymphoid	MP19 Epithelial Senescence	2	0	1		PDAC	-0.07402378506958485	False
+ecmatch	Lymphoid	MP2  Cell Cycle - G1/S	5	1	1	Breast	Bladder	0.08778746950645189	False
+ecmatch	Lymphoid	MP20 MYC	7	0	0			0.017795073799788952	False
+ecmatch	Lymphoid	MP22 Secreted I	7	1	1	RCC	Breast	-0.11067938432097435	False
+ecmatch	Lymphoid	MP23 Secreted II	1	0	0			0.14304478466510773	False
+ecmatch	Lymphoid	MP24 Cilia	7	0	0			0.015011906158179045	False
+ecmatch	Lymphoid	MP25 Astrocytes	6	0	0			-0.023137463256716728	False
+ecmatch	Lymphoid	MP26 NPC Glioma	6	0	0			-0.016083645839246305	False
+ecmatch	Lymphoid	MP27 Oligo Progenitor	7	0	0			-0.008248375307159807	False
+ecmatch	Lymphoid	MP28 Oligo normal	1	0	0			0.012520032934844494	False
+ecmatch	Lymphoid	MP29 NPC/OPC	5	0	0			0.029543335953916627	False
+ecmatch	Lymphoid	MP3  Cell Cylce HMG-rich	6	0	0			0.056364525109529495	False
+ecmatch	Lymphoid	MP30 PDAC-classical	2	0	0			-0.0013552227756008506	False
+ecmatch	Lymphoid	MP31 Alveolar	6	0	0			0.049221646040678024	False
+ecmatch	Lymphoid	MP32 Skin-pigmentation	4	0	0			0.015824478489220264	False
+ecmatch	Lymphoid	MP33 RBCs	7	0	0			0.029971622861921787	False
+ecmatch	Lymphoid	MP34 Platelet-activation	5	0	1		Bladder	0.0171432476490736	False
+ecmatch	Lymphoid	MP37 Hemato-related-II	6	0	0			-0.0024117929860949516	False
+ecmatch	Lymphoid	MP38 Glutathione	5	0	1		RCC	-0.1114591931142936	False
+ecmatch	Lymphoid	MP39 Metal-response	7	0	2		Breast,PDAC	-0.1468420997262001	False
+ecmatch	Lymphoid	MP4  Chromatin	4	0	0			0.05439571988773893	False
+ecmatch	Lymphoid	MP40 PDAC-related	6	1	1	RCC	Breast	-0.10583753138780594	False
+ecmatch	Lymphoid	MP5 Stress	1	1	0	RCC		0.12984249235712506	False
+ecmatch	Lymphoid	MP6 Hypoxia	7	0	4		Breast,Lung,Melanoma,PDAC	-0.18726199865341187	True
+ecmatch	Lymphoid	MP7 Stress (in vitro)	7	0	0			-0.001628711130899213	False
+ecmatch	Lymphoid	MP8 Proteasomal degradation	7	0	0			0.01820658380165696	False
+main	Lymphoid	MP1  Cell Cycle - G2/M	5	2	1	Breast,HCC	Bladder	0.0697612464427948	False
+main	Lymphoid	MP10 Protein maturation	7	0	0			0.002738198032602668	False
+main	Lymphoid	MP11 Translation initiation	7	0	0			0.041105903685092926	False
+main	Lymphoid	MP12 EMT-I	6	1	2	Bladder	Breast,PDAC	-0.08960656076669693	False
+main	Lymphoid	MP13 EMT-II	7	1	1	RCC	Breast	-0.103370000551045	False
+main	Lymphoid	MP14 EMT-III	5	1	2	RCC	Breast,PDAC	-0.13149109482765198	False
+main	Lymphoid	MP15 EMT IV	7	0	0			-0.03881233441643417	False
+main	Lymphoid	MP16 MES (glioma)	7	1	1	RCC	Breast	-0.06911264359951019	False
+main	Lymphoid	MP19 Epithelial Senescence	2	0	1		PDAC	-0.12047034967690706	False
+main	Lymphoid	MP2  Cell Cycle - G1/S	5	1	1	Breast	Bladder	0.05125119909644127	False
+main	Lymphoid	MP20 MYC	7	0	0			0.019740993157029152	False
+main	Lymphoid	MP22 Secreted I	7	1	1	RCC	PDAC	-0.13967360685785646	False
+main	Lymphoid	MP23 Secreted II	1	0	0			0.3279822766780853	False
+main	Lymphoid	MP24 Cilia	7	0	0			0.017229168210178614	False
+main	Lymphoid	MP25 Astrocytes	6	0	0			-0.04284800204771793	False
+main	Lymphoid	MP26 NPC Glioma	6	0	0			0.008952793665230274	False
+main	Lymphoid	MP27 Oligo Progenitor	7	0	0			0.01596709154546261	False
+main	Lymphoid	MP28 Oligo normal	1	0	0			0.035967160016298294	False
+main	Lymphoid	MP29 NPC/OPC	5	0	0			0.058347733691334724	False
+main	Lymphoid	MP3  Cell Cylce HMG-rich	6	0	0			0.06209035590291023	False
+main	Lymphoid	MP30 PDAC-classical	2	0	0			-0.06687075458467007	False
+main	Lymphoid	MP31 Alveolar	6	0	0			0.04472171515226364	False
+main	Lymphoid	MP32 Skin-pigmentation	4	0	0			0.011337030678987503	False
+main	Lymphoid	MP33 RBCs	7	0	0			0.011240952648222446	False
+main	Lymphoid	MP34 Platelet-activation	5	0	1		Bladder	0.0115652559325099	False
+main	Lymphoid	MP37 Hemato-related-II	6	0	0			-0.018316744538332565	False
+main	Lymphoid	MP38 Glutathione	5	0	1		RCC	-0.11394409676414965	False
+main	Lymphoid	MP39 Metal-response	7	0	2		Breast,PDAC	-0.17263033241033554	False
+main	Lymphoid	MP4  Chromatin	4	0	0			0.05473209512484499	False
+main	Lymphoid	MP40 PDAC-related	6	1	2	RCC	Breast,PDAC	-0.13037945330142975	False
+main	Lymphoid	MP5 Stress	1	1	0	RCC		0.11704386448884145	False
+main	Lymphoid	MP6 Hypoxia	7	0	3		Breast,Lung,PDAC	-0.2755282446742058	True
+main	Lymphoid	MP7 Stress (in vitro)	7	0	0			-0.02660524845123291	False
+main	Lymphoid	MP8 Proteasomal degradation	7	0	0			0.021458514500409365	False
