@@ -135,3 +135,10 @@
 - 失败与修正:31 的 receipt 报 int64 序列化错误;33 的 CellTypist-Low 正则区分大小写,单核细胞标签漏映射。两处已修并重跑。
 - 未做:已发表 scANVI 参考迁移(只覆盖肺,且需下载批准);恶性细胞 CNV;细注释。
 - 建议 commit:`T2: label-free broad re-annotation (clusters + markers + CellTypist) replacing scANVI labels`
+
+## 2026-12-12 DIALOGUE 留一来源重拟合
+
+- 预登记 88022ca1;四次重拟合(去掉 GSE246613/GSE286827/GSE236581/GSE241934)都完成。
+- 没有 MCP 达到稳定阈值;去掉 GSE286827 后全部程序改变,程序结构由它主导。
+- MCP5|CD4T 下降在留出 GSE286827 时不复现;MCP2(应激样)在留出 GSE236581 时复现(CD4T p=0.005),单一来源。
+- 详见 DIALOGUE 计划文档「结果:留一来源重拟合」。
