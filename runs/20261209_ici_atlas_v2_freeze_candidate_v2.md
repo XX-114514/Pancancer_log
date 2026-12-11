@@ -126,3 +126,68 @@
 - 第六节第 2 点里的映射一致性、第 3 点方法比较的生物保留分数,都是拿这套有噪声的作者标签算的,因此偏低,也不能用来区分方法。
 
 建议:用 `pred_lineage` 做下游之前,先按标志基因修大类标签(CD3/CD8/TRDC/NCAM1/FCGR3A 分 T/NK;MS4A1 对 JCHAIN/MZB1 分 B/浆细胞),然后重训 scANVI 并重算第六节的一致性和方法比较。用作者标签或 scANVI 潜空间(不用 `pred_lineage`)的下游分析不受第 1 条影响,但仍受作者 NK 类混入 T 的影响。
+
+## 八、不用 scANVI 标签的大类重注释:聚类 + 标志基因 + CellTypist(2026-12-11)
+
+起因:第七节发现 scANVI `pred_lineage` 把骨架 CD8 T 判成 NK,作者 B 类混入浆细胞。用户决定不依赖自训 scANVI 标签,改为无标签聚类加人工标志基因注释,并用公开参考 CellTypist 交叉核对。作者标签只做对照,不参与判定。
+
+时间(UTC+8):30 于 07:05 启动,07:13 完成;31 于 07:46 写完全部表(仅 receipt.json 因 numpy int64 报错,已修并手写补齐);32 完成 24/24 个指针;33 于 18:40–18:55 运行三次(两次修正见下)。
+
+| 步骤 | 脚本 | 内容 | 关键参数 |
+|---|---|---|---|
+| 无标签潜空间 | `30_scvi_map_all.py` | 骨架 scVI 模型(训练未用标签)给骨架出潜空间;其余细胞用 scArches 手术映射到 scVI(非 scANVI) | freeze_dropout,weight_decay 0;骨架潜空间 209 s,全程 750 s |
+| 聚类 + 标志基因 | `31_cluster_marker_annotate.py` | 按 来源×范围 分层抽 60 万细胞,kNN(k=15) + Leiden;其余细胞按 15 近邻投票归类;每个聚类算 74 个标志基因的检出比例,得出谱系分数 | 分辨率 1.0 → 32 类,2.0 → 50 类(取细的);最高分 <0.3 或领先 <0.1 判为"不确定" |
+| 公开参考 | `32_celltypist_reference.py` | CellTypist Immune_All_High/Low(Domínguez Conde 2022 跨组织免疫图谱),逐细胞注释,不做多数投票 | normalize_total 1e4 + log1p;12 进程 |
+| 合并 | `33_consensus_broad.py` | 最终大类 = 聚类标志基因判定 + 人工改判;免疫类与聚类内 CellTypist-Low 多数票对照;作者标签只比较 | `--overrides v3_annotation/cluster_overrides.tsv` |
+
+人工改判 3 个聚类(依据为聚类内检出比例):
+- 46 → 髓系:pDC,LILRA4 0.91、JCHAIN 0.96、MZB1 0.86、MS4A1 0.02。打分把它误当浆细胞。
+- 26 → 成纤维:肌成纤维/周细胞混合,ACTA2 0.88、COL1A1 0.68、DCN 0.44。
+- 38 → T:低检出 T,PTPRC 0.90;CellTypist 判 T 的比例 0.85。
+- 不改判、保留"不确定"的 3 个聚类共 20,035 个细胞(0.4%):5、13、41。各标志基因检出都低,CellTypist 给的是成纤维/内皮/祖细胞类混合。13 几乎全部来自淋巴结来源 GSE294273。
+
+运行中修正:
+1. 31 的 receipt.json 报 `int64 not JSON serializable`,表格已全部写完,已修代码。
+2. 33 第一版里 CellTypist-Low 的正则区分大小写,"Classical monocytes"、"Intermediate macrophages"、"Non-classical monocytes" 被归为 other。聚类 17、18、47(共 13 万单核细胞)因此被误标为需复核。已补小写写法;"Mast" 仍保持区分大小写,避免误匹配 "...-mast cell progenitor"。
+
+结果(4,933,574 个细胞,有效范围内全部细胞):
+
+| 大类 | 细胞数 |
+|---|---:|
+| T | 3,011,964 |
+| 髓系 | 533,830 |
+| NK | 356,053 |
+| B | 311,070 |
+| 上皮/恶性 | 302,428 |
+| 浆细胞 | 162,237 |
+| 成纤维 | 155,612 |
+| 内皮 | 60,111 |
+| 肥大 | 20,234 |
+| 不确定 | 20,035 |
+
+- 免疫细胞与 CellTypist-Low 逐细胞一致率 0.966。按 范围×来源 是 0.826–0.988,最低的是 GSE169246 非肿瘤参考。
+- 与作者大类一致率按 范围×来源 为 0.827–0.991。
+- **T→NK**:作者 T 被判为 NK 的比例,骨架来源 0.008–0.087(GSE246613 最高);scANVI 是 0.26–0.41。查询和参考来源 ≤0.046,唯一例外是 GSE236581 参考 0.119。作者 NK 中有 42,086 个被判为 T(作者 NK 类混入 T)。
+- **B→浆细胞**:GSE236581 0.49–0.56,GSE246613 0.49,GSE200996 0.55,GSE266919 0.13–0.36;其余 ≤0.11。与第七节的标志基因证据一致,这些是作者把浆细胞并入了 B。
+- 残留 T/NK 交叉:最终 NK 中 CellTypist 判 T 的有 44,820 个(12.6%);最终 T 中判 NK 的有 65,057 个(2.2%)。大类层面可接受,在 T/NK 细注释时逐亚群再分。
+
+输出(服务器 `${RUN_ROOT}/v3_annotation/`,不入库):
+- `consensus/cell_broad_consensus_private.tsv.gz`(sha256 前 16 位 aac7957b8d6a48e0)
+- `cluster_consensus_leiden_r2.tsv`
+- `agreement_by_scope_source.tsv`
+- `author_vs_final.tsv`
+- `final_vs_celltypist_low.tsv`
+- 两张词表映射
+- `clusters/` 下的逐聚类标志基因检出表与均值表、谱系分数、作者组成、UMAP 子样本
+
+边界:
+- 这是大类注释;恶性与正常上皮未分(需 CNV)。
+- "上皮/恶性"中混有 HCC 肝细胞样聚类 3(KRT8/18 阳性、KRT19 阴性;面板里没有 ALB)。
+- 聚类 49(GSE286827,KRT19 1.0、S100A8 1.0、PTPRC 0.06)作者标为髓系,本次判为上皮,待来源原文核实。
+- 没有使用已发表的 scANVI/scArches 参考模型(如 Salcher 2022 NSCLC、HLCA):它们只覆盖肺,而且需要下载,未获批准。
+
+下一步:
+- 用这套大类替换 `pred_lineage`,作为下游的大类;
+- 骨架 scANVI 若要重训,用这套标签;
+- 第六节的一致性和方法比较用新标签重算;
+- T/NK 细注释(含 Tex 预注册)与 CNV 恶性细胞判定。

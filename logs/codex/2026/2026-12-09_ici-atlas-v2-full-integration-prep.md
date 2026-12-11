@@ -122,3 +122,16 @@
 - 敏感性对比 MCP2 在 T 细胞下降(q=0.011),仅来自 GSE236581,基因像应激/热休克,不当作治疗效应。
 - 不中心化版本的程序与 CoVarNet CM01 相关达 ±0.7,主要反映来源/组成;两版本基因重叠低(Jaccard 0.20–0.35)。
 - 详见 docs/ICI_ATLAS_V2_DIALOGUE_PILOT_PLAN_20261211.md「结果」。
+
+## 2026-12-11 不用 scANVI 的大类重注释(聚类 + 标志基因 + CellTypist)
+
+- 用户要求:不依赖自训 scANVI 标签,改用公开参考的自动注释或聚类后按标志基因人工注释。
+- 新增脚本 `30_scvi_map_all.py`、`31_cluster_marker_annotate.py`、`32_celltypist_reference.py`、`33_consensus_broad.py`、`run_v3.sh`,均已在全量数据上运行完成。参数和结果见运行记录第八节。
+- 已观察:
+  - 50 个聚类,人工改判 3 个(pDC、肌成纤维/周细胞、低检出 T),3 个保留"不确定"(0.4% 细胞);
+  - 免疫细胞与 CellTypist 一致率 0.966;
+  - 骨架作者 T→NK 从 scANVI 的 26–41% 降到 0.8–8.7%;
+  - 作者 B→浆细胞在 GSE236581、GSE246613、GSE200996 约占一半。
+- 失败与修正:31 的 receipt 报 int64 序列化错误;33 的 CellTypist-Low 正则区分大小写,单核细胞标签漏映射。两处已修并重跑。
+- 未做:已发表 scANVI 参考迁移(只覆盖肺,且需下载批准);恶性细胞 CNV;细注释。
+- 建议 commit:`T2: label-free broad re-annotation (clusters + markers + CellTypist) replacing scANVI labels`
