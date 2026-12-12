@@ -1,3 +1,7 @@
+## 2026-12-12 PGF 条件分析
+
+内皮 PGF 与萌芽共变，缺乏内皮 FLT1 链条证据。暂缓独立功能实验。[分析记录](inventories/analysis/2026-12-12/PGF_conditional_v1/README.md)
+
 ## 2026-12-12 通讯候选复核
 
 炎性 CAF 富集 CXCL8，但全图谱以髓系贡献为主。内皮 CXCR2 极稀少，优先验证 VEGFA–KDR，分来源复核 PGF。[代码与汇总](inventories/analysis/2026-12-12/CXCL8_endothelial_audit_v1/README.md)
