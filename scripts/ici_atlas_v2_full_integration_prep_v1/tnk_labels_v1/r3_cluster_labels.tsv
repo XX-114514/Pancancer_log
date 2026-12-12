@@ -1,0 +1,49 @@
+cluster	label	confidence	evidence
+0	Contam_nonimmune	high	PTPRC 0.13; COL1A1 0.40, EPCAM 0.24; CellTypist epithelial/fibroblast
+1	CD4_Tcm/Tm	high	IL7R 0.92, ANXA1 0.91, GPR183 0.72; CD4/CD40LG 0.24/0.21 vs CD8A 0.11
+2	SUB	-	naive CD4 + CD8 mixed (CD8 0.29, CD4/CD40LG 0.16); split at level 2
+3	CD8_Tem_GZMK	medium	CD8 0.88; GZMK 0.57, GZMH 0.52, CXCR6 0.39, IFNG 0.37; HAVCR2 0.03; vote 0.38
+4	Unresolved_small	low	< 500 cells
+5	Unresolved_HSP_stress	low	HSPA1A 0.69 with no specific state markers; median genes 976
+6	SUB	-	low information (median genes 915, CD3 0.39); split at level 2
+7	SUB	-	NK / ILC / Trm mixture; split at level 2
+8	CD8_Tex	high	CD8 0.84; LAG3 0.59, CXCL13 0.52, CTLA4 0.48, PDCD1 0.43, HAVCR2 0.32, ENTPD1 0.33; TCF7 0.04; R4 Tex 0.64
+9	CD4_Treg	medium	FOXP3 0.32, CTLA4 0.30 with CCR7 0.51, SELL 0.69 (resting); CellTypist Treg 0.59
+10	CD4_Tcm/Tm	medium	IL7R 0.89, GPR183 0.65, CCR7 0.56; CD4 side
+11	Unresolved_lowinfo	low	570 cells, no specific markers
+12	CD8_Tex	high	TNFRSF9 0.79, LAG3 0.66, CXCL13 0.60, TOX 0.58, CTLA4 0.54, PDCD1 0.46; TCF7 0.17
+13	CD8_Trm	medium	ZNF683 0.49, GZMK 0.60, CD8 0.78; vote 0.31
+14	SUB	-	Tcm-like CD4 + CD8 mixed; split at level 2
+15	SUB	-	gamma-delta / KLRB1+ CD8 mixture; split at level 2
+16	CD4_Tcm/Tm	high	IL7R 0.94, ANXA1 0.88, GZMK 0.63 (GZMK+ CD4 Tem); CD8 0.07
+17	CD4_Tfh	medium	TCF7 0.47, PDCD1 0.31, CXCL13 0.32, TOX 0.30, CXCR5 0.14; FOXP3 0.04; R4 Tfh-like 0.47
+18	CD4_Tcm/Tm	high	IL7R 0.94, ANXA1 0.81, CCR6 0.44, KLRB1 0.62, RORC 0.10 (CCR6+ memory, below Th17 rule)
+19	Contam_endothelial	high	PTPRC 0.24, PECAM1 0.76; CellTypist endothelial 0.79
+20	CD4_Treg	high	FOXP3 0.65, IL2RA 0.43, CTLA4 0.69, TNFRSF9 0.38, LAYN 0.35 (activated); CellTypist Treg 0.95
+21	CD8_Temra	high	GZMH 0.95, FGFBP2 0.71, CX3CR1 0.42, KLRG1 0.52; R4 Temra 0.88
+22	CD8_Tem_GZMK	high	GZMK 0.95, CD8 0.79; PDCD1 0.18, HAVCR2 0.02
+23	CD8_Tem_GZMK	low	GZMK 0.97, LAG3 0.25; CD8A/B detection only 0.12 (CD4 0.10); CellTypist Tem/Trm cytotoxic 0.86, R4 CD8 Tem 0.55; sub-clusters did not separate CD4/CD8
+24	CD8_Trm	high	ZNF683 0.31, ITGAE 0.39, CXCR6 0.28, XCL1 0.45, KLRC1 0.33; PDCD1 0.13, HAVCR2 0.08
+25	MAIT	low	KLRB1 0.68, SLC4A10 0.17, KLRG1 0.41; CellTypist MAIT 0.45
+26	CD8_Tem_GZMK	high	GZMK 0.86, CD8 0.49
+27	CD4_Tcm/Tm	high	IL7R 0.83, ANXA1 0.88; CXCR6 0.32, ITGAE 0.27 (Trm-like CD4)
+28	CD8_Tem_GZMK	medium	GZMK 0.89, CD8 0.82; 711 cells
+29	CD8_Tex_GZMK	medium	GZMK 0.82, LAG3 0.58, PDCD1 0.39, HAVCR2 0.27, ENTPD1 0.12, TCF7 0.03 (GZMK+ pre-exhausted; deviation D2)
+30	SUB	-	proliferating CD4 + CD8 + NK; split at level 2
+31	SUB	-	ISG-high CD4 + CD8; split at level 2
+32	NK_CD56dim	high	FCGR3A 0.74, FGFBP2 0.76, GZMB 0.93, TYROBP 0.81; CD3 0.36 (some CD8 Temra admixture)
+33	NK_CD56bright	high	XCL1 0.67, KLRC1 0.61, FCGR3A 0.18, CD3 0.20; R4 CD56bright 0.89 (74% GSE206325 liver)
+34	SUB	-	mixed effector; split at level 2
+35	CD4_CTL	high	CD4/CD40LG 0.29; GZMH 0.93, FGFBP2 0.73, CX3CR1 0.36; FOXP3 0.00
+36	MAIT	high	KLRB1 0.90, SLC4A10 0.31, ZBTB16 0.27, IL7R 0.95; CellTypist MAIT 0.67
+37	CD4_Th17	medium	RORC 0.27, CCR6 0.47, KLRB1 0.76
+38	CD4_Tph/Th1-CXCL13	high	CXCL13 0.62, PDCD1 0.54, CTLA4 0.66, TOX 0.34; FOXP3 0.05; R4 Tfh-like 0.75
+39	Unresolved_doublet	low	PECAM1 0.42, HLA-DRA 0.64 (nonTNK 0.42); mixed CellTypist calls
+40	CD4_Treg	high	FOXP3 0.68, IL2RA 0.40; CellTypist Treg 0.93
+41	SUB	-	activated mixed, mostly one breast source; split at level 2
+42	ILC	medium	CD3 0.19, KIT 0.25, IL7R 0.98, KLRB1 0.99; CellTypist ILC2/ILC3
+43	Contam_doublet_B_plasma	high	JCHAIN 0.60, MS4A1 0.27, PTPRC 0.65; CellTypist plasma 0.40
+44	Unresolved_small	low	< 500 cells
+45	Unresolved_small	low	< 500 cells
+46	MAIT	high	SLC4A10 0.40, ZBTB16 0.53, KLRB1 0.99
+47	Unresolved_small	low	< 500 cells

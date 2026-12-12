@@ -1,0 +1,88 @@
+parent	sub	label	confidence	evidence
+2	*	Unresolved_naive_CD4_CD8	low	default for sub-clusters < 300 cells
+2	1	CD8_Tn	high	CD8 0.86, CCR7 0.80, SELL 0.77, TCF7 0.66; R4 CD8 naive 0.87
+2	2	CD4_Tn	medium	CCR7 0.75, SELL 0.75; CD4/CD40LG 0.19 vs CD8 0.18; R4 CD4 naive 0.59
+2	3	CD4_Tn	high	CD8 0.12; R4 CD4 naive 0.63
+2	4	CD4_Tn	high	CD8 0.10; R4 CD4 naive 0.59
+2	5	CD4_Tn	high	CD8 0.11; R4 CD4 naive 0.70
+2	7	CD4_Tn	high	CD8 0.08; R4 CD4 naive 0.74
+2	8	CD4_Tn	medium	CD8 0.07; ANXA1 0.77
+14	*	CD4_Tcm/Tm	low	default
+14	0	CD4_Tcm/Tm	medium	IL7R 0.93, ANXA1 0.85; CD8 0.14
+14	1	CD4_Tcm/Tm	medium	CD8 0.14
+14	2	CD4_Tcm/Tm	medium	CD8 0.10
+14	3	CD4_Tcm/Tm	medium	CD8 0.17
+14	4	CD4_Tcm/Tm	medium	CD8 0.19
+14	5	CD4_Tcm/Tm	medium	CD8 0.20
+14	6	CD8_Tcm/Tm	medium	CD8 0.65, IL7R 0.94, ANXA1 0.91, GZMK 0.20 (deviation D1)
+14	7	CD4_Tcm/Tm	low	CD8 0.33 vs CD4 0.22
+14	8	CD8_Tcm/Tm	medium	CD8 0.72, SELL 0.71, IL7R 0.95, GZMK 0.03 (deviation D1)
+14	9	CD4_Tcm/Tm	medium	CD8 0.17
+6	*	Unresolved_lowinfo	low	median genes < 950, CD3 < 0.5
+6	1	CD8_Tex	low	CD8 0.50; HAVCR2 0.28, LAG3 0.39, ITGAE 0.40; median genes 960
+6	2	Unresolved_naive_CD4_CD8	low	CCR7 0.60, SELL 0.51; CD8 0.14 vs CD4 0.14
+6	4	CD4_Treg	low	FOXP3 0.28, IL2RA 0.32; R4 Treg 0.65
+6	5	NK_CD56dim	low	FCGR3A 0.61, FGFBP2 0.53, GZMB 0.71; CD3 0.38
+41	*	Unresolved_mixed	low	default
+41	0	CD8_Tem_GZMK	low	CD8 0.61, GZMK 0.72, KLRB1 0.63; source-concentrated
+41	1	CD8_Tem_GZMK	low	CD8 0.50, GZMK 0.60
+41	2	CD8_Temra	low	GZMH 0.61, FGFBP2 0.41, FCGR3A 0.37; CD8 0.51
+41	3	CD8_Tem_GZMK	low	CD8 0.71, GZMK 0.69
+41	4	CD8_Tem_GZMK	low	CD8 0.41, GZMK 0.43; nonTNK 0.24
+41	5	CD8_Tem_GZMK	low	CD8 0.73, GZMK 0.81
+41	6	Contam_doublet_myeloid	high	CD3 0.12; TYROBP 0.90; CellTypist macrophage
+41	9	Unresolved_mixed	low	FOXP3 0.42 with CD8 0.65; median genes 2,487 (doublet-like)
+30	*	Unresolved_prolif_mixed	low	default
+30	0	CD4_prolif	high	MKI67 0.90; CD4 0.50 vs CD8 0.06
+30	1	CD4_prolif	high	MKI67 0.84; CD4 0.44 vs CD8 0.11
+30	2	Unresolved_prolif_mixed	low	CD8 0.41 vs CD4 0.35; SLC4A10 0.26
+30	3	CD8_prolif	high	CD8 0.80
+30	4	CD8_prolif	high	CD8 0.94
+30	5	NK_prolif	medium	CD3 0.45, TRDC/TRGC 0.34, FCGR3A 0.63, MKI67 0.53
+30	6	CD4_prolif	high	FOXP3 0.85, IL2RA 0.76 (cycling Treg)
+30	7	CD8_prolif	high	CD8 0.87
+30	8	CD8_prolif	high	CD8 0.92
+30	9	CD8_prolif	high	CD8 0.86
+30	10	CD8_prolif	high	CD8 0.92
+30	11	NK_prolif	medium	CD3 0.35, MKI67 0.92, TYROBP 0.87
+30	13	Unresolved_prolif_mixed	low	CD8 0.75 with FOXP3 0.43; median genes 3,598 (doublet-like)
+31	*	Unresolved_ISG_mixed	low	default
+31	0	CD8_ISG	high	ISG15 0.98, IFIT1 0.82; CD8 0.64
+31	1	CD8_ISG	medium	ISG15 0.99; CD8 0.45
+31	2	CD4_ISG	medium	ISG15 0.95; CD4 0.23 vs CD8 0.09
+31	3	CD4_ISG	low	CD8 0.21 vs CD4 0.17
+31	5	CD4_ISG	medium	CD8 0.07
+31	6	CD4_ISG	medium	CD8 0.12
+31	7	CD4_ISG	medium	CD8 0.12
+31	8	CD4_ISG	medium	CD8 0.07
+34	*	Unresolved_mixed	low	default
+34	0	CD4_Tcm/Tm	medium	IL7R 0.86, KLRB1 0.43; CD4 0.31 vs CD8 0.09
+34	1	CD8_Trm	medium	ZNF683 0.49, XCL1 0.45; CD8 0.73
+34	2	MAIT	medium	KLRB1 0.82, SLC4A10 0.28, RORC 0.15; CellTypist MAIT 0.57
+34	3	CD8_Tex	low	CXCL13 0.48, PDCD1 0.34, LAG3 0.44; CD8 0.44
+34	4	CD8_Tem_GZMK	medium	GZMK 0.97, CD8 0.67, PDCD1 0.16
+34	5	CD8_Temra	low	GZMH 0.85, FGFBP2 0.60; CD3 0.54, FCGR3A 0.57 (NK admixture)
+34	6	CD4_Tn	low	CCR7 0.59, SELL 0.70; 838 cells
+34	7	CD8_Trm	medium	ZNF683 0.54, ITGAE 0.56, PDCD1 0.29; CD8 0.86
+34	8	CD8_Tex_GZMK	medium	GZMK 0.80, LAG3 0.70, PDCD1 0.53, HAVCR2 0.43, CXCL13 0.45; TCF7 0.03 (deviation D2)
+7	*	NK_CD56bright	low	default
+7	0	NK_CD56bright	medium	XCL1 0.93, KLRC1 0.59, CD3 0.36, ZNF683 0.72; R4 CD56bright 0.84
+7	1	NK_CD56bright	medium	XCL1 0.85, KLRC1 0.68, CD3 0.24; R4 CD56bright 0.87
+7	2	CD8_Trm	low	CD8 0.50, ZNF683 0.53, XCL1 0.59
+7	3	CD8_Trm	low	CD8 0.54, ZNF683 0.62, XCL1 0.60
+7	5	ILC	medium	CD3 0.16, KIT 0.56, IL7R 0.87, RORC 0.21; CellTypist ILC3 0.66
+7	6	NK_CD56bright	medium	XCL1 0.84, CD3 0.23
+7	7	NK_CD56bright	medium	XCL1 0.85, SELL 0.89, CD3 0.24
+15	*	gdT	low	default
+15	0	CD8_Tem_GZMK	low	CD8 0.87, GZMK 0.88, KLRB1 0.80
+15	9	CD8_Tem_GZMK	low	CD8 0.70, GZMK 0.86, KLRB1 0.66
+15	10	CD8_Tem_GZMK	low	CD8 0.85, GZMK 0.78, KLRB1 0.91
+15	11	CD8_Tem_GZMK	low	CD8 0.70, GZMK 0.60
+15	1	gdT	medium	TRDC 0.35, TRDV1 0.28; CD8 0.25; CellTypist CRTAM+ gdT 0.49
+15	2	gdT	medium	TRDC 0.33, TRDV1 0.31; CellTypist CRTAM+ gdT 0.61
+15	3	gdT	medium	TRDV1 0.60, GZMH 0.71; CellTypist CRTAM+ gdT 0.54
+15	4	gdT	medium	TRDC 0.30, TRDV1 0.26; CellTypist CRTAM+ gdT 0.53
+15	5	gdT	medium	TRDC 0.36; CellTypist CRTAM+ gdT 0.51
+15	6	gdT	low	TRDC 0.25; CD8 0.35
+15	7	gdT	medium	TRDV1 0.34, GZMH 0.75; CD8 0.42
+15	8	gdT	medium	TRDC 0.40, TRDV1 0.42; CellTypist CRTAM+ gdT 0.47

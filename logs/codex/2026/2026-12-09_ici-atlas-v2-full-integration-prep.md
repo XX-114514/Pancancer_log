@@ -160,3 +160,11 @@
 
 - 用户决定用整合会话的新粗标签重跑。新过滤脚本 17_recall_nodes_consensus.py:严格模式下 97.3% 的节点调用不变,1,909 个旧 B 节点细胞改为浆细胞而移除。
 - 运行器 run_relabel.sh:CoVarNet author_zero(选中 K + 强制 K=4/8)→ 配对/应答 → 与旧模块比较 → DIALOGUE 中心化拟合与检验 → 与旧 MCP 比较。
+
+## 2026-12-12 T/NK 细注释 v1 完成
+
+- 全量 40→41→42 跑完;新增 43(二级聚类)和 44(套用人工标签、出汇总表)。人工标签表在 `tnk_labels_v1/`:r3 共 48 个聚类,二级共 87 行。
+- 结果:36 个标签,96.6% 的 T/NK 细胞有细标签。与 CellTypist-Low 和 R4 的一致度均约 0.70。详见运行记录第九节。
+- 看结果后的改动(二级聚类、新增 CD8_Tcm/Tm 和 CD8_Tex_GZMK、污染/未定类别、置信度)已追加到方案文档,原方案未改。
+- 未做:r2 与 r3 标签重叠的比较;scVI 未收敛,未重训。
+- 建议 commit:`T2: T/NK fine annotation v1 - 36 labels, manual cluster calls with recorded deviations`
