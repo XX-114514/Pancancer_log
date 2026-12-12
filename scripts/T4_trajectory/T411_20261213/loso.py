@@ -1,0 +1,86 @@
+"""Run from the project runs directory. Source-blocked exploratory bipartite analysis."""
+from pathlib import Path
+import re
+import numpy as np
+import pandas as pd
+import networkx as nx
+from scipy.stats import spearmanr
+
+out = Path(__file__).resolve().parent
+base = Path("20261207_integration_v2_tumor_covarnet_v1")
+alt = Path("20261209_integration_v2_tumor_covarnet_robustness_v1/outputs/variants/posfrac24")
+orig = base / "outputs/gavish2023/covarnet/tumor_units"
+fold = pd.read_table("20261212_T43_covarnet_loso_v1/folds.tsv").set_index("source").fold
+genes = pd.read_table(base/"resources/gavish2023/gavish2023_malignant_MPs_long.tsv")
+sets = {int(re.match(r"MP(\d+)",name)[1]): set(g.gene) for name,g in genes.groupby("mp")}
+meta = pd.read_table(orig/"unit_metadata.tsv",index_col=0)
+meta.index = meta.index.astype(str).str.removeprefix("unit:")
+assert meta.index.is_unique and len(meta)==901
+def read(d):
+    frame = pd.read_table(d/"frequency.tsv",index_col=0).iloc[:,1:].T
+    frame.index = frame.index.str.removeprefix("unit:")
+    return frame.loc[meta.index]
+
+pos, old = read(alt), read(orig)
+np.testing.assert_allclose(pos.iloc[:,:44],old.iloc[:,:44])
+mps = list(pos.columns[44:68])
+ids = [int(p[6:8]) for p in mps]
+tme = list(pos.columns[:44])
+caf, tip, tex, treg = "Str_CAF-inflam_CXCL8","Endo_tip_ESM1","CD8T_Tex_LAG3","CD4T_Treg_FOXP3"
+pairs = np.triu_indices(24,1)
+overlap = np.array([len(sets[ids[i]] & sets[ids[j]]) for i,j in zip(*pairs)])
+source = meta.source.to_numpy()
+folds = meta.source.map(fold).to_numpy()
+assert np.isfinite(folds).all()
+def groups(s):
+    return [np.flatnonzero(s==name) for name in np.unique(s)]
+def center(a,s):
+    b=a.copy()
+    for g in groups(s):
+        b[g]-=b[g].mean(0)
+    return b
+def norm(a):
+    return a/np.maximum(np.linalg.norm(a,axis=0),1e-12)
+def project(x,mode,train):
+    z=x/np.maximum(x[train].std(0),1e-12)
+    if mode=="pc":
+        v=np.linalg.svd(z[train],full_matrices=False)[2][0]
+        z=z-np.outer(z@v,v)
+    return z
+
+prev=Path('20261213_T47_spatial_v1')
+from pathlib import Path
+import numpy as np,pandas as pd,anndata as ad,scipy.sparse as sp
+root=Path('../data_expansion_20260909/processed')
+out=Path(__file__).resolve().parent
+
+last=Path('20261213_T48_v1')
+
+from scipy.stats import false_discovery_control
+a=pd.read_pickle(out/'patient_PRIVATE.pkl')
+src=a.source.values
+gs=groups(src);rng=np.random.default_rng(411)
+V=center(a[['Tex','Treg','Tph','cluster','corrected','NR','Hyp','MHCII']].values,src)
+X=V/V.std(0)
+rows=[]
+for j,k in enumerate(['cluster','corrected','NR','Hyp','MHCII'],3):
+ x=X[:,j];t=X[:,0]
+ Y=X[:,[1,2]];Y=np.c_[Y,Y[:,0]-Y[:,1]]
+ z=np.c_[x,t];Z=np.c_[z,center(x*t,src)]
+ H=z@np.linalg.pinv(z)
+ perm=np.zeros((9999,len(a)),int)
+ for g in gs:perm[:,g]=g[rng.random((len(perm),len(g))).argsort(1)]
+ y0=H@Y;yr=Y-y0
+ sim=np.concatenate([Y[None],y0+yr[perm]],axis=0)
+ pred=[]
+ for z0 in [z,Z]:
+    W=np.zeros((len(a),len(a)))
+    for g in gs:
+        tr=np.setdiff1d(np.arange(len(a)),g)
+        W[np.ix_(g,tr)]=z0[g]@np.linalg.pinv(z0[tr])
+    pred.append((sim-W@sim)**2)
+ for i,name in enumerate(['Treg','Tph','difference']):
+    err0,err1=[p[:,:,i] for p in pred]
+    diff=(err0-err1).mean(1)
+    rows.append([k,name,len(a),err0[0].mean(),err1[0].mean(),1-err1[0].mean()/err0[0].mean(),sum(err0[0,g].mean()>err1[0,g].mean() for g in gs),(diff>=diff[0]-1e-12).mean()])
+f=pd.DataFrame(rows,columns='state target n mse_base mse_full gain improved p'.split());f['q']=false_discovery_control(f.p);print(f.round(4));f.to_csv(out/'loso.tsv',sep='\t',index=False)
