@@ -1,0 +1,10 @@
+x	y	units	patients	sources	r	p_perm	units_not_permutable	test	gene_null_p	q_BH
+CD8_Tex	mye_frac_mregDC_LAMP3_CCR7	343	227	12	0.1135	0.12487512487512488	3	secondary	0.13386613386613386	0.2248
+CD8_Tex	mye_frac_CXCL9	343	227	12	0.4554	0.000999000999000999	3	secondary		0.001
+CD8_Tex	broad_B_plasma_frac	393	258	12	-0.05	0.33666333666333664	1	secondary		1.0
+CD8_Tex_GZMK	mye_frac_mregDC_LAMP3_CCR7	343	227	12	-0.0298	0.6023976023976024	3	secondary	0.8861138861138861	1.0
+CD8_Tex_GZMK	mye_frac_CXCL9	343	227	12	0.2301	0.000999000999000999	3	secondary		0.0011
+CD8_Tex_GZMK	broad_B_plasma_frac	393	258	12	-0.098	0.08491508491508491	1	secondary		0.1274
+CD8_Tex_union	mye_frac_mregDC_LAMP3_CCR7	343	227	12	0.0431	0.4745254745254745	3	secondary	0.6783216783216783	1.0
+CD8_Tex_union	mye_frac_CXCL9	343	227	12	0.4223	0.000999000999000999	3	secondary		0.0013
+CD8_Tex_union	broad_B_plasma_frac	393	258	12	-0.0831	0.12487512487512488	1	secondary		0.281

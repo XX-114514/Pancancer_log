@@ -1,0 +1,16 @@
+source	capture_scope	endpoint_family	units	patients	median_TNK	median_CD4	median_CD8	R	NR	pre	post
+GSE123813	T_sorted	NA	7	4	3952.0	1969.0	1317.0	0	0	4	3
+GSE123813	mixed_sorts_T_enriched	NA	13	8	1970.0	1343.0	492.0	0	0	8	5
+GSE169246	CD45_enriched_immune	NA	18	11	4368.0	1501.0	1536.5	0	0	9	8
+GSE176021	lymphocyte_enriched	NA	15	15	29161.0	12092.0	7767.0	0	0	0	0
+GSE200996	CD45_enriched	pathological	19	19	2365.0	1231.0	816.0	4	8	0	0
+GSE206325	fraction_aware_check	imaging_clinical	23	23	11741.0	3657.0	2717.0	7	16	0	0
+GSE235863	CD45_enriched	NA	9	9	8302.0	3504.0	1404.0	0	0	0	0
+GSE235863	CD8_sorted	NA	5	5	6259.0	1104.0	3584.0	0	0	0	0
+GSE236581	whole_tissue	NA	55	22	1953.0	915.0	791.0	0	0	0	0
+GSE241934	whole_tissue	pathological	43	43	3220.0	1428.0	1254.0	16	27	0	0
+GSE246613	CD45_neg_fraction	imaging_clinical	15	10	1197.0	464.0	421.0	6	9	6	9
+GSE246613	CD45_pos_fraction	imaging_clinical	65	29	1864.0	747.0	702.0	52	13	21	44
+GSE266919	lineage_split_object	imaging_clinical	39	24	3374.0	1608.0	1121.0	26	13	23	16
+GSE286827	whole_tumor	NA	54	28	2356.5	1155.5	810.0	0	0	25	29
+GSE294109	whole_tumor	NA	13	13	3755.0	1157.0	1659.0	0	0	0	0

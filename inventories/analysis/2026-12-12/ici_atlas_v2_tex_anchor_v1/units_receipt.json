@@ -1,0 +1,35 @@
+{
+ "admitted_cells": 4933574,
+ "units_total": 790,
+ "eligible_units": 393,
+ "eligible_patients": 258,
+ "eligible_sources": 12,
+ "dropped_by_tissue": 332,
+ "dropped_by_cells": 60,
+ "dropped_by_source_floor": 5,
+ "response_patients": 136,
+ "response_patients_by_family": {
+  "imaging_clinical": 81,
+  "pathological": 55
+ },
+ "ordinal_only_patients": 7,
+ "paired_patients": 80,
+ "paired_by_source": {
+  "GSE123813": 8,
+  "GSE169246": 6,
+  "GSE246613": 26,
+  "GSE266919": 15,
+  "GSE286827": 25
+ },
+ "myeloid_estimable_units": 343,
+ "secondary_units": 64,
+ "thresholds": {
+  "min_tnk": 200,
+  "min_cd4": 100,
+  "min_cd8": 100,
+  "min_units_per_source": 5,
+  "min_myeloid": 50
+ },
+ "seed": 20261212,
+ "seconds": 179
+}

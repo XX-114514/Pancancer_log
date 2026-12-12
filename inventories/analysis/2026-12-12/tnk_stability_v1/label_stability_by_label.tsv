@@ -1,0 +1,109 @@
+fine_label	cells	recall	survives_as_majority	n_clusters_majority	recall_high_conf	comparison
+CD4_Tcm/Tm	573575	0.9352	True	2	0.9599	leiden_r1
+CD8_Tem_GZMK	394360	0.8181	True	2	0.9523	leiden_r1
+NK_CD56dim	311659	0.9755	True	1	0.9871	leiden_r1
+CD4_Treg	261648	0.9634	True	1	0.9844	leiden_r1
+CD4_Tn	231071	0.3167	True	1	0.3054	leiden_r1
+CD8_Tex_GZMK	222010	0.0	False	0		leiden_r1
+MAIT	187505	0.0	False	0	0.0	leiden_r1
+CD8_Trm	175853	0.8247	True	1	0.9243	leiden_r1
+CD8_Tex	175447	0.7775	True	1	0.8635	leiden_r1
+CD4_Tfh	170972	0.0	False	0		leiden_r1
+CD8_Temra	138344	0.0	False	0	0.0	leiden_r1
+NK_CD56bright	99613	0.7142	True	1	0.9385	leiden_r1
+CD4_Tph/Th1-CXCL13	78080	0.0	False	0	0.0	leiden_r1
+CD8_Tn	73880	0.0	False	0	0.0	leiden_r1
+Unresolved_lowinfo	48047	0.8075	True	1		leiden_r1
+CD4_CTL	39513	0.0	False	0	0.0	leiden_r1
+gdT	29069	0.0	False	0		leiden_r1
+CD8_prolif	28621	0.7889	True	1	0.7889	leiden_r1
+Unresolved_mixed	18101	0.0	False	0		leiden_r1
+Unresolved_naive_CD4_CD8	17759	0.0	False	0		leiden_r1
+CD8_Tcm/Tm	17752	0.0	False	0		leiden_r1
+CD4_prolif	15628	0.0	False	0	0.0	leiden_r1
+ILC	7928	0.0	False	0		leiden_r1
+Unresolved_doublet	7816	0.0	False	0		leiden_r1
+NK_prolif	7536	0.0	False	0		leiden_r1
+Unresolved_HSP_stress	6611	0.0	False	0		leiden_r1
+CD4_ISG	5501	0.0	False	0		leiden_r1
+CD4_Th17	5358	0.0	False	0		leiden_r1
+Contam_nonimmune	4584	0.9132	True	1	0.9132	leiden_r1
+Contam_doublet_B_plasma	4154	0.5039	True	1	0.5039	leiden_r1
+Unresolved_prolif_mixed	3741	0.0	False	0		leiden_r1
+CD8_ISG	2980	0.0	False	0	0.0	leiden_r1
+Contam_endothelial	1958	0.0	False	0	0.0	leiden_r1
+Contam_doublet_myeloid	799	0.0	False	0	0.0	leiden_r1
+Unresolved_small	313	0.0	False	0		leiden_r1
+Unresolved_ISG_mixed	231	0.0	False	0		leiden_r1
+CD4_Tcm/Tm	573575	0.7986	True	5	0.8369	leiden_r2
+CD8_Tem_GZMK	394360	0.8449	True	2	0.9344	leiden_r2
+NK_CD56dim	311659	0.8799	True	1	0.9298	leiden_r2
+CD4_Treg	261648	0.9421	True	1	0.9731	leiden_r2
+CD4_Tn	231071	0.9432	True	1	0.9452	leiden_r2
+CD8_Tex_GZMK	222010	0.6865	True	1		leiden_r2
+MAIT	187505	0.9403	True	2	0.9654	leiden_r2
+CD8_Trm	175853	0.849	True	1	0.9655	leiden_r2
+CD8_Tex	175447	0.0391	True	1	0.0436	leiden_r2
+CD4_Tfh	170972	0.943	True	1		leiden_r2
+CD8_Temra	138344	0.7768	True	1	0.8653	leiden_r2
+NK_CD56bright	99613	0.9513	True	2	0.9669	leiden_r2
+CD4_Tph/Th1-CXCL13	78080	0.8018	True	1	0.8018	leiden_r2
+CD8_Tn	73880	0.0	False	0	0.0	leiden_r2
+Unresolved_lowinfo	48047	0.8951	True	2		leiden_r2
+CD4_CTL	39513	0.0001	True	1	0.0001	leiden_r2
+gdT	29069	0.7765	True	1		leiden_r2
+CD8_prolif	28621	0.9611	True	1	0.9611	leiden_r2
+Unresolved_mixed	18101	0.0	False	0		leiden_r2
+Unresolved_naive_CD4_CD8	17759	0.0	False	0		leiden_r2
+CD8_Tcm/Tm	17752	0.0	False	0		leiden_r2
+CD4_prolif	15628	0.0	False	0	0.0	leiden_r2
+ILC	7928	0.0	False	0		leiden_r2
+Unresolved_doublet	7816	0.6263	True	1		leiden_r2
+NK_prolif	7536	0.0	False	0		leiden_r2
+Unresolved_HSP_stress	6611	0.0047	True	1		leiden_r2
+CD4_ISG	5501	0.6653	True	1		leiden_r2
+CD4_Th17	5358	0.0	False	0		leiden_r2
+Contam_nonimmune	4584	0.94	True	1	0.94	leiden_r2
+Contam_doublet_B_plasma	4154	0.9624	True	1	0.9624	leiden_r2
+Unresolved_prolif_mixed	3741	0.0	False	0		leiden_r2
+CD8_ISG	2980	0.0	False	0	0.0	leiden_r2
+Contam_endothelial	1958	0.9581	True	1	0.9581	leiden_r2
+Contam_doublet_myeloid	799	0.0	False	0	0.0	leiden_r2
+Unresolved_small	313	0.7252	True	1		leiden_r2
+Unresolved_ISG_mixed	231	0.0	False	0		leiden_r2
+CD4_Tcm/Tm	573575	1.0	True	7	1.0	leiden_r3
+CD8_Tem_GZMK	394360	0.9065	True	6	1.0	leiden_r3
+NK_CD56dim	311659	0.9417	True	1	1.0	leiden_r3
+CD4_Treg	261648	0.9686	True	3	1.0	leiden_r3
+CD4_Tn	231071	0.9964	True	1	1.0	leiden_r3
+CD8_Tex_GZMK	222010	0.9172	True	1		leiden_r3
+MAIT	187505	0.9894	True	3	1.0	leiden_r3
+CD8_Trm	175853	0.7891	True	2	1.0	leiden_r3
+CD8_Tex	175447	0.8959	True	2	1.0	leiden_r3
+CD4_Tfh	170972	1.0	True	1		leiden_r3
+CD8_Temra	138344	0.8912	True	1	1.0	leiden_r3
+NK_CD56bright	99613	1.0	True	2	1.0	leiden_r3
+CD4_Tph/Th1-CXCL13	78080	1.0	True	1	1.0	leiden_r3
+CD8_Tn	73880	0.0	False	0	0.0	leiden_r3
+Unresolved_lowinfo	48047	1.0	True	2		leiden_r3
+CD4_CTL	39513	1.0	True	1	1.0	leiden_r3
+gdT	29069	1.0	True	1		leiden_r3
+CD8_prolif	28621	1.0	True	1	1.0	leiden_r3
+Unresolved_mixed	18101	0.0	False	0		leiden_r3
+Unresolved_naive_CD4_CD8	17759	0.0	False	0		leiden_r3
+CD8_Tcm/Tm	17752	0.0	False	0		leiden_r3
+CD4_prolif	15628	0.0	False	0	0.0	leiden_r3
+ILC	7928	0.0903	True	1		leiden_r3
+Unresolved_doublet	7816	1.0	True	1		leiden_r3
+NK_prolif	7536	0.0	False	0		leiden_r3
+Unresolved_HSP_stress	6611	1.0	True	1		leiden_r3
+CD4_ISG	5501	1.0	True	1		leiden_r3
+CD4_Th17	5358	1.0	True	1		leiden_r3
+Contam_nonimmune	4584	1.0	True	1	1.0	leiden_r3
+Contam_doublet_B_plasma	4154	1.0	True	1	1.0	leiden_r3
+Unresolved_prolif_mixed	3741	0.0	False	0		leiden_r3
+CD8_ISG	2980	0.0	False	0	0.0	leiden_r3
+Contam_endothelial	1958	1.0	True	1	1.0	leiden_r3
+Contam_doublet_myeloid	799	0.0	False	0	0.0	leiden_r3
+Unresolved_small	313	1.0	True	2		leiden_r3
+Unresolved_ISG_mixed	231	0.0	False	0		leiden_r3

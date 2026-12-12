@@ -1,0 +1,27 @@
+{
+ "units": 393,
+ "patients": 258,
+ "sources": 12,
+ "anchors": [
+  "CD8_Tex",
+  "CD8_Tex_GZMK",
+  "CD8_Tex_union"
+ ],
+ "perm": 10000,
+ "perm_loo": 2000,
+ "high_conf": true,
+ "min_den": 100,
+ "seed": 20261212,
+ "families": {
+  "E1": 9,
+  "E1d": 0,
+  "E2_pathological": 4,
+  "E2_imaging_clinical": 8,
+  "E2c_ordinal": 4,
+  "E3": 4,
+  "E3b": 4,
+  "secondary": 6
+ },
+ "gene_null_pairs": 1000,
+ "seconds": 71
+}

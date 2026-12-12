@@ -1,0 +1,12 @@
+test	endpoint_family	variable	patients	R	NR	sources	diff_R_minus_NR	p_perm	r_R	r_NR	diff_r	note	q_BH
+E2a	imaging_clinical	CD8_Tex	81	46.0	35.0	3.0	0.5854	0.0020997900209979003					0.0026
+E2a	imaging_clinical	CD8_Tex_GZMK	81	46.0	35.0	3.0	0.4954	0.011198880111988802					0.028
+E2a	imaging_clinical	CD8_Tex_union	81	46.0	35.0	3.0	0.5936	0.0029997000299970002					0.005
+E2a	imaging_clinical	CD4_Treg	81	46.0	35.0	3.0	0.0999	0.6324367563243676					1.0
+E2a	imaging_clinical	CD4_Tph/Th1-CXCL13	81	46.0	35.0	3.0	0.7215	0.0004999500049995					0.0005
+E2b	imaging_clinical	CD8_Tex ~ CD4_Treg	81						0.3217	0.4359	-0.1142	difference of within-group correlations; no permutation p (patients per group too few)	
+E2b	imaging_clinical	CD8_Tex ~ CD4_Tph/Th1-CXCL13	81						0.6917	0.6649	0.0268	difference of within-group correlations; no permutation p (patients per group too few)	
+E2b	imaging_clinical	CD8_Tex_GZMK ~ CD4_Treg	81						0.1674	0.2586	-0.0912	difference of within-group correlations; no permutation p (patients per group too few)	
+E2b	imaging_clinical	CD8_Tex_GZMK ~ CD4_Tph/Th1-CXCL13	81						0.4393	0.4208	0.0185	difference of within-group correlations; no permutation p (patients per group too few)	
+E2b	imaging_clinical	CD8_Tex_union ~ CD4_Treg	81						0.2613	0.4022	-0.1409	difference of within-group correlations; no permutation p (patients per group too few)	
+E2b	imaging_clinical	CD8_Tex_union ~ CD4_Tph/Th1-CXCL13	81						0.668	0.6765	-0.0085	difference of within-group correlations; no permutation p (patients per group too few)	

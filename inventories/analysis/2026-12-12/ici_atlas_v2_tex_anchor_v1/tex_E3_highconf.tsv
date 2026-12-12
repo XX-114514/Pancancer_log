@@ -1,0 +1,5 @@
+test	variable	patients	sources	mean_post_minus_pre	p_perm	q_BH
+E3a	CD8_Tex	77	5	0.2073	0.0633936606339366	0.0845
+E3a	CD8_Tex_GZMK	77	5	0.0	1.0	1.0
+E3a	CD4_Treg	80	5	0.0103	0.9147085291470853	1.0
+E3a	CD4_Tph/Th1-CXCL13	80	5	0.2226	0.0481951804819518	0.0482

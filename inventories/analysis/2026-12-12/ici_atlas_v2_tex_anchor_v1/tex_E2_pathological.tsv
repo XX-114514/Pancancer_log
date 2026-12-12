@@ -1,0 +1,6 @@
+test	endpoint_family	variable	patients	R	NR	sources	diff_R_minus_NR	p_perm	r_R	r_NR	diff_r	note	q_BH
+E2a	pathological	CD8_Tex	55	20.0	35.0	2.0	0.0198	0.9426057394260574					1.0
+E2a	pathological	CD8_Tex_GZMK	55	20.0	35.0	2.0	-0.2388	0.3838616138386161					0.6398
+E2a	pathological	CD8_Tex_union	55	20.0	35.0	2.0	-0.1056	0.6933306669333067					1.0
+E2a	pathological	CD4_Treg	55	20.0	35.0	2.0	-0.401	0.1523847615238476					0.1905
+E2a	pathological	CD4_Tph/Th1-CXCL13	55	20.0	35.0	2.0	-0.5222	0.0664933506649335					0.0665

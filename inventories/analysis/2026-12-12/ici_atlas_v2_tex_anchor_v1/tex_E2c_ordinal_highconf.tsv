@@ -1,0 +1,5 @@
+test	variable	units	sources	spearman_rho	p_perm	note
+E2c	CD8_Tex	19	1	0.2099		Spearman only, single source, reported without inference
+E2c	CD8_Tex_GZMK	19	1			Spearman only, single source, reported without inference
+E2c	CD4_Treg	19	1	0.4349		Spearman only, single source, reported without inference
+E2c	CD4_Tph/Th1-CXCL13	19	1	-0.1017		Spearman only, single source, reported without inference
