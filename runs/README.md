@@ -224,3 +224,5 @@ bash scripts/new_run_record.sh "phase07 annotation"
 - [Manuscript R2 handoff and WEHI receiver readiness](20261121_manuscript_R2_WEHI_handoff_v1.md)
 
 - [2026-12-07 Treg–Tex 通讯补充分析](20261207_treg_tex_communication_v1.md)：重建标签 0/24；原稿标签 2/24，留出集确认髓系 CXCL9/10 与 Tex 共变，不解释耦联。
+
+- [T4.1–10 追溯与 SPP1 验证](20261213_T410.md)
