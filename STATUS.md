@@ -1,3 +1,11 @@
+## 2026-12-12 通讯候选复核
+
+炎性 CAF 富集 CXCL8，但全图谱以髓系贡献为主。内皮 CXCR2 极稀少，优先验证 VEGFA–KDR，分来源复核 PGF。[代码与汇总](inventories/analysis/2026-12-12/CXCL8_endothelial_audit_v1/README.md)
+
+## 2026-12-12 恶性 F9 与 F10、TNBC 血管复核
+
+恶性单视图投影与 F10 来源内 r=0.314。严格匹配支持 tip 的 ANGPT2、静脉型内皮的选择素富集，未确认局部 CD8 排斥。[结果与代码](inventories/analysis/2026-12-12/F9_F10_TNBC_bridge_v1/README.md)
+
 ## 2026-12-11 五条工作线复核
 
 依据远端记录和服务器只读核对（服务器时钟 2026-12-11 06:04，UTC+8），见[任务日志](logs/codex/2026/2026-12-08_five-workstreams-status-and-T3-plan.md)的 12/11 追加。
