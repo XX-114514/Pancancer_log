@@ -1,0 +1,44 @@
+{
+ "accession": "GSE232240",
+ "trial": "IMCISION",
+ "checked": "2026-12-14",
+ "downloaded": [
+  "GSE232240-GPL18573_series_matrix.txt.gz",
+  "GSE232240-GPL21697_series_matrix.txt.gz",
+  "GSM7324295_Meta_data_IMCISION.txt.gz (378 kB, md5 df2993a60a957a06b6bdcd9672248241)"
+ ],
+ "not_downloaded": [
+  "GSE232240_RAW.tar (59 MB, includes the 56 MB count table)"
+ ],
+ "pmid": "37548431",
+ "pmc": "PMC10551666",
+ "doi": "10.1158/2159-8290.CD-22-0851",
+ "regimen": "nivolumab 240 mg weeks 1 and 3, with or without one dose of ipilimumab 1 mg/kg week 1; surgery week 5. NO chemotherapy.",
+ "arm_exception": "Pat04 (IMC-04) received nivolumab monotherapy and was excluded by the authors from every response analysis",
+ "endpoint": "pathological. RE = 9 MPR + 1 partial pathologic response; NR = 7. MPR = >=90% reduction in viable cancer cells.",
+ "labels_in_geo": true,
+ "tissue": "primary tumour biopsy",
+ "sorting": "CD45+ FACS, same at both timepoints",
+ "timepoints": "week 0 (pre) and week 5 (post, at surgery)",
+ "cells": 32399,
+ "patients": 18,
+ "units": 36,
+ "all18": {
+  "eligible_patients": 15,
+  "eligible_paired": 11,
+  "RE": 9,
+  "NR": 6,
+  "paired_RE": 6,
+  "paired_NR": 5
+ },
+ "excl_Pat04": {
+  "eligible_patients": 14,
+  "eligible_paired": 11,
+  "RE": 8,
+  "NR": 6,
+  "paired_RE": 6,
+  "paired_NR": 5
+ },
+ "floor": "n_TNK>=200 & CD8>=100 & CD4>=100, lineage from the depositor's cell_type column",
+ "pbmc_samples_excluded": "18 bulk TCRb samples are PBMC and fall outside the tumour-tissue rule"
+}

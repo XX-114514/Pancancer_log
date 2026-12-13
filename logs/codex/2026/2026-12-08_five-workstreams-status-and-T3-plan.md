@@ -180,3 +180,42 @@
 ## 建议的 commit message
 
 `records: five-workstream recheck 2026-12-11 - board and status updated for T2 (integration, CoVarNet pilot, DIALOGUE pilot, T/NK label issue), T3, T5 and quota`
+
+---
+
+# 追加（2026-12-14）：五条线复核与看板更新
+
+- 执行者：Claude Code。取证：远端 `origin/main` 自 12/11 复核（`cd26d0ec` → `0a6e2a21`）之后的 41 个提交，末位 `f54f4d88`；服务器只读核对的时钟为 2026-12-13 21:32 CST。
+- 用户要求：全面检查五条线的推进进度；随后同意把看板和 STATUS 补到最新并推送。
+- 性质：只读核对加记录更新。没有启动、修改或停止任何服务器任务；没有打开私有患者级表。
+
+## 做法
+
+- 读 12/11 之后远端的全部提交，重点读 T2 的 DIALOGUE 试点方案文件（含四次结果追加）、Tex 结论整理、扩队列事前规格，T3 的两份 Xenium 运行记录与方案 v2，T4 的 T4.10–T4.17 运行记录与脱敏任务日志。
+- 服务器只读：`${RUN_ROOT}` 目录列表与时间戳、`squeue`、进程表与工作目录、Tex 拆分重跑的日志与输出表、`quota -gs`、`df /home`。
+- 本地 Mac 检出落后远端 62 个提交，且有其他会话未提交的改动（`TODO.md`、MOFAcell 任务日志、12/09 daily log、Lin–Chandra 复核日志、多份 `inventories/analysis/` 目录与 T2 脚本）。为不碰这些改动，本次仍在基于 `origin/main` 的临时工作树里修改和提交。
+
+## 已观察事实
+
+- T1：无新增。
+- T2：标签重做与两次重跑、DIALOGUE 试点及其留一来源重拟合、Tex 锚定三轮检验、扩队列事前规格与三个新来源的核对都已入库。服务器上 12/13 20:53 的 Tex 拆分重跑输出有问题：`covarnet_texsplit/node_tests` 的配对检验表中 `mean_delta` 全为 NaN，而 `perm_p` 与 `bh_q` 均为 0.0001；`logs/run_texsplit.out` 另有 shell 语法错误（脚本第 30–31 行）。判定表为 `treatment_effect_rule = none`。本次只记录，未改动该目录。
+- T3：WEHI 侧两份运行记录与方案 v2 已入库；原服务器层 A 下载仍停。
+- T4：T4.10–T4.17 的运行记录、脱敏任务日志与 `scripts/T4_trajectory` 代码索引已入库，原始结果表留在受控环境。
+- T5：12/13 的三个提交只补记录，无新计算。
+- 服务器：配额 1,922 / 2,048 GB；`/home` 99%。在跑的三个作业工作目录为 `integration_benchmark_20261213`，是整合方法比较，不属于五条线；`squeue` 另有 9 个作业处于 `DependencyNeverSatisfied` 或 `JobHeldUser`。
+
+## 修改的文件
+
+- `TODO.md`：五线看板的 T2 一节（标题与条目重写）、T3 标题与节内 12/14 补充、T4 标题与 T4.1–4.17 阶段审计补充、T5 标题与节末补充、"共用"的配额行与新增的队列清理条目。
+- `STATUS.md`：新增 12/14 复核一节。
+- 本日志。
+
+## 未验证
+
+- T4.10–T4.17 的数字只读了公开运行记录与任务日志，原始结果表在受控环境，未复核。
+- Tex 拆分重跑的 NaN 成因未定位（只读了日志与输出表，未读脚本内部逻辑）。
+- 12/10 的队列核对与 Lin–Chandra 复核日志仍只在服务器或本地，未入库，本次未改变这一状态。
+
+## 建议的 commit message
+
+`records: five-workstream recheck 2026-12-14 - board and status updated for T2 (relabel, DIALOGUE pilot negative, Tex findings, cohort expansion), T3 (Xenium modules v1, plan v2), T4 (T4.1-17 audit) and T5`

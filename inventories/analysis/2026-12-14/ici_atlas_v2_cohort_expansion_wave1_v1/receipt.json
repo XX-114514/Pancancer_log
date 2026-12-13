@@ -1,0 +1,25 @@
+{
+ "run": "20261214_ici_atlas_v2_cohort_expansion_wave1_v1",
+ "step": "download GSE314906_whole.h5ad",
+ "started": "2026-12-14",
+ "state": "in_progress",
+ "target_bytes": 25120958793,
+ "target_gib": 23.4,
+ "tool": "aria2c -c -x16 -s16 -k 10M via the local proxy tunnel, up to 200 retry passes, resumable",
+ "observed_rates_bytes_per_s": {
+   "server_proxy_1conn": 56320,
+   "server_direct_1conn": 16623,
+   "server_direct_aria2c_6conn": 87040,
+   "server_proxy_aria2c_16conn": 112640,
+   "local_mac_1conn": 339654
+ },
+ "eta_hours_at_launch": 68,
+ "disk_free_data4_at_launch": "2.9T",
+ "checksum": "unknown until the download completes; GEO publishes no md5 for this file",
+ "partial_read_probe": "h5py over HTTP range reads works in principle (NCBI returns 206; a readinto file-like is enough) but NCBI answered 503 while our own 16 connections were running; not used this round, probe.py kept in the run directory",
+ "not_done": [
+   "pre-spec 3.2 sorting/lineage agreement check",
+   "pre-spec 3.3 program-gene presence check",
+   "GSE232240_RAW.tar (59 MB) not fetched"
+ ]
+}
