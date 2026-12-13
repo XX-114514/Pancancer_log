@@ -18,7 +18,7 @@
 - **T2：** 整合完成（[冻结候选版 v2](runs/20261209_ici_atlas_v2_freeze_candidate_v2.md)第六节）：骨架 159 万细胞、7 个来源，分选肿瘤 132 万经映射。治疗前后 CoVarNet 试点（三个来源 76 名配对患者，[预登记与结果](docs/ICI_ATLAS_V2_COVARNET_PILOT_PREREG_20261210.md)）没有模块满足治疗效应规则；Tex–CXCL13 CD4–Treg 模块（K=8 CM08）三个来源同向上升（联合 p = 0.016），只有一个来源单独显著，与应答无关（联合 p = 0.97）。DIALOGUE 状态程序试点（202 个样本、4 类细胞）拟合中。大类标签核查发现 scANVI 把骨架中 26–41% 的作者 T 细胞判成 NK，需修标签后重训（同一运行记录第七节）。
 - **T3：** 层 B 试点完成；层 A 选定 45 个 Visium 系列后暂停下载，空间工作改到另一台服务器，等访问方式。
 - **T4：** 稳健性检验完成。IFN/MHC-II–Tex 共变在控制肿瘤 IFN-γ 应答后消失（[运行记录](runs/20261209_T4_ifn_mhc2_tex_adjustment_v1.md)）；只剩空间相邻检验。
-- **T5：** 恶性视图完成，F9 为唯一恶性–TME 耦合因子，CNV 高置信复查和 TNBC 空间检验支持其不是正常上皮混入或纯离体缺血。另有一组后验结果只在负责会话本地未提交的日志里：原稿 Tex/Treg 状态迁移到 `tme_v1` 后，F10 在 50 个来源、649 个单位上与 Tex（r 0.35）、Treg（r 0.44）正相关，Treg–Tex 耦联 r0 0.42 重现。DIALOGUE 在 `tme_v1`、`integration_v2` 上未开始。
+- **T5：** 恶性视图完成，F9 为唯一恶性–TME 耦合因子，CNV 高置信复查和 TNBC 空间检验支持其不是正常上皮混入或纯离体缺血。另有一组后验结果的明细已于 2026-12-13 补入本仓库（[试点结果汇总](inventories/analysis/2026-12-10/T5_mofacell_tme_v1_pilot_summary_v1/README.md)；所引任务日志追加仍未提交）：原稿 Tex/Treg 状态迁移到 `tme_v1` 后，F10 在 50 个来源、649 个单位上与 Tex（r 0.35）、Treg（r 0.44）正相关，Treg–Tex 耦联 r0 0.42 重现。DIALOGUE 在 `tme_v1`、`integration_v2` 上未开始。
 - **配额：** 项目组 1,929 / 2,048 GB，距图谱 v2 计划的 1,950 GB 停止线约 21 GB；`/home` 100%。
 
 ## 2026-12-12 T3 恶性程序 × 空间模块：方案 v2 已冻结

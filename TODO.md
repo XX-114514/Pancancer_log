@@ -101,7 +101,7 @@
 
 - [x] `integration_v2` 加恶性视图已完成，见[运行记录](runs/20261208_integration_v2_MOFAcell_malignant_view_v1.md)：F7、F9 通过；F9 是唯一的恶性–TME 耦合因子（恶性缺氧/p-EMT、炎性 CAF、CXCL 巨噬、激活 Treg、血管生成内皮）。只用 CNV 高置信恶性细胞时保留 94–100%。
 - [x] F9 空间检验：三阴乳腺癌 Xenium 5K 上切片内局部共变成立、恶性缺氧随离血管距离上升（[运行记录](runs/20261209_F9_spatial_TNBC_v1.md)）；肾癌重复局部共变，黑色素瘤重复缺氧梯度，两者都未完整重复（[运行记录](runs/20261209_F9_spatial_replication_RCC_MEL_v1.md)）。
-- [x] F10 与 Tex/Treg（后验，各自预登记）：原稿 T 细胞状态迁移到 `tme_v1` 后，在 50 个未参与参考集的来源、649 个单位上，F10 与 Tex r 0.35、与 Treg r 0.44（置换 p = 0.0001）；去掉 T_NK 视图重拟合、控制 F6 后仍在；Treg–Tex 耦联 r0 0.42 重现，F10 只吸收约 21%。依据是负责会话在本地写好、尚未提交的任务日志追加和汇总；提交前本仓库没有这些结果的明细。
+- [x] F10 与 Tex/Treg（后验，各自预登记）：原稿 T 细胞状态迁移到 `tme_v1` 后，在 50 个未参与参考集的来源、649 个单位上，F10 与 Tex r 0.35、与 Treg r 0.44（置换 p = 0.0001）；去掉 T_NK 视图重拟合、控制 F6 后仍在；Treg–Tex 耦联 r0 0.42 重现，F10 只吸收约 21%。明细见[试点结果汇总](inventories/analysis/2026-12-10/T5_mofacell_tme_v1_pilot_summary_v1/README.md)（2026-12-13 补入本仓库）。该页数字所引的任务日志追加仍只在负责会话本地，未提交。
 - [ ] DIALOGUE：只在 T2 的 ICI 图谱上开始（见 T2 一节）；在 `tme_v1`、`integration_v2` 上仍未开始。
 - [ ] 跨方法一致性矩阵；F6 与 T 细胞状态比例相关的原因。
 
