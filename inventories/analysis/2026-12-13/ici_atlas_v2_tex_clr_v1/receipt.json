@@ -1,0 +1,22 @@
+{
+ "units": 393,
+ "patients": 258,
+ "sources": 12,
+ "fine_labels_in_composition": 36,
+ "parts": {
+  "CD4": 9,
+  "CD8": 9
+ },
+ "parameterisations": [
+  "within",
+  "clr_compartment",
+  "clr_tnk",
+  "logdens"
+ ],
+ "pseudocount": 0.5,
+ "perm": 10000,
+ "perm_loo": 2000,
+ "seed": 20261213,
+ "note": "pre-registered decision rules unchanged; this is the post-hoc fix of the E1c closure flaw",
+ "seconds": 419
+}

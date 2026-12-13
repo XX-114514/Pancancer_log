@@ -1,0 +1,5 @@
+comparison	source	clusters	labels_recovered	labels_lost	cell_agreement	cell_agreement_high_conf	ari_vs_reference_partition	ami_vs_reference_partition
+leiden_r1	same_latent	14	12	24	0.5667	0.6854	0.3684	0.6123
+leiden_r2	same_latent	32	24	12	0.758	0.8023	0.6405	0.7369
+leiden_r3	same_latent	46	26	10	0.9048	0.9599	1.0	1.0
+alt_leiden_r3	converged_latent	58	23	13	0.6214	0.6833	0.4264	0.5155
