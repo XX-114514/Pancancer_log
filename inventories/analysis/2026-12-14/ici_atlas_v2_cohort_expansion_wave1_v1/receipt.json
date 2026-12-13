@@ -29,8 +29,9 @@
  "lesson": "after any multi-segment download of a large file, compare sampled blocks against the original; size alone is not enough. verify.sh in the run directory does this",
  "prespec_3_3_gene_presence": "PASS: all 48 program genes and all 7 lineage markers present in both var and raw/var; no program needs to be skipped for this source",
  "not_done": [
-  "pre-spec 3.2 sorting and lineage agreement check (threshold 0.90) - now possible, rules must be fixed first",
-  "GSE232240_RAW.tar (59 MB) not fetched"
+  "the same 3.2 agreement check on GSE232240, whose cell_type column is already CD8/CD4/M/B/NK",
+  "whether GSE232240's hashing batch structure (seq_run, new_hash_ID) is orthogonal to our unit definition"
  ],
- "cleanup": "2026-12-14: the four dead files were deleted - the half-finished HTTPS sparse file and its aria2 control file, the 15 MB curl stub, and the corrupt lftp file (26,801,185,217 bytes, md5 92af35c97da16f9be42111960016e555). About 28 GB of real disk recovered. aria_ftp.h5ad was confirmed intact first (size, md5 and an h5py open showing 750,132 obs rows). The run directory now holds only the verified matrix, the two checksum files, and the scripts and logs."
+ "cleanup": "2026-12-14: the four dead files were deleted - the half-finished HTTPS sparse file and its aria2 control file, the 15 MB curl stub, and the corrupt lftp file (26,801,185,217 bytes, md5 92af35c97da16f9be42111960016e555). About 28 GB of real disk recovered. aria_ftp.h5ad was confirmed intact first (size, md5 and an h5py open showing 750,132 obs rows). The run directory now holds only the verified matrix, the two checksum files, and the scripts and logs.",
+ "prespec_3_2_agreement": "PASS: 0.9391 over 150,384 callable cells, threshold 0.90. Rules were fixed in amendment 6 before computing anything. Coverage 0.680; of the cells our markers call CD4 only 0.8399 are CD4 to the depositor, so our own CD4 call is the dirtier of the two and is reported rather than used. No patient sits anywhere near a reversal: 52 scored, minimum 0.8824, 7 below 0.90 in a continuous tail. All 8 samples under 0.90 are baseline; baseline 0.9350 against on-treatment 0.9490."
 }
