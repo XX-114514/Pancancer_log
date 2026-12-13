@@ -219,3 +219,14 @@
 ## 建议的 commit message
 
 `records: five-workstream recheck 2026-12-14 - board and status updated for T2 (relabel, DIALOGUE pilot negative, Tex findings, cohort expansion), T3 (Xenium modules v1, plan v2), T4 (T4.1-17 audit) and T5`
+
+## 更正（2026-12-14 晚）：12/14 复核里"Tex 拆两类输出不可用"的判断是错的
+
+12/14 复核在看板和 STATUS 里写了"Tex 拆两类的重跑输出不可用"。依据是服务器 `logs/texsplit_node_paired.log`（20:53:28）里 `mean_delta` 全为 NaN、`perm_p` 与 `bh_q` 都是 0.0001。核对后这一判断不成立：
+
+- 该日志是 20:53 那次运行留下的，之后 `13_pilot_paired_test.py` 于 20:56:26 修好，节点检验被重跑，`node_tests/paired/*.tsv`（20:56:57）是修复后的结果，数值正常（例如主对比联合 `mean_delta` 0.036、`perm_p` 0.045）。陈旧日志没有被覆盖，我只看了日志就下了结论。
+- NaN 成因：该脚本原先对每个单元的列做 sum=1 归一化，这对模块活性份额是正确的；但节点检验只给两行频率，两行都为 0 的单元（279 个里有 20 个，已核）得到 0/0=NaN，置换比较 `abs(null) >= abs(nan)` 恒为假，计数为 0，于是 p 一律落到下界 1/(10000+1)=9.999e-5。修法是加 `--raw-rows`，输入行按原样使用（节点频率本来就是母类内份额）。模块检验仍走默认归一化，不受影响。
+- `run_texsplit.sh` 的 "command not found" 与 "syntax error near unexpected token \`done'" 是另一回事：bash 按字节偏移逐段读取正在运行的脚本，而该文件在运行中被改写（20:56:35），偏移错位后读到残缺的 token。受影响的只有最后一步（与上一次拟合的模块比较），已事后补跑。
+- 负责会话已在 2026-12-14 用提交 `4d571001` 记录了同样的成因与修法，并补齐了结果；本次更正与之一致。
+
+教训：服务器上的日志与结果表时间戳不一致时，以结果表为准，并核对脚本的 mtime 是否落在运行区间内。
