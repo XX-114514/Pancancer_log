@@ -2,12 +2,15 @@
 Primary: does the paired CM04 change (post - pre, main contrasts) differ between responders and non-responders?
 Statistic per source: mean(delta | R) - mean(delta | NR); joint: equal-weight mean over sources.
 p: response labels permuted within source (10,000). Secondary: all modules (BH), baseline and post activity, GSE236581 CR vs non-CR.
-usage: 15_pilot_response.py H.tsv unit_metadata.tsv clinical_manifest_units.tsv OUTDIR [--primary CM04]"""
+With --raw-rows the input rows are used as given (no column normalisation).
+usage: 15_pilot_response.py H.tsv unit_metadata.tsv clinical_manifest_units.tsv OUTDIR [--primary CM04] [--raw-rows]"""
 import argparse, json, os, re, numpy as np, pandas as pd
 p = argparse.ArgumentParser(); [p.add_argument(x) for x in ("H", "meta", "manifest", "out")]
-p.add_argument("--primary", default="CM04"); p.add_argument("--perm", type=int, default=10000); p.add_argument("--seed", type=int, default=20261210); a = p.parse_args()
+p.add_argument("--primary", default="CM04"); p.add_argument("--perm", type=int, default=10000); p.add_argument("--seed", type=int, default=20261210)
+p.add_argument("--raw-rows", action="store_true"); a = p.parse_args()
 os.makedirs(a.out, exist_ok=True); rng = np.random.default_rng(a.seed)
-H = pd.read_csv(a.H, sep="\t", index_col=0); H.columns = [c.replace("unit:", "", 1) for c in H.columns]; H = H / H.sum(0)
+H = pd.read_csv(a.H, sep="\t", index_col=0); H.columns = [c.replace("unit:", "", 1) for c in H.columns]
+if not a.raw_rows: H = H / H.sum(0)
 U = pd.read_csv(a.meta, sep="\t", index_col=0, dtype=str, keep_default_na=False); U = U.loc[U.index.isin(H.columns)]
 M = pd.read_csv(a.manifest, sep="\t", dtype=str, keep_default_na=False)
 CON = {"GSE246613": ("Base", "PD1"), "GSE286827": ("pre", "post"), "GSE236581": ("I", "II")}

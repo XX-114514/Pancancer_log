@@ -4,15 +4,16 @@ Contrasts (pre-specified): GSE246613 Base -> PD1; GSE286827 pre -> post; GSE2365
 Sensitivity contrasts: GSE246613 Base -> RTPD1; GSE236581 I -> last available stage.
 Inference: sign-flip permutation within patients (10,000), per source and for the equal-weight mean of source means; BH over modules.
 No model standard errors are used. A module counts as a treatment effect only if >= 2 sources agree in sign with per-source p < 0.05.
-usage: 13_pilot_paired_test.py H_TSV UNIT_METADATA OUT_DIR [--perm 10000]"""
+With --raw-rows the input rows are used as given (no column normalisation): for node frequencies, which are already within-parent shares.
+usage: 13_pilot_paired_test.py H_TSV UNIT_METADATA OUT_DIR [--perm 10000] [--raw-rows]"""
 import argparse, json
 from pathlib import Path
 import numpy as np, pandas as pd
 p = argparse.ArgumentParser(); p.add_argument("H"); p.add_argument("meta"); p.add_argument("out"); p.add_argument("--perm", type=int, default=10000)
-p.add_argument("--seed", type=int, default=20261210); a = p.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(a.seed)
+p.add_argument("--seed", type=int, default=20261210); p.add_argument("--raw-rows", action="store_true"); a = p.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(a.seed)
 H = pd.read_csv(a.H, sep="\t", index_col=0); H.columns = H.columns.str.replace("^unit:", "", regex=True)
 if H.shape[0] > H.shape[1]: H = H.T                                          # modules x units
-H = H / H.sum(0)
+if not a.raw_rows: H = H / H.sum(0)
 U = pd.read_csv(a.meta, sep="\t", index_col=0, dtype=str, keep_default_na=False)
 dropped_units = sorted(set(U.index) - set(H.columns)); U = U.loc[U.index.isin(H.columns)]   # all-zero units are dropped by the fit
 CON = {"main": {"GSE246613": ("Base", "PD1"), "GSE286827": ("pre", "post"), "GSE236581": ("I", "II")},

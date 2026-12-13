@@ -14,8 +14,8 @@ P = sys.argv[1]; X = pd.read_csv(f"{P}/frequency/frequency_author_zero.tsv", sep
 X = X.drop(columns=["majorCluster"]).loc[[i for i in ("CD8T_Tex_term", "CD8T_Tex_GZMK") if i in X.index]]
 X.to_csv(f"{P}/node_tests/node_rows.tsv", sep="\t"); print(X.shape, list(X.index))
 PY
-$py scripts/13_pilot_paired_test.py $P/node_tests/node_rows.tsv $P/frequency/unit_metadata.tsv $P/node_tests/paired > logs/texsplit_node_paired.log 2>&1 || st NODE_PAIRED_FAILED
-$py scripts/15_pilot_response.py $P/node_tests/node_rows.tsv $P/frequency/unit_metadata.tsv $L $P/node_tests/response --primary CD8T_Tex_term > logs/texsplit_node_response.log 2>&1 || st NODE_RESPONSE_FAILED
+$py scripts/13_pilot_paired_test.py $P/node_tests/node_rows.tsv $P/frequency/unit_metadata.tsv $P/node_tests/paired --raw-rows > logs/texsplit_node_paired.log 2>&1 || st NODE_PAIRED_FAILED
+$py scripts/15_pilot_response.py $P/node_tests/node_rows.tsv $P/frequency/unit_metadata.tsv $L $P/node_tests/response --primary CD8T_Tex_term --raw-rows > logs/texsplit_node_response.log 2>&1 || st NODE_RESPONSE_FAILED
 st NODE_TESTS_DONE
 # secondary: CoVarNet refit on the split node set
 d=$P/fit_author_zero; mkdir -p $d; cp $P/frequency/frequency_author_zero.tsv $d/frequency.tsv
