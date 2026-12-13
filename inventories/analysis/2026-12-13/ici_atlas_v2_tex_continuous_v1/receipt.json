@@ -1,0 +1,124 @@
+{
+ "units": 393,
+ "patients": 258,
+ "sources": 12,
+ "programs": {
+  "terminal_exhaustion": {
+   "compartment": "CD8",
+   "genes": [
+    "PDCD1",
+    "CTLA4",
+    "LAG3",
+    "HAVCR2",
+    "TIGIT",
+    "TOX",
+    "ENTPD1",
+    "LAYN",
+    "RBPJ",
+    "BATF"
+   ],
+   "missing": [],
+   "null_pool": 1317,
+   "null_sets": 1000
+  },
+  "pre_exhaustion_GZMK": {
+   "compartment": "CD8",
+   "genes": [
+    "GZMK",
+    "EOMES",
+    "CXCR3",
+    "CRTAM",
+    "CD28",
+    "SLAMF6"
+   ],
+   "missing": [],
+   "null_pool": 1382,
+   "null_sets": 1000
+  },
+  "cytotoxic_effector": {
+   "compartment": "CD8",
+   "genes": [
+    "GZMB",
+    "PRF1",
+    "GNLY",
+    "NKG7",
+    "KLRD1",
+    "FGFBP2",
+    "FCGR3A",
+    "KLRG1"
+   ],
+   "missing": [],
+   "null_pool": 1135,
+   "null_sets": 1000
+  },
+  "naive_memory": {
+   "compartment": "CD8",
+   "genes": [
+    "TCF7",
+    "LEF1",
+    "SELL",
+    "CCR7",
+    "IL7R",
+    "BACH2"
+   ],
+   "missing": [],
+   "null_pool": 1840,
+   "null_sets": 1000
+  },
+  "proliferation": {
+   "compartment": "CD8",
+   "genes": [
+    "MKI67",
+    "TOP2A",
+    "STMN1",
+    "TYMS",
+    "PCNA"
+   ],
+   "missing": [],
+   "null_pool": 1987,
+   "null_sets": 1000
+  },
+  "CD4_Treg": {
+   "compartment": "CD4",
+   "genes": [
+    "FOXP3",
+    "IL2RA",
+    "IKZF2",
+    "TNFRSF4",
+    "TNFRSF18",
+    "CCR8"
+   ],
+   "missing": [],
+   "null_pool": 1544,
+   "null_sets": 1000
+  },
+  "CD4_Tph_CXCL13": {
+   "compartment": "CD4",
+   "genes": [
+    "CXCL13",
+    "TOX2",
+    "IL21",
+    "CD200",
+    "BTLA",
+    "POU2AF1",
+    "MAF"
+   ],
+   "missing": [],
+   "null_pool": 2130,
+   "null_sets": 1000
+  }
+ },
+ "perm": 10000,
+ "perm_loo": 2000,
+ "null_sets": 1000,
+ "det_tol": 0.3,
+ "seed": 20261213,
+ "families": {
+  "C1": 9,
+  "C2": 6,
+  "C3_imaging_clinical": 8,
+  "C3_pathological": 8
+ },
+ "rule": "a statistic counts only if both p_perm and gene_null_p are small; spec ICI_ATLAS_V2_TEX_CONTINUOUS_SPEC_20261213.md",
+ "seconds": 342
+}

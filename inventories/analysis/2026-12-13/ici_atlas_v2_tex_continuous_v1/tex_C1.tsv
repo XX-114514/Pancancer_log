@@ -1,0 +1,10 @@
+x	y	units	patients	sources	r	p_perm	units_not_permutable	gene_null_p	loo_worst_p	loo_worst_source_removed	loo_sign_flip	q_BH
+terminal_exhaustion	CD4_Treg	393	258	12	0.5466	9.999000099990002e-05	1	0.0879	0.0005	GSE123813	False	0.0001
+terminal_exhaustion	CD4_Tph_CXCL13	393	258	12	0.6434	9.999000099990002e-05	1	0.001	0.0005	GSE123813	False	0.0001
+pre_exhaustion_GZMK	CD4_Treg	393	258	12	0.0101	0.8537146285371463	1	1.0	0.947	GSE206325	True	1.0
+pre_exhaustion_GZMK	CD4_Tph_CXCL13	393	258	12	0.1934	0.0013998600139986002	1	0.8931	0.0325	GSE236581	False	0.0042
+terminal_exhaustion	cytotoxic_effector	393	258	12	0.3961	9.999000099990002e-05	1	0.7852	0.0005	GSE123813	False	0.0001
+terminal_exhaustion	naive_memory	393	258	12	-0.4503	9.999000099990002e-05	1	0.4246	0.0005	GSE123813	False	0.0001
+pre_exhaustion_GZMK	cytotoxic_effector	393	258	12	-0.0361	0.5158484151584841	1	0.981	0.8521	GSE286827	True	1.0
+pre_exhaustion_GZMK	naive_memory	393	258	12	0.2072	9.999000099990002e-05	1	0.5564	0.002	GSE236581	False	0.0002
+CD4_Treg	CD4_Tph_CXCL13	393	258	12	0.4221	9.999000099990002e-05	1	0.3696	0.0005	GSE123813	False	0.0002

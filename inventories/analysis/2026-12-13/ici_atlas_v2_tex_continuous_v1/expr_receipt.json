@@ -1,0 +1,16 @@
+{
+ "units": 393,
+ "genes": 16788,
+ "compartments": [
+  "CD4",
+  "CD8"
+ ],
+ "pointers": 20,
+ "cells_used": 1460939,
+ "cells_by_compartment": {
+  "CD4": 735580,
+  "CD8": 725359
+ },
+ "normalisation": "panel CP10K then log1p, per cell; unit value is the arithmetic mean over the unit's cells of that compartment",
+ "seconds": 377
+}

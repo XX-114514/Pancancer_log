@@ -1,0 +1,7 @@
+variable	patients	sources	mean_post_minus_pre	p_perm	gene_null_p	q_BH
+terminal_exhaustion	80	5	0.2123	0.07219278072192781	0.0589	0.0866
+pre_exhaustion_GZMK	80	5	0.2248	0.039196080391960805	0.0769	0.0392
+cytotoxic_effector	80	5	0.0416	0.7365263473652635	0.7313	1.0
+naive_memory	80	5	-0.2276	0.09509049095090491	0.0569	0.1426
+proliferation	80	5	0.0916	0.48255174482551744	0.4945	0.9651
+diff_preex_minus_terminal	80	5	-0.0271	0.7985201479852014	0.8711	1.0
