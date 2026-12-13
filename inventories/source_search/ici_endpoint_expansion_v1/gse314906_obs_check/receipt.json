@@ -1,0 +1,21 @@
+{
+ "accession": "GSE314906",
+ "file": "GSE314906_whole_obs.csv.gz",
+ "bytes": 52225040,
+ "md5": "a3d1b9d9e7a5ec2867589485f613532f",
+ "downloaded": "2026-12-13",
+ "h5ad_downloaded": false,
+ "cells": 750132,
+ "patients": 52,
+ "samples": 81,
+ "paired_patients_raw": 29,
+ "units_passing_floor": 75,
+ "units_total": 81,
+ "paired_patients_after_floor": 23,
+ "patients_pathological_endpoint": 41,
+ "patients_imaging_endpoint": 39,
+ "patients_both_endpoints": 37,
+ "endpoint_agreement": 0.6486,
+ "floor": "n_TNK>=200 & CD8>=100 & CD4>=100, lineage read from the deposited subtype column",
+ "note": "labels in the deposited obs table only; nothing re-derived from expression"
+}
