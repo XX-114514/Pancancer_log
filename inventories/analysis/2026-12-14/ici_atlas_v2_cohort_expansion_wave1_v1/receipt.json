@@ -4,33 +4,33 @@
  "date": "2026-12-14",
  "state": "complete",
  "file": {
-   "bytes": 26801185217,
-   "gib": 24.96,
-   "md5": "6daa6d6ffab59cf8ac877a1e03df6f71",
-   "cells": 750132,
-   "genes": 28139,
-   "X": "csr_matrix, log-normalised",
-   "raw_X": "csr_matrix, integer counts"
+  "bytes": 26801185217,
+  "gib": 24.96,
+  "md5": "6daa6d6ffab59cf8ac877a1e03df6f71",
+  "cells": 750132,
+  "genes": 28139,
+  "X": "csr_matrix, log-normalised",
+  "raw_X": "csr_matrix, integer counts"
  },
  "transport": "aria2c -c -x8 -s8 -k 64M over ftp://, no proxy, about 14 minutes",
  "verification": "size matches the FTP listing; HDF5 magic correct; 24 evenly spaced 1 MB blocks compared against the FTP original, 24/24 identical; h5py opens the file and lists all top-level nodes",
  "checksum_note": "GEO publishes no official md5 for this file, so ours is only for our own later consistency checks",
  "observed_rates_bytes_per_s": {
-   "https_proxy_1conn": 56320,
-   "https_direct_1conn": 16623,
-   "https_proxy_aria2c_16conn": 112640,
-   "ftp_direct_1conn": 1518719,
-   "ftp_direct_lftp_pget_8seg": 37873664,
-   "ftp_direct_lftp_pget_16seg": 44378112,
-   "ftp_direct_aria2c_8conn": 32505856
+  "https_proxy_1conn": 56320,
+  "https_direct_1conn": 16623,
+  "https_proxy_aria2c_16conn": 112640,
+  "ftp_direct_1conn": 1518719,
+  "ftp_direct_lftp_pget_8seg": 37873664,
+  "ftp_direct_lftp_pget_16seg": 44378112,
+  "ftp_direct_aria2c_8conn": 32505856
  },
  "pitfall_1": "the HTTPS Content-Length was 25120958793, 1.68 GB short of the true 26801185217; the HTTPS route would have produced a truncated file that aria2c reports as complete",
  "pitfall_2": "lftp pget -n 16 produced a corrupt file of exactly the right size and with a valid HDF5 magic; h5py failed with bad symbol table node signature and 3 of 9 sampled segment boundaries differed from the original",
  "lesson": "after any multi-segment download of a large file, compare sampled blocks against the original; size alone is not enough. verify.sh in the run directory does this",
  "prespec_3_3_gene_presence": "PASS: all 48 program genes and all 7 lineage markers present in both var and raw/var; no program needs to be skipped for this source",
  "not_done": [
-   "pre-spec 3.2 sorting and lineage agreement check (threshold 0.90) - now possible, rules must be fixed first",
-   "GSE232240_RAW.tar (59 MB) not fetched",
-   "two dead files left in the run directory need deletion: the half-finished HTTPS sparse file and the corrupt lftp file (the latter occupies nearly 25 GB of real disk)"
- ]
+  "pre-spec 3.2 sorting and lineage agreement check (threshold 0.90) - now possible, rules must be fixed first",
+  "GSE232240_RAW.tar (59 MB) not fetched"
+ ],
+ "cleanup": "2026-12-14: the four dead files were deleted - the half-finished HTTPS sparse file and its aria2 control file, the 15 MB curl stub, and the corrupt lftp file (26,801,185,217 bytes, md5 92af35c97da16f9be42111960016e555). About 28 GB of real disk recovered. aria_ftp.h5ad was confirmed intact first (size, md5 and an h5py open showing 750,132 obs rows). The run directory now holds only the verified matrix, the two checksum files, and the scripts and logs."
 }
