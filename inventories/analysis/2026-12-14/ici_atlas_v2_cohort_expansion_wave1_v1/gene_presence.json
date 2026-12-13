@@ -1,0 +1,44 @@
+{
+ "terminal_exhaustion": {
+  "n": 10,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "pre_exhaustion_GZMK": {
+  "n": 6,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "cytotoxic_effector": {
+  "n": 8,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "naive_memory": {
+  "n": 6,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "proliferation": {
+  "n": 5,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "CD4_Treg": {
+  "n": 6,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "CD4_Tph_CXCL13": {
+  "n": 7,
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "lineage_markers": {
+  "missing_in_var": [],
+  "missing_in_raw": []
+ },
+ "genes_var": 28139,
+ "genes_raw": 28139,
+ "cells": 750132
+}
