@@ -1,0 +1,58 @@
+{
+ "accession": "GSE301741",
+ "checked": "2026-12-13",
+ "downloaded": [
+  "GSE301741_series_matrix.txt.gz (6.1 kB)"
+ ],
+ "not_downloaded": [
+  "GSE301741_RAW.tar (587 MB)",
+  "GSE301741_Seurat_Object_QCpass_137020cells_withMetaData.rds (12 GB)"
+ ],
+ "pmid": "41923630",
+ "pmc": "PMC13130666",
+ "doi": "10.1016/j.xcrm.2026.102715",
+ "samples": 58,
+ "gex_samples": 34,
+ "tcr_samples": 24,
+ "patients": 16,
+ "paired_patients_gex": 11,
+ "paired_with_same_T_sorting": [
+  "OCSCC1",
+  "OCSCC13",
+  "OCSCC31",
+  "OCSCC34",
+  "OCSCC35",
+  "OCSCC36",
+  "OCSCC37"
+ ],
+ "paired_with_changed_T_sorting": [
+  "LSCC20",
+  "LSCC21",
+  "OCSCC3",
+  "OCSCC38"
+ ],
+ "post_only_patients": [
+  "OCSCC12",
+  "OCSCC19",
+  "OCSCC30",
+  "OCSCC33",
+  "OPSCC41"
+ ],
+ "response_definition": "pTR-2 (>50% tumour regression) or pTR-1 (10-50%) = responder; <10% = non-responder (paper STAR Methods)",
+ "per_patient_labels_found": false,
+ "where_labels_are_not": [
+  "GEO sample characteristics (tissue/timepoint/library type/cell type/disease only)",
+  "paper Tables S1-S5 (gene signature and DE tables)",
+  "paper full text (aggregate counts only)"
+ ],
+ "paper_reported_counts": {
+  "pre_samples": 11,
+  "post_samples": 16,
+  "matched_patients": 10,
+  "matched_responders": 5,
+  "matched_non_responders": 5
+ },
+ "discrepancy": "GEO shows 11 patients with gene-expression libraries at both timepoints; the paper reports 10 matched. Unresolved.",
+ "cells_qc_pass_paper": 137020,
+ "cells_profiled_paper": 179560
+}
