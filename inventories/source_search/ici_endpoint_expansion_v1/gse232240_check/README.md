@@ -80,7 +80,7 @@ CD8 11,678、CD4 8,957、NK 3,115。逐单元计数见 `gse232240_units.tsv`。
 
 ## 2026-12-14 补:拿到逐细胞表后的核对,此前的投影全部坐实
 
-`GSE232240_RAW.tar`(61,460,480 字节)已取到并解包。包内 20 个文件:1 个计数矩阵
+`GSE232240_RAW.tar`(61,460,480 字节)已取到并解包。**注意:GEO 这个 tar 里的计数矩阵成员是坏的**,计数数据实际取自逐样本路径 `geo/samples/GSM7324nnn/GSM7324294/suppl/`,详见 [`geo_archive_corruption_GSE232240.md`](../../../analysis/2026-12-14/ici_atlas_v2_cohort_expansion_wave1_v1/geo_archive_corruption_GSE232240.md)。包内 20 个文件:1 个计数矩阵
 (`GSM7324294_Count_data_IMCISION.txt.gz`,基因 × 细胞的稠密 TSV)、1 个元数据表
 (`GSM7324295`,32,399 行)、18 个 TCRβ —— 与此前判断一致,后者是 PBMC,不进主分析。
 

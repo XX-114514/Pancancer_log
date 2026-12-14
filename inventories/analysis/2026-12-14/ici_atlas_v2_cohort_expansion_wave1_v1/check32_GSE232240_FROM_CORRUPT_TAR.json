@@ -1,0 +1,161 @@
+{
+ "all_cells": {
+  "label": "all assignable cells",
+  "cells_in_check": 20635,
+  "dep_CD8": 11678,
+  "dep_CD4": 8957,
+  "callable": 14813,
+  "coverage": 0.7178580082384298,
+  "both_markers": 0.0148776350860189,
+  "neither_marker": 0.26726435667555126,
+  "AGREEMENT_PRIMARY": 0.9316141227300344,
+  "dep_CD8_we_CD8": 9661,
+  "dep_CD8_we_CD4": 286,
+  "dep_CD4_we_CD4": 4139,
+  "dep_CD4_we_CD8": 727,
+  "rate_given_dep_CD8": 0.9712476123454308,
+  "rate_given_dep_CD4": 0.8505959720509659,
+  "rate_given_our_CD8": 0.93001540238737,
+  "rate_given_our_CD4": 0.9353672316384181
+ },
+ "eligible_units": {
+  "label": "the 25 eligible units",
+  "cells_in_check": 18764,
+  "dep_CD8": 10457,
+  "dep_CD4": 8307,
+  "callable": 13480,
+  "coverage": 0.7183969302920487,
+  "both_markers": 0.01550842037945001,
+  "neither_marker": 0.2660946493285014,
+  "AGREEMENT_PRIMARY": 0.9293768545994066,
+  "dep_CD8_we_CD8": 8662,
+  "dep_CD8_we_CD4": 267,
+  "dep_CD4_we_CD4": 3866,
+  "dep_CD4_we_CD8": 685,
+  "rate_given_dep_CD8": 0.9700974353231044,
+  "rate_given_dep_CD4": 0.8494836299714349,
+  "rate_given_our_CD8": 0.9267144538354553,
+  "rate_given_our_CD4": 0.9353980159690297
+ },
+ "by_timepoint": {
+  "pre": {
+   "label": "pre",
+   "cells_in_check": 9290,
+   "dep_CD8": 5041,
+   "dep_CD4": 4249,
+   "callable": 6490,
+   "coverage": 0.6986006458557589,
+   "both_markers": 0.016469321851453174,
+   "neither_marker": 0.28493003229278796,
+   "AGREEMENT_PRIMARY": 0.9278890600924499,
+   "dep_CD8_we_CD8": 4120,
+   "dep_CD8_we_CD4": 123,
+   "dep_CD4_we_CD4": 1902,
+   "dep_CD4_we_CD8": 345,
+   "rate_given_dep_CD8": 0.9710110770681122,
+   "rate_given_dep_CD4": 0.8464619492656876,
+   "rate_given_our_CD8": 0.9227323628219485,
+   "rate_given_our_CD4": 0.9392592592592592
+  },
+  "post": {
+   "label": "post",
+   "cells_in_check": 11345,
+   "dep_CD8": 6637,
+   "dep_CD4": 4708,
+   "callable": 8323,
+   "coverage": 0.7336271485235787,
+   "both_markers": 0.013574261789334508,
+   "neither_marker": 0.25279858968708685,
+   "AGREEMENT_PRIMARY": 0.9345188033161119,
+   "dep_CD8_we_CD8": 5541,
+   "dep_CD8_we_CD4": 163,
+   "dep_CD4_we_CD4": 2237,
+   "dep_CD4_we_CD8": 382,
+   "rate_given_dep_CD8": 0.9714235624123422,
+   "rate_given_dep_CD4": 0.8541428025964108,
+   "rate_given_our_CD8": 0.9355056559176094,
+   "rate_given_our_CD4": 0.9320833333333334
+  }
+ },
+ "per_patient": {
+  "Pat04": {
+   "n": 263,
+   "agree": 0.8593155893536122
+  },
+  "Pat10": {
+   "n": 2310,
+   "agree": 0.948051948051948
+  },
+  "Pat12": {
+   "n": 153,
+   "agree": 0.9803921568627451
+  },
+  "Pat15": {
+   "n": 2242,
+   "agree": 0.9647636039250669
+  },
+  "Pat17": {
+   "n": 941,
+   "agree": 0.9213602550478215
+  },
+  "Pat21": {
+   "n": 647,
+   "agree": 0.9474497681607419
+  },
+  "Pat22": {
+   "n": 868,
+   "agree": 0.8940092165898618
+  },
+  "Pat26": {
+   "n": 616,
+   "agree": 0.9448051948051948
+  },
+  "Pat27": {
+   "n": 1205,
+   "agree": 0.8655601659751038
+  },
+  "Pat29": {
+   "n": 466,
+   "agree": 0.9678111587982833
+  },
+  "Pat30": {
+   "n": 933,
+   "agree": 0.8478027867095391
+  },
+  "Pat31": {
+   "n": 398,
+   "agree": 0.9296482412060302
+  },
+  "Pat33": {
+   "n": 598,
+   "agree": 0.9531772575250836
+  },
+  "Pat34": {
+   "n": 546,
+   "agree": 0.9194139194139194
+  },
+  "Pat36": {
+   "n": 301,
+   "agree": 0.9069767441860465
+  },
+  "Pat37": {
+   "n": 692,
+   "agree": 0.9653179190751445
+  },
+  "Pat38": {
+   "n": 53,
+   "agree": 0.9433962264150944
+  },
+  "Pat39": {
+   "n": 1581,
+   "agree": 0.9582542694497154
+  }
+ },
+ "per_patient_summary": {
+  "n_patients": 18,
+  "min": 0.8478027867095391,
+  "median": 0.9441007106101446,
+  "max": 0.9803921568627451,
+  "below_0.90": 4
+ }
+}
