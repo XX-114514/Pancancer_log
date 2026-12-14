@@ -7,8 +7,33 @@
 [ICI 四参数化重跑](../inventories/analysis/2026-12-13/ici_atlas_v2_tex_clr_v1/README.md)、
 改写方案 [MODULE_STORY_REWRITE_20261214.md](MODULE_STORY_REWRITE_20261214.md)。
 
-**使用前请先决定两件事（见文末"待作者决定"）**：(a) ICI 图谱 v2 是否写进本文；(b) 参数化的主/次顺序。
-本草案按"写进本文"和"去闭合参数化为主"起草；若决定相反，第 4、6、12 条需要改。
+## 已应用（2026-12-14）
+
+**作者决定：暂不纳入 ICI 图谱 v2；标题一并修改。** 据此已把下列替换**写入稿件文件本身**
+（`01_preprint_v1_20261127/PanCancer_preprint_v1_en.md`，400 → 435 行，23 处 diff hunk；
+原文备份为同目录 `PanCancer_preprint_v1_en.md.bak_20261214`）。
+
+与本草案初稿的差异，均因"不纳入 ICI"：
+
+- **第 10 条（独立 ICI 释放的重复）整段未写入**，已删。
+- 第 1、2、11 条中引用 ICI 数字的从句删去（`0.305 → 0.431`、`0.187`、"两个独立对象"等）；
+  结论不变，支撑改为单一释放一侧。
+- 第 9 条加一句："We have not recomputed the curated immune-atlas edges under a closure-free
+  parameterisation, so the comparison rests on the 44-identity release." —— 不纳入 ICI 后，
+  去闭合的证据只在 44 身份释放一侧，必须明写。
+- 第 12 条"The Tex anchor"一条删去 ICI 的 0.52 / 0.44 召回，改以"capture/threshold 受限时 Tex 归属会动"表述。
+- 第 15 条方法小节删去 "Independent release" 一条，参数化由四种缩为两种（室内比例、T/NK 全体 CLR），
+  并新增 "Sensitivity designs" 一条。
+
+另外两处本草案未列、实际一并改了的：
+
+- **标题与版本行**：标题加 "from source and annotation to compositional parameterisation"；
+  副标题改为 version 2，并指向 Discussion 的 "A correction to version 1"。
+- **Fig. 6 图注**：标题改为 "A CXCL13 axis…"，(a)(c)(d) 注明参数化，新增 (f)(g) 两条占位（标 `[NEW — to be drawn]`）。
+- **Table 3 表注**：改为 "…under compartment fractions"，写明 ρ Treg–Tph 一列受共用分母影响、
+  不可读作独立性证据，并留 `[AUTHOR CHECK]` 要求补一列去闭合值或声明未算。
+
+仍待决定：参数化的主/次顺序（现按去闭合为主；若反过来则撤回不成立）。
 
 ---
 
@@ -236,13 +261,14 @@
 
 ---
 
-## 待作者决定
+## 仍待作者处理
 
-1. **ICI 图谱 v2 是否写进本文。** 第 10 条整段依赖它。若不写进来，第 1、2、11 条里引用 ICI 的数字要删掉，
-   改写的支撑就只剩单一图谱一侧——结论不变，但"两个独立对象"这句话要去掉。
-2. **参数化的主/次顺序。** 本草案以去闭合为主、室内比例为次。若相反，第 8、9、11、14 条的措辞要反过来，
-   并且"撤回独立性"这一条就无法成立（因为独立性只在室内比例下出现）。建议维持本草案的顺序，
-   理由已写在第 8 条末段。
-3. **是否把标题也改掉。** 现标题是关于图谱与审计的，不含模块主张，严格说不必改；
-   若希望突出方法学增量，可在副标题加 "and the dependence of composition modules on parameterisation"。
-4. 第 161 行的 `[AUTHOR CHECK: list]`（两个释放共享的三个 accession）仍未填。
+1. **参数化的主/次顺序**（唯一仍未定的大项）。现稿以去闭合为主、室内比例为次。若反过来，
+   第 8、9、11、14 条的措辞要反向，而且"撤回独立性"这一条无法成立——独立性只在室内比例下出现。
+   建议维持现状，理由在第 8 条末段。
+2. **两处 `[AUTHOR CHECK]`：** 原有的"两个释放共享的三个 accession"；新增的 Table 3 去闭合列
+   （补一列，或声明未对 curated states 计算）。
+3. **两张新图要画：** Fig. 6f（三对 × 四种参数化的点图）、Fig. 6g（de novo 聚类树 + 自助共簇频率）。
+   稿件里已留占位与说明，`make_figs.py` 未改动。
+4. **docx 未重新生成。** 同目录有 `md2docx.py`；是否重出 docx 与中文版由作者决定。
+5. **ICI 图谱 v2 的那段替换文本仍保留在本文件第 10 条**，等该释放可以写进论文时可直接取用。

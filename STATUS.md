@@ -1,3 +1,15 @@
+## 2026-12-14 预印本 v2 改稿已写入稿件（不含 ICI，标题一并修改）
+
+[改稿记录](docs/PREPRINT_V2_REVISED_SECTIONS_20261214.md)（含每处 OLD/NEW 与实际应用说明）。作者决定：暂不纳入 ICI 图谱 v2；标题一并改。稿件文件 400 → 435 行，23 处 diff hunk，原文已备份在稿件目录。
+
+- **标题**加 "from source and annotation to compositional parameterisation"，副标题改为 version 2 并指向 Discussion 的 "A correction to version 1"。
+- **正文新增两段：** Results §6 "De novo recovery from one frozen release"（579 单位 / 50 来源 / 22 癌种，自助共簇 0.978–1.000，并写明只用 whole_tissue 或门槛加倍时 Tex 会脱离）与 "Compositional parameterisation"（四列参数化对照表，Treg–Tph 从 0.047 翻到 0.369）。方法新增同名小节（参数化定义、流程、敏感性设计、预登记声明）。
+- **明写撤回：** Discussion 新增 "A correction to version 1" 段落，撤回"两个 CD4 伙伴互不共变"及其解读，说明成因是共用 CD4 分母的闭合效应，并指出当初选室内分母本是为避开全 T 比例的另一种闭合。
+- **预登记检验：** 第 1 条撤回 Tex–Treg 方向性预测，第 2 条改为只预测 Tex 邻域富集 CXCL13⁺ helper-like，不再预测两者占据不同邻域。
+- **图表：** Fig. 6 图注改名并标注参数化，新增 (f)(g) 两条占位（未画图，`make_figs.py` 未动）；Table 3 表注写明该表全部为室内比例、ρ Treg–Tph 一列不可读作独立性证据。
+- **不纳入 ICI 的后果已就地说明：** §6 网络结构段加一句——curated 免疫图谱的边没有在去闭合参数化下重算，该比较只落在 44 身份释放一侧。
+- 仍待：参数化主次顺序（现按去闭合为主）；两处 `[AUTHOR CHECK]`；两张新图；docx 与中文版未重新生成。
+
 ## 2026-12-14 预印本 v2 改稿：16 处逐段替换文本已写出
 
 [改稿草案](docs/PREPRINT_V2_REVISED_SECTIONS_20261214.md)。针对 `PanCancer_preprint_v1_en.md`（已投 bioRxiv v1），每处给出 OLD（已逐字核对可定位）与 NEW 替换文本及理由。依据见[改写方案](docs/MODULE_STORY_REWRITE_20261214.md)。
