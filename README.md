@@ -34,7 +34,7 @@ The harmonised atlas contains **4,720,931 cells from 1,258 sampling units and 1,
 
 [![Figure 1 · One reference for 4.7 million cells across 28 cancer labels](assets/publication/six-figures/Fig1.png)](assets/publication/six-figures/Fig1.png)
 
-**Figure 1 | Atlas composition and analysis populations.** Ribbon width represents cell counts from each source to each cancer label; the panel at right gives the three nested analysis populations. The four maps show compartment, cancer, lineage and reference identity, with grey cells for context. Spatial cohorts contribute tissue measurements only. Identity 9, shown as CD4 Tfh-like in the map legend, is the CXCL13⁺ Tph-like population named throughout the text.
+**Figure 1 | Atlas composition and analysis populations.** a, ribbon width represents cell counts from each source to each cancer label. b, the three nested analysis populations. c–f, maps of compartment, cancer, lineage and reference identity, with grey cells for context. Spatial cohorts contribute tissue measurements only. Identity 9, shown as CD4 Tfh-like in the map legend, is the CXCL13⁺ Tph-like population named throughout the text.
 
 <a name="fig2"></a>
 
@@ -46,7 +46,7 @@ Of 11 Xenium cohorts, ten spanning seven cancer types met the stability criterio
 
 [![Figure 2 · Composition and geometry give two independent views of the same states](assets/publication/six-figures/Fig2.png)](assets/publication/six-figures/Fig2.png)
 
-**Figure 2 | Two views of tissue organisation.** Clustered module weights (a), mean relative activity in the 27 cancer labels represented in the reference (b), positive spatial enrichment (c) and the 44-identity network (d). Highlighted edges are the two nominated associations: Tex with Tph-like and Treg cells, and tip-like endothelium with pericytes. [Explore the tissue maps](#extended).
+**Figure 2 | Two views of tissue organisation.** Module weights over the 44 identities, grouped by lineage, with the five highlighted identities framed (a), mean relative activity in the 27 cancer labels represented in the reference (b), positive spatial enrichment (c) and the 44-identity network (d). Highlighted edges are the two nominated associations: Tex with Tph-like and Treg cells, and tip-like endothelium with pericytes. [Explore the tissue maps](#extended).
 
 <a name="fig3"></a>
 
@@ -60,7 +60,7 @@ Pairing the same atlas identities with malignant expression placed antigen prese
 
 [![Figure 3 · Tex co-varies with Tph-like and regulatory CD4⁺ T cells](assets/publication/six-figures/Fig3.png)](assets/publication/six-figures/Fig3.png)
 
-**Figure 3 | Atlas identities throughout.** a, source-centred correlations among the 12 T/NK identities; FOXP3 CD4T, CXCL13 CD4T and LAG3 CD8T are Treg, Tph-like and Tex. b, partial correlations with malignant MHC-II given Tex, in 468 units and in 49 colorectal units. c, correlations with the independently fitted T/NK-free remodelling factor in 556 units. Each panel uses its own eligible subset.
+**Figure 3 | Atlas identities throughout.** a, source-centred correlations among the 12 T/NK identities; FOXP3 CD4T, CXCL13 CD4T and LAG3 CD8T are Treg, Tph-like and Tex. b, partial correlations with malignant MHC-II given Tex, in 468 units and in 49 colorectal units. c, loadings of all 12 identities on the independently fitted T/NK-free remodelling factor in 556 units; Treg and Tph-like are the two highest. Each panel uses its own eligible subset. The dendrogram in a is average linkage on 1 − r, drawn for this figure.
 
 <a name="fig4"></a>
 
@@ -72,7 +72,7 @@ Tumour cells accounted for 49.8% of ligand-positive cells, so malignant and non-
 
 [![Figure 4 · The Tph-like association operates at the scale of chemokine-rich regions](assets/publication/six-figures/Fig4.png)](assets/publication/six-figures/Fig4.png)
 
-**Figure 4 | A 200 µm colorectal field and the cohort-level contrast.** The same field shows cancer-cell CD74 RNA and CXCL9/10 RNA with T-cell overlays; fields were selected for joint marker coverage and illustrate the arrangement that the patient-level comparisons quantify. Helper-like CD4 in the legend denotes the marker-defined CXCL13⁺ CD4⁺ population called Tph-like in the text. Bars give the patient-level median difference at three nested scales; the right panel gives atlas expression correlations with source bootstrap intervals.
+**Figure 4 | A 200 µm colorectal field and the cohort-level contrast.** The same field shows cancer-cell CD74 RNA and CXCL9/10 RNA with T-cell overlays; fields were selected for joint marker coverage and illustrate the arrangement that the patient-level comparisons quantify. Tph-like CD4 in the legend is the marker-defined CXCL13⁺ FOXP3⁻ population named throughout the text. Bars in d give the patient-level median difference at three nested scales; e gives atlas expression correlations with source bootstrap intervals, in grey where the interval spans zero.
 
 <a name="fig5"></a>
 
@@ -84,7 +84,7 @@ Regional abundance estimates were positively associated in breast and renal sect
 
 [![Figure 5 · An endothelial–mural niche recurs in every profiled cancer type](assets/publication/six-figures/Fig5.png)](assets/publication/six-figures/Fig5.png)
 
-**Figure 5 | The vascular niche across scales.** a, median log₂ proximity enrichment within 50 µm across the seven profiled cancer types. b, endothelial and mural enrichment in three spatial modules. c, range of partial ρ across regional abundance estimates. d, expression correlations across atlas units with source bootstrap intervals; n gives the eligible units.
+**Figure 5 | The vascular niche across scales.** a, median log₂ proximity enrichment within 50 µm across the seven profiled cancer types, in descending order; ticks mark the same pair in the 15–50 µm annulus. b, endothelial and mural enrichment in three spatial modules. c, range of partial ρ across regional abundance estimates. d, expression correlations across atlas units with source bootstrap intervals; marker area follows the eligible units given with each label.
 
 <a name="fig6"></a>
 
@@ -96,7 +96,7 @@ Clear-cell renal cell carcinoma (ccRCC) separates the two properties of that nic
 
 [![Figure 6 · Distance from endothelium separates three hypoxia profiles](assets/publication/six-figures/Fig6.png)](assets/publication/six-figures/Fig6.png)
 
-**Figure 6 | Distance profiles and tissue fields.** a, local linear fits with pointwise 95% bootstrap bands; each curve is read within its own assay. b, change relative to the fitted value at 5 µm, the scale on which the three tumour types are compared. c–e, 200 µm fields with 10 µm tiles. Cyan marks endothelial cells. Colours show tumour RNA scores, not oxygen concentration. [Curve data](assets/publication/six-figures/profiles.tsv).
+**Figure 6 | Distance profiles and tissue fields.** a, change relative to the fitted value at 5 µm, the scale on which the three tumour types are compared. b, local linear fits with pointwise 95% bootstrap bands, one y axis per assay; each curve is read within its own assay. c–e, 200 µm fields with 10 µm tiles. Cyan marks endothelial cells. Colours show tumour RNA scores, not oxygen concentration. [Curve data](assets/publication/six-figures/profiles.tsv).
 
 <a name="discussion"></a>
 

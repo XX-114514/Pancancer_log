@@ -1,4 +1,4 @@
-# Figure data · 14 December 2026
+# Figure data · 15 December 2026
 
 [English paper](../../../README.md) · [中文论文](../../../README.zh-CN.md)
 
@@ -24,3 +24,31 @@ The controlled run is 20261214_atlas_web_refit_v1. Raw counts, coordinates, iden
 The independently recomputed Figure 3 matrix agrees with the [frozen T/NK export and cluster assignments](../../../inventories/analysis/2026-12-14/atlas_only_tex_module_v1/README.md) to floating-point precision across all 144 entries.
 
 [Figure S18](transfer.csv) reports the separate transfer benchmark. The full model and all six held-out fits converged. Rank agreement does not resolve the downward bias in Treg fractions.
+
+## Rendering · 15 December 2026
+
+`code/` holds the scripts that draw the six main figures. `style.py` carries the
+shared visual system (two-colour semantic axis, the contact / region / gradient
+scale ribbon, five type sizes, one outer margin); `cluster.py` is the
+average-linkage routine used for the Figure 3 dendrogram. Each script reads only
+the tables in this directory and writes one PNG:
+
+```
+cd assets/publication/six-figures/code && python3 fig3.py
+```
+
+Three panel groups could not be redrawn here, because the cell-level embeddings
+and the Xenium tiles are not in this repository. They are the published renders,
+reused at their original resolution and stored in `panels/`:
+
+| Panel group | File |
+|---|---|
+| Figure 1 c–f, the four maps and the identity key | `panels/Fig1_cf_umaps.png` |
+| Figure 4 a–b, the 200 µm colorectal field | `panels/Fig4_ab_field_maps.png` |
+| Figure 6 c–e, the 200 µm tile fields | `panels/Fig6_cde_tile_fields.png` |
+
+Figure 1's panel letters were re-lettered over the reused raster; Figure 4's
+legend was redrawn so that it reads Tph-like CD4. No value, model, annotation or
+test family changed in this pass. The dendrogram in Figure 3a is computed by
+`cluster.py` from `corr.csv` and is not an output of the clustering run reported
+in the text.
