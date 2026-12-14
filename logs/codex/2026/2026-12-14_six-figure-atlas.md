@@ -16,3 +16,7 @@ Reviewed R4 comparison and discovery records, T4.17 masks, F9 scripts, MOFAcell 
 Replaced README.md and README.zh-CN.md with six main figures, eight extended figures, S4–S17, methods and links to the original supplementary record. Added assets/publication/six-figures. English and Chinese PDFs have 33 pages each. Web and full-resolution versions have identical extracted text within language. Figures, decimal values and link targets checked against the Git index. No genotype, direct oxygen measurement, physical ligand binding or completed mIF inferred. Suggested commit: Rebuild the bilingual paper around six atlas-derived figures.
 
 Full repository validator still flags pre-existing oversize assets, unavailable working-tree links in the sparse checkout and a legacy path warning. The new tables passed. No unresolved local references in the three updated pages against the Git index.
+
+At 09:52 UTC / 17:52 UTC+8 the initial non-fast-forward rejection was resolved by fetching and merging 6e9a38e7 without rewriting history. The maximum absolute difference across 144 correlation entries against that revision was 7.78e-16 or less. Sensitivity group assignments agree.
+
+Publication verified at 09:52 UTC / 17:52 UTC+8 on remote main 1600a3805ba33675e25c828bb147c4b662e5a97b. All 19 files in the six-figure directory are tracked. The separate historical model remains under evaluation.
