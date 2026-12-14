@@ -14,7 +14,22 @@
 | TNBC 切片内跨谱系共变、缺氧—血管距离 | `2026-12-09/F9_spatial_TNBC_v1/summary_main.json` | ✓ |
 | ccRCC / 黑色素瘤复制 | `2026-12-09/F9_spatial_replication_RCC_MEL_v1/summary_{RCC,MEL}_main.json` | ✓ |
 
-**仍需服务器的只有 3a**：tme_v1 侧 F10 的逐来源表（`association.tsv`、`partial.tsv`、`units.tsv`，出自 `mofacell_pilot_20261207/10_f10_atlas_tex.py`、`11_f6_adjust.py`，`BASE=/data4/01.projects/USER002/01.xiongxin`）。点估计已全部记录在 T5 汇总页与任务日志 `ce8be96`，缺的只是画图用的逐例值。本会话 SSH 被自动审批拦下，未取。
+## 3a 的取数尝试（2026-12-14，已授权连 `life-bioinfo.cn`）
+
+**没取到 —— 产物不在这台服务器上。** 已核实：
+
+- `tme_v1.zarr` 在 `from_WEHI_20261107/zarr/tme_v1.zarr`，图谱本身在。
+- 但 `composition_state_tests.tsv`、`loso_summary.tsv`、`attenuation.tsv`、`proxy_units.tsv`、`weight_corr_main_vs_noT.tsv`、`unit_fractions.tsv` 在 `/data4/01.projects/USER002/01.xiongxin` 下**一个都没有**；`mofacell_lib.py` 也不在。
+- 日志记的运行目录是 `${PANCANCER_ROOT}/Project_v5/runs/20261207_tme_v1_MOFAcell_pilot_claude_v1/`。该机上的两个 `Project_v5` 都只有 11 月的运行（`migration_stage/m6_20261101_runs_tree`、`from_WEHI_20261107/w2o_records_tree`），没有 12 月的。
+- `from_WEHI_20261107` 顶层只有 `annotation_v5_20261212`、`integration_benchmark_20261213`、`umap_palette_20261213` 三个 12 月目录，无 MOFAcell 运行。
+
+**结论：12 月的 MOFAcell 试点跑在 WEHI HPC 上，不在旧数据服务器。** 依据 `docs/WEHI_SERVER_WORKFLOW.md`：WEHI 自 2026-10-30 起为新数据服务器，运行日志「不进入本仓库」，每次运行单独目录；而旧服务器持有冻结 zarr。本机 `~/.ssh/config` 里没有 WEHI 主机，`~/.config/pancancer/wehi_xenium.local.sh`（定义数据根与环境前缀）也只存在于 WEHI 上，本机没有。
+
+**要取 3a 需要**：WEHI 的 SSH 主机名/别名与访问授权，或由你在 WEHI 上把 `20261207_tme_v1_MOFAcell_pilot_claude_v1/` 下的 `association.tsv`、`partial.tsv`、`units.tsv`（三份都很小）拉回来。
+
+---
+
+**原记录：仍需服务器的只有 3a**：tme_v1 侧 F10 的逐来源表（`association.tsv`、`partial.tsv`、`units.tsv`，出自 `mofacell_pilot_20261207/10_f10_atlas_tex.py`、`11_f6_adjust.py`，`BASE=/data4/01.projects/USER002/01.xiongxin`）。点估计已全部记录在 T5 汇总页与任务日志 `ce8be96`，缺的只是画图用的逐例值。本会话 SSH 被自动审批拦下，未取。
 
 ---
 
