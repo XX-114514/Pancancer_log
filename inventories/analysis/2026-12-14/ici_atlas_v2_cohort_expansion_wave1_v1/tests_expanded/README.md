@@ -1,6 +1,6 @@
 # 扩队列批次一:X1–X4 结果(2026-12-14)
 
-规格:[扩队列预规格](../../../../docs/ICI_ATLAS_V2_COHORT_EXPANSION_PRESPEC_20261213.md)(修订 1–9)。
+规格:[扩队列预规格](../../../../../docs/ICI_ATLAS_V2_COHORT_EXPANSION_PRESPEC_20261213.md)(修订 1–9)。
 脚本:`scripts/T2_cohort_expansion_wave1_v1/61_cohort_expansion_tests.py`。
 **判定规则(事前写定)**:一个统计量必须**同时**通过置换 p 与基因零分布 p 才算成立。下文"过两种"即指此。
 
