@@ -36,7 +36,7 @@
 
 ## 3. The two partners have different tissue correlates
 
-> **Axis.** In the pan-cancer tumour microenvironment atlas, a multicellular expression axis recovered by multi-view factor analysis (F10) loaded on myeloid SPP1, APOE and GPNMB, stromal CTHRC1 and FN1, and endothelial ESM1 and ANGPT2 (1,094 sample units, 64 sources). The same axis appeared as the single malignant–microenvironment factor of the malignancy-inclusive fit, was retained at 94–100% when restricted to high-confidence malignant cells, and was recovered with a weight correlation of 0.93 when refitted on the strictest tier. Within triple-negative breast cancer sections it co-varied across lineages within sections (r 0.06–0.22; gene-matched null P=0.005) and malignant hypoxia scores rose with distance from vessels (ρ 0.67, 42 of 44 patients).
+> **Axis.** In the pan-cancer tumour microenvironment atlas, a multicellular expression axis recovered by multi-view factor analysis (F10) loaded on myeloid SPP1, APOE and GPNMB, stromal CTHRC1 and FN1, and endothelial ESM1 and ANGPT2 (1,094 sample units, 64 sources). The malignancy-inclusive fit of the whole atlas contained a single malignant–microenvironment coupling factor, which corresponded to this axis at a weight correlation of 0.46 and loaded on a partly different gene set: myeloid CXCL1, CXCL2, CXCL3, SPP1, ADM and VEGFA, stromal MMP1, IL11, CTHRC1 and COL1A1, and endothelial PGF and ACKR3. Its coupling to each microenvironment view was retained at 94–100% when restricted to high-confidence malignant cells, and it was recovered with a weight correlation of 0.975 when refitted on the strictest tier, so it is not an artefact of normal epithelium admixture. Its T/NK view, however, loaded FOXP3 and CXCL13 together, so the partner comparison below is drawn only from the fit in which the axis was defined. Within triple-negative breast cancer sections it co-varied across lineages within sections (r 0.06–0.22; gene-matched null P=0.005) and malignant hypoxia scores rose with distance from vessels (ρ 0.67, 42 of 44 patients).
 >
 > **Dissociation.** We transferred the curated T-cell states to the atlas and tested the axis against the three T-cell nodes in 50 sources and 649 sample units not contributing to the reference, using within-source rank correlations and 10,000 within-source permutations. The axis was correlated with Treg/CD4⁺ (0.44, P=0.0001; positive in 45 of 50 sources) and with Tex/CD8⁺ (0.35, P=0.0001; 39 of 50), but only weakly with Tph/CD4⁺ (0.12, P=0.0035; positive in 30 of 50). Refitting without the T/NK view gave 0.41, 0.31 and 0.14, and these are the estimates we quote, since the fit containing the T/NK view shares expression with the nodes being tested. The direction of the contrast is opposite to that of the malignant MHC-II contrast in Section 2: the epithelial antigen-presentation correlate favoured the helper partner, whereas the myeloid–stromal–endothelial correlate favoured the regulatory partner.
 >
@@ -75,7 +75,8 @@
 | 2 偏相关差 | 0.579 [0.206, 0.929]；重训 0.508；去试验 0.611 [0.208, 0.970] | T4.15 `intervals.tsv` 的 **`II_partial_diff`**（= 0.4181 − (−0.1608)，已验算） |
 | 2 调整阶梯（六档全区间） | 0.602 [0.097, 1.106] → 0.608 [0.082, 1.133] → 0.305 [−0.219, 0.829] → 0.388 [−0.110, 0.886] → 0.308 [−0.227, 0.843] → 0.240 [−0.263, 0.744]；配体 0.066；留一 0.185–0.391 | `T417/blocks.tsv`，`dataset=data`、`target=MHCII`、`omit=none`（**标准化系数差，另一口径**） | ✓ 验算 |
 | 2 第二套调整 | 0.261 [−0.230, 0.708]；β 0.201；误差 +42.1% | T4.13 / T4.14 |
-| 3 轴的构成与验证 | SPP1/APOE/GPNMB、CTHRC1/FN1、ESM1/ANGPT2；1,094 单位 64 来源；94–100%；r 0.93 | 任务日志 `ce8be96`；`20261208_integration_v2_MOFAcell_malignant_view_v1.md` |
+| 3 轴的构成与验证 | **tme_v1 F10**：SPP1/APOE/GPNMB、CTHRC1/FN1、ESM1/ANGPT2。**integration_v2 F9**（唯一耦合因子）：CXCL3/CXCL1/SPP1/ADM/VEGFA、MMP1/IL11/CTHRC1、PGF/ACKR3；1,094 单位 64 来源；strict 保留 0.942–0.976；重拟合匹配 **r 0.975**（非 0.93） | `2026-12-09/integration_v2_MOFAcell_malignant_view_v1/{top30_weights_by_view,refit_strict__weight_match_vs_main,tier_coupling,match_to_pilot}.tsv`、`posthoc_summary.json` | ✓ 逐表验算 |
+| 3 TNBC 分谱系 | stromal 0.171 (93.0%)、myeloid 0.217 (95.0%)、endothelial 0.125 (76.5%)、**T_NK 0.057 (74.2%, p 0.010)**；缺氧 0.666 (42/44) | `2026-12-09/F9_spatial_TNBC_v1/summary_main.json` | ✓ 验算 |
 | 3 TNBC 空间 | r 0.06–0.22，基因零 P=0.005；ρ 0.67，42/44 | `20261209_F9_spatial_TNBC_v1.md` |
 | 3 解离三列 | 0.44 (45/50) / 0.35 (39/50) / 0.12 (30/50)；F10′ 0.41 / 0.31 / 0.14 | 任务日志 `ce8be96` v6 节 |
 | 3 应激 | F10–F6 r 0.02（F10′ 0.15）；控后 0.35 / 0.45 / 0.12；F6 自身 0.18 / 0.25 / 0.23 | 同上 v7 节 |
@@ -111,7 +112,7 @@
 
 ## 还缺什么才能定稿
 
-1. **Fig. 3a–3b 的图源数据** 不在本地 —— 需要从受控环境取 F10 的 view-wise loadings 和 TNBC 空间汇总表。
+1. ~~Fig. 3a–3b 的图源数据不在本地~~ —— **3b 已解除**：全部源数据早在公共库 `inventories/analysis/2026-12-09/` 的三个清单里（`integration_v2_MOFAcell_malignant_view_v1`、`F9_spatial_TNBC_v1`、`F9_spatial_replication_RCC_MEL_v1`），不在受控环境，详见 `FIG3B_SOURCES_20261214.md`。**仍缺 3a** 的 tme_v1 侧 F10 逐来源表（`association.tsv`、`partial.tsv`、`units.tsv`，服务器 `/data4/01.projects/USER002/01.xiongxin`）—— 点估计已记录，缺的只是画图用的逐例值。
 2. **Fig. 2b 的阶梯** 目前只有四个点的数值，没有每一级的区间（只有末级 [−0.263, 0.744]）。要画森林图得补中间两级的区间。
 3. ~~「pre-specified order」~~ 已处理：无法从记录确认 T4.17 第 04 节的阶梯顺序是运行前写定的，草稿已改为中性表述（"We next asked how far the contrast survived adjustment…"），不声称预登记。若后来查到确有预登记，可以再加回去。
 

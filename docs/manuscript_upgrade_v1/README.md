@@ -11,6 +11,7 @@
 | `RESULTS_FIG4-8.md` | Fig. 4–8 结果段英文草稿、图注、13 行核对表 |
 | `INTRO_DISCUSSION.md` | Introduction 五段、Discussion 七段、与结果段的衔接检查 |
 | `FIGURES.md` | **图件清单**：每个面板的源数据位置、可得性与渲染要求 |
+| `FIG3B_SOURCES.md` | Fig. 3b 源数据定位与核验，含四处提纲更正（重拟合匹配 0.975 非 0.93、基因清单归属、F9↔F10 仅 0.46、F9 的 T/NK 载荷里 FOXP3 与 CXCL13 并存） |
 
 ## 源数据
 
@@ -20,7 +21,7 @@ Fig. 8 的源数据在 `inventories/analysis/2026-12-10/T5_...`、`2026-12-11/`�
 ## 未定事项
 
 1. **本稿是另起一篇，还是 bioRxiv 第 2 版** —— 未定。`OUTLINE.md` 第 0 节两案并列。
-2. **Fig. 3b 源数据在受控环境内**，本库与本地均无。双重解离图目前画不出来。
+2. ~~Fig. 3b 源数据在受控环境内~~ —— **已解除**：源数据一直在本库 `inventories/analysis/2026-12-09/` 下（`integration_v2_MOFAcell_malignant_view_v1`、`F9_spatial_TNBC_v1`、`F9_spatial_replication_RCC_MEL_v1`），核验与四处更正见 `FIG3B_SOURCES.md`。**仍缺 3a** 的 tme_v1 侧 F10 逐来源表，在科研服务器上。
 3. 新论文的作者贡献、基金与利益冲突声明未落。
 
 ## 两处口径陷阱

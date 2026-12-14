@@ -87,11 +87,20 @@ n = 72 患者（CRC）。
 | 面板 | 内容 | 源数据 | 可得 | 渲染要求 |
 |---|---|---|---|---|
 | 3a | MHC-II 侧：偏向 Tph | `T415/intervals.tsv` | ✓ | 左半 |
-| 3b | 重塑轴侧：F10/F10′ 与 Treg、Tex 相关，与 Tph 弱 | **受控环境内**，本地与本库均无 | ✗ **阻塞** | 右半 |
+| 3b | 轴是什么、凭什么当真：视图权重、CNV 分层保留、重拟合匹配、TNBC 切片内共变与缺氧梯度 | `2026-12-09/integration_v2_MOFAcell_malignant_view_v1/`（`top30_weights_by_view.tsv`、`refit_strict__weight_match_vs_main.tsv`、`tier_coupling.tsv`、`match_to_pilot.tsv`、`posthoc_summary.json`）、`2026-12-09/F9_spatial_TNBC_v1/summary_main.json` | ✓ **已入库** | 右半 |
 
 **渲染要求（整图）**：两侧必须用**不同的坐标轴与不同的标尺**，中间留明显分隔。两侧来自不同队列（72 患者 / 649 样本单元）、不同估计量（偏相关 / 来源内秩相关）、不同调整集。画成对称双翼图即暗示效应量可比 —— 不要这样画。helper 侧的弱证据（50 个来源中 30 个为正、去低深度 T 细胞后失去支持）须在图内以浅色或注记体现，不能只写在图注里。
 
-**阻塞**：3b 源数据需从受控环境导出。在此之前 Fig. 3 画不出来。
+**3b 已解除阻塞**：源数据从来就在公共库 `inventories/analysis/2026-12-09/` 下，不在受控环境。核验详见 `FIG3B_SOURCES_20261214.md`。
+
+**仍缺 3a**：tme_v1 侧 F10 的逐来源表（`association.tsv`、`partial.tsv`、`units.tsv`，出自 `mofacell_pilot_20261207/10_f10_atlas_tex.py`、`11_f6_adjust.py`，服务器 `/data4/01.projects/USER002/01.xiongxin`）。点估计已全部记录在 T5 汇总页与任务日志 `ce8be96`，缺的只是画图用的逐例值。
+
+**渲染要求（3b 专有）**
+- 视图权重面板**必须标明是哪个拟合**：tme_v1 的 F10（SPP1/APOE/GPNMB、CTHRC1/FN1、ESM1/ANGPT2）与 integration_v2 的 F9（CXCL1/2/3、SPP1、ADM、VEGFA；MMP1、IL11、CTHRC1、COL1A1；PGF、ACKR3）**基因集不同**，不能合成一张图或共用一个标题。
+- 重拟合匹配标 **0.975**（主 F9 ↔ 重拟合 F10），不是 0.93（那是重拟合 F9 ↔ 主 F6，另一对因子）。
+- F9 ↔ F10 的对应写 **r = 0.46**，并注明两个方向都不是一对一。不要画成一条等号。
+- ⚠️ **F9 的 T/NK 视图里 FOXP3 与 CXCL13 同时高载荷。** 若 3b 画了 F9 的 T/NK 载荷，必须把这两个基因都显示出来；偏向性只能由 3a（tme_v1 F10/F10′）承担，图注要写明 F9 不区分两个伙伴。
+- TNBC 分谱系面板四条都画，**T_NK 最弱那条不得省略**（0.057、31 人、74.2%、p_signflip 0.010）—— 它恰是解离关心的谱系。
 
 ---
 
@@ -188,6 +197,6 @@ n = 72 患者（CRC）。
 
 ## 11. 开工前要先定的三件事
 
-1. **Fig. 3b 源数据**需从受控环境导出。在此之前双重解离图画不出来，而它是本稿的定位。
+1. ~~Fig. 3b 源数据需从受控环境导出~~ —— **已解除**：早在公共库 `2026-12-09/` 下。**仍缺 3a** 的 tme_v1 逐来源表（服务器），见 §3。
 2. ~~Fig. 2b 中间档区间需补跑~~ —— **已解决**：区间本就在 `blocks.tsv` 里，见 §2.1。
 3. **`edges.tsv` / `refit_edges.tsv` 改名**为 `_primary` / `_refit`，在图源数据表一层做，不改运行记录原件。
