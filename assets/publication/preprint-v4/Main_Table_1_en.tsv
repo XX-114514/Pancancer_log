@@ -1,0 +1,7 @@
+Resource	Cells	Sources / units	Processing	Used in
+Pan-cancer discovery collection	4,676,787	54 GEO series; 1,322 samples	per-sample QC; scIB comparison; tiered reference annotation; per-sample CNV	Fig. 2a,b; Fig. 3a
+Harmonised pan-cancer atlas	4,720,931	72 sources; 1,258 units; 1,014 patients	sorted captures excluded; decontX; Harmony	Fig. 1
+Non-malignant TME atlas	3,347,659	70 sources (2 excluded at source level)	malignancy calling; Harmony (source, unit)	Fig. 1
+TME identity reference	1,974,309	70 sources; 1,196 units	44 identities; confidence tiers; reference modules RM01–RM15	Figs. 2c, 4, 5, 6d
+Immunotherapy compendium	2,670,057	9 collections; 400 libraries	capture scopes separate; compendium T-cell modules TM1–TM4	Fig. 3c,e
+Curated T-cell states	276,787	6 sources	curated 12 CD4/CD8 states	Figs. 3d, 6

@@ -1,0 +1,8 @@
+Factor	Observed in this atlas	Handling adopted
+Source dependence	14/34 within-cancer multi-source groups >0; 2 <0; 18 span 0	Source-specific estimates; leave-one-source refits
+Capture	Uncaptured parents appear as zeros in lineage-sorted data	Exclude sorted captures; lineage-internal frequencies
+Scaling	Min–max raises rare-noise loading (simulation 0% → 2.7–5.4%)	Flag sparse nodes; report raw-scale sensitivity
+Rank rule	K=2 in curated T panels	Fixed-K sensitivity; K ≠ number of biological modules
+Membership	5/7 members of TM2 with W ≤0.007; loaded nodes excluded; Treg/Tex members of all 15 reference modules	Report basis weights; proportionate top-N
+Annotation	CTLA4-named node = Treg + CXCL13⁺ CD4⁺; stress/cycling nodes; cross-annotation activity r 0.09	Curated identity without stress/cycle genes; reference labels as cross-check
+Replication unit	Seeds, settings and sections are not independent	Source removal; re-discovery in held-out cohorts
