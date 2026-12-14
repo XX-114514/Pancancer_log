@@ -264,7 +264,7 @@ ANGPT2 was higher in the tip-like group in all 28 eligible patients (median 2.02
 
 ## Supplementary figures
 
-Original numbering is retained for traceability. S1–S3 and S18 belong to the earlier analyses and are archived below. S4–S17 document additional comparisons and technical controls.
+Original numbering is retained for traceability. S1–S3 belong to the earlier analyses and are archived below. S4–S18 document additional comparisons and technical controls.
 
 <details>
 <summary>Figure S4 | Conditional and marginal T-cell relationships</summary>
@@ -392,6 +392,15 @@ Gene detection contributes to continuous proxy scores. Counts overlap across pan
 
 </details>
 
+<details>
+<summary>Figure S18 | Transfer accuracy after convergence</summary>
+
+[![Figure S18 | Transfer accuracy after convergence](assets/publication/six-figures/FigS18.png)](assets/publication/six-figures/FigS18.png)
+
+We refitted the historical logistic SGD classifier with 4,574 features, unchanged tolerance, seed 20261210 and an iteration cap of 1,500. The full fit converged in 631 iterations and all six leave-one-source-out fits converged in 515–863 iterations. Spearman ρ reached 0.70 in five of six strata for Tex and Treg and all six for Tph-like cells. Median Treg fractions were underestimated in every stratum. No transferred predictions entered the main figures. [CSV](assets/publication/six-figures/transfer.csv)
+
+</details>
+
 <a name="data"></a>
 
 ## Data and code availability
@@ -412,6 +421,6 @@ Individual records and fitted objects remain in the controlled research environm
 
 ## Version history
 
-The legacy transfer model is excluded from the current analyses. The earlier analyses and PDFs are available in the [11-figure archive](https://github.com/XX-114514/Pancancer_log/blob/89c77c347d0a87dfdbc32b474616b2e3910b7216/README.md).
+The transfer benchmark in Figure S18 is separate from atlas discovery. The earlier analyses and PDFs are available in the [11-figure archive](https://github.com/XX-114514/Pancancer_log/blob/89c77c347d0a87dfdbc32b474616b2e3910b7216/README.md).
 
 [↑ Contents](#top)

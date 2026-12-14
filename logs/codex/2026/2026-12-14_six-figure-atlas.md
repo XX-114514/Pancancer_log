@@ -20,3 +20,7 @@ Full repository validator still flags pre-existing oversize assets, unavailable 
 At 09:52 UTC / 17:52 UTC+8 the initial non-fast-forward rejection was resolved by fetching and merging 6e9a38e7 without rewriting history. The maximum absolute difference across 144 correlation entries against that revision was 7.78e-16 or less. Sensitivity group assignments agree.
 
 Publication verified at 09:52 UTC / 17:52 UTC+8 on remote main 1600a3805ba33675e25c828bb147c4b662e5a97b. All 19 files in the six-figure directory are tracked. The separate historical model remains under evaluation.
+
+## Completion of the historical benchmark
+
+Projection completed around 13:17 UTC / 21:17 UTC+8 on 14 Dec, verified 13:21 UTC / 21:21 UTC+8. Full SGD converged at 631 iterations. Six source folds converged at 631, 545, 618, 863, 515 and 560 iterations. Both logs had zero convergence warnings. Transfer passed the original rank gate, yet median predicted Treg fractions were lower in all six strata. The output covered 734 eligible units. The aggregate comparison is now Figure S18 in both articles and PDFs (34 pages each). Use direct reference identities for discovery. Model SHA256 e64806c83235e3229b4cca8d93c123b7100f7ea2933bae277249d46bb334ff6b. Summary SHA256 9f6abbc515fc1b77f1d5d8948f1dd95ddccb5459bb50c4aaf01433b14eb0c20d. No cell predictions or model files published.

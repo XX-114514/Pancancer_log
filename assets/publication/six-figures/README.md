@@ -22,3 +22,5 @@ The controlled run is 20261214_atlas_web_refit_v1. Raw counts, coordinates, iden
 - Reuse the [CRC masks](../../../runs/20261213_T417.md), [TNBC](../../../runs/20261209_F9_spatial_TNBC_v1.md) and [renal and melanoma](../../../runs/20261209_F9_spatial_replication_RCC_MEL_v1.md) distance definitions. The new curves give equal weight to patients in TNBC and ccRCC and sections in melanoma. The primary five-band tests are unchanged.
 
 The independently recomputed Figure 3 matrix agrees with the [frozen T/NK export and cluster assignments](../../../inventories/analysis/2026-12-14/atlas_only_tex_module_v1/README.md) to floating-point precision across all 144 entries.
+
+[Figure S18](transfer.csv) reports the separate transfer benchmark. The full model and all six held-out fits converged. Rank agreement does not resolve the downward bias in Treg fractions.
