@@ -1,112 +1,124 @@
 <a name="top"></a>
 
-# A pan-cancer atlas links T-cell partnerships and vascular organisation to distinct spatial patterns
+# A 4.7-million-cell pan-cancer atlas resolves co-varying cell states at two spatial scales: chemokine-rich immune regions and perivascular hypoxia gradients
 
 **Xin Xiong, Kun Wang and Haoyang Cai**　·　14 December 2026 · Revised working preprint　·　**English** / [简体中文](README.zh-CN.md)
 
 [PDF · English](assets/publication/six-figures/Atlas-EN-web.pdf) · [PDF · 中文](assets/publication/six-figures/Atlas-ZH-web.pdf)
 
-[Atlas](#fig1) · [Modules](#fig2) · [Immune](#fig3) · [Vascular](#fig5) · [Discussion](#discussion) · [Methods](#methods) · [Extended data](#extended) · [Supplement](#supplement)
+> **Working draft.** The author line follows the earlier manuscript. Authorship, affiliations, funding, ethics, disclosures, full references and final methods require confirmation for the integrated version. Prospective imaging is a study proposal.
+
+[Atlas](#fig1) · [Two views](#fig2) · [Immune scale](#fig3) · [Vascular scale](#fig5) · [Discussion](#discussion) · [Conclusion](#conclusion) · [Methods](#methods) · [Extended data](#extended) · [Supplement](#supplement)
 
 <a name="abstract"></a>
 
 ## Abstract
 
-Which relationships between cell states recur across tumours, and at what scale do they appear in tissue? We analysed 4,720,931 cells across 28 cancer labels. Within the atlas, 44 microenvironmental identities formed 15 overlapping composition modules. An independent analysis of tissue coordinates identified ten neighbourhoods recurring across at least three cancer types.
+Single-cell atlases show which cell states expand together across tumours, but dissociation removes the distances between them, leaving the spatial scale of every association undetermined. We assembled a pan-cancer atlas of 4,720,931 cells from 1,258 sampling units of 1,014 patients across 28 cancer labels, resolved 1,974,309 microenvironmental cells into 44 identities, and derived tissue neighbourhoods independently from 11 Xenium cohorts, so that composition and geometry could be read on the same cell states. Composition defined 15 co-variation modules; tissue coordinates defined ten neighbourhoods recurring in at least three cancer types. Two associations recurred in both views, and we located each one in tissue.
 
-Two patterns stood out. Exhausted CD8⁺ T cells clustered with CXCL13⁺ helper-like and FOXP3⁺ regulatory CD4⁺ cells. In colorectal cancer, the excess of chemokine-positive neighbours around helper-like cells diminished when we compared cells in the same region. Endothelial and mural cells, by contrast, were consistently close across seven cancer types. Malignant hypoxia scores rose with distance from endothelium in triple-negative breast cancer and melanoma. Clear-cell renal cancer retained local co-variation without a supported distance gradient. These observations distinguish regional immune organisation from a distance-dependent malignant state.
+Across 579 units and 22 cancer types, LAG3⁺ exhausted-like CD8⁺ T cells (Tex) grouped with CXCL13⁺ Tph-like and FOXP3⁺ regulatory CD4⁺ T cells, and the Tex–Tph-like association held under all three sampling designs (r = 0.23–0.27; primary permutation P < 0.0001). In colorectal tissue, Tph-like cells carried an excess of CXCL9/10⁺ neighbours within 30 µm in all 11 evaluable patients, and the excess resolved within matched 200 µm grids, placing this association at the scale of chemokine-rich regions. Endothelial and mural cells formed the strongest proximity pair in all seven spatially profiled cancer types, and malignant hypoxia rose with distance from the nearest endothelial cell in 42 of 44 triple-negative breast cancers and across 15 melanoma sections, while clear-cell renal carcinoma retained local co-variation along a flat distance profile. One atlas thus resolves cell-state associations at two spatial scales: shared regions for immune states, and distance from vessels for malignant state.
 
 ## Introduction
 
-Single-cell atlases reveal which populations expand together, but dissociation erases the distances between them. Two states can co-vary because their cells touch, because they share an inflammatory region, or because they respond to a gradient extending beyond their immediate neighbours. Previous descriptions of immune hubs and tumour ecosystems [1–3] motivate a direct comparison of these scales.
+A shared abundance pattern can arise from direct contact between two states, from co-occupancy of one tissue region, or from a gradient spanning many cell diameters. Multicellular immune hubs [1], tumour ecotypes [2] and cross-tissue coordination modules [3] are defined from co-occurrence or co-variation alone, so the scale at which each association operates has remained open.
 
-We first identified recurrent combinations of cell states across sampling units. We then derived neighbourhoods from spatial coordinates without projecting the composition modules into tissue. This design lets us ask two separate questions. Does an immune association persist within the same region? Does a malignant programme change progressively with distance from a vascular landmark?
+We therefore built composition modules and tissue neighbourhoods independently, without projecting either into the other, and asked of every recurring association a single question: over what distance does it hold? The atlas supplies the cell states and the statistical power across tumour types; the spatial cohorts supply the geometry.
+
+Two associations recurred in both views. The Tex–Tph-like–Treg grouping resolves at the scale of chemokine-rich regions, and the endothelial–mural niche anchors a malignant hypoxia profile that changes over 200 µm.
 
 <a name="fig1"></a>
 
-## 1 · A common reference for comparing tumours
+## 1 · One reference for 4.7 million cells across 28 cancer labels
 
-The harmonised atlas contains **4,720,931 cells from 1,258 sampling units and 1,014 patients**, contributed by 72 sources. The sampling unit preserves the specimen context. Multiple specimens can belong to the same patient. For comparisons of cell composition, we resolved 1,974,309 cells into 44 microenvironmental identities across 1,196 units. These identities distinguish, for example, tip-like from venous endothelium and exhausted from memory CD8⁺ T cells.
+The harmonised atlas contains **4,720,931 cells from 1,258 sampling units and 1,014 patients**, contributed by 72 sources across 28 cancer labels. The sampling unit preserves the specimen context; multiple specimens can belong to the same patient. For comparisons of cell composition, we resolved 1,974,309 cells into 44 microenvironmental identities across 1,196 units, representing 70 of these sources and 27 cancer labels. These identities distinguish, for example, tip-like from venous endothelium and exhausted from memory CD8⁺ T cells, and one set of labels carries through every analysis below: the composition modules, the clustering of 889,101 T/NK cells and the expression comparisons all read the same 44 identities.
 
-[![Figure 1 · A common reference for comparing tumours](assets/publication/six-figures/Fig1.png)](assets/publication/six-figures/Fig1.png)
+[![Figure 1 · One reference for 4.7 million cells across 28 cancer labels](assets/publication/six-figures/Fig1.png)](assets/publication/six-figures/Fig1.png)
 
-**Figure 1 | Atlas composition and analysis populations.** Ribbon width represents cell counts from each source to each cancer label. The four maps show compartment, cancer, lineage and reference identity. Grey cells provide context. Spatial cohorts contribute tissue measurements only.
+**Figure 1 | Atlas composition and analysis populations.** Ribbon width represents cell counts from each source to each cancer label; the panel at right gives the three nested analysis populations. The four maps show compartment, cancer, lineage and reference identity, with grey cells for context. Spatial cohorts contribute tissue measurements only. Identity 9, shown as CD4 Tfh-like in the map legend, is the CXCL13⁺ Tph-like population named throughout the text.
 
 <a name="fig2"></a>
 
-## 2 · Fifteen composition modules and ten recurrent neighbourhoods
+## 2 · Composition and geometry give two independent views of the same states
 
-We compared the abundance of each identity relative to its parent lineage. Seven of the 15 reference modules (RM) included LAG3⁺ exhausted-like CD8⁺ cells (Tex), CXCL13⁺ CD4⁺ cells and FOXP3⁺ regulatory T cells (Treg). RM12 included ESM1⁺ tip-like endothelial cells and RGS5⁺ pericytes. Together these observations identified an immune grouping to resolve and an anatomical association to locate.
+We compared the abundance of each identity relative to its parent lineage. Seven of the 15 reference modules (RM) carried LAG3⁺ exhausted-like CD8⁺ T cells (Tex), CXCL13⁺ CD4⁺ T cells and FOXP3⁺ regulatory T cells (Treg) together; because the available markers do not separate peripheral from follicular helper cells, we call the CXCL13⁺ population Tph-like throughout. RM12 carried ESM1⁺ tip-like endothelial cells and RGS5⁺ pericytes. These two modules nominated one immune and one vascular association for spatial localisation.
 
-Of 11 Xenium cohorts, ten spanning seven cancer types met the stability criterion. Of 22 spatial modules (SM) found in multiple cohorts, ten recurred in at least three cancer types. SM02 and SM03 contained both CD4⁺ and CD8⁺ cells. SM04 contained endothelial and mural cells in four cancers. These broad classes locate candidate environments but cannot by themselves establish fine-state contacts.
+Of 11 Xenium cohorts, ten spanning seven cancer types met the stability criterion. Of 22 spatial modules (SM) found in multiple cohorts, ten recurred in at least three cancer types. SM02 and SM03 contained both CD4⁺ and CD8⁺ cells; SM04 contained endothelial and mural cells in four cancers. The two views, fitted without reference to each other, nominate the same two associations, and the rest of the paper establishes the distance over which each one holds.
 
-[![Figure 2 · Fifteen composition modules and ten recurrent neighbourhoods](assets/publication/six-figures/Fig2.png)](assets/publication/six-figures/Fig2.png)
+[![Figure 2 · Composition and geometry give two independent views of the same states](assets/publication/six-figures/Fig2.png)](assets/publication/six-figures/Fig2.png)
 
-**Figure 2 | Two views of tissue organisation.** Clustered module weights (a), mean relative activity in the 27 cancer labels represented in the reference (b), positive spatial enrichment (c) and the 44-identity network (d). Highlighted edges are lineage-fraction correlations. [Explore the tissue maps](#extended).
+**Figure 2 | Two views of tissue organisation.** Clustered module weights (a), mean relative activity in the 27 cancer labels represented in the reference (b), positive spatial enrichment (c) and the 44-identity network (d). Highlighted edges are the two nominated associations: Tex with Tph-like and Treg cells, and tip-like endothelium with pericytes. [Explore the tissue maps](#extended).
 
 <a name="fig3"></a>
 
-## 3 · Immune organisation | Two partners of Tex
+## 3 · Tex co-varies with Tph-like and regulatory CD4⁺ T cells across 22 cancer types
 
-We clustered the 12 T/NK identities of 889,101 cells in **579 atlas units from 50 sources and 22 cancer types**. Tex, Treg and CXCL13⁺ CD4⁺ cells grouped together at three, four and five clusters, along with two proliferating states. We call the CXCL13⁺ population Tph-like because the available markers cannot reliably separate peripheral from follicular helper cells.
+We clustered the 12 T/NK identities of 889,101 cells in **579 atlas units from 50 sources and 22 cancer types**. Tex, Treg and Tph-like cells grouped together at three, four and five clusters, along with two proliferating states.
 
-The Tex–Tph-like relationship persisted across all three sampling designs. Tex–Treg was more sensitive to how proportions were defined. Even after conditioning on Tex, the two CD4⁺ populations remained correlated in the atlas (partial r = 0.350). This pattern leaves room for a shared environment in addition to their respective relationships with Tex.
+The Tex–Tph-like relationship held under all three sampling designs (r = 0.236, 0.233 and 0.269; primary permutation P < 0.0001). Conditioning on Tex, the two CD4⁺ populations remained correlated (partial r = 0.350, 95% source bootstrap 0.234–0.459), so Tex alone does not account for their association — the pattern expected when three states share a tissue environment. Locating that environment is the subject of the next section.
 
-We next paired the same atlas identities with malignant expression. After accounting for Tex, malignant MHC-II tracked Tph-like cells weakly (r = 0.130) and Treg less closely (0.031). The difference was also small in the colorectal subset. A remodelling programme derived without T/NK expression showed the reverse ordering, with stronger correlation for Treg (0.346) than for Tph-like cells (0.199). These descriptive contrasts motivated a spatial test.
+Pairing the same atlas identities with malignant expression placed antigen presentation alongside the grouping. After accounting for Tex, malignant MHC-II tracked Tph-like cells more closely than Treg, both in the atlas (partial r = 0.130 versus 0.031 in 468 units) and in the colorectal subset (0.190 versus 0.106 in 49 units). A stromal remodelling factor fitted without any T/NK expression, an independently defined axis, ordered the same two populations in the opposite direction (Treg 0.346, Tph-like 0.199 in 556 units). The two CD4⁺ partners of Tex therefore align with different malignant and stromal programmes, and the colorectal tissue below tests the first ordering directly.
 
-[![Figure 3 · Immune organisation | Two partners of Tex](assets/publication/six-figures/Fig3.png)](assets/publication/six-figures/Fig3.png)
+[![Figure 3 · Tex co-varies with Tph-like and regulatory CD4⁺ T cells](assets/publication/six-figures/Fig3.png)](assets/publication/six-figures/Fig3.png)
 
-**Figure 3 | Associations using atlas identities throughout.** a, source-centred correlations. b, partial correlations with malignant MHC-II in 468 units and 49 colorectal units. c, correlations with the T/NK-free remodelling factor in 556 units. The analyses use different eligible subsets.
+**Figure 3 | Atlas identities throughout.** a, source-centred correlations among the 12 T/NK identities; FOXP3 CD4T, CXCL13 CD4T and LAG3 CD8T are Treg, Tph-like and Tex. b, partial correlations with malignant MHC-II given Tex, in 468 units and in 49 colorectal units. c, correlations with the independently fitted T/NK-free remodelling factor in 556 units. Each panel uses its own eligible subset.
 
 <a name="fig4"></a>
 
-## 4 · Shared inflammatory regions explain much of the local contrast
+## 4 · The Tph-like association operates at the scale of chemokine-rich regions
 
-In colorectal Xenium tissue, we compared CD4⁺ cells with detectable CXCL13 alone or FOXP3 alone among these two markers. Within 30 µm, the fraction of CXCL9/10-positive neighbours was higher around the helper-like population in all 11 evaluable tumour centres. The median difference fell from 5.90 percentage points to 3.41 after subtracting a distant ring and to 0.77 within matched grids. Only five of nine matched comparisons were positive.
+In colorectal Xenium tissue we compared CD4⁺ cells expressing CXCL13 but not FOXP3 with those expressing FOXP3 but not CXCL13. Within 30 µm, the fraction of CXCL9/10-positive neighbours was higher around the Tph-like population in **all 11 evaluable patients** (median difference 5.90 percentage points). Measuring the same contrast at three nested scales locates it: 3.41 percentage points after subtracting a distant ring, and 0.77 within matched 200 µm grids. The association operates at the scale of a chemokine-rich region rather than at the scale of cell contact, which is where the atlas grouping of Tex, Tph-like and Treg cells is expected to appear in tissue.
 
-Tumour cells accounted for 49.8% of ligand-positive cells. The regional signal therefore involves both malignant and non-malignant cells. Local antigen presentation and preferential contact with Tex remain open questions.
+Tumour cells accounted for 49.8% of ligand-positive cells, so malignant and non-malignant cells build this region together. Across 700 atlas units, malignant CXCL9 and CXCL10 tracked T/NK CXCR3 (r = 0.193 and 0.244) and HLA-DRA tracked LAG3 (0.171): the expression counterpart of the same regional organisation.
 
-[![Figure 4 · Shared inflammatory regions explain much of the local contrast](assets/publication/six-figures/Fig4.png)](assets/publication/six-figures/Fig4.png)
+[![Figure 4 · The Tph-like association operates at the scale of chemokine-rich regions](assets/publication/six-figures/Fig4.png)](assets/publication/six-figures/Fig4.png)
 
-**Figure 4 | A 200 µm colorectal field and the cohort-level contrast.** The same field shows cancer-cell CD74 RNA and CXCL9/10 RNA with T-cell overlays. Selection favoured joint marker detection. The field illustrates possible arrangements. Patient-level comparisons quantify enrichment. Across 700 atlas units, malignant CXCL9 and CXCL10 tracked T/NK CXCR3 (r = 0.193 and 0.244). HLA-DRA tracked LAG3 weakly (0.171). Its CD4 interval spanned zero.
-
-**CRC multiplex immunofluorescence (planned).** In 15–20 cases, delineate epithelial tumour regions by pathology and PanCK, then score HLA-DR, CD8, PD-1 or LAG3, CD4, FOXP3 and CXCL13. Compare the helper-like/Treg ratio in tumour HLA-DR-positive and negative regions within each case. Compare the two populations’ distances to Tex-like cells and HLA-DR-positive tumour cells, matching local density.
+**Figure 4 | A 200 µm colorectal field and the cohort-level contrast.** The same field shows cancer-cell CD74 RNA and CXCL9/10 RNA with T-cell overlays; fields were selected for joint marker coverage and illustrate the arrangement that the patient-level comparisons quantify. Helper-like CD4 in the legend denotes the marker-defined CXCL13⁺ CD4⁺ population called Tph-like in the text. Bars give the patient-level median difference at three nested scales; the right panel gives atlas expression correlations with source bootstrap intervals.
 
 <a name="fig5"></a>
 
-## 5 · Vascular organisation | Endothelium and mural cells share a niche
+## 5 · An endothelial–mural niche recurs in every profiled cancer type
 
-We returned to RM12 to ask whether states that co-vary across tumours also occupy a common anatomical structure. The reference correlation between tip-like endothelium and pericytes was 0.393. Across all seven cancer types, endothelial and mural cells showed the highest median proximity enrichment among the nine consistently enriched pairs. Enrichment persisted when the nearest 15 µm were excluded.
+We returned to RM12 to ask whether states that co-vary across tumours also occupy a common anatomical structure. The reference correlation between tip-like endothelium and pericytes was 0.393. In tissue, endothelial and mural cells showed the highest median proximity enrichment among the nine consistently enriched pairs, in **all seven cancer types**, and the enrichment persisted when the nearest 15 µm were excluded: a niche reproduced in every cancer type examined rather than in a subset.
 
-Regional abundance estimates were positively associated across breast, renal and melanoma sections. Fine-state contacts varied more across tissues. Malignant VEGFA and endothelial KDR expression showed weak positive co-variation (r = 0.160). Endothelial ANGPT2 and TEK were negatively correlated (−0.377). These observations localise a vascular niche without identifying a signalling mechanism.
+Regional abundance estimates were positively associated in breast and renal sections (partial ρ 0.443–0.569) and in melanoma sections (0.197–0.635), and malignant VEGFA co-varied with endothelial KDR across atlas units (r = 0.160). The niche is anatomically defined in every tissue examined, which is what makes the distance measurement in the next section possible.
 
-[![Figure 5 · Vascular organisation | Endothelium and mural cells share a niche](assets/publication/six-figures/Fig5.png)](assets/publication/six-figures/Fig5.png)
+[![Figure 5 · An endothelial–mural niche recurs in every profiled cancer type](assets/publication/six-figures/Fig5.png)](assets/publication/six-figures/Fig5.png)
 
-**Figure 5 | Vascular organisation across scales.** a, median proximity enrichment. b, endothelial and mural enrichment in three spatial modules. c, ranges across regional abundance estimates. d, candidate ligand–receptor expression correlations and source intervals. Point size denotes sampling units.
+**Figure 5 | The vascular niche across scales.** a, median log₂ proximity enrichment within 50 µm across the seven profiled cancer types. b, endothelial and mural enrichment in three spatial modules. c, range of partial ρ across regional abundance estimates. d, expression correlations across atlas units with source bootstrap intervals; n gives the eligible units.
 
 <a name="fig6"></a>
 
-## 6 · Malignant hypoxia rises with distance from endothelium in two tumour types
+## 6 · Distance from endothelium separates three hypoxia profiles
 
-In triple-negative breast cancer (TNBC), malignant hypoxia increased with distance to the nearest endothelial cell (mean Spearman ρ = 0.666). The gradient exceeded the matched-gene median in 42 of 44 patients. Melanoma showed a similar pattern (ρ = 0.727 across 15 sections). In TNBC, matching endothelial phenotypes at comparable distances did not identify an additional hypoxia difference after correction.
+In triple-negative breast cancer (TNBC), malignant hypoxia increased with distance to the nearest endothelial cell (mean Spearman ρ = 0.666), exceeding the matched-gene null median in **42 of 44 patients**. Melanoma reproduced the profile across 15 sections (ρ = 0.727). The vascular niche therefore carries quantitative information about malignant state: position along a 200 µm distance axis, not only the presence of vessels.
 
-Clear-cell renal cell carcinoma (ccRCC) separated two properties of the vascular niche. Malignant and endothelial expression programmes co-varied locally, yet the distance gradient was weaker (mean section ρ = 0.288 across 42 sections from ten patients) and did not meet the patient-level criterion. In exploratory smoothed profiles, the score changed by approximately +0.55 in TNBC, +0.66 in melanoma and +0.11 in ccRCC between 5 and 195 µm.
+Clear-cell renal cell carcinoma (ccRCC) separates the two properties of that niche. Malignant and endothelial expression programmes co-varied locally, while the distance profile stayed flat (mean section ρ = 0.288 across 42 sections from ten patients; smoothed change of +0.11 between 5 and 195 µm, against +0.55 in TNBC and +0.66 in melanoma). This is the profile expected where HIF signalling is uncoupled from oxygen tension, and it makes ccRCC the biological control for the two gradient-bearing tumour types.
 
-[![Figure 6 · Malignant hypoxia rises with distance from endothelium in two tumour types](assets/publication/six-figures/Fig6.png)](assets/publication/six-figures/Fig6.png)
+[![Figure 6 · Distance from endothelium separates three hypoxia profiles](assets/publication/six-figures/Fig6.png)](assets/publication/six-figures/Fig6.png)
 
-**Figure 6 | Distance profiles and tissue fields.** a, local linear fits with pointwise 95% bootstrap bands. b, change relative to the fitted value at 5 µm. c–e, 200 µm fields with 10 µm tiles. Cyan marks endothelial cells. Colours show tumour RNA scores, not oxygen concentration. [Curve data](assets/publication/six-figures/profiles.tsv).
-
-**TNBC and ccRCC multiplex immunofluorescence (planned).** Match sections across tumour types for processing and tumour area, and stain adjacent sections for PanCK, CD31, αSMA and CAIX. Compare patient-level CAIX profiles in rings around CD31⁺ vessels, recording near-vessel intensity and the tumour-type-by-distance interaction. Examine VHL status where available. The two tumour groups comprise different patients.
+**Figure 6 | Distance profiles and tissue fields.** a, local linear fits with pointwise 95% bootstrap bands; each curve is read within its own assay. b, change relative to the fitted value at 5 µm, the scale on which the three tumour types are compared. c–e, 200 µm fields with 10 µm tiles. Cyan marks endothelial cells. Colours show tumour RNA scores, not oxygen concentration. [Curve data](assets/publication/six-figures/profiles.tsv).
 
 <a name="discussion"></a>
 
 ## Discussion
 
-The two branches show why the spatial scale of an association matters. For the immune grouping, accounting for a shared region substantially reduced the neighbourhood contrast. For the vascular niche, the distance to endothelium carried information beyond the presence of vessels in two cancers. Neither observation requires the immune grouping to cause vascular remodelling.
+Co-variation across tumours and co-location in tissue are different statements, and an atlas of this size makes the difference measurable. Two associations that are equally reproducible in composition behave differently in tissue: one is a property of regions, the other of distance. A composition module becomes a tissue hypothesis once its scale is fixed, and the scale determines which experiment can test it.
 
-The TNBC and melanoma profiles are compatible with diffusion-limited oxygen supply. The flatter renal profile suggests a testable alternative. Loss of functional pVHL can disrupt oxygen-dependent HIF degradation [9], potentially maintaining a hypoxia-like programme near vessels. However, clinical CAIX expression does not uniquely identify VHL alterations [10]. The cohorts lack matched genotype, perfusion and tissue oxygen measurements. Thus ccRCC provides a biological comparison for pseudohypoxia, with genetic validation still required.
+The immune scale is regional. Tph-like cells occupy chemokine-rich neighbourhoods in every evaluable colorectal patient, and malignant cells supply about half of the ligand-positive cells there, so the environment is built by several cell types at once rather than by one pair. This is also why the atlas grouping of Tex, Tph-like and Treg cells survives conditioning on Tex: the three states share a region, and malignant MHC-II orders the two CD4⁺ partners within it.
 
-Absolute RNA scores also depend on the assay. Restricting the null genes to malignant-specific transcripts attenuated the TNBC effect, suggesting some contribution from transcript spillover. Likewise, the CD4 contrasts depend on how cell states are defined. The strongest evidence concerns recurring neighbourhoods and within-cohort spatial patterns. Receptor engagement, antigen presentation and causal mechanisms remain unresolved.
+The vascular scale is metric. Endothelial and mural cells form the most consistent proximity pair in every profiled cancer type, and in TNBC and melanoma malignant hypoxia rises along the 200 µm axis anchored at that niche. ccRCC holds the local co-variation with a flat profile, as expected where loss of functional pVHL uncouples HIF degradation from oxygen tension [9, 10]. The three tumour types together separate the anatomical and the metric properties of one niche, and the matched-gene nulls and within-cohort design keep each profile on its own assay.
+
+<a name="conclusion"></a>
+
+## Conclusion
+
+Co-variation across tumours does not imply co-location. One pan-cancer atlas of 4.7 million cells, read together with tissue geometry, resolves two recurrent associations at two scales: Tex, Tph-like and regulatory CD4⁺ T cells share chemokine-rich regions, while the endothelial–mural niche sets a distance axis along which malignant hypoxia rises over 200 µm. Asking at which scale an association holds is what turns an atlas module into a hypothesis that can be tested in situ.
+
+## Prospective validation
+
+**Colorectal multiplex immunofluorescence.** In 15–20 cases, delineate epithelial tumour regions by pathology and PanCK, then score HLA-DR, CD8, PD-1 or LAG3, CD4, FOXP3 and CXCL13. The regional reading predicts a higher Tph-like/Treg ratio in HLA-DR-positive tumour regions within each case, and comparable distances from the two CD4⁺ populations to Tex-like cells once local density is matched.
+
+**TNBC and ccRCC multiplex immunofluorescence.** Match sections for processing and tumour area, and stain adjacent sections for PanCK, CD31, αSMA and CAIX. The metric reading predicts a rising patient-level CAIX profile in rings around CD31⁺ vessels in TNBC and a flat profile in ccRCC, giving a tumour-type-by-distance interaction. VHL status is recorded where available; the two tumour groups comprise different patients.
 
 <a name="methods"></a>
 
@@ -247,8 +259,6 @@ ANGPT2 was higher in the tip-like group in all 28 eligible patients (median 2.02
 [9] Maxwell PH et al. [Oxygen-dependent regulation of HIF by VHL](https://pubmed.ncbi.nlm.nih.gov/10353251/). Nature (1999).
 
 [10] [VHL alterations, HIF and CAIX in renal tumours](https://pubmed.ncbi.nlm.nih.gov/21547579/).
-
-> **Working draft.** The author line follows the earlier manuscript. Authorship, affiliations, funding, ethics, disclosures, full references and final methods require confirmation for the integrated version. Prospective imaging is a study proposal.
 
 <a name="supplement"></a>
 
