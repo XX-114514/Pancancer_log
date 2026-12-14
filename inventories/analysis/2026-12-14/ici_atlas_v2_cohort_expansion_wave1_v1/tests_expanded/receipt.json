@@ -1,0 +1,76 @@
+{
+ "mode": "expanded",
+ "units": 494,
+ "patients": 325,
+ "sources": 14,
+ "gene_universes": {
+  "all": 12610,
+  "no_GSE232240": 16397
+ },
+ "null_pool": {
+  "all|terminal_exhaustion": 1283,
+  "all|pre_exhaustion_GZMK": 1373,
+  "all|cytotoxic_effector": 1083,
+  "all|naive_memory": 1845,
+  "all|proliferation": 1939,
+  "all|CD4_Treg": 1368,
+  "all|CD4_Tph_CXCL13": 2059,
+  "no_GSE232240|terminal_exhaustion": 1295,
+  "no_GSE232240|pre_exhaustion_GZMK": 1383,
+  "no_GSE232240|cytotoxic_effector": 1092,
+  "no_GSE232240|naive_memory": 1857,
+  "no_GSE232240|proliferation": 1955,
+  "no_GSE232240|CD4_Treg": 1377,
+  "no_GSE232240|CD4_Tph_CXCL13": 2074
+ },
+ "programs_missing_in_sources": {
+  "terminal_exhaustion": [],
+  "pre_exhaustion_GZMK": [],
+  "cytotoxic_effector": [],
+  "naive_memory": [],
+  "proliferation": [],
+  "CD4_Treg": [],
+  "CD4_Tph_CXCL13": []
+ },
+ "max_abs_diff_from_archived_C": {
+  "X1": {
+   "stat": 0.13449999999999995,
+   "p_perm": 0.5089491050894911,
+   "gene_null_p": 0.4685
+  },
+  "X2": {
+   "stat": 0.2545,
+   "p_perm": 0.750924907509249,
+   "gene_null_p": 0.9111
+  },
+  "X3_pathological": {
+   "stat": 0.23970000000000002,
+   "p_perm": 0.2993700629937006,
+   "gene_null_p": 0.23969999999999997
+  },
+  "X3_imaging_clinical": {
+   "stat": 0.139,
+   "p_perm": 0.32206779322067797,
+   "gene_null_p": 0.47550000000000003
+  }
+ },
+ "perm": 10000,
+ "perm_loo": 2000,
+ "perm_x4": 10000,
+ "null_sets": 1000,
+ "det_tol": 0.3,
+ "seed": 20261213,
+ "families": {
+  "X1": 9,
+  "X2": 6,
+  "X2_same_run_pairs_only": 6,
+  "X3_imaging_clinical": 8,
+  "X3_pathological": 8,
+  "X3_pathological_GSE314906_residual_sensitivity": 8,
+  "X3_pathological_GSE232240_batch_matched": 8,
+  "X4": 8,
+  "X2_rule_3_4": 6
+ },
+ "rule": "a statistic counts only if both p_perm and gene_null_p are small; spec ICI_ATLAS_V2_COHORT_EXPANSION_PRESPEC_20261213.md",
+ "seconds": 571
+}
