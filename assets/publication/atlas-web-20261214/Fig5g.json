@@ -1,0 +1,199 @@
+{
+  "main": {
+    "n_units": 579,
+    "n_sources": 50,
+    "n_cancers": 22,
+    "unsupervised": {
+      "criterion_met": true,
+      "by_k": {
+        "3": {
+          "triplet_same_cluster": true,
+          "controls_excluded": true,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 3,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 3,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 3,
+            "ILC_NK-CD56bright_XCL1": 3
+          }
+        },
+        "4": {
+          "triplet_same_cluster": true,
+          "controls_excluded": true,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 3,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 4,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 4,
+            "ILC_NK-CD56bright_XCL1": 4
+          }
+        },
+        "5": {
+          "triplet_same_cluster": true,
+          "controls_excluded": true,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 3,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 4,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 4,
+            "ILC_NK-CD56bright_XCL1": 5
+          }
+        }
+      },
+      "bootstrap_cocluster_k4": {
+        "CD8T_Tex_LAG3|CD4T_Treg_FOXP3": 0.978,
+        "CD8T_Tex_LAG3|CD4T_Tfh-like_CXCL13": 0.978,
+        "CD4T_Treg_FOXP3|CD4T_Tfh-like_CXCL13": 1.0
+      }
+    }
+  },
+  "whole_tissue": {
+    "n_units": 268,
+    "n_sources": 21,
+    "n_cancers": 16,
+    "unsupervised": {
+      "criterion_met": false,
+      "by_k": {
+        "3": {
+          "triplet_same_cluster": true,
+          "controls_excluded": false,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 2,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 1,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 3,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 3,
+            "ILC_NK-CD56bright_XCL1": 3
+          }
+        },
+        "4": {
+          "triplet_same_cluster": false,
+          "controls_excluded": null,
+          "labels": {
+            "CD4T_naive_CCR7": 3,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 2,
+            "CD4T_Tfh-like_CXCL13": 2,
+            "CD4T_prolif_MKI67": 2,
+            "CD8T_naive_CCR7": 3,
+            "CD8T_Tem_GZMK": 1,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 4,
+            "CD8T_prolif_MKI67": 2,
+            "ILC_NK-CD56dim_FCGR3A": 4,
+            "ILC_NK-CD56bright_XCL1": 4
+          }
+        },
+        "5": {
+          "triplet_same_cluster": false,
+          "controls_excluded": null,
+          "labels": {
+            "CD4T_naive_CCR7": 3,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 2,
+            "CD4T_Tfh-like_CXCL13": 2,
+            "CD4T_prolif_MKI67": 2,
+            "CD8T_naive_CCR7": 3,
+            "CD8T_Tem_GZMK": 1,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 4,
+            "CD8T_prolif_MKI67": 2,
+            "ILC_NK-CD56dim_FCGR3A": 4,
+            "ILC_NK-CD56bright_XCL1": 5
+          }
+        }
+      }
+    }
+  },
+  "double_threshold": {
+    "n_units": 364,
+    "n_sources": 35,
+    "n_cancers": 16,
+    "unsupervised": {
+      "criterion_met": false,
+      "by_k": {
+        "3": {
+          "triplet_same_cluster": true,
+          "controls_excluded": true,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 2,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 3,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 3,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 3,
+            "ILC_NK-CD56bright_XCL1": 3
+          }
+        },
+        "4": {
+          "triplet_same_cluster": true,
+          "controls_excluded": true,
+          "labels": {
+            "CD4T_naive_CCR7": 2,
+            "CD4T_Tm_IL7R": 2,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 1,
+            "CD8T_naive_CCR7": 2,
+            "CD8T_Tem_GZMK": 4,
+            "CD8T_Tex_LAG3": 1,
+            "CD8T_Temra_GZMH": 3,
+            "CD8T_prolif_MKI67": 1,
+            "ILC_NK-CD56dim_FCGR3A": 3,
+            "ILC_NK-CD56bright_XCL1": 4
+          }
+        },
+        "5": {
+          "triplet_same_cluster": false,
+          "controls_excluded": null,
+          "labels": {
+            "CD4T_naive_CCR7": 3,
+            "CD4T_Tm_IL7R": 3,
+            "CD4T_Treg_FOXP3": 1,
+            "CD4T_Tfh-like_CXCL13": 1,
+            "CD4T_prolif_MKI67": 2,
+            "CD8T_naive_CCR7": 3,
+            "CD8T_Tem_GZMK": 5,
+            "CD8T_Tex_LAG3": 2,
+            "CD8T_Temra_GZMH": 4,
+            "CD8T_prolif_MKI67": 2,
+            "ILC_NK-CD56dim_FCGR3A": 4,
+            "ILC_NK-CD56bright_XCL1": 5
+          }
+        }
+      }
+    }
+  }
+}
