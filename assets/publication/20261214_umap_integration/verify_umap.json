@@ -1,0 +1,226 @@
+{
+ "integration_v2_uns_keys": [
+  "X",
+  "cell_filter",
+  "code_commit",
+  "graph",
+  "harmony",
+  "hvg",
+  "layers",
+  "pca",
+  "schema",
+  "seed",
+  "source_filter"
+ ],
+ "tme_v1_uns_keys": [
+  "X",
+  "cells",
+  "code_commit",
+  "compartment",
+  "decisions",
+  "excluded_sources",
+  "excluded_units",
+  "graph",
+  "harmony",
+  "hvg",
+  "layers",
+  "pca",
+  "schema",
+  "scope_exclusions",
+  "seed"
+ ],
+ "integration_v2.uns.harmony": "batch=source, theta 2, lambda 1, max_iter 20",
+ "integration_v2.uns.pca": "50 PCs, centred, ARPACK, no scaling",
+ "integration_v2.obsm": [
+  "X_pca",
+  "X_pca_harmony",
+  "X_umap"
+ ],
+ "tme_v1.uns.harmony": "vars source (theta 2), lambda 1, max_iter 20",
+ "tme_v1.uns.pca": "50 PCs, centred, ARPACK",
+ "tme_v1.obsm": [
+  "X_pca",
+  "X_pca_harmony",
+  "X_umap"
+ ],
+ "palette.xy_atlas == integration_v2 X_umap": true,
+ "palette.xy_tme == tme_v1 X_umap": true,
+ "preprint.xy == tme_v1 X_umap[rows] (exact)": true,
+ "preprint.xy max abs diff": 0.0,
+ "palette identity cells": 1974309,
+ "palette node codes == preprint node codes": true,
+ "palette nodes == preprint nodes": true,
+ "identity numbering identical to preprint": false,
+ "numbering mismatches": [
+  [
+   1,
+   "B_naive_FCER2",
+   "B_GC_RGS13"
+  ],
+  [
+   2,
+   "B_mem_GPR183",
+   "B_atypical_ZEB2"
+  ],
+  [
+   3,
+   "B_atypical_ZEB2",
+   "B_mem_GPR183"
+  ],
+  [
+   4,
+   "B_GC_RGS13",
+   "B_naive_FCER2"
+  ],
+  [
+   6,
+   "Plasma_IgG_IGHG1",
+   "Plasma_IgD_IGHD"
+  ],
+  [
+   7,
+   "Plasma_IgM_IGHM",
+   "Plasma_IgG_IGHG1"
+  ],
+  [
+   8,
+   "Plasma_IgD_IGHD",
+   "Plasma_IgM_IGHM"
+  ],
+  [
+   9,
+   "CD4T_naive_CCR7",
+   "CD4T_Tfh-like_CXCL13"
+  ],
+  [
+   11,
+   "CD4T_Tfh-like_CXCL13",
+   "CD4T_Treg_FOXP3"
+  ],
+  [
+   12,
+   "CD4T_Treg_FOXP3",
+   "CD4T_naive_CCR7"
+  ],
+  [
+   14,
+   "CD8T_naive_CCR7",
+   "CD8T_Tem_GZMK"
+  ],
+  [
+   15,
+   "CD8T_Tem_GZMK",
+   "CD8T_Temra_GZMH"
+  ],
+  [
+   16,
+   "CD8T_Temra_GZMH",
+   "CD8T_Tex_LAG3"
+  ],
+  [
+   17,
+   "CD8T_Tex_LAG3",
+   "CD8T_naive_CCR7"
+  ],
+  [
+   21,
+   "Mye_Mono_VCAN",
+   "Mye_Mac_FOLR2"
+  ],
+  [
+   22,
+   "Mye_Mac_FOLR2",
+   "Mye_Mac_LGMN"
+  ],
+  [
+   24,
+   "Mye_Mac_LGMN",
+   "Mye_Mast_TPSAB1"
+  ],
+  [
+   25,
+   "Mye_Neutrophil_G0S2",
+   "Mye_Mono_VCAN"
+  ],
+  [
+   26,
+   "Mye_cDC1_CLEC9A",
+   "Mye_Neutrophil_G0S2"
+  ],
+  [
+   27,
+   "Mye_cDC2_CD1C",
+   "Mye_cDC1_CLEC9A"
+  ],
+  [
+   28,
+   "Mye_mregDC_LAMP3",
+   "Mye_cDC2_CD1C"
+  ],
+  [
+   29,
+   "Mye_pDC_LILRA4",
+   "Mye_mregDC_LAMP3"
+  ],
+  [
+   30,
+   "Mye_Mast_TPSAB1",
+   "Mye_pDC_LILRA4"
+  ],
+  [
+   34,
+   "Endo_venous_ACKR1",
+   "Endo_lymphatic_CCL21"
+  ],
+  [
+   36,
+   "Endo_lymphatic_CCL21",
+   "Endo_venous_ACKR1"
+  ],
+  [
+   37,
+   "Str_CAF-matrix_COL11A1",
+   "Str_CAF-inflam_CXCL8"
+  ],
+  [
+   38,
+   "Str_CAF-inflam_CXCL8",
+   "Str_CAF-matrix_COL11A1"
+  ]
+ ],
+ "benchmark umap_harmony == integration_v2 X_umap": true,
+ "benchmark X_harmony == X_pca_harmony (200k rows)": true,
+ "benchmark X_pca == X_pca (200k rows)": true,
+ "benchmark lineage == palette lineage": true,
+ "benchmark source == palette source": true,
+ "benchmark cancer == palette cancer": true,
+ "selected_HVG count": 4000,
+ "prep_summary": {
+  "cells": 4720931,
+  "hvg": 4000,
+  "subset": 152409,
+  "subset_sources": 70,
+  "subset_identities": 44,
+  "labelled_cells": 1974309
+ },
+ "umap_pca shape": [
+  4720931,
+  2
+ ],
+ "umap_combat shape": [
+  4720931,
+  2
+ ],
+ "umap_harmony shape": [
+  4720931,
+  2
+ ],
+ "umap_bbknn shape": [
+  4720931,
+  2
+ ],
+ "umap_scvi shape": [
+  4720931,
+  2
+ ]
+}

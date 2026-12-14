@@ -1,0 +1,276 @@
+{
+ "parent": {
+  "B": "#3F6FB0",
+  "Plasma": "#6B5BB0",
+  "CD4T": "#4F9A52",
+  "CD8T": "#1E8A83",
+  "ILC": "#B0518C",
+  "Myeloid": "#E0892E",
+  "Endothelial": "#C83A47",
+  "Stromal": "#9A7149"
+ },
+ "atlas": {
+  "Malignant": "#D3B794",
+  "T_NK": "#2E8F6E",
+  "B_plasma": "#4F63B0",
+  "myeloid": "#E0892E",
+  "endothelial": "#C83A47",
+  "stromal": "#9A7149",
+  "epithelial_nonmalignant": "#E3B5C6",
+  "melanocytic_nonmalignant": "#3D3B55",
+  "unresolved": "#B9C2C9"
+ },
+ "identity": {
+  "B_GC_RGS13": {
+   "label": "GC B",
+   "hex": "#17386E"
+  },
+  "B_atypical_ZEB2": {
+   "label": "Atypical B",
+   "hex": "#2F5C9E"
+  },
+  "B_mem_GPR183": {
+   "label": "Memory B",
+   "hex": "#5F8FD0"
+  },
+  "B_naive_FCER2": {
+   "label": "Naive B",
+   "hex": "#A7C4EA"
+  },
+  "Plasma_IgA_IGHA1": {
+   "label": "IgA plasma",
+   "hex": "#4B3D96"
+  },
+  "Plasma_IgD_IGHD": {
+   "label": "IgD plasma",
+   "hex": "#CFC8EE"
+  },
+  "Plasma_IgG_IGHG1": {
+   "label": "IgG plasma",
+   "hex": "#7A6BC4"
+  },
+  "Plasma_IgM_IGHM": {
+   "label": "IgM plasma",
+   "hex": "#A89DDB"
+  },
+  "CD4T_Tfh-like_CXCL13": {
+   "label": "CD4 Tfh-like",
+   "hex": "#4E9A45"
+  },
+  "CD4T_Tm_IL7R": {
+   "label": "CD4 Tm",
+   "hex": "#7DBF68"
+  },
+  "CD4T_Treg_FOXP3": {
+   "label": "Treg",
+   "hex": "#2D6E2F"
+  },
+  "CD4T_naive_CCR7": {
+   "label": "CD4 naive",
+   "hex": "#B9DCA3"
+  },
+  "CD4T_prolif_MKI67": {
+   "label": "CD4 proliferating",
+   "hex": "#A3A83A"
+  },
+  "CD8T_Tem_GZMK": {
+   "label": "CD8 Tem",
+   "hex": "#53B5A8"
+  },
+  "CD8T_Temra_GZMH": {
+   "label": "CD8 Temra",
+   "hex": "#22897F"
+  },
+  "CD8T_Tex_LAG3": {
+   "label": "CD8 Tex",
+   "hex": "#0E5653"
+  },
+  "CD8T_naive_CCR7": {
+   "label": "CD8 naive",
+   "hex": "#A6DCD3"
+  },
+  "CD8T_prolif_MKI67": {
+   "label": "CD8 proliferating",
+   "hex": "#5FA3C4"
+  },
+  "ILC_NK-CD56bright_XCL1": {
+   "label": "NK CD56bright",
+   "hex": "#E39BC8"
+  },
+  "ILC_NK-CD56dim_FCGR3A": {
+   "label": "NK CD56dim",
+   "hex": "#A3407F"
+  },
+  "Mye_Mac_FOLR2": {
+   "label": "Mac FOLR2",
+   "hex": "#E58A2B"
+  },
+  "Mye_Mac_LGMN": {
+   "label": "Mac LGMN",
+   "hex": "#B85B1A"
+  },
+  "Mye_Mac_MARCO": {
+   "label": "Mac MARCO",
+   "hex": "#F2A65A"
+  },
+  "Mye_Mast_TPSAB1": {
+   "label": "Mast",
+   "hex": "#8E3B1E"
+  },
+  "Mye_Mono_VCAN": {
+   "label": "Monocyte",
+   "hex": "#F6C36B"
+  },
+  "Mye_Neutrophil_G0S2": {
+   "label": "Neutrophil",
+   "hex": "#E8D25A"
+  },
+  "Mye_cDC1_CLEC9A": {
+   "label": "cDC1",
+   "hex": "#8A5A12"
+  },
+  "Mye_cDC2_CD1C": {
+   "label": "cDC2",
+   "hex": "#C99A2E"
+  },
+  "Mye_mregDC_LAMP3": {
+   "label": "mregDC",
+   "hex": "#D9733F"
+  },
+  "Mye_pDC_LILRA4": {
+   "label": "pDC",
+   "hex": "#F3DEA6"
+  },
+  "Endo_arterial_GJA5": {
+   "label": "Arterial EC",
+   "hex": "#7D1A2B"
+  },
+  "Endo_capillary_CA4": {
+   "label": "Capillary EC",
+   "hex": "#D2505C"
+  },
+  "Endo_capven_COL15A1": {
+   "label": "Cap-venous EC",
+   "hex": "#E8878B"
+  },
+  "Endo_lymphatic_CCL21": {
+   "label": "Lymphatic EC",
+   "hex": "#B5677F"
+  },
+  "Endo_tip_ESM1": {
+   "label": "Tip EC",
+   "hex": "#F2B7B0"
+  },
+  "Endo_venous_ACKR1": {
+   "label": "Venous EC",
+   "hex": "#AE2E3E"
+  },
+  "Str_CAF-inflam_CXCL8": {
+   "label": "iCAF",
+   "hex": "#A6784D"
+  },
+  "Str_CAF-matrix_COL11A1": {
+   "label": "matCAF",
+   "hex": "#6E4A2B"
+  },
+  "Str_Fib-subepithelial_PDGFRA": {
+   "label": "Subepithelial Fib",
+   "hex": "#C9A57E"
+  },
+  "Str_Fib_APOD": {
+   "label": "Fib APOD",
+   "hex": "#E1CBAA"
+  },
+  "Str_Fib_CCL19": {
+   "label": "Fib CCL19",
+   "hex": "#8F8A55"
+  },
+  "Str_Fib_PI16": {
+   "label": "Fib PI16",
+   "hex": "#BDB77E"
+  },
+  "Str_Pericyte_RGS5": {
+   "label": "Pericyte",
+   "hex": "#6A6B3A"
+  },
+  "Str_SMC_MYH11": {
+   "label": "SMC",
+   "hex": "#4B4F2C"
+  }
+ },
+ "cancer": {
+  "Diffuse glioma": "#6C5BA6",
+  "Head and neck squamous cell carcinoma": "#2B577C",
+  "Nasopharyngeal carcinoma": "#95B7D4",
+  "NSCLC": "#37728B",
+  "Mesothelioma": "#9ECCE0",
+  "Breast cancer": "#D96B9A",
+  "Hepatocellular carcinoma": "#624A21",
+  "Intrahepatic cholangiocarcinoma": "#C0AD8D",
+  "Gastric cancer": "#9D6020",
+  "Esophageal cancer": "#EEBE8C",
+  "Pancreatic ductal adenocarcinoma": "#A28129",
+  "Pancreatic neuroendocrine tumor": "#F2D893",
+  "Colorectal cancer": "#C0503A",
+  "Renal cell carcinoma": "#2A643F",
+  "Renal medullary carcinoma": "#94C1A4",
+  "Bladder cancer": "#597B4A",
+  "Prostate cancer": "#B9D4AC",
+  "Ovarian cancer": "#7B3962",
+  "Cervical cancer": "#B65E95",
+  "Endometrial cancer": "#D49FC0",
+  "Cutaneous melanoma": "#3F3126",
+  "Acral melanoma": "#564233",
+  "Basal cell carcinoma": "#7B6B5E",
+  "Uveal melanoma": "#A49990",
+  "Papillary thyroid carcinoma": "#2A9D8F",
+  "Osteosarcoma": "#61646A",
+  "Soft tissue sarcoma": "#BFC1C6",
+  "Diffuse large B-cell lymphoma": "#2F3E66"
+ },
+ "modules": [
+  "#3F6FB0",
+  "#E0892E",
+  "#1E8A83",
+  "#C83A47",
+  "#6B5BB0",
+  "#9A7149",
+  "#B0518C",
+  "#4F9A52",
+  "#5FA3C4",
+  "#D2A62B",
+  "#7D1A2B",
+  "#8F8A55",
+  "#E39BC8",
+  "#2F3E66",
+  "#A6784D"
+ ],
+ "expression": [
+  "#EEF1F4",
+  "#CFE0EC",
+  "#8FB5D6",
+  "#4E7FB8",
+  "#2B4C8F",
+  "#1B2A5C"
+ ],
+ "density": [
+  "#F4F1EA",
+  "#E9D3A8",
+  "#E0A35C",
+  "#C8612E",
+  "#8E2A2A"
+ ],
+ "diverging": [
+  "#2B5C8A",
+  "#7FA6C9",
+  "#F5F5F3",
+  "#E19A83",
+  "#B03A2E"
+ ],
+ "neutral": {
+  "ink": "#1E2933",
+  "muted": "#66737E",
+  "rule": "#C9D1D7",
+  "backdrop": "#E3E7EA"
+ }
+}
