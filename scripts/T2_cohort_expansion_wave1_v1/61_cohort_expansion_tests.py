@@ -31,6 +31,9 @@ p.add_argument("--null-sets", type=int, default=1000); p.add_argument("--det-tol
 p.add_argument("--min-units-per-source", type=int, default=5); p.add_argument("--min-genes", type=int, default=4)
 p.add_argument("--seed", type=int, default=20261213)
 p.add_argument("--threads", type=int, default=4)
+p.add_argument("--sort-inconsistent", default="",
+               help="clause 3.4: a TSV with a patient_key column; those pairs are left out of the X2 table 'X2_rule_3_4'. "
+                    "That table is computed after every other test, so all other tables are unchanged by this option.")
 a = p.parse_args()
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"): os.environ[v] = str(a.threads)
 import numpy as np, pandas as pd
@@ -359,6 +362,13 @@ for k, (df, col) in X3.items():
 if not a.orig_only:
     fam["X4"] = bh(pd.DataFrame([x4(k, nsB) for k in VARS]))
     say("X4 done")
+if a.sort_inconsistent and not a.orig_only:
+    # clause 3.4: pairs whose pre and post T cells come from different sorts do not enter X2. Run last so that the
+    # random stream of every earlier test is consumed exactly as in a run without this option.
+    bad = sorted(pd.read_csv(a.sort_inconsistent, sep="\t").patient_key.astype(str).unique())
+    fam["X2_rule_3_4"] = bh(pd.DataFrame([r for r in [x2(sv(k), k, nsA.get(k), bad) for k in CD8_PROGS + ["diff_preex_minus_terminal"]] if r]))
+    fam["X2_rule_3_4"]["pairs_left_out_by_3_4"] = ";".join(bad)
+    say("X2 under clause 3.4, left out:", bad)
 
 # ---- 8.3: side by side with the archived C tables (in --orig-only these must be equal: the code check)
 ARCH = {"X1": ("tex_C1.tsv", ["x", "y"], "r"), "X2": ("tex_C2.tsv", ["variable"], "mean_post_minus_pre"),
