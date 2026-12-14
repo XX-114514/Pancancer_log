@@ -1,5 +1,9 @@
 # PanCancer · Cellular modules in the tumour microenvironment
 
+**14 December 2026 · Integrated working draft**　 [English PDF](assets/publication/preprint-20261214/PanCancer-EN.pdf) · [中文 PDF](assets/publication/preprint-20261214/PanCancer-ZH.pdf)
+
+Both PDFs include all 11 main figures and 18 supplementary figures. The overview below covers the November version.
+
 **English** · [简体中文](README.zh-CN.md)　|　[Fig. 1](#atlas) · [Fig. 2–4](#modules) · [Fig. 5](#spatial) · [Fig. 6](#tex) · [Fig. S1](#bulk) · [Data & code](#data)
 
 *Pan-cancer single-cell atlas defines cellular modules and exhausted CD8⁺ T-cell coupling in tumour microenvironments*

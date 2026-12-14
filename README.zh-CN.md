@@ -1,5 +1,9 @@
 # PanCancer · 肿瘤微环境中的细胞模块
 
+**2026 年 12 月 14 日 · 整合预印本工作稿**　 [English PDF](assets/publication/preprint-20261214/PanCancer-EN.pdf) · [中文 PDF](assets/publication/preprint-20261214/PanCancer-ZH.pdf)
+
+两份 PDF 均含 11 张主图与 18 张补图。下方网页导读对应 11 月版本。
+
 [English](README.md) · **简体中文**　|　[Fig. 1](#atlas) · [Fig. 2–4](#modules) · [Fig. 5](#spatial) · [Fig. 6](#tex) · [Fig. S1](#bulk) · [数据与代码](#data)
 
 *Pan-cancer single-cell atlas defines cellular modules and exhausted CD8⁺ T-cell coupling in tumour microenvironments*
