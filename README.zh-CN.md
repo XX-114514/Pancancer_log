@@ -254,7 +254,7 @@ N = 5、30、60 使用相同黑色素瘤切片。13 项方向性比较有 3 项�
 
 ## 补充图
 
-沿用原补图编号，便于核查。S1–S3 和 S18 属于早期分析，保留在下方历史版本中。S4–S17 提供补充比较和技术对照。
+沿用原补图编号，便于核查。S1–S3 属于早期分析，保留在下方历史版本中。S4–S18 提供补充比较和技术对照。
 
 <details>
 <summary>图 S4｜T 细胞状态之间的条件相关与边际相关</summary>
@@ -379,6 +379,15 @@ MHC-II 系数差 0.677 来自组织特征筛选。该估计量与主分析中的
 [![图 S17｜标记基因面板的定义](assets/publication/atlas-web-20261214/FigS17.png)](assets/publication/atlas-web-20261214/FigS17.png)
 
 基因检出情况用于计算连续代理评分。不同面板的细胞计数有重叠。
+
+</details>
+
+<details>
+<summary>图 S18｜迁移分类器收敛后的表现</summary>
+
+[![图 S18｜迁移分类器收敛后的表现](assets/publication/six-figures/FigS18.png)](assets/publication/six-figures/FigS18.png)
+
+我们保留原有 4,574 个特征、停止容差和随机种子 20261210，将逻辑损失 SGD 分类器的迭代上限提高到 1,500 次。全量模型在第 631 次迭代收敛，六个留一来源模型均在 515–863 次迭代内收敛。Tex 和 Treg 各有五个来源的 Spearman ρ 达到 0.70，Tph 样细胞六个来源均达标。各来源的 Treg 预测比例中位数均低于参考值。主图未使用迁移预测。 [CSV](assets/publication/six-figures/transfer.csv)
 
 </details>
 
