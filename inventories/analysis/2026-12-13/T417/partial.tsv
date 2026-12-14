@@ -1,0 +1,13 @@
+zone	gate	model	n	partialR	df	approxP
+intratumoral	all	TMA	19	0.3750	12	0.1865
+intratumoral	all	TMA+mac	19	0.2955	11	0.3270
+intratumoral	all	TMA+mac+purity	19	0.2442	10	0.4444
+intratumoral	clean	TMA	19	0.4593	12	0.0985
+intratumoral	clean	TMA+mac	19	0.5189	11	0.0692
+intratumoral	clean	TMA+mac+purity	19	0.4922	10	0.1040
+margin	all	TMA	15	0.0236	9	0.9451
+margin	all	TMA+mac	15	0.0615	8	0.8661
+margin	all	TMA+mac+purity	15	-0.1968	7	0.6118
+margin	clean	TMA	15	0.2337	9	0.4893
+margin	clean	TMA+mac	15	0.2410	8	0.5024
+margin	clean	TMA+mac+purity	15	0.0887	7	0.8204

@@ -97,6 +97,7 @@
 - [x] 空间混合与分区敏感性（T4.11–4.12，[T4.11](runs/20261213_T411.md)、[T4.12](runs/20261213_T412.md)）：单基因、状态分数、解卷积权重分开报告；逐点病理标签未取得，表达分区不能替代病理标签。
 - [x] 主线改向抗原呈递 × Tex 双分支（T4.13–4.17，[T4.13](runs/20261213_T413.md)、[T4.14](runs/20261213_T414.md)、[T4.15](runs/20261213_T415.md)、[T4.16](runs/20261213_T416.md)、[T4.17](runs/20261213_T417.md)）：条件关联、标记移除重训、MMR 分层、CRC 空间分支与芯片内置换；MMR 只在有记录的来源内分层，扩展队列不算独立验证。
 - [x] 血管侧的两项复核（[PGF 条件分析](inventories/analysis/2026-12-12/PGF_conditional_v1/README.md)、[通讯候选](inventories/analysis/2026-12-12/CXCL8_endothelial_audit_v1/README.md)）：内皮 PGF 与萌芽共变但缺 FLT1 链条证据，暂缓功能实验；炎性 CAF 富集 CXCL8 但全图谱以髓系为主，内皮 CXCR2 极稀少，优先验证 VEGFA–KDR。
+- [x] T4.15–4.17 的结果表入库（[T415](inventories/analysis/2026-12-13/T415/)、[T416](inventories/analysis/2026-12-13/T416/)、[T417](inventories/analysis/2026-12-13/T417/)），升级稿文字草稿与图件清单见 [manuscript_upgrade_v1](docs/manuscript_upgrade_v1/README.md)。**尚无已渲染图件**；Fig. 3b 源数据在受控环境内，另起一篇还是 bioRxiv 第 2 版未定。
 - [ ] 独立单细胞分辨率组织与原始论文标签（T4.10 之后的共同卡点）；外部蛋白定位。T4.16 只整理了组织验证询价草案，未委托、未发出。
 
 **T5 其他模块发现算法：`tme_v1` 上的 MOFAcell 完成，结果汇总见[T5 汇总](inventories/analysis/2026-12-10/T5_mofacell_tme_v1_pilot_summary_v1/README.md)；恶性视图已完成（见本节末 12/11 补充）；DIALOGUE 在 `tme_v1`、`integration_v2` 上仍未开始（2026-12-14 复核）**
