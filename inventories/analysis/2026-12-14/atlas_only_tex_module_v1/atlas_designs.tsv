@@ -1,0 +1,10 @@
+design	n_units	n_sources	n_cancers	k	triplet_same_cluster	controls_excluded	tex_cluster_partners
+main	579	50	22	3	True	True	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_prolif_MKI67
+main	579	50	22	4	True	True	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_prolif_MKI67
+main	579	50	22	5	True	True	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_prolif_MKI67
+sensA_whole_tissue	268	21	16	3	True	False	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_Tem_GZMK;CD8T_prolif_MKI67
+sensA_whole_tissue	268	21	16	4	False	None	CD8T_Tem_GZMK
+sensA_whole_tissue	268	21	16	5	False	None	CD8T_Tem_GZMK
+sensB_double_threshold	364	35	16	3	True	True	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_prolif_MKI67
+sensB_double_threshold	364	35	16	4	True	True	CD4T_Tfh-like_CXCL13;CD4T_Treg_FOXP3;CD4T_prolif_MKI67;CD8T_prolif_MKI67
+sensB_double_threshold	364	35	16	5	False	None	CD4T_prolif_MKI67;CD8T_prolif_MKI67

@@ -1,3 +1,13 @@
+## 2026-12-14 Fig. 5f／5g 已绘出，并据源数据改正一处正文说法
+
+图源数据与绘图脚本入库于 [inventories/analysis/2026-12-14/atlas_only_tex_module_v1](inventories/analysis/2026-12-14/atlas_only_tex_module_v1/)。两个面板已渲染为稿件目录下的 `figures/param-recovery.pdf`（宽 500 pt），中英文稿均加入该图并改写图注，双语逐行对齐检查仍通过（134 对 134）。
+
+- **5f**：三对状态 × 四种参数化的点图，右侧标出按来源中心化后由室内比例到对数比的取值（Tex–Tph 0.403→0.236、Tex–Treg 0.353→0.136、Treg–Tph 0.047→0.369，末行标红）。
+- **5g**：12 种 T/NK 身份的平均连接聚类树（Treg 与 Tph 最先合并，Tex 随后加入）、四簇下的自助共簇频率（0.978／0.978／1.000），以及三个设计 × 三个 k 的判定网格。
+- **据源数据改正一处正文说法**：`atlas_designs.tsv` 显示 Tex 脱离三元组后的去向两个敏感性设计并不相同——全组织设计里与 CD8 Tem GZMK 同簇，门槛加倍设计的 k=5 则与增殖状态同簇。先前正文把两者都写成"转投 GZMK⁺ 效应记忆 CD8⁺"，中英文已一并改正。这是画图核对源数据时才发现的。
+- 绘图用 matplotlib 而非 ReportLab：本机无 ReportLab，pip 走代理 TLS 握手失败；脚本独立于 `draw.py`，不影响既有图件。
+- 仍待：中文 PDF／DOCX 与 `zh-CN.sha256` 未重建；参数化主次顺序未定。
+
 ## 2026-12-14 中文稿已同步到整合稿改动
 
 [改动记录](docs/INTEGRATED_DRAFT_PARAMETERISATION_EDITS_20261214.md)末节。`manuscript.zh-CN.md` 已按英文同一处序改完七处，包括新增的"仅凭参考图谱内部的重新发现""成分参数化"两段与方法里的 atlas-only 小节。
