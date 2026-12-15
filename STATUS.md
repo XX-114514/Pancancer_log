@@ -1,3 +1,14 @@
+## 2026-12-15 中英文稿均已重建
+
+中文 PDF／DOCX、英文 PDF 与 `zh-CN.sha256` 都按改后的 Markdown 重出，旧件以 `.bak_20261214` 后缀留在稿件目录。
+
+- **中文 PDF**：`cn_pdf.py` → XeLaTeX，39 页（含补充材料，原 36 页），`Missing character` 与 Overfull／Underfull 均为 0。新图落在第 7 页，第 8 页"成分参数化"、第 9 页与结直肠结果的冲突说明、第 18 页方法小节均已排入。SHA-256 `46ed1434…`。
+- **中文 DOCX**：`wordcn.py`，媒体数 29 → 30（新图经 pdftoppm 转 PNG 嵌入）。`check_cn.py` 里写死的 29 已同步改为 30。SHA-256 `b8f8f626…`。
+- **英文 PDF 一并重建**（正文同样改过，不重建会与源文件不符）：20 页，`Missing character` 为 0。SHA-256 `bf80122f…`。
+- **`zh-CN.sha256` 已整体重算**，五项逐一校验通过。
+- **一处值得作者注意的残留**：Fig. 5c 面板图上仍印着 "Treg-Tph r=-0.03 to 0.16; no edge"，那是 11 月渲染的旧面板。正文与图注现在都已写明 a／c／d 为室内比例口径，但面板内的这行字本身没改——要彻底一致需重绘该面板。
+- 仍未重建：`Story-CN.pdf`、`Supplement.pdf`、两份 source.zip、`checksums.sha256`；页眉日期仍是 12 月 14 日工作稿。参数化主次顺序未定。
+
 ## 2026-12-14 Fig. 5f／5g 已绘出，并据源数据改正一处正文说法
 
 图源数据与绘图脚本入库于 [inventories/analysis/2026-12-14/atlas_only_tex_module_v1](inventories/analysis/2026-12-14/atlas_only_tex_module_v1/)。两个面板已渲染为稿件目录下的 `figures/param-recovery.pdf`（宽 500 pt），中英文稿均加入该图并改写图注，双语逐行对齐检查仍通过（134 对 134）。
