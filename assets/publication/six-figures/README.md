@@ -47,6 +47,19 @@ reused at their original resolution and stored in `panels/`:
 | Figure 4 a–b, the 200 µm colorectal field | `panels/Fig4_ab_field_maps.png` |
 | Figure 6 c–e, the 200 µm tile fields | `panels/Fig6_cde_tile_fields.png` |
 
+The two web PDFs are typeset from the two READMEs by
+`scripts/build_preprint_pdf.py`, which needs XeLaTeX and the Arial Unicode MS
+font:
+
+```
+python3 scripts/build_preprint_pdf.py
+```
+
+Every heading, paragraph, figure and caption in a PDF is read from the
+Markdown, so the PDFs cannot drift from the paper. Figures are downsampled and
+palette-encoded for embedding, at about 280 ppi for a main figure and 210 ppi
+for a plate.
+
 Figure 1's panel letters were re-lettered over the reused raster; Figure 4's
 legend was redrawn so that it reads Tph-like CD4. No value, model, annotation or
 test family changed in this pass. The dendrogram in Figure 3a is computed by
