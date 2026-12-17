@@ -95,3 +95,11 @@
 
 1. 先把 38 个 `uns/phase07_archival_shard` 导出为一个 json（obs 已有 `archival_shards_obs_backup/`），再删除分片目录，约省 15.9 GB；同时处理上面两个链接（删除或改指向 concat 并加说明），并在 keep 清单旁追加勘误说明，不改写原文件。
 2. concat 内部 `X` 与 `counts` 重复（约 7.9 GB）不建议改：下游脚本可能分别读 `X` 或 `layers/counts`，改结构的风险大于收益。
+
+### 执行（2026-12-17 20:01，用户指示“删除分片”）
+
+- 先把 38 个分片的 `uns/phase07_archival_shard` 导出到 `02_integrate/archival_shards_uns_export_20261217.json`（含每个分片的细胞数和 nnz）；obs 备份原本就在 `archival_shards_obs_backup/`。
+- 确认本账户没有进程打开分片文件或以其为工作目录后，删除 `archival_shards/`（36,174 个文件，实占 16.7 GB）。组配额 1847 → 1831 GB。日志：`02_integrate/archival_shards_deletion_20261217.log`。
+- 两个指向分片的链接（`Project_v3/run_catalog/current_objects/archival_shards`、5M 合并准备 `objects/2M_archival_shards`）已删除，原位置各留一个 `*.REMOVED_20261217.txt` 说明，指向 concat 和导出文件。
+- 5M 合并准备的 keep 清单没有改写，旁边追加了 `manifests/keep_2M_cohort_manifest_ERRATUM_20261217.md`。
+- `archival_shards_concat.zarr`、`archival_shards_smoke/`、`archival_shards_obs_backup/`、`model_counts.zarr` 链接及其目标都保持原样。
