@@ -70,3 +70,28 @@
 
 - 引用扫描只覆盖 2026 年以后修改过的文本文件，以及 50 MB 以下的文件；pickle、h5ad 等二进制文件内部的路径看不到。
 - "今天在读"是按 preannotation 的输入清单和日志里出现的路径判断的，没有逐个确认文件此刻是否被打开。
+
+## 补充：archival_shards 与 archival_shards_concat.zarr 核对（2026-12-17 晚，只读）
+
+位置：`Project_v3/runs/20260725_120105_unified_pancancer_covarnet/objects/02_integrate/`。没有修改或删除任何文件。
+
+### 结果（事实）
+
+- 38 个分片与 concat 一一对应，细胞数合计 1,963,745，与 concat 相同；分片按 concat 中 `archival_shard_id` 的出现顺序首尾相接。
+- 逐分片比对 `X` 和 `layers/counts` 的 `indptr`（减去起点后）、`indices`、`data`：38/38 逐值相同。
+- obs 行名逐行相同，两边 obs 列集合完全相同、各列值逐值相同；var 行名相同。
+- 分片比 concat 多出的只有每个分片 `uns/phase07_archival_shard`（分片自身的元信息，很小）；`obsm`、`obsp`、`varm`、`varp` 都是空的。
+- 另外：38 个分片和 concat 里，`X` 与 `layers/counts` 都逐值相同，且都是整数原始计数。所以这约 32 GB 存的是同一个计数矩阵的 4 份（分片 X、分片 counts、concat X、concat counts，各约 7.9 GB）。
+
+结论：**分片目录是 concat.zarr 的完整重复**（除 38 个很小的 `uns` 元信息外）。
+
+### 谁在用哪一份（事实）
+
+- 7 月 26 日之后的计算都读 concat：7-27 HVG/PCA/Harmony、8 月 copyKAT/inferCNV 流水线、8-18/19 并入 5M 的 `01_merge_into_2M.py`；样本登记表（V5 final 8-29、P0 登记 9-22/9-28、V5_K9 11-06）记录的来源路径也是 `2M_concat.zarr`。
+- 分片只出现在 7-26 生成 concat 的脚本、文档和清单里，以及两个符号链接：`Project_v3/run_catalog/current_objects/archival_shards`、5M 合并准备的 `objects/2M_archival_shards`。
+- 5M 合并准备的 `keep_2M_cohort_manifest.tsv` 把分片列为保留，理由是"可能用于增量追加 3M 新细胞而不必重新拼接"。5M 合并后来是直接基于 concat 完成的，这个理由已不成立。
+
+### 建议（未执行，待用户决定）
+
+1. 先把 38 个 `uns/phase07_archival_shard` 导出为一个 json（obs 已有 `archival_shards_obs_backup/`），再删除分片目录，约省 15.9 GB；同时处理上面两个链接（删除或改指向 concat 并加说明），并在 keep 清单旁追加勘误说明，不改写原文件。
+2. concat 内部 `X` 与 `counts` 重复（约 7.9 GB）不建议改：下游脚本可能分别读 `X` 或 `layers/counts`，改结构的风险大于收益。
