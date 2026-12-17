@@ -1,0 +1,7 @@
+scrub	malignancy_call	n
+no	non_malignant	90843
+no	uncertain	9382
+unknown	non_malignant	177
+unknown	uncertain	105
+yes	non_malignant	2148
+yes	uncertain	115
