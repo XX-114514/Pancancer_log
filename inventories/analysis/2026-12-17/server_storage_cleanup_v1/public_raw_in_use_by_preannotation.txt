@@ -1,0 +1,44 @@
+== Project_v3/runs/20260725_120105_unified_pancancer_covarnet/11_external_download_20260805/raw 68G
+19.07	GSE201347/suppl/GSE201347_GC.integrated.no.NAC.rds.gz
+15.31	GSE274934/suppl/GSE274934_RAW.tar
+9.97	GSE253013/suppl/GSE253013_all_luad_garnett_temp.rds.gz
+4.17	GSE190597/suppl/GSE190597_srt_tumor.rds.gz
+3.84	GSE190597/suppl/GSE190597_srt_pbmc.rds.gz
+3.34	GSE270680/suppl/GSE270680_RAW.tar
+3.29	GSE297041/suppl/GSE297041_CESC_18_scRNA_rmdoublet_0.2_cluster_ident_without_anchor.rds
+2.46	GSE182109/suppl/GSE182109_RAW.tar
+2.36	GSE161529/suppl/GSE161529_RAW.tar
+1.19	GSE274229/suppl/GSE274229_RAW.tar
+1.15	GSE290925/suppl/GSE290925_RAW.tar
+1.02	GSE299623/suppl/GSE299623_RAW.tar
+0.83	GSE256136/suppl/GSE256136_RAW.tar
+0.82	GSE289314/suppl/GSE289314_RAW.tar
+0.63	GSE288479/suppl/GSE288479_RAW.tar
+0.60	GSE302903/suppl/GSE302903_RAW.tar
+0.38	GSE163558/suppl/GSE163558_RAW.tar
+0.37	GSE141526/suppl/GSE141526_RAW.tar
+== Project_v2/Downstream/metadata_coverage/recommended_gse_downloads/by_accession 29G
+16.96	GSE173682/supplementary/GSE173682_RAW.tar
+3.60	GSE252112/supplementary/GSE252112_RAW.tar
+2.12	GSE252112/supplementary/GSE252112_scRNA.ACC.and.Normal.adrenal.merge.seurat.rds.gz
+2.11	GSE205013/supplementary/GSE205013_RAW.tar
+2.10	GSE252112/supplementary/GSE252112_scRNA.ACC.seurat.rds.gz
+0.98	GSE227718/supplementary/GSE227718_RAW.tar
+0.67	GSE131928/supplementary/GSE131928_RAW.tar
+0.50	GSE252112/supplementary/GSE252112_scRNA.Normal.adrenal.seurat.rds.gz
+0.35	GSE180268/supplementary/GSE180268_RAW.tar
+== Project_v2/Downstream/0716_Data/raw_geo_supplements 23G
+4.35	GSE176021/GSE176021_RAW.tar
+2.67	QC_adata/integrated_analysis/integrated_all_bbknn_or_harmony_umap.h5ad
+2.56	GSE176021/GSE176021_rawdata.h5ad
+2.55	QC_adata/GSE176021_QC_adata.h5ad
+2.01	GSE169246/GSE169246_TNBC_RNA.counts.mtx.gz
+1.59	QC_adata/GSE169246_QC_adata.h5ad
+1.57	GSE169246/GSE169246_rawdata.h5ad
+1.51	GSE169246/GSE169246_TNBC_RNA.h5ad
+1.25	GSE273952/GSE273952_rawdata.h5ad
+1.12	QC_adata/GSE273952_QC_adata.h5ad
+0.89	GSE273952/GSE273952_RAW.tar
+0.72	GSE316195/GSE316195_rawdata.h5ad
+0.72	QC_adata/GSE316195_QC_adata.h5ad
+0.56	GSE169246/GSE169246_TNBC_ATAC.counts.mtx.gz
