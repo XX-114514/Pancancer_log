@@ -30,4 +30,4 @@
 
 ## 结果
 
-尚无。
+尚无。全量复测 full318 显示，BBKNN 邻居在局限于少数来源的谱系上纯度崩溃，试点在方案复议前暂停，见 [ADR-0005 补充](../decisions/ADR-0005-v31-reannotation-bbknn.md)。
