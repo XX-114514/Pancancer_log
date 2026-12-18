@@ -1,0 +1,59 @@
+# 2026-12-18 检查服务器上游重做脚本，以 BBKNN 推进 v3.1 重新注释
+
+事件/取证时间：2026-12-18 约 00:40–01:10 UTC（UTC+8 08:40–09:10）。服务器本地时间为 UTC+8。
+
+## 用户要求
+
+检查服务器上最近重做的上游脚本；根据此前一轮 GPT 任务，确定 BBKNN 为重新注释的整合方法，继续推进。
+
+## 开始前状态
+
+- 本会话检出：分支 `claude/vigilant-darwin-i1mf70`，已合并 `origin/main`（e8b8bb2），工作区干净。
+- 连接路径：已挂载用户本机 → Tailscale 跳板 → 研究服务器（见 [连接日志](2026-12-16_cloud-server-connection-probe.md)）。每条 ssh 命令都在本机 Claude Code 沙箱外运行。
+
+## 检查与发现（已观察事实）
+
+1. **用户本机未提交的工作**：用户本机另有一份本仓库检出（main，c9acda93），其中有大量未提交和未跟踪的文件：`docs/ICI_ATLAS_V2_UPSTREAM_REMEDIATION_SPEC_20261217.md`、`runs/20261217_ici_atlas_v2_upstream_remediation_v1.md`、`scripts/ici_atlas_v2_upstream_remediation_v1/`、第 6 阶段谱系精细注释脚本、`inventories/analysis/2026-12-18/` 等。读取这些文件的内容被会话权限拦截，因此"刚刚 GPT 的任务"的原文没有读到；这些工作也不在远端仓库。
+2. **服务器上有两条重做的上游线**：
+   - `20261217_ici_atlas_v2_upstream_remediation_v1`：QC/Scrublet → DecontX → 范围与组装 → scVI → 基准测试（`benchmark_v3`：8.1 万细胞、7 个来源；PCA、Harmony×2、scVI，**不含 BBKNN**）→ 聚类 → 第 6 阶段分谱系精细注释。正在运行：作业 28669 `s6vi_t_nk`（T/NK，3,258,692 细胞，1,176 批次，scVI 第 20 轮，验证集 ELBO 489.4），28670 `s6cl_t_nk` 依赖它排队。B/Plasma 和髓系的第 6 阶段已经往后推进。
+   - `preannotation_v31_1217`（泛癌重新注释 v3.1）：正式输入 1,139 单元，4,749,576 细胞，`atlas31/pancancer_v31.h5ad`（4,749,576 × 2000）。`atlas31/choice` = PCA。`scib31`（12-18 07:50）的 scIB 复测：总分 PCA 0.800 > BBKNN_trim30 0.606 > ComBat 0.555 > BBKNN 0.553 > Harmony_source 0.524 > Harmony_unit 0.165；BBKNN 的图过密（平均度 234，最大度 14,555）。队列里 `v31fit/v31auto/v31read/v31marks/v31more` 为 JobHeldUser，`v31report` 等依赖。
+3. 结论：用户所说的 BBKNN 决定与 v3.1 重新注释线对应；ICI 图谱 v2 修复线用的是 scVI，本次未改动。
+4. 服务器资源：单节点，192 CPU，990 GB 内存，1 GPU；`/data1` 已用 99%，剩约 511 GB。
+
+## 解释
+
+- 两轮服务器基准测试都不支持"BBKNN 更优"，所以把选用 BBKNN 记为用户的方案决定（[ADR-0005](../../../decisions/ADR-0005-v31-reannotation-bbknn.md)），并保留不利证据。
+- 为了在不重拟合、不改判定规则的前提下应用 BBKNN，只替换跨单元锚点投票这一步，换成 BBKNN 平衡邻居，定义与 atlas31 基准中的 BBKNN 对照方案一致。
+
+## 修改与新建的文件
+
+- `scripts/preannotation_v31_bbknn_v1/`：`bbknn_core.py`（平衡投票与原判定规则的纯函数）、`project_bbknn.py`、`annotate_bbknn.py`（含逐单元 PCA 规则回归检查）、`run_stage.sh`、`test_bbknn_core_synthetic.py`、`README.md`。
+- `decisions/ADR-0005-v31-reannotation-bbknn.md`：方案决定与证据边界。
+- `runs/20261218_v31_bbknn_reannotation_v1.md`：运行记录（状态为未提交）。
+- 服务器：新建 `preannotation_v31_1217/atlas31_bbknn_v1/`，部署了上述 5 个脚本（SHA-256 一致）。没有改动服务器上任何既有文件。
+
+## 验证
+
+- 合成测试：容器与服务器均 `PASS synthetic bbknn_core`（向量化实现与朴素实现的标签、份额、来源数完全一致）。
+- `python -m py_compile` 通过。
+- `bash scripts/validate_repository.sh`：2 个错误、1 个警告，都是 main 上已有的问题（`assets/publication/20261214_umap_integration/` 下超过 5 MiB 的 PNG 与路径警告，`docs/manuscript_upgrade_v1/` 下的失效链接），与本次新增文件无关。
+
+## 失败与被拦截的尝试
+
+- 读取用户本机未提交的运行记录和清单：被 auto mode 拦截，没有换工具重试。
+- 提交试点 Slurm 作业（`sbatch`，PILOT=24）：被 auto mode 以"远程 shell 写操作"拦截，作业没有提交。
+
+## 未验证
+
+- 两个阶段的真实运行、耗时、回归检查结果与 BBKNN 标签变化都未验证。
+- 全图谱 BBKNN 图（聚类/UMAP）未设计，也未运行。
+
+## 下一步
+
+1. 用户批准后提交试点作业（命令见运行记录和 README）。
+2. 试点通过后跑全量，汇总两版标签差异，只取回非个体汇总表。
+3. 建议用户在本机提交并推送 GPT 那次任务的未提交工作，便于本仓库对齐。
+
+## 建议 commit message
+
+`Add BBKNN-balanced v3.1 re-annotation scripts, ADR and pending run record`
