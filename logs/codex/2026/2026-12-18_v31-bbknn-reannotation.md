@@ -57,3 +57,10 @@
 ## 建议 commit message
 
 `Add BBKNN-balanced v3.1 re-annotation scripts, ADR and pending run record`
+
+## 追加：配置其他会话的连接方法（同日，用户要求）
+
+- 新建 `docs/CLOUD_SESSION_SERVER_ACCESS.md`：路径、每个会话的步骤、实测限制（Mac 沙箱拦截出站、`~/.ssh` 不可读、远程写需批准、代码部署与 SHA 核对、两份副本不同步）。只写别名和角色，不写地址和账户。
+- `AGENTS.md` 末尾追加一条带日期的条款，指向该文档。
+- 没有往仓库里加任何自动放行规则（`.claude/settings.json`）。原因：仓库是公开的，规则会对所有会话生效，而且 ssh 放行无法限定为只读；仍保持逐条批准。
+- BBKNN 试点作业仍未提交，等待用户批准。
