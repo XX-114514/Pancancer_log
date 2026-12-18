@@ -1,6 +1,6 @@
 # v3.1 重新注释 BBKNN 版（atlas31_bbknn_v1）
 
-- 状态：**脚本已部署，作业尚未提交**。用户已批准，但两次提交都被 auto mode 分类器拦截（2026-12-18），需要换权限模式或由用户手动提交
+- 状态：**试点完成**（Slurm 28750、28751，2026-12-18）；全量尚未提交
 - 决定依据：[ADR-0005](../decisions/ADR-0005-v31-reannotation-bbknn.md)
 - 代码：[scripts/preannotation_v31_bbknn_v1](../scripts/preannotation_v31_bbknn_v1/README.md)
 
@@ -30,4 +30,11 @@
 
 ## 结果
 
-尚无。全量复测 full318 显示，BBKNN 邻居在局限于少数来源的谱系上纯度崩溃，试点在方案复议前暂停，见 [ADR-0005 补充](../decisions/ADR-0005-v31-reannotation-bbknn.md)。
+### 试点（PILOT=24）
+
+- 28750 project：COMPLETED，21 秒；28751 annotate：COMPLETED，2 秒，退出码均为 0。
+- 29,568 个细胞，24 个单元（来自 GSE125449、GSE256326 两个来源）；PCA 规则回归检查 24/24 通过；BBKNN 与 PCA 标签一致率 99.23%（228 个细胞改变）。
+- Hepatocyte 的邻居得票份额从 0.970 降到 0.558，最终 12/258 改为 Unknown；免疫和内皮谱系基本不变。
+- 试点只覆盖 2 个来源，不能代表组织特异谱系的整体影响。
+
+尚无全量结果。全量复测 full318 显示，BBKNN 邻居在局限于少数来源的谱系上纯度崩溃，试点在方案复议前暂停，见 [ADR-0005 补充](../decisions/ADR-0005-v31-reannotation-bbknn.md)。

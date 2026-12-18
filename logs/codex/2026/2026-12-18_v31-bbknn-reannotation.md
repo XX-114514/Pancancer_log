@@ -112,3 +112,25 @@
 - 试点提交（同一组 `sbatch`，PILOT=24）第三次被 auto mode 以 "Auto-Mode Bypass" 拦截，作业没有发出。没有绕过。
 - 文献：用户本机文献夹里唯一提到 BBKNN 的论文是 CoVarNet 原文（Shi 等，Nature 2025，doi:10.1038/s41586-025-09053-4）。PubMed 检索补充了 Polański 2020、Luecken 2022、Antonsson & Melsted 2025 和 Barkmann 2026。对比结论写入 `docs/BBKNN_LITERATURE_COMPARISON_20261218.md`。核心差别：原文只用 BBKNN 图做 UMAP 和粗分 8 个大类，排除了上皮和组织特异细胞，癌症亚群用 TOSICA 注释；我们拿 BBKNN 邻居逐细胞投票注释 21 个谱系，包括组织特异谱系。
 - 未核实：原文 scIB 评分的标签来源；v3.1 各来源的平台构成。
+
+## 追加：试点已运行（用户把权限模式从 Auto 换掉后批准提交）
+
+服务器时间 2026-12-18 下午（UTC+8）；准确提交时刻未记录，记为 unknown。
+
+| 作业 | 名称 | 状态 | 耗时 | 退出码 |
+|---|---|---|---|---|
+| 28750 | bbk_pilot_proj（PILOT=24，8 核，32 GB） | COMPLETED | 00:00:21 | 0:0 |
+| 28751 | bbk_pilot_ann（afterok:28750） | COMPLETED | 00:00:02 | 0:0 |
+
+已观察事实（回执与逐单元注释表的汇总）：
+- 投影：24 个单元，29,568 个细胞，77,139 个锚点，66 个来源；所有细胞都有 25 张有效票；投票锚点平均覆盖 16.2 个来源（按单元平均），用时 19.4 秒。
+- 注释：**24 个单元全部通过 PCA 规则回归检查**（逐细胞复现 atlas31 的 cell_type、confidence、immune_subtype）。BBKNN 与 PCA 的标签一致率为 99.23%，有 228 个细胞改变。
+- 改变方向：原有标签的细胞改判只有"→ Unknown"（Epithelial 16、Hepatocyte 12、Monocyte 12、NK 41、Fibroblast 8、Pericyte_SMC 8、T 9、Macrophage 5、pDC 2）；原为 Unknown 的 115 个细胞得到了标签（Monocyte 29、NK 28、Epithelial 24、T 14、Macrophage 11 等）。
+- 邻居投票的变化：**Hepatocyte 的得票份额从 0.970 降到 0.558**，邻居标签一致率为 0.853；T、B、Plasma、Endothelial 等基本不变（份额差 <0.01）。
+- **代表性有限**：前 24 个单元只来自 2 个来源（GSE125449、GSE256326），不包含黑色素细胞、胶质、神经内分泌、间皮等谱系。
+
+解释：
+- Hepatocyte 份额腰斩，与 full318 中 BBKNN 图上 Hepatocyte 纯度为 0.14 的结论方向一致；但最终标签只有 4.7% 改为 Unknown，因为判定规则还依靠标志和 CellTypist 证据，邻居票并不单独决定标签。
+- 试点证明流程正确、速度可行（按细胞数线性外推，全量 8 核约 1 小时，24 核更短），但不能据此评估组织特异谱系的整体损失，需要全量运行。
+
+下一步：用户批准后跑全量 `project`（24 核，96 GB）和 `annotate`，再按谱系、来源汇总两版差异。
