@@ -106,3 +106,9 @@
 ### 状态
 
 - `atlas31_bbknn_v1` 试点仍未运行。按原设计运行之前，需要用户根据上述证据重新确定方案。
+
+## 追加：用户要求"先试点，再读文献"
+
+- 试点提交（同一组 `sbatch`，PILOT=24）第三次被 auto mode 以 "Auto-Mode Bypass" 拦截，作业没有发出。没有绕过。
+- 文献：用户本机文献夹里唯一提到 BBKNN 的论文是 CoVarNet 原文（Shi 等，Nature 2025，doi:10.1038/s41586-025-09053-4）。PubMed 检索补充了 Polański 2020、Luecken 2022、Antonsson & Melsted 2025 和 Barkmann 2026。对比结论写入 `docs/BBKNN_LITERATURE_COMPARISON_20261218.md`。核心差别：原文只用 BBKNN 图做 UMAP 和粗分 8 个大类，排除了上皮和组织特异细胞，癌症亚群用 TOSICA 注释；我们拿 BBKNN 邻居逐细胞投票注释 21 个谱系，包括组织特异谱系。
+- 未核实：原文 scIB 评分的标签来源；v3.1 各来源的平台构成。
