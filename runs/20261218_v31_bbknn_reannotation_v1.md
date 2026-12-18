@@ -1,6 +1,6 @@
 # v3.1 重新注释 BBKNN 版（atlas31_bbknn_v1）
 
-- 状态：**脚本已部署，作业尚未提交**（提交被会话权限拦截，等待用户批准）
+- 状态：**脚本已部署，作业尚未提交**。用户已批准，但两次提交都被 auto mode 分类器拦截（2026-12-18），需要换权限模式或由用户手动提交
 - 决定依据：[ADR-0005](../decisions/ADR-0005-v31-reannotation-bbknn.md)
 - 代码：[scripts/preannotation_v31_bbknn_v1](../scripts/preannotation_v31_bbknn_v1/README.md)
 
