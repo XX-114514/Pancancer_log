@@ -1,0 +1,16 @@
+figure	panel	category	cells
+lineage	T / NK	highlighted	35182
+lineage	B / Plasma	highlighted	10564
+lineage	Myeloid + Mast	highlighted	18942
+lineage	Stromal	highlighted	13459
+lineage	Epithelial / Hepatocyte	highlighted	27446
+lineage	Melanocytic / Glial / NE	highlighted	8987
+lineage	Unknown (review)	highlighted	16748
+votes	Acceptance disagreement	PCA accepts, scVI rejects (review)	2670
+votes	Acceptance disagreement	scVI accepts, PCA rejects	1503
+votes	NK	both accept	2446
+votes	NK	PCA only (scVI rejects)	143
+votes	NK	scVI only	413
+votes	Glial / Hepatocyte / NE	both accept	3070
+votes	Glial / Hepatocyte / NE	PCA only (scVI rejects)	600
+votes	Glial / Hepatocyte / NE	scVI only	66
