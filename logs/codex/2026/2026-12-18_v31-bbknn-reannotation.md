@@ -142,3 +142,16 @@
 - 28752 先因 Priority 排队，随后开始运行；运行约 105 秒时已处理 200/1,139 个单元、485,213 个细胞，预计投影约 17 分钟。
 - 之后用户的 Mac 进入睡眠，本会话和服务器的连接中断，作业完成情况**尚未核查**。Slurm 作业在服务器上独立运行，不受 Mac 睡眠影响。
 - 新增 `scripts/preannotation_v31_bbknn_v1/report_bbknn.py`：只读取 annotate 写出的来源级交叉表，输出按谱系的保留/改判/新获标签统计、标签转移矩阵、来源×谱系保留率和邻居一致率，并标记组织特异谱系。已在合成交叉表上核对计数。
+
+## 追加：复算 CoVarNet 基准测试（2026-12-19，UTC 约 00:30–01:00；UTC+8 约 08:30–09:00）
+
+- 用户要求：解释为什么文献都只用 BBKNN、他们的数据上为什么没出现我们看到的问题，并查看 CoVarNet 的基准测试，给出更多证据。
+- 取证：Mac 上的 `literature/s41586-025-09053-4/` 只有 HTML 和 xlsx，没有 PDF（README 列了 PDF，但目录中没有）。Mac 中途断开，改为在容器里从出版社 static-content.springer.com 下载 MOESM11（ED Fig. 2a 源数据）、MOESM1（补充信息）、MOESM3（补充表）和 MOESM4（审稿记录）到 scratchpad，均不入库。
+- 新增 `scripts/literature_checks/covarnet_scib_recompute.py`，复算结果与原文总分一致（误差 <1e-4）。
+- 关键发现：
+  - 原文总分是逐指标 min-max 缩放后取平均。BBKNN 只算了 9 个指标，少算 5 个；它的批次分 = 1.000，来自 2 个图指标都排第一。
+  - BBKNN 的 graph cLISI 在两套图谱上都是 7 个方法中最低。
+  - 不缩放时，全图谱上 BBKNN 与第二名只差 0.02；按全部指标算排第二，SCALEX 第一。子集上 BBKNN 仍排第一。
+  - 审稿记录中没有出现 BBKNN；排除上皮细胞的理由是组织特异性高。癌症补充表 7 只统计非上皮细胞。
+- 更新 `docs/BBKNN_LITERATURE_COMPARISON_20261218.md`，新增"补充：CoVarNet 自己的基准测试复算"一节。
+- 未验证：原文 scIB 用的标签来源（推断为区室或大类）；全量作业 28752/28753 的结果。之前在 Mac 上等待的 `sleep 540` + `sacct` 命令，据 Mac 报告以错误结束，没有拿到作业状态。
