@@ -236,3 +236,6 @@
 - 运行记录：[runs/20261219_v31_l0_triage_v1.md](../../../runs/20261219_v31_l0_triage_v1.md)。
 - 未验证：全量结果、平台特异双细胞率、`sample` 是否合并了多个通道。
 - 下一步：28756 完成后拷回汇总表，判读后进入 L1。
+- 失败与修复：28755 在 1 秒内 FAILED。原因是 sbatch 运行的是 spool 副本，`realpath $0` 指向 `/var/spool/slurm`，`mkdir out` 被拒绝；28756 随之取消，没有产生任何输出。
+  - 修复：`run_l0.sh` 改为优先使用 `L0_DIR`（SHA-256 3e19705a…）。
+  - 重新提交：units 28757（11:05 UTC+8 RUNNING），merge 28758（afterok）。前 4 个测试单元的缓存沿用，代码未变。

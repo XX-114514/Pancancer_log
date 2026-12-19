@@ -2,7 +2,7 @@
 # Run from the v3.1 root. Usage: run_l0.sh units test|all | merge
 set -euo pipefail
 umask 077
-L=$(dirname "$(realpath "$0")")
+L=${L0_DIR:-$(dirname "$(realpath "$0")")}  # sbatch runs a spooled copy: pass L0_DIR
 : "${V2_DIR:?set V2_DIR to the V2 run directory}"; export V2_DIR
 export L0_OUT="$L/out"
 T=${BLAS_THREADS:-1}
