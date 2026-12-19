@@ -239,3 +239,7 @@
 - 失败与修复：28755 在 1 秒内 FAILED。原因是 sbatch 运行的是 spool 副本，`realpath $0` 指向 `/var/spool/slurm`，`mkdir out` 被拒绝；28756 随之取消，没有产生任何输出。
   - 修复：`run_l0.sh` 改为优先使用 `L0_DIR`（SHA-256 3e19705a…）。
   - 重新提交：units 28757（11:05 UTC+8 RUNNING），merge 28758（afterok）。前 4 个测试单元的缓存沿用，代码未变。
+- 第二次失败与修复：28757 运行 3:49 后 FAILED，原因是部分单元的基因符号重复，`get_indexer` 报 InvalidIndexError；28758 随之取消。
+  - 修复：`l0_rules.py` 改为把同名列按基因求和（SHA-256 0ee4f826…），新增重复符号的合成测试，PASS。
+  - 已完成的 26 个单元没有重复符号，缓存沿用。
+  - 重新提交：units 28759，merge 28760（afterok）。

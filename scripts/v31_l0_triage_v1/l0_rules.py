@@ -42,17 +42,22 @@ REASONS = ['dbl_auto', 'coexp', 'high_contam', 'dbl_rate', 'v2_review', 'ss_clus
 def panel_support(x, genes):
     """x: cells x genes raw integer counts (scipy CSR or ndarray); genes: symbols.
     Returns dict panel -> (n_genes_detected, panel_umi)."""
-    idx = pd.Index(genes)
+    genes = np.asarray(genes)
     out = {}
     for name, gs in PANELS.items():
-        j = idx.get_indexer([g for g in gs if g in idx])
-        j = j[j >= 0]
-        if len(j) == 0:
+        cols = []
+        for g in gs:  # symbols can repeat in a unit's feature table: sum duplicate columns per gene
+            j = np.flatnonzero(genes == g)
+            if len(j) == 0:
+                continue
+            sub = x[:, j]
+            sub = sub.toarray() if hasattr(sub, 'toarray') else np.asarray(sub)
+            cols.append(sub.sum(1))
+        if not cols:
             out[name] = (np.zeros(x.shape[0], int), np.zeros(x.shape[0], int))
             continue
-        sub = x[:, j]
-        sub = sub.toarray() if hasattr(sub, 'toarray') else np.asarray(sub)
-        out[name] = ((sub > 0).sum(1), sub.sum(1))
+        m = np.stack(cols, 1)
+        out[name] = ((m > 0).sum(1), m.sum(1))
     return out
 
 

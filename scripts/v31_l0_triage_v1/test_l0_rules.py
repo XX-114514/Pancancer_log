@@ -47,6 +47,15 @@ flag, code = R.coexpression(x, genes)
 assert flag.tolist() == [False, True, False, False, False], flag
 assert R.PAIRS[code[1]] == ('T', 'B')
 
+# Duplicated symbols: two CD3D columns count as one gene, their UMI add up.
+dup = ['CD3D', 'CD3D', 'MS4A1', 'CD79B']
+y = sp.csr_matrix(np.array([[1, 1, 2, 1],    # T: 1 gene only -> no
+                            [1, 2, 2, 1]]))  # still 1 T gene -> no
+f2, _ = R.coexpression(y, dup)
+assert f2.tolist() == [False, False]
+sup = R.panel_support(y, dup)
+assert sup['T'][0].tolist() == [1, 1] and sup['T'][1].tolist() == [2, 3]
+
 # Expected rate and rate call.
 assert abs(R.expected_rate(5000) - 0.04) < 1e-12
 assert R.expected_rate(50000) == 0.15
