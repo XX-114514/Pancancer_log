@@ -32,7 +32,7 @@ sbatch -J bbk_pilot_proj -c 8 --mem=32G -t 01:00:00 --export=ALL,PILOT=24 -o atl
 sbatch -J bbk_pilot_ann -c 8 --mem=32G -t 01:00:00 --dependency=afterok:<上一步作业号> --export=ALL,PILOT=24 -o atlas31_bbknn_v1/logs/pilot_annotate_%j.out atlas31_bbknn_v1/run_stage.sh annotate
 ```
 
-试点通过后去掉 `PILOT`，用 `-c 24 --mem=96G` 跑全量 `project`，再跑全量 `annotate`。
+试点通过后去掉 `PILOT`，用 `-c 24 --mem=96G` 跑全量 `project`，再跑全量 `annotate`。全量完成后，用 scanpy 环境运行 `python atlas31_bbknn_v1/report_bbknn.py atlas31_bbknn_v1`，生成 `report/` 下的非个体汇总表。
 
 ## 输出（均在服务器，逐细胞表不入库）
 
