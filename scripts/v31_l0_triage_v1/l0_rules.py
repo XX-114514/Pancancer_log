@@ -72,6 +72,54 @@ def coexpression(x, genes):
     return code >= 0, code
 
 
+# v2 calibration: panel -> V2 marker codes that legitimately express it (excluded from its background).
+OWNERS = {
+    'T': {'T', 'NK'},
+    'B': {'B', 'Plasma'},
+    'Myeloid': {'Monocyte', 'Macrophage', 'DC', 'pDC', 'Neutrophil'},
+    'Epithelial': {'Epithelial', 'Hepatocyte', 'Mesothelial'},
+    'Fibroblast': {'Fibroblast', 'Pericyte_SMC'},
+    'Endothelial': {'Endothelial'},
+}
+QUANTILES = (0.90, 0.95, 0.99)
+MIN_BG = 50
+
+
+def calibrated_coexpression(x, genes, marker, umi, quantiles=QUANTILES, min_bg=MIN_BG):
+    """Per-unit background calibration of the co-expression line.
+    A panel counts as expressed only if the fixed floor holds AND its UMI fraction exceeds the
+    q-quantile of that fraction among confidently marked cells of non-owner lineages in the same
+    unit. With fewer than `min_bg` background cells the fixed floor alone is used (fallback).
+    Returns {q: (flag, code)}, fallback (bool per cell: any panel used fallback), thresholds rows."""
+    s = panel_support(x, genes)
+    umi = np.maximum(np.asarray(umi, float), 1)
+    marker = np.asarray(marker)
+    names = np.array(MARKER_NAMES + ['unmarked'])
+    lin = names[np.where(marker >= 0, marker, len(MARKER_NAMES))]
+    floor = {k: (g >= MIN_GENES) & (u >= MIN_UMI) for k, (g, u) in s.items()}
+    frac = {k: u / umi for k, (g, u) in s.items()}
+    fallback = np.zeros(len(marker), bool)
+    thr_rows = []
+    on = {q: {} for q in quantiles}
+    for k in PANELS:
+        bg = (marker >= 0) & ~np.isin(lin, list(OWNERS[k]))
+        ok = bg.sum() >= min_bg
+        if not ok:
+            fallback |= floor[k]
+        for q in quantiles:
+            t = float(np.quantile(frac[k][bg], q)) if ok else np.nan
+            on[q][k] = floor[k] & (frac[k] > t) if ok else floor[k]
+            thr_rows.append(dict(panel=k, q=q, n_bg=int(bg.sum()), threshold=t))
+    out = {}
+    for q in quantiles:
+        code = np.full(len(marker), -1, int)
+        for j, (p, r) in enumerate(PAIRS):
+            hit = on[q][p] & on[q][r] & (code < 0)
+            code[hit] = j
+        out[q] = (code >= 0, code)
+    return out, fallback, thr_rows
+
+
 def expected_rate(n_cells_library, removed_fraction=0.0):
     """10x loading rule of thumb: ~0.8% per 1,000 recovered cells, capped at 15%.
     Doublets already removed upstream are subtracted. Platform-specific rates are not modelled."""

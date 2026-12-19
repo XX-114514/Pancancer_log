@@ -56,6 +56,28 @@ assert f2.tolist() == [False, False]
 sup = R.panel_support(y, dup)
 assert sup['T'][0].tolist() == [1, 1] and sup['T'][1].tolist() == [2, 3]
 
+# Calibrated co-expression: 60 T cells all carry ambient epithelial reads (2 genes, 3 UMI of 1000
+# => fraction 0.003); one T cell carries 30 epithelial UMI (a real T+Epi signal). 60 epithelial cells.
+rng = np.random.default_rng(3)
+g3 = ['CD3D', 'CD3E', 'EPCAM', 'KRT8']
+rows, mk, um = [], [], []
+for i in range(60):
+    rows.append([5, 5, 2, 1]); mk.append(0); um.append(1000)
+rows.append([5, 5, 15, 15]); mk.append(0); um.append(1000)
+for i in range(60):
+    rows.append([0, int(i < 3), 20, 20]); mk.append(13); um.append(1000)  # 3 with 1 T read: below floor
+X3 = sp.csr_matrix(np.array(rows))
+res, fb, thr = R.calibrated_coexpression(X3, g3, np.array(mk), np.array(um))
+old, _ = R.coexpression(X3, g3)
+assert old[:61].sum() == 61                     # fixed floor flags every ambient-laden T cell
+f95, c95 = res[0.95]
+assert f95[:60].sum() == 0 and f95[60]          # calibrated: only the real one
+assert R.PAIRS[c95[60]] == ('Epithelial', 'T') and not fb.any()
+assert {r['panel'] for r in thr} == set(R.PANELS)
+# Too few background cells for the T panel -> fixed floor for that panel only, recorded.
+res2, fb2, _ = R.calibrated_coexpression(X3[:61], g3, np.array(mk[:61]), np.array(um[:61]))
+assert fb2[:61].all() and res2[0.95][0][:61].tolist() == [False] * 60 + [True]  # only the T panel falls back
+
 # Expected rate and rate call.
 assert abs(R.expected_rate(5000) - 0.04) < 1e-12
 assert R.expected_rate(50000) == 0.15
