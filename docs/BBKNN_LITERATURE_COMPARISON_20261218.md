@@ -132,3 +132,7 @@ BBKNN 试点（`atlas31_bbknn_v1`，PILOT=24）可以量化原方案在这些谱
 4. **参考映射留作扩展**：新队列加入时，用第二层的区室模型映射（scVI 模型用 scArches，Harmony 用 Symphony），不必重跑全图谱。
 
 上述为建议，尚未执行；是否采用由用户决定。
+
+## 2026-12-19 更正：full318 / scib31 的总分是 min-max 缩放值
+
+本文引用的 full318 "PCA 0.800 > scVI 0.445 > BBKNN 0.284 > Harmony 0.154" 和 scib31 的总分，都是在候选方法之间做了 min-max 缩放的分数。同一张表的不缩放平均是：BBKNN（trim 30）0.744、PCA 0.736、scVI 0.705、Harmony 0.691；scib31 中默认 BBKNN 0.758 最高，Harmony（单位）0.645 最低。所以不能说 PCA 总分大幅领先：PCA 在 NMI、ARI、cLISI 上领先，BBKNN 只在 iLISI 上领先。逐谱系纯度的结论不变，并已在原始计数 V2 中重复。详见[最终方案 §1](V31_FINAL_LAYERED_INTEGRATION_SCHEME_20261219.md)。

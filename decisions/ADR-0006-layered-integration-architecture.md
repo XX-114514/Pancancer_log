@@ -1,6 +1,6 @@
 # ADR-0006：泛癌图谱分层整合架构（讨论稿）
 
-- 状态：**讨论中**（用户提出，2026-12-19）；同日用户表示基本采用分层整合注释，但要求少用整合算法；精简方案见下文补充。尚未执行
+- 状态：**最终方案待用户确认**（2026-12-19）：结合 Codex 证据包定稿，见[最终方案](../docs/V31_FINAL_LAYERED_INTEGRATION_SCHEME_20261219.md)；尚未执行
 - 记录时间：2026-12-19（UTC+8 当日上午）
 - 关联：[ADR-0005](ADR-0005-v31-reannotation-bbknn.md)（v3.1 采用 BBKNN 平衡邻居，已被全量结果动摇），[整合比较汇总](../docs/INTEGRATION_BENCHMARK_SYNTHESIS_20261219.md)，[BBKNN 文献对照](../docs/BBKNN_LITERATURE_COMPARISON_20261218.md)
 
@@ -53,3 +53,15 @@
   - scVI：敏感性对照和全局展示。
 - 不再用 BBKNN、fastMNN、RPCA 作主方法。
 - 核实后更正：v3.1 不含谱系分选数据，GSE222446 纳入的是活细胞 3' 数据（组成可能被人为平衡，待核实）；Codex 选 scVI 的证据是与 Harmony（文库）并列（0.6654 对 0.6685），不是"依据不足"。详见[汇总 §6](../docs/INTEGRATION_BENCHMARK_SYNTHESIS_20261219.md)。
+
+## 2026-12-19 补充：结合 Codex 证据包定稿
+
+- 证据包 `integration_evidence_20261219_v1.zip`（SHA-256 44689275…5e20），`verify.py` 复核通过。
+- 定稿：
+  - 输入用原始计数 V2；
+  - 谱系判定用 PCA + 标志 + 独立参考，scVI 投票为辅；
+  - 免疫区室用 scVI（化学/平台作协变量），基质和血管用 Harmony，两者互为敏感性对照；
+  - 组织特异细胞用 PCA，不做跨来源整合；
+  - 恶性细胞在样本内做 CNV 和 NMF；
+  - fastMNN 只在髓系试点中作为挑战者跑一次。
+- 更正：full318 总分是 min-max 缩放值，不缩放时 BBKNN 0.744 ≈ PCA 0.736。

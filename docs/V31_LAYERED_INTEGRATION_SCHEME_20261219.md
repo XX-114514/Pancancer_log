@@ -1,5 +1,7 @@
 # v3.1 精简分层整合注释方案（提议稿 v2）
 
+> 2026-12-19：本稿已被[最终方案](V31_FINAL_LAYERED_INTEGRATION_SCHEME_20261219.md)取代。本稿引用的 full318 总分是 min-max 缩放值，更正见最终方案 §1。
+
 2026-12-19。用户已基本决定采用分层整合注释，但要求不用很多整合算法，并参考文献结合本项目数据设计。本文是提议稿，尚未执行；讨论记录见 [ADR-0006](../decisions/ADR-0006-layered-integration-architecture.md)，证据见[整合比较汇总](INTEGRATION_BENCHMARK_SYNTHESIS_20261219.md)。
 
 ## 1. 设计原则

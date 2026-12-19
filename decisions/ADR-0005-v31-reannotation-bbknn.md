@@ -40,3 +40,9 @@ v3.1 泛癌重新注释（服务器项目目录 `preannotation_v31_1217`，正�
 ## 2026-12-19 补充：分层架构讨论稿
 
 用户提出分层整合架构，记录为 [ADR-0006](ADR-0006-layered-integration-architecture.md)（讨论中）。若采用，本 ADR 的"BBKNN 作为唯一重新注释方法"将被取代，BBKNN 投票改作证据或复核标记之一。
+
+## 2026-12-19 更正：full318 / scib31 的总分是 min-max 缩放值
+
+本文引用的 full318 "PCA 0.800 > scVI 0.445 > BBKNN 0.284 > Harmony 0.154" 和 scib31 的总分，都是在候选方法之间做了 min-max 缩放的分数。同一张表的不缩放平均是：BBKNN（trim 30）0.744、PCA 0.736、scVI 0.705、Harmony 0.691；scib31 中默认 BBKNN 0.758 最高，Harmony（单位）0.645 最低。所以不能说 PCA 总分大幅领先：PCA 在 NMI、ARI、cLISI 上领先，BBKNN 只在 iLISI 上领先。逐谱系纯度的结论不变，并已在原始计数 V2 中重复。详见[最终方案 §1](../docs/V31_FINAL_LAYERED_INTEGRATION_SCHEME_20261219.md)。
+
+本 ADR 已由 [ADR-0006](ADR-0006-layered-integration-architecture.md) 的最终方案取代（待用户确认）。

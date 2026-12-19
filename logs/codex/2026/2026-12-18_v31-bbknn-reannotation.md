@@ -205,3 +205,15 @@
   - Luecken 2022 中 fastMNN 在免疫任务上靠前，总排名未读到。
 - Codex 动态：远端 main 只新增 a2d0b7b（v3.1 平台核查）。整合评价文件尚未推送；Mac 上的未提交文件也没有新增。
 - 新建 `docs/V31_LAYERED_INTEGRATION_SCHEME_20261219.md`（提议稿 v2，未执行）；ADR-0006 补充了用户方向。
+
+## 追加：结合 Codex 证据包给出最终方案（2026-12-19）
+
+- 输入：用户上传 `integration_evidence_20261219_v1.zip`（SHA-256 44689275235835ad8dba4aceafa8327acd274564a061f2799a8a3f0f4fd15e20），解压到 scratchpad，不入库。先读 `verify.py`（只做哈希和重算），再用 `python3 -I` 运行：100 个校验和、QC 总数 4,910,602、两套排名全部通过。
+- 关键发现：
+  - full318 和 scib31 的 `Total` 列是 min-max 缩放值。不缩放：BBKNN 0.744、PCA 0.736、scVI 0.705、Harmony 0.691。本会话此前多处把缩放值当作 PCA 大幅领先的证据，已在相关文档末尾追加更正。
+  - V2 原始计数：P/C 分数 PCA 58.58 ≈ scVI 57.92 > Harmony 53.86 > BBKNN 46.28 / 43.77；只取跨来源邻居时，同类率 PCA 65.19% > scVI 59.45% > Harmony 53.69%。
+  - 用 `types.csv` 重算分组分数：免疫 10 类 scVI 66.05 最高；基质 3 类 BBKNN-1 78.00、Harmony 76.76；组织 5 类 PCA 61.01。
+  - fastMNN 小试 50.27 第一（2,800 个细胞，没有重新拟合）。
+  - 查看了 Codex 报告中的全局 UMAP 和排名图。
+- 新建 `docs/V31_FINAL_LAYERED_INTEGRATION_SCHEME_20261219.md`（最终方案，待用户确认，未执行）。提议稿 v2 标为已取代；ADR-0005 和 ADR-0006 已更新。
+- 未做：服务器逐项复跑 Codex 数字；L0–L4 任何执行。Mac 于 01:47 UTC 进入睡眠，本轮没有用到服务器。
