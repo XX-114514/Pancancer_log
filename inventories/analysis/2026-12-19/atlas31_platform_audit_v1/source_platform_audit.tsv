@@ -1,0 +1,67 @@
+source	accession	units	singlets	branches	platform_group	capture_platform_verified	prior_source_audit_tech	sequencer_models_geo	mean_strict_pass	mean_review_flag	mean_median_contam	cross_platform_flags
+GSE125449	GSE125449	17	9141	include_geo_replay	10x_3prime	10x Chromium 3' v2	"{""10x"": 7282}"	NextSeq 500(12); Illumina HiSeq 4000(7)	0.9587	0.0787	0.0192	
+GSE127465	GSE127465	18	33299	include_local_expansion	non_10x	inDrop	"{""scRNA (see source registry)"": 19033}"	NextSeq 500(40)	0.6557	0.0612	0.0121	non_10x_capture;low_strict_pass
+GSE131907	GSE131907	32	105208	include_local_native	10x_3prime	10x GemCode 3'	"{""scRNA (see source registry)"": 73449}"	Illumina HiSeq 2500(58)	0.9760	0.0702	0.0334	
+GSE132465	GSE132465	23	45334	include_local_native	10x_3prime	10x Chromium 3' v2	"{""scRNA (see source registry)"": 23024}"	Illumina HiSeq 4000(33)	0.9761	0.0537	0.0253	
+GSE138665	GSE138665	6	7862	include_geo_replay	10x_unspecified	10x Chromium v2 (3'/5' unspec)	"{""scRNA (see source registry)"": 845}"	NextSeq 500(6); Illumina HiSeq 2000(6)	0.9916	0.1864	0.1905	chemistry_end_unspecified
+GSE138709	GSE138709	5	15821	include_local_native	10x_unspecified	10x Chromium (3'/5' unspec)	"{""scRNA (see source registry)"": 4206}"	HiSeq X Ten(7); Illumina NovaSeq 6000(1)	0.9895	0.0591	0.0281	chemistry_end_unspecified
+GSE139829	GSE139829	11	70646	include_local_expansion,include_local_native	10x_mixed_3_5	10x Chromium 3' v2 + 5' (mixed)	"{""scRNA (see source registry)"": 27631}"	NextSeq 500(11)	0.9729	0.0502	0.0165	intra_source_3_5_mixed
+GSE141526	GSE141526	4	37820	include_local_native	10x_3prime	10x Chromium 3' v2	"{""scRNA (see source registry)"": 13439}"	Illumina HiSeq 4000(6)	0.9992	0.0919	0.0525	
+GSE148071	GSE148071	42	75898	include_local_expansion	non_10x	Singleron GEXSCOPE	"{""scRNA (see source registry)"": 35125}"	HiSeq X Ten(42)	0.6714	0.0545	0.0164	non_10x_capture;low_strict_pass
+GSE149614	GSE149614	13	41811	include_geo_replay	10x_3prime	10x Chromium 3'	"{""10x"": 27023}"	Illumina NovaSeq 6000(21)	0.9971	0.0775	0.0582	
+GSE152048	GSE152048	9	96525	include_local_expansion	10x_3prime	10x Chromium 3' (Singleron dissociation)	"{""scRNA (see source registry)"": 37098}"	Illumina NovaSeq 6000(76)	0.8490	0.1250	0.0764	
+GSE155698	GSE155698	16	41610	include_local_native	10x_unspecified	10x Genomics (3'/5' unspec)	"{""scRNA (see source registry)"": 25237}"	Illumina NovaSeq 6000(36); Illumina HiSeq 4000(5)	0.8326	0.0583	0.0168	chemistry_end_unspecified
+GSE159115	GSE159115	8	16104	include_local_native	10x_unspecified	10x Genomics (Series mentions 3')	"{""scRNA (see source registry)"": 8408}"	Illumina HiSeq 2500(14)	0.9134	0.0501	0.0326	chemistry_end_unspecified
+GSE161277	GSE161277	4	12901	include_geo_replay	10x_unspecified	10x Chromium v2 (3'/5' unspec)	"{""10x"": 7526}"	HiSeq X Ten(13)	0.9260	0.0644	0.0196	chemistry_end_unspecified
+GSE161529	GSE161529	41	246108	include_local_native	10x_3prime	10x Chromium 3'	"{""scRNA (see source registry)"": 104216}"	NextSeq 500(69)	0.7405	0.0576	0.0191	
+GSE162025	GSE162025	10	82556	include_local_native	10x_5prime	10x Chromium 5' V(D)J v1	"{""scRNA (see source registry)"": 78537}"	HiSeq X Ten(40)	1.0000	0.0819	0.0131	10x_5prime
+GSE162454	GSE162454	6	43601	include_geo_site_resolved	10x_3prime	10x Chromium 3'	"{""10x"": 27944}"	Illumina NovaSeq 6000(6)	0.9510	0.0676	0.0258	
+GSE165897	GSE165897	22	51606	include_geo_site_resolved	10x_3prime	10x Chromium 3' v2	"{""10x"": 42282}"	Illumina HiSeq 2500(13); Illumina HiSeq 4000(5); Illumina NovaSeq 6000(4)	1.0000	0.0395	0.0260	
+GSE167297	GSE167297	10	19992	include_geo_replay	10x_3prime	10x Chromium 3' v2	"{""10x"": 18468}"	Illumina HiSeq 4000(14)	0.8586	0.1111	0.0156	
+GSE173278	GSE173278	32	33217	include_geo_replay	10x_3prime	10x Chromium 3' v2	"{""10x"": 9747}"	Illumina HiSeq 2500(99)	1.0000	0.0624	0.0198	
+GSE173468	GSE173468	15	69895	include_geo_replay	10x_5prime	10x Chromium 5' v1	"{""10x"": 51058}"	Illumina NovaSeq 6000(18)	0.9187	0.0750	0.0130	10x_5prime
+GSE173682	GSE173682	10	67165	include_local_expansion	10x_3prime	10x Chromium 3' v3	"{""10x"": 45520}"	NextSeq 500(22)	0.9499	0.0776	0.0274	
+GSE176031	GSE176031	25	16640	include_local_expansion	non_10x	Seq-Well S3 (Nextera XT)	"{""scRNA (see source registry)"": 8990}"	Illumina HiSeq 2000(53)	0.8132	0.0618	0.0091	non_10x_capture
+GSE176078	GSE176078	26	96155	include_geo_replay	10x_mixed_3_5	10x Chromium 3' v2 + 5' (mixed)	"{""10x"": 75544}"	NextSeq 500(26)	0.8766	0.0514	0.0160	intra_source_3_5_mixed
+GSE178341	GSE178341	67	126400	include_local_native	10x_3prime	10x Chromium 3'	"{""scRNA (see source registry)"": 60914}"	Illumina HiSeq 2500(181)	0.8116	0.0344	0.0143	
+GSE178481	GSE178481	15	116460	include_local_native	10x_3prime	10x Chromium 3' v2	"{""scRNA (see source registry)"": 73387}"	NextSeq 500(26)	0.8388	0.0714	0.0403	
+GSE181919	GSE181919	24	31168	include_geo_replay	10x_3prime	10x Chromium 3' v2	"{""10x"": 25656}"	Illumina HiSeq 4000(37)	0.9977	0.0975	0.0186	
+GSE182109	GSE182109	44	242678	include_local_native	10x_3prime	10x Chromium 3' v1	"{""scRNA (see source registry)"": 135737}"	Illumina HiSeq 4000(36); DNBSEQ-G400(8)	0.9303	0.1065	0.0474	mixed_sequencer_illumina_dnbseq;early_10x_v1
+GSE183904	GSE183904	29	119616	include_local_native	10x_5prime	10x Chromium 5'	"{""scRNA (see source registry)"": 76716}"	Illumina NovaSeq 6000(40)	0.9642	0.0742	0.0115	10x_5prime
+GSE184362	GSE184362	17	142754	include_local_native	10x_3prime	10x Chromium 3' v3	"{""scRNA (see source registry)"": 75448}"	Illumina NovaSeq 6000(23)	0.9177	0.0957	0.0430	
+GSE184880	GSE184880	7	28351	include_local_native	10x_3prime	10x Chromium 3' v3.1	"{""scRNA (see source registry)"": 18735}"	Illumina NovaSeq 6000(12)	0.8676	0.0645	0.0252	
+GSE188711	GSE188711	6	26200	include_local_native	10x_3prime	10x Chromium 3' v3	"{""scRNA (see source registry)"": 21698}"	Illumina NovaSeq 6000(6)	0.8561	0.0614	0.0112	
+GSE189357	GSE189357	6	78555	include_local_native	10x_3prime	10x Chromium 3' v2/v3	"{""scRNA (see source registry)"": 52809}"	Illumina NovaSeq 6000(9)	0.9054	0.1347	0.0292	intra_source_v2_v3_mixed
+GSE189889	GSE189889	9	35215	include_local_native	10x_unspecified	10x Chromium (3'/5' unspec)	"{""scRNA (see source registry)"": 11675}"	NextSeq 500(9)	0.9020	0.0908	0.0080	chemistry_end_unspecified
+GSE189903	GSE189903	25	77350	include_geo_replay	10x_5prime	10x Chromium 5' v1.1	"{""10x"": 71616}"	Illumina NovaSeq 6000(34)	0.9688	0.0820	0.0057	10x_5prime
+GSE191288	GSE191288	6	25308	include_geo_replay	10x_3prime	10x Chromium 3' v3.1	"{""10x"": 19998}"	Illumina NovaSeq 6000(7)	0.9342	0.1048	0.0262	
+GSE197461	GSE197461	8	29175	include_local_native	10x_5prime	10x Chromium 5' v1.1	"{""scRNA (see source registry)"": 23833}"	Illumina NovaSeq 6000(16)	0.9273	0.1001	0.0068	10x_5prime
+GSE200997	GSE200997	16	30097	include_local_native	10x_5prime	10x Chromium 5'	"{""scRNA (see source registry)"": 23959}"	NextSeq 550(23)	0.8241	0.0751	0.0073	10x_5prime
+GSE201347	GSE201347	12	67793	include_local_native	10x_3prime	10x Chromium 3' v3.1	"{""scRNA (see source registry)"": 58926}"	DNBSEQ-G400(14); Illumina NovaSeq 6000(8)	0.8786	0.0998	0.0233	mixed_sequencer_illumina_dnbseq
+GSE203067	GSE203067	7	51322	include_geo_replay	10x_3prime	10x Chromium 3'	"{""10x"": 43332}"	HiSeq X Ten(21)	0.8843	0.1166	0.0422	
+GSE205013	GSE205013	27	239274	include_local_expansion	10x_3prime	10x Chromium 3' v3	"{""10x"": 151762}"	Illumina NovaSeq 6000(27)	0.8365	0.1207	0.0554	
+GSE205506	GSE205506	27	81819	include_geo_replay	10x_3prime	10x Chromium 3' v2/v3	"{""10x"": 67989}"	DNBSEQ-T7(36); Illumina NovaSeq 6000(4)	0.6887	0.0532	0.0158	mixed_sequencer_illumina_dnbseq;intra_source_v2_v3_mixed;low_strict_pass
+GSE207422	GSE207422	15	90408	include_geo_replay	non_10x	BD Rhapsody WTA	"{""BD Rhapsody WTA"": 80900}"	Illumina NovaSeq 6000(39)	0.9779	0.0390	0.0222	non_10x_capture
+GSE207493	GSE207493	19	148598	include_geo_replay	10x_3prime	10x Chromium 3' v3	"{""10x"": 109134}"	Illumina NovaSeq 6000(38)	0.9561	0.0882	0.0312	
+GSE215120_CM	GSE215120	1	7619	include_local_expansion	10x_3prime	10x Chromium 3' v2	"{""10x"": 15547}"	HiSeq X Ten(11)	0.8086	0.0278	0.0215	
+GSE215403	GSE215403	12	45200	include_geo_replay	10x_3prime	10x Chromium 3' v3	"{""10x"": 32801}"	Illumina NovaSeq 6000(12)	0.6996	0.0727	0.0318	
+GSE222315	GSE222315	9	74243	include_local_native	10x_3prime	10x Chromium 3' Next GEM	"{""scRNA (see source registry)"": 56716}"	Illumina NovaSeq 6000(13)	0.9191	0.1523	0.0198	
+GSE222446	GSE222446	12	74159	include_geo_replay	10x_mixed_3_5	10x Chromium 5' v1.1 (CD45+) + 3' v3.1 (live)	"{""10x"": 30554}"	Illumina HiSeq 4000(12)	0.9372	0.0887	0.0406	intra_source_3_5_mixed;chemistry_coupled_with_sorting
+GSE234933	GSE234933	35	143054	include_geo_replay	10x_5prime	10x Chromium 5' v1 + Feature Barcode	"{""10x"": 153535}"	NextSeq 500(52)	0.8781	0.0791	0.0080	10x_5prime
+GSE242230	GSE242230	22	30590	include_geo_replay	10x_5prime	10x Chromium 5'	"{""10x"": 21795}"	Illumina NovaSeq 6000(25)	0.8020	0.0990	0.0184	10x_5prime
+GSE253013	GSE253013	11	19042	include_local_native	10x_3prime	10x Chromium 3' v3	"{""scRNA (see source registry)"": 15416}"	Illumina HiSeq 2500(89)	0.9767	0.0737	0.0128	
+GSE253973	GSE253973	5	16683	include_geo_replay	10x_3prime	10x Chromium 3' v2	"{""10x"": 6293}"	NextSeq 500(11)	0.6587	0.1404	0.0328	
+GSE256136	GSE256136	17	90621	include_local_native	10x_5prime	10x Chromium 5' + V(D)J	"{""scRNA (see source registry)"": 36818}"	Illumina NovaSeq 6000(20)	0.7747	0.0803	0.0175	10x_5prime
+GSE256326	GSE256326	9	22840	include_geo_replay	10x_5prime	10x Chromium iX 5' v2 (scRNA subset)	"{""scRNA (see source registry)"": 20747}"	Illumina NovaSeq 6000(15)	0.9289	0.0639	0.0209	10x_5prime
+GSE269936	GSE269936	38	253827	include_geo_replay	10x_3prime	10x Chromium 3' v3	"{""10x"": 123641}"	Illumina NovaSeq 6000(38)	0.8087	0.0779	0.0284	
+GSE273127	GSE273127	11	79915	include_local_native	10x_5prime	10x Chromium Next GEM 5' v2	"{""scRNA (see source registry)"": 42417}"	HiSeq X Ten(11)	0.9111	0.0941	0.0196	10x_5prime
+GSE274229	GSE274229	42	168817	include_local_native	10x_5prime	10x Chromium 5' + TotalSeq-C	"{""scRNA (see source registry)"": 116529}"	Illumina NovaSeq 6000(52)	0.7513	0.0591	0.0227	10x_5prime
+GSE274934	GSE274934	9	94130	include_local_native	10x_5prime	10x Chromium Next GEM 5' v2 + TCR	"{""scRNA (see source registry)"": 73388}"	HiSeq X Ten(23)	0.9114	0.1533	0.0408	10x_5prime
+GSE286057	GSE286057	6	18671	include_geo_replay	10x_3prime	10x Chromium Next GEM 3' v3.1	"{""10x"": 15534}"	Illumina NovaSeq 6000(36)	0.9243	0.0802	0.0221	
+GSE288479	GSE288479	8	23923	include_local_native	10x_3prime	10x Chromium 3' v2	"{""scRNA (see source registry)"": 21444}"	Illumina HiSeq 4000(21); Illumina HiSeq 2500(17)	0.9640	0.1004	0.0264	
+GSE294109	GSE294109	25	137595	include_local_expansion	10x_5prime	10x Chromium Next GEM 5' v2	"{""scRNA (see source registry)"": 116705}"	Illumina NovaSeq 6000(23); Illumina NovaSeq X(2)	0.9462	0.1191	0.0168	10x_5prime
+GSE297041	GSE297041	18	69138	include_local_native	10x_3prime	10x Chromium Next GEM 3' v3.1	"{""scRNA (see source registry)"": 44201}"	Illumina NovaSeq 6000(18)	0.9635	0.1057	0.0161	
+GSE299023	GSE299023	6	23313	include_geo_replay	10x_3prime	10x Chromium X 3' v3	"{""10x"": 15964}"	Illumina NovaSeq 6000(6)	0.7506	0.0412	0.0222	
+GSE299340	GSE299340	5	35828	include_local_native	10x_3prime	10x Chromium 3' v3.1	"{""scRNA (see source registry)"": 27325}"	Illumina HiSeq 2000(10)	0.9427	0.1017	0.0243	
+GSE305078	GSE305078	32	261133	include_local_native	10x_unspecified	10x Chromium (3'/5' unspec)	"{""scRNA (see source registry)"": 188801}"	Illumina NovaSeq 6000(32)	0.8414	0.0866	0.0327	chemistry_end_unspecified
+GSE310797	GSE310797	15	94805	include_geo_replay	non_10x	MobiDrop MobiNova-100 / MobiCube	"{""10x"": 82854}"	DNBSEQ-T7(19)	0.6810	0.1278	0.0670	non_10x_capture;dnbseq_t7;mislabeled_as_10x_in_prior_audit;low_strict_pass;high_contam_review
