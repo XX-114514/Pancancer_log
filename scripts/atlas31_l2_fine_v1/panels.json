@@ -1,0 +1,514 @@
+{
+ "Myeloid": {
+  "Mono_classical_CD14": [
+   "CD14",
+   "LYZ",
+   "S100A8",
+   "S100A9",
+   "VCAN",
+   "FCN1",
+   "SELL",
+   "S100A12"
+  ],
+  "Mono_nonclassical_CD16": [
+   "FCGR3A",
+   "CDKN1C",
+   "LST1",
+   "MS4A7",
+   "CX3CR1",
+   "LILRB2",
+   "TCF7L2"
+  ],
+  "Mac_C1QC": [
+   "C1QA",
+   "C1QB",
+   "C1QC",
+   "APOE",
+   "SELENOP",
+   "CD68",
+   "MS4A4A"
+  ],
+  "Mac_SPP1_angio": [
+   "SPP1",
+   "VEGFA",
+   "ADM",
+   "MARCO",
+   "BNIP3",
+   "SLC2A1",
+   "MIF"
+  ],
+  "Mac_LA_lipid": [
+   "APOC1",
+   "APOE",
+   "ACP5",
+   "FABP5",
+   "TREM2",
+   "GPNMB",
+   "LPL",
+   "CD9"
+  ],
+  "Mac_IFN": [
+   "CXCL10",
+   "CXCL9",
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "GBP1",
+   "STAT1",
+   "IFI44L"
+  ],
+  "Mac_inflam_NLRP3": [
+   "IL1B",
+   "NLRP3",
+   "EREG",
+   "CXCL8",
+   "CXCL2",
+   "CCL20",
+   "PTGS2",
+   "IL1RN"
+  ],
+  "Mac_reg_MRC1": [
+   "MRC1",
+   "CD163",
+   "CCL18",
+   "F13A1",
+   "STAB1",
+   "MS4A6A",
+   "CD209"
+  ],
+  "Mac_RTM_LYVE1": [
+   "LYVE1",
+   "FOLR2",
+   "F13A1",
+   "TIMD4",
+   "SELENOP",
+   "SIGLEC1",
+   "CD5L",
+   "PLTP"
+  ],
+  "Mac_INHBA": [
+   "INHBA",
+   "IL1RN",
+   "CCL4",
+   "CCL3",
+   "FN1",
+   "SPP1"
+  ],
+  "Mac_alveolar": [
+   "MARCO",
+   "FABP4",
+   "PPARG",
+   "MCEMP1",
+   "INHBA",
+   "C1QA",
+   "MSR1"
+  ],
+  "Microglia": [
+   "P2RY12",
+   "TMEM119",
+   "CX3CR1",
+   "SALL1",
+   "GPR34",
+   "OLFML3",
+   "CSF1R"
+  ],
+  "Kupffer": [
+   "CD5L",
+   "VSIG4",
+   "MARCO",
+   "TIMD4",
+   "CETP",
+   "HMOX1"
+  ],
+  "Prolif": [
+   "MKI67",
+   "TOP2A",
+   "CDK1",
+   "CENPF",
+   "TYMS",
+   "STMN1",
+   "UBE2C"
+  ],
+  "cDC1_CLEC9A": [
+   "CLEC9A",
+   "XCR1",
+   "CADM1",
+   "IDO1",
+   "BATF3",
+   "WDFY4",
+   "DNASE1L3"
+  ],
+  "cDC2_CD1C": [
+   "CD1C",
+   "FCER1A",
+   "CLEC10A",
+   "CD1E",
+   "PKIB",
+   "ENHO"
+  ],
+  "mregDC_LAMP3": [
+   "LAMP3",
+   "CCR7",
+   "FSCN1",
+   "CCL19",
+   "CCL22",
+   "IDO1",
+   "CD274",
+   "BIRC3"
+  ],
+  "pDC_LILRA4": [
+   "LILRA4",
+   "CLEC4C",
+   "IL3RA",
+   "TCF4",
+   "PTCRA",
+   "IRF7",
+   "SERPINF1"
+  ],
+  "Neutrophil": [
+   "CSF3R",
+   "FCGR3B",
+   "CXCR2",
+   "G0S2",
+   "CMTM2",
+   "PROK2",
+   "MME"
+  ],
+  "Mast": [
+   "TPSAB1",
+   "TPSB2",
+   "CPA3",
+   "KIT",
+   "MS4A2",
+   "HDC",
+   "GATA2"
+  ]
+ },
+ "TNK": {
+  "CD4_naive_Tcm": [
+   "CCR7",
+   "LEF1",
+   "SELL",
+   "TCF7",
+   "IL7R",
+   "CD4",
+   "MAL"
+  ],
+  "CD4_Tfh_Tph": [
+   "CXCL13",
+   "PDCD1",
+   "ICOS",
+   "TOX2",
+   "MAF",
+   "BTLA",
+   "CD4"
+  ],
+  "Treg": [
+   "FOXP3",
+   "IL2RA",
+   "CTLA4",
+   "TNFRSF18",
+   "TNFRSF4",
+   "IKZF2",
+   "BATF"
+  ],
+  "Th17": [
+   "IL17A",
+   "RORC",
+   "CCR6",
+   "IL23R",
+   "KLRB1",
+   "CTSH"
+  ],
+  "Th1": [
+   "IFNG",
+   "TBX21",
+   "CXCR3",
+   "CXCR6",
+   "IL12RB2"
+  ],
+  "CD4_ANXA1_mem": [
+   "ANXA1",
+   "S100A4",
+   "KLRB1",
+   "LMNA",
+   "PTGER4"
+  ],
+  "CD8_Tem_GZMK": [
+   "GZMK",
+   "CD8A",
+   "CD8B",
+   "CST7",
+   "EOMES",
+   "CCL5"
+  ],
+  "CD8_Temra": [
+   "GZMH",
+   "GNLY",
+   "FGFBP2",
+   "CX3CR1",
+   "KLRG1",
+   "GZMB"
+  ],
+  "CD8_Tex": [
+   "HAVCR2",
+   "LAYN",
+   "ENTPD1",
+   "TOX",
+   "PDCD1",
+   "CXCL13",
+   "CTLA4",
+   "LAG3"
+  ],
+  "CD8_Trm": [
+   "ZNF683",
+   "ITGAE",
+   "ITGA1",
+   "CD69",
+   "CXCR6"
+  ],
+  "MAIT": [
+   "SLC4A10",
+   "KLRB1",
+   "TRAV1-2",
+   "ZBTB16",
+   "RORC",
+   "NCR3"
+  ],
+  "gdT": [
+   "TRDC",
+   "TRGC1",
+   "TRGC2",
+   "TRDV2",
+   "TRGV9"
+  ],
+  "NK_CD56bright": [
+   "NCAM1",
+   "XCL1",
+   "XCL2",
+   "SELL",
+   "KLRC1",
+   "GZMK"
+  ],
+  "NK_CD16": [
+   "FCGR3A",
+   "FGFBP2",
+   "SPON2",
+   "PRF1",
+   "KLRF1",
+   "NKG7"
+  ],
+  "ILC": [
+   "KIT",
+   "IL7R",
+   "RORC",
+   "IL1R1",
+   "TNFRSF4",
+   "AREG"
+  ],
+  "Prolif": [
+   "MKI67",
+   "TOP2A",
+   "CDK1",
+   "CENPF",
+   "TYMS",
+   "STMN1"
+  ],
+  "ISG": [
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "IFI44L",
+   "MX1",
+   "OAS1"
+  ],
+  "Stress_HSP": [
+   "HSPA1A",
+   "HSPA1B",
+   "DNAJB1",
+   "HSPH1"
+  ]
+ },
+ "BPlasma": {
+  "B_naive": [
+   "TCL1A",
+   "IGHD",
+   "FCER2",
+   "YBX3",
+   "IL4R",
+   "BACH2"
+  ],
+  "B_memory": [
+   "CD27",
+   "AIM2",
+   "TNFRSF13B",
+   "CD80",
+   "SCIMP"
+  ],
+  "B_GC": [
+   "RGS13",
+   "LMO2",
+   "MEF2B",
+   "AICDA",
+   "BCL6",
+   "SERPINA9"
+  ],
+  "B_atypical_ABC": [
+   "ITGAX",
+   "FCRL5",
+   "TBX21",
+   "FCRL3",
+   "ZEB2",
+   "CD86"
+  ],
+  "B_activated": [
+   "CD69",
+   "NR4A1",
+   "EGR3",
+   "CD83",
+   "MYC",
+   "NFKBID"
+  ],
+  "B_ISG": [
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "IFI44L",
+   "MX1"
+  ],
+  "Plasma_IgG": [
+   "MZB1",
+   "JCHAIN",
+   "XBP1",
+   "IGHG1",
+   "IGHG3",
+   "PRDM1"
+  ],
+  "Plasma_IgA": [
+   "MZB1",
+   "JCHAIN",
+   "IGHA1",
+   "IGHA2",
+   "CCR10"
+  ],
+  "Plasmablast": [
+   "MKI67",
+   "TOP2A",
+   "MZB1",
+   "TYMS",
+   "STMN1"
+  ],
+  "Prolif": [
+   "MKI67",
+   "TOP2A",
+   "CDK1",
+   "CENPF"
+  ]
+ },
+ "Stroma": {
+  "EC_artery": [
+   "GJA5",
+   "HEY1",
+   "SEMA3G",
+   "FBLN5",
+   "GJA4",
+   "DLL4"
+  ],
+  "EC_vein": [
+   "ACKR1",
+   "SELP",
+   "SELE",
+   "VWF",
+   "CCL14",
+   "PLVAP"
+  ],
+  "EC_capillary": [
+   "CA4",
+   "RGCC",
+   "CD36",
+   "FABP4",
+   "KDR"
+  ],
+  "EC_tip": [
+   "ESM1",
+   "APLN",
+   "ANGPT2",
+   "PGF",
+   "KCNE3",
+   "INSR"
+  ],
+  "EC_lymphatic": [
+   "PROX1",
+   "LYVE1",
+   "CCL21",
+   "TFF3",
+   "PDPN",
+   "MMRN1"
+  ],
+  "CAF_myo": [
+   "ACTA2",
+   "POSTN",
+   "MMP11",
+   "COL11A1",
+   "TAGLN",
+   "CTHRC1"
+  ],
+  "CAF_inflam": [
+   "IL6",
+   "CXCL12",
+   "CFD",
+   "PDGFRA",
+   "C3",
+   "DPT",
+   "CXCL8"
+  ],
+  "CAF_ap": [
+   "CD74",
+   "HLA-DRA",
+   "HLA-DRB1",
+   "SLPI"
+  ],
+  "CAF_matrix_COL11A1": [
+   "COL11A1",
+   "COMP",
+   "MMP11",
+   "COL10A1",
+   "SULF1"
+  ],
+  "Fib_normal_adventitial": [
+   "PI16",
+   "DPT",
+   "MFAP5",
+   "CD34",
+   "SFRP2",
+   "PCOLCE2"
+  ],
+  "Pericyte": [
+   "RGS5",
+   "PDGFRB",
+   "KCNJ8",
+   "HIGD1B",
+   "NOTCH3",
+   "CSPG4"
+  ],
+  "SMC": [
+   "MYH11",
+   "DES",
+   "CNN1",
+   "ACTG2",
+   "SYNPO2"
+  ],
+  "Prolif": [
+   "MKI67",
+   "TOP2A",
+   "CDK1",
+   "CENPF"
+  ],
+  "ISG": [
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "MX1"
+  ]
+ }
+}
