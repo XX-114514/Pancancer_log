@@ -297,3 +297,9 @@
 - 合成测试 PASS：决策函数与 atlas31 字符串版逐行一致（20,000 个随机细胞），稀疏 CellTypist 与稠密计算一致，同单元锚点被排除，combine 不改判。汇总函数在合成细胞上端到端跑通。
 - 服务器：脚本部署到 `${RESULTS_ROOT}/atlas31_l1_lineage_20261219`，SHA 一致；测试作业 28768（测试 + regress + 4 单元 calls）14:06 UTC+8 提交。
 - 状态：执行中；结果未验证。
+- 测试作业 28768（已观察，14:07–14:08 UTC+8，用时 34 秒，COMPLETED 0:0）：
+  - 服务器上的合成测试 PASS。
+  - regress：atlas31 自己的输入上，单元 0/400/800/1100 重算的 calls 与 `calls.npz` 一致（mark/top/det/ct 逐行相同，gap/best/margin 在容差内）；4,749,576 个 atlas31 标签、置信度和亚型全部逐细胞复现。
+  - V2 calls 测试：4 个单元重算的 mark 与 `meta.marker` 逐行一致（断言通过）。atlas31 的细胞全部能在 V2 base 行中按条形码找到（1224/1224、2122/2122、7377/7377、12633/12633）。CellTypist 特征覆盖率 0.85–0.93。
+  - sklearn 提示模型由 0.24.1 版本 pickle。代码只读取系数、截距、均值和标准差数组，regress 已证明打分与 atlas31 一致，所以不影响结果。
+- 阻塞（14:17 UTC+8）：准备提交全量 calls → vote → decide 链时，用户的 Mac 失去连接，命令没有发出，服务器上没有新作业。待 Mac 重连后提交：calls 作业为 32 核 / 400G / L1_PROCS=24，vote 为 32 核 / 400G（afterok），decide 为 8 核 / 200G（afterok）。
