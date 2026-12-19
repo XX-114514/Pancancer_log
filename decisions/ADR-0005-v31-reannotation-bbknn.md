@@ -36,3 +36,7 @@ v3.1 泛癌重新注释（服务器项目目录 `preannotation_v31_1217`，正�
 - 上面"预计同样失效"的判断得到部分证实：Glial 少了 46%、Neuroendocrine 少了 36%、Hepatocyte 少了 12%，减少的细胞都变成 Unknown。Melanocytic 只少 5%，上皮基本不变；各来源都有的免疫、基质和内皮谱系保留 0.96–0.999。详见[运行记录](../runs/20261218_v31_bbknn_reannotation_v1.md)。
 - CoVarNet 自己的基准测试复算显示，BBKNN 排名领先主要来自计分方式，而且他们在细分时排除了上皮细胞，见[文献对照](../docs/BBKNN_LITERATURE_COMPARISON_20261218.md)。
 - 仍待用户决定：全部采用 BBKNN 版本、改回 PCA 版本，或采用混合方案（共享区室用 BBKNN 投票，组织特异谱系沿用 PCA）。
+
+## 2026-12-19 补充：分层架构讨论稿
+
+用户提出分层整合架构，记录为 [ADR-0006](ADR-0006-layered-integration-architecture.md)（讨论中）。若采用，本 ADR 的"BBKNN 作为唯一重新注释方法"将被取代，BBKNN 投票改作证据或复核标记之一。

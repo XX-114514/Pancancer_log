@@ -171,3 +171,14 @@
 - 核对了本项目已有证据：2026-11-04 TME 去批次比较（Harmony 来源 θ2 总分 0.661 最高，scVI 0.621，BBKNN 过度混合）、full318、今日的全量 BBKNN 投票结果。
 - 在 `docs/BBKNN_LITERATURE_COMPARISON_20261218.md` 增加"综合判断"一节，提出三层方案：谱系用 PCA 加标志，BBKNN 作复核标记；区室内重做 HVG 和 PCA，用 Harmony（来源 θ2），scVI 作对照；恶性和组织特异细胞不整合，在样本内做 NMF 和 meta-program。均为建议，未执行。
 - 未核实：用户文中关于具体团队主要使用 Harmony 的说法。
+
+## 追加：整合比较汇总、Codex 方案审核与分层架构讨论稿（2026-12-19）
+
+- 用户要求：记录分层方案，供讨论；整理此前全量和子集上的整合方法比较，判断是否因数据异质性更强而不应只用一种方法；审核 Codex 的方案；评价用户提出的 7 层架构。
+- 读取：本仓库中 #1–#4、#6–#9 的记录；用户本机未提交的 Codex 文件（`docs/ICI_ATLAS_V2_UPSTREAM_REMEDIATION_SPEC_20261217.md`、`runs/20261217_…`、`runs/20261218_…_stage6_…`），只读，没有复制，没有在服务器上核对。
+- 新建 `docs/INTEGRATION_BENCHMARK_SYNTHESIS_20261219.md`：9 次内部比较加 CoVarNet 的对照表。
+  - 发现：#4 的 44 个身份标签上，min-max 缩放会使 scVI 与 Harmony 的排名颠倒（0.830 对 0.396；不缩放时 0.535 对 0.572）。
+  - 判断：主要的异质性来自各来源的细胞组成，而不是技术批次（解释）。
+- 新建 `decisions/ADR-0006-layered-integration-architecture.md`（讨论中），记录用户架构、修改建议和未决问题；在 ADR-0005 末尾补充指向。
+- Codex 方案的审核结论：防循环和稳定性分级扎实；以单一 scVI 作主空间的依据不足（总分 0.6654 低于上一轮 Harmony 文库的 0.6757，isolated labels 0.566 对 0.695）；留一来源检验偏弱。
+- 未做：组成异质性指标；fastMNN 和 RPCA 的环境可行性；Codex 输出的服务器核对。
