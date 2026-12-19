@@ -1,0 +1,62 @@
+"""Synthetic checks for l0_rules. Run: python3 -I scripts/v31_l0_triage_v1/test_l0_rules.py"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np
+import pandas as pd
+import scipy.sparse as sp
+import l0_rules as R
+
+
+def frame(**kw):
+    base = dict(marker=0, dbl_auto=False, coexp=False, high_contam=False, dbl_rate=False, review=False,
+                library=False, lineage=False, mixed=False, scrub_high=False, ss_cluster=False)
+    base.update(kw)
+    return pd.DataFrame([base])
+
+
+def status(**kw):
+    return R.assign_status(frame(**kw))[0][0]
+
+
+assert status() == 'Keep'
+assert status(marker=-1) == 'Unresolved'
+assert status(dbl_auto=True) == 'Review'
+assert status(dbl_auto=True, coexp=True) == 'Contam'
+assert status(coexp=True, high_contam=True, marker=-1) == 'Contam'
+assert status(dbl_rate=True) == 'Review'
+assert status(ss_cluster=True) == 'Review'
+# Rare protection: a pDC flagged only by library&lineage outliers stays Keep; a T cell does not.
+pdc = R.MARKER_NAMES.index('pDC')
+assert status(marker=pdc, review=True, library=True, lineage=True) == 'Keep'
+assert status(marker=0, review=True, library=True, lineage=True) == 'Review'
+assert status(marker=pdc, review=True, mixed=True, scrub_high=True) == 'Review'
+s, m, p = R.assign_status(frame(marker=pdc, dbl_auto=True, coexp=True))
+assert s[0] == 'Contam' and p[0] and R.decode(m)['coexp'][0] and not R.decode(m)['unmarked'][0]
+
+# Co-expression on raw counts.
+genes = ['CD3D', 'CD3E', 'MS4A1', 'CD79B', 'EPCAM', 'KRT8', 'ACTB', 'CD19']
+x = sp.csr_matrix(np.array([
+    [2, 1, 0, 0, 0, 0, 9, 0],   # T only
+    [2, 2, 1, 2, 0, 0, 9, 0],   # T + B (B: 2 genes, 3 UMI)
+    [2, 2, 1, 1, 0, 0, 9, 0],   # T + B below UMI floor (B: 2 genes, 2 UMI)
+    [0, 0, 0, 0, 3, 1, 9, 0],   # epithelial only
+    [3, 0, 0, 0, 3, 1, 9, 0],   # T one gene + epithelial -> no
+]))
+flag, code = R.coexpression(x, genes)
+assert flag.tolist() == [False, True, False, False, False], flag
+assert R.PAIRS[code[1]] == ('T', 'B')
+
+# Expected rate and rate call.
+assert abs(R.expected_rate(5000) - 0.04) < 1e-12
+assert R.expected_rate(50000) == 0.15
+assert R.expected_rate(5000, removed_fraction=0.05) == 0.0
+c = R.rate_call(np.arange(100.0), 0.05)
+assert c.sum() == 5 and c[-5:].all()
+assert R.rate_call(np.arange(10.0), 0.05).sum() == 0
+
+# Single-source cluster selection.
+t = pd.DataFrame({'max_source': [0.99, 0.99, 0.5, 1.0], 'review': [0.25, 0.03, 0.4, 0.02],
+                  'marked': [0.98, 0.99, 0.5, 0.45]}, index=[52, 46, 0, 54])
+assert R.single_source_clusters(t) == [52, 54]
+print('PASS test_l0_rules')
