@@ -273,3 +273,27 @@
   - 基质谱系的共表达残余为 6–7%。
   - 17 个汇总表已拷回 `runs/20261219_v31_l0_triage_v2_summary/`，SHA-256 与服务器一致。
 - 建议（未执行）：L1 用 Keep + Unresolved 训练（4,236,065 个细胞），Review 只投影，Contam 不进入主统计；q90/q99 作敏感性分析。
+
+## 追加：L1 谱系判定开始（2026-12-19，用户"Start L1"）
+
+- 事件/取证时间：2026-12-19 14:05 UTC+8（06:05 UTC）。
+- 问题：方案 L1 行要求在 V2 上重跑 atlas31 谱系判定规则，PCA 邻居投票为主、scVI 为辅；两路不一致的细胞标为 review，不自动改判；在共有细胞上与 atlas31 核对一致率。
+- 只读取证（已观察）：
+  - atlas31 的判定分三步：`features.py`（标志 panel 21×8 + CellTypist Immune_All_Low 线性打分，只对 top<10 且 det≥1 的细胞打分）、`cpu_project.py`（参考锚点 K=25，权重 1/(d+0.001)，排除同单元锚点）、`annotate.py`（决策规则）。
+  - 服务器上 CellTypist 模型的 SHA-256（290874d3…）与 atlas31 记录的 `model.sha256` 一致。
+  - V2 的 `raw.py` 用原始计数（不经 DecontX）、按 UMI 总数做 CP10k log1p，计算同一标志打分，存为 `meta.marker`。它没有保存 top/gap/det，也没有 CellTypist 结果，所以 L1 需要按单元重算。
+- 方法（规则不改，只换输入）：
+  - 每个单元从原始计数重算 mark/top/gap/det 和 CellTypist 分数，并逐行断言 mark 等于 V2 `meta.marker`；同时按条形码取 atlas31 的标签，记录共有细胞。
+  - 锚点 = V2 参考行（132,000）中有标志且 L0-v2 状态为 Keep 的细胞。
+  - 投票分别在 V2 `pca.npy`（主）和 `scVI.npy`（辅）上做；另用全部有标志的参考行作锚点再跑一次 PCA 投票，作为锚点敏感性。
+  - 两路各自套用 atlas31 决策规则。L1 标签 = PCA 结果；PCA 为 Unknown 或与 scVI 不同时标 review，不改判。
+  - 人群划分：Keep + Unresolved 为主统计；Review 只投影（作为查询，不作锚点）；Contam 不进入主统计。q90/q99 状态按 L0 v2 的逻辑重算，作组成敏感性。
+- 回归设计：`regress` 模式先在 atlas31 自己的 x.bin 上重算 4 个单元的 calls，与 `calls.npz` 比对；再用 atlas31 的 calls + vote 逐细胞复现全部 4,749,576 个 atlas31 标签、置信度和亚型。
+- 代码：`scripts/v31_l1_lineage_v1/`
+  - `l1_rules.py`（SHA-256 0521acb3…）
+  - `l1_lineage.py`（ec8b9425…）
+  - `run_l1.sh`（eccc6910…）
+  - `test_l1_rules.py`（6abee970…）
+- 合成测试 PASS：决策函数与 atlas31 字符串版逐行一致（20,000 个随机细胞），稀疏 CellTypist 与稠密计算一致，同单元锚点被排除，combine 不改判。汇总函数在合成细胞上端到端跑通。
+- 服务器：脚本部署到 `${RESULTS_ROOT}/atlas31_l1_lineage_20261219`，SHA 一致；测试作业 28768（测试 + regress + 4 单元 calls）14:06 UTC+8 提交。
+- 状态：执行中；结果未验证。
