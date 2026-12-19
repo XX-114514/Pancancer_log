@@ -19,7 +19,7 @@ if c == 'Myeloid':  # pilot arms: same methods on the 11,019 shared-gene HVG pan
         embs[k + '_sharedgenes'] = z[pos]
 ix = ix[keep]; embs = {k: v[keep] for k, v in embs.items()}
 o = obs.iloc[ix].copy()
-S = panel_scores(c, D, o)
+S = panel_scores(c, D, o, ix)
 o['panel_label'] = panel_label(S)
 o['celltypist'] = o.subtype.fillna('').astype(str).replace('', 'unassigned').replace('nan', 'unassigned')
 o['batch'] = o.source.astype(str)

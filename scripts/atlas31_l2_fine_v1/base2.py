@@ -33,10 +33,12 @@ def load_emb(D, name, n=None):
     z = np.fromfile(D / 'reducedMNN.bin', dtype='<f4').reshape(-1, 35) if name == 'reducedMNN' else np.load(D / (name + '.npy'))
     assert np.isfinite(z).all() and (n is None or len(z) == n)
     return z
-def panel_scores(c, D, obs):
+def panel_scores(c, D, obs, pos=None):
     """Per-cell literature panel score: mean over measured panel genes of clip(log1p(CP10k),0,3).
     Genes not in a unit's feature list are excluded for that cell (NaN-aware mean)."""
     M = sp.load_npz(D / 'counts_markers.npz').tocsr()
+    if pos is not None: M = M[pos]
+    assert M.shape[0] == len(obs)
     g = list(np.load(D / 'marker_genes.npy'))
     mm = np.load(D / 'marker_measured.npz')
     meas = pd.DataFrame(mm['measured'], index=mm['units'], columns=g).loc[obs.unit.values].values
