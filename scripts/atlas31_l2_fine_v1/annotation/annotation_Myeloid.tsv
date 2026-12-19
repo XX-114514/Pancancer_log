@@ -1,0 +1,16 @@
+cluster	l2_label	confidence	evidence
+0	QC_Myeloid_LowInfo	low	median 1.5k UMI/711 genes; no specific markers vs rest (SELENOP only); ambient epithelial/stromal genes vs nearest; panel weakly Mac_C1QC
+1	Neutrophil	high	FCGR3B CXCR2 CSF3R CMTM2 PROK2 PI3; panel Neutrophil
+2	Mono_CD14_CD16mix	high	S100A12 FCN1 VCAN S100A8/9 LYPD2; CellTypist classical 0.36 / non-classical 0.20 not split at this resolution
+3	Mac_SPP1_hypoxic	high	SPP1 ANGPTL4 SLC2A1 BNIP3 HK2 MT1s CXCL5 MMP1 INHBA; panel Mac_SPP1_angio, Mac_INHBA
+4	Mac_LA_FABP4	high	FABP4 CHIT1 CHI3L1 LPL APOC1 GPNMB ACP5 PPARG CCL18; CellTypist alveolar 0.44; panel Mac_alveolar, Mac_LA_lipid
+5	Mac_CXCL9_C1QC	medium	CXCL9/10/11 GBP1/5 IDO1 C1QA-C C3 LAG3; panel Mac_C1QC; few markers vs rest
+6	Mac_RTM_LYVE1_FOLR2	high	LYVE1 FOLR2 SELENOP F13A1 CD209 CD163L1 IGF1 MAF STAB1; panel Mac_RTM_LYVE1, Mac_reg_MRC1
+7	Mac_ISG	high	IFIT1-3 RSAD2 ISG15 MX1 CCL8 CXCL10/11; panel Mac_IFN
+8	DC_cDC2_mregDC	medium	CD1C FCER1A CD1A/B/E CD207 + LAMP3 CCR7 CCL17/19/22 FSCN1; cDC2, LC-like and mregDC not split at this resolution
+9	MonoMac_CCR2_EREG	low	CCR2 CLEC10A EREG AREG OLR1 CLEC5A IL10 (all <2 log2FC vs rest); transitional monocyte-derived, may include DC3
+10	Mac_Prolif	high	MKI67 TOP2A RRM2 UBE2C; panel Prolif with macrophage background
+11	QC_Myeloid_Epithelial_doublet	low	epithelial genes SDC1 PERP ELF3 ERBB3 WFDC2 + CTSK; top source 0.35, eff sources 14.8
+12	Mast	high	TPSAB1 TPSB2 CPA3 MS4A2 KIT HDC GATA2; CellTypist Mast 0.90
+13	cDC1_CLEC9A	high	CLEC9A XCR1 CLNK DNASE1L3 WDFY4 FLT3; panel cDC1
+14	pDC	high	LILRA4 CLEC4C LRRC26 TCL1A GZMB JCHAIN PTCRA; CellTypist pDC 0.87

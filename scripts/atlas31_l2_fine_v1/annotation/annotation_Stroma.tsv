@@ -1,0 +1,28 @@
+cluster	l2_label	confidence	evidence
+0	QC_Stroma_LowInfo_immune	low	median 1.3k UMI/690 genes; only immune genes vs rest (TYROBP AIF1 PTPRC LYZ); weak fibroblast background
+1	Fib_PI16_adventitial	high	PI16 CFD SCARA5 ADH1B PLA2G2A C7 CHRDL1 OGN IGF1 CD34; panels Fib_normal_adventitial, CAF_inflam
+2	QC_Fib_Unresolved	low	22.7k cells, eff sources 8.4, top source 0.37; no markers vs rest; untestable vs nearest (2 shared sources)
+3	Pericyte	high	RGS5 HIGD1B COX4I2 KCNJ8 NDUFA4L2 TRPC6 STEAP4; panel Pericyte
+4	Fib_hypoxic_IL11	medium	IL11 CA9 VEGFA ANGPTL4 SLC2A1 BNIP3 MMP1/3 STC1 GREM1 MT3; hypoxia-high inflammatory fibroblast
+5	CAF_matrix_COL11A1	high	COL11A1 COL10A1 MMP11 LRRC15 CTHRC1 POSTN INHBA EPYC; panels CAF_matrix_COL11A1, CAF_myo
+6	Pericyte_EDNRB_minor	low	1.1k cells, 12 sources, top source 0.64; RGS5 EDNRB ADAP2 CD36 PDE3A
+7	SMC	high	DES MYH11 RERGL CNN1 ACTG2 MYOCD LMOD1 PLN; panel SMC
+8	QC_Stroma_SourceSpecific_A	low	1.5k cells, eff sources 2.1, top source 0.69; TAC1 PRSS35 TTN PTH1R; untestable
+9	Fib_WNT4_HSD17B2	low	4.6k cells, 40 sources but eff 8.0; ENHO HSD17B2 BMP5 WNT4 AGT TSLP CXCL14 SOX6; organ-specific stroma, organ not resolved
+10	QC_Stroma_Squamous_contam	low	keratinocyte genes KRT5/6A/14/16/17 SPRR1B S100A7-9; top source 0.88
+11	Fib_MFAP5_COMP	low	978 cells, top source 0.67; COMP MFAP5 FAP SFRP2 PI16 CCL11 FGF7
+12	QC_Stroma_SourceSpecific_B	low	2.0k cells, top source 0.94; untestable
+13	EC_tip	high	APLN ESM1 KDR PLVAP PCDH12 APLNR; panel EC_tip
+14	EC_capillary_MFSD2A	medium	608 cells, 20 sources, top source 0.56; MFSD2A SLC16A1 ABCB1 BTNL9 SLC39A10; blood-brain-barrier-like capillary
+15	EC_venous_ACKR1	high	ACKR1 SELP SELE CCL14 CCL23 MMRN1; panel EC_vein
+16	QC_EC_Immune_LowInfo	low	median 1.1k UMI/629 genes; immune genes PTPRC NKG7 CD52 CCL4 with venous EC background (VWF ACKR1)
+17	EC_artery	high	SEMA3G GJA5 HEY1 SOX17 EFNB2 DKK2; panel EC_artery
+18	EC_Prolif	high	MKI67 TOP2A CENPF with EC genes PLVAP VWF CDH5 KDR
+19	EC_capillary_aCap_lung	medium	1.1k cells, 18 sources, top source 0.62; CA4 HPGD SOSTDC1 IL1RL1 VIPR1 TMEM100 FENDRR
+20	EC_lymphatic	high	CCL21 PROX1 TFF3 RELN STAB2 LYVE1 MMRN1 PDPN; panel EC_lymphatic
+21	Fib_Prolif	medium	MKI67 TOP2A UBE2C with COL1A1/2 LUM DCN PDGFRB ACTA2; top source 0.35, eff 10.2
+22	QC_Glial_Melanocytic_like	low	S100B MIA PLP1 PTPRZ1 COL9A3 ERBB3; Schwann vs melanoma contamination not resolved; eff 8.1
+23	EC_LSEC_liver	high	CLEC4G CLEC1B CRHBP FCN3 STAB2 FCGR2B GATA4
+24	QC_Stroma_SourceSpecific_C	low	1.1k cells, top source 0.98; CAF-matrix-like (MMP13 COL11A1 SFRP2)
+25	QC_Stroma_SourceSpecific_D	low	828 cells, 3 sources, top source 1.00
+26	QC_Mesothelial_like_singlesource	low	133 cells, 1 source; KRT19 WT1 CALB2 HAS1

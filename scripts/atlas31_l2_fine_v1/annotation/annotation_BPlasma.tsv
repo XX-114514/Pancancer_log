@@ -1,0 +1,8 @@
+cluster	l2_label	confidence	evidence
+0	Plasma	high	IGHG1 IGHA1 JCHAIN MZB1 SDC1 XBP1 DERL3; IgG and IgA plasma not split at this resolution
+1	QC_BPlasma_Acinar_contam	low	221 cells, 8 sources; pancreatic acinar genes CPB1 PRSS3 CEL CTRC AMY2B
+2	QC_Plasma_T_doublet	low	plasma genes plus CD3D/E CD2 GZMA/K NKG7 IL7R CD8A
+3	B_naive	high	TCL1A FCER2 IGHD IL4R ZBTB16 CD200 BCL7A; CellTypist naive B 0.77
+4	B_memory	high	CD27 TNFRSF13B FCRL4 ITGAX ZBTB32 TOX BANK1; includes FCRL4+ atypical memory; CellTypist memory B 0.70
+5	QC_B_naive_singlesource	low	827 cells, 99% from one source; naive-B-like (KCNG1 CLEC17A)
+6	B_GC_Prolif	high	AICDA RGS13 SERPINA9 SUGCT MYBL1 + MKI67 TOP2A; CellTypist GC B 0.53

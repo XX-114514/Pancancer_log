@@ -22,6 +22,10 @@ o = obs.iloc[ix].copy()
 S = panel_scores(c, D, o, ix)
 o['panel_label'] = panel_label(S)
 o['celltypist'] = o.subtype.fillna('').astype(str).replace('', 'unassigned').replace('nan', 'unassigned')
+L1N = ['T','NK','B','Plasma','Monocyte','Macrophage','DC','pDC','Neutrophil','Mast','Endothelial','Fibroblast','Pericyte_SMC','Epithelial','Melanocytic','Glial','Neuroendocrine','Hepatocyte','Mesothelial','Erythroid','Platelet','unassigned']
+if o.celltypist.ne('unassigned').sum() == 0:  # immune CellTypist model gives no subtype for stroma: use L1 lineage labels
+    o['celltypist'] = [L1N[int(x)] for x in o.l1_label]
+    print('celltypist label set empty; using L1 lineage labels instead', flush=True)
 o['batch'] = o.source.astype(str)
 res = []
 for key in ['celltypist', 'panel_label']:

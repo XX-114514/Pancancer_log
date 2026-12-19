@@ -71,7 +71,7 @@ for k, r in enumerate(RES):
     T['top_source_share'] = share.max(1).values
     T['eff_sources'] = np.exp(-(share * np.log(share.where(share > 0, 1))).sum(1)).values
     T['median_umi'] = g.umi.median().values; T['median_genes'] = g.genes.median().values; T['median_mt'] = g.mt.median().values
-    T['review_frac'] = g.review.mean().values; T['unresolved_frac'] = g.l0_status.apply(lambda x: (x == 'Unresolved').mean()).values
+    T['review_frac'] = g.review.apply(lambda x: x.astype(bool).mean()).values; T['unresolved_frac'] = g.l0_status.apply(lambda x: (x == 'Unresolved').mean()).values
     ctt = pd.crosstab(lab, ct, normalize='index')
     T['celltypist_top'] = [', '.join(f'{k}:{v:.2f}' for k, v in row.sort_values(ascending=False)[:3].items()) for _, row in ctt.iterrows()]
     sm = S.groupby(lab).mean(); sz = (sm - sm.mean()) / sm.std(ddof=0)

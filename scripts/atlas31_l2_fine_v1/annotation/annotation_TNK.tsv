@@ -1,0 +1,13 @@
+cluster	l2_label	confidence	evidence
+0	QC_TNK_LowInfo	low	median 1.4k UMI/599 genes; markers vs rest are ambient (ADIRF CALD1 CST3 KRT18 AIF1 SELENOP); no T/NK subset signal
+1	NK_CD16_CD8Temra	medium	FGFBP2 CX3CR1 FCGR3A KLRF1 S1PR5 KIR + PRSS23; panels CD8_Temra and NK_CD16 tie; CellTypist CD16+ NK 0.32 / Temra 0.14
+2	CD4_Tfh_Tph_CXCL13	high	CXCL13 IL21 GNG4 IGFL2 CD200 BTLA; panel CD4_Tfh_Tph
+3	Type17_Th17_MAIT	medium	RORC IL17A IL23R CCR6 KLRB1 SLC4A10 IL26; Th17 and MAIT not split at this resolution
+4	CD8_Tem_GZMK	high	GZMK CD8A/B EOMES DKK3 CCL5 ITGA1; panel CD8_Tem_GZMK; CellTypist Tem/Trm cytotoxic 0.55
+5	T_Stress_HSP	medium	HSPA1A/B DNAJB1 BAG3 NR4A1 EGR3; dissociation/stress state, otherwise CD8 Tem-like
+6	T_ISG	high	IFIT1-3 RSAD2 MX1 ISG15 OAS1-3; panel ISG; mixed CD4/CD8 background
+7	CD8_Tex_Trm	high	HAVCR2 LAG3 LAYN VCAM1 ENTPD1 ZNF683 CXCL13 KRT86 TNFSF4; panels CD8_Tex, CD8_Trm, Th1
+8	T_naive_Tcm	high	CCR7 LEF1 SELL S1PR1 BACH2 MAL; panel CD4_naive_Tcm
+9	T_Prolif	high	MKI67 TOP2A UBE2C RRM2; panel Prolif
+10	NK_CD56bright_ILC_gdT	medium	NCAM1 KIT XCL1 KLRC1 KIR2DL4 TRDC KRT81/86 TYROBP FCER1G; low CD3/CD8; NK56bright, ILC and gdT not split
+11	Treg	high	FOXP3 IL2RA CCR8 TNFRSF4 LRRC32 IL1R2; CellTypist Treg 0.92
