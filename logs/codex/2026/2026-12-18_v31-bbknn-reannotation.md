@@ -182,3 +182,26 @@
 - 新建 `decisions/ADR-0006-layered-integration-architecture.md`（讨论中），记录用户架构、修改建议和未决问题；在 ADR-0005 末尾补充指向。
 - Codex 方案的审核结论：防循环和稳定性分级扎实；以单一 scVI 作主空间的依据不足（总分 0.6654 低于上一轮 Harmony 文库的 0.6757，isolated labels 0.566 对 0.695）；留一来源检验偏弱。
 - 未做：组成异质性指标；fastMNN 和 RPCA 的环境可行性；Codex 输出的服务器核对。
+
+## 追加：用户追问后的核实与精简分层方案（2026-12-19）
+
+- 用户追问 5 点：
+  1. v3.1 是否含富集数据；
+  2. 其他泛癌图谱的来源是否也对应癌种，组织特异细胞怎么处理；
+  3. 组成假设失败是否就是 PCA 合理的原因；
+  4. Codex 选 scVI 应有证据；
+  5. fastMNN 是否排名靠前。
+
+  用户基本决定采用分层整合注释，但要求少用整合算法，并要求同步阅读 Codex 正在提交的整合评价文件。
+- 核实（服务器只读）：
+  - GSE222446 的 GEO 记录显示，纳入的 12 个单元都是 `*-viable-counts`，系列设计为 "full viable sorted 3'"；协议中 CD45+/CD45− 可能分两管各 4 万个细胞。
+  - Codex 的 `benchmark_v3/scib_metrics_v3.tsv`（不缩放，81,053 个细胞，7 个来源）：Harmony（文库）0.6685、scVI 0.6654、Harmony（来源）0.6584、PCA 0.5529。
+- 更正：
+  - 汇总文档 §2.3 中"只含 T 细胞、CD45 分道、Ficoll 富集"的例子来自 ICI 线，不适用于 v3.1；
+  - §3.1 中"scVI 依据不足"改为"与 Harmony 并列"。
+- 文献（网页读取）：
+  - Kang 2024 Nat Commun（490 万个细胞，BBKNN 全局，NMF 定义状态，inferCNV 判定恶性）；
+  - TabulaTIME 2025 Nat Cancer（448 万个细胞，MetaCell + CCA，组织特异细胞合为"类上皮"大类）；
+  - Luecken 2022 中 fastMNN 在免疫任务上靠前，总排名未读到。
+- Codex 动态：远端 main 只新增 a2d0b7b（v3.1 平台核查）。整合评价文件尚未推送；Mac 上的未提交文件也没有新增。
+- 新建 `docs/V31_LAYERED_INTEGRATION_SCHEME_20261219.md`（提议稿 v2，未执行）；ADR-0006 补充了用户方向。
