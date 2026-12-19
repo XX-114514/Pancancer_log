@@ -111,21 +111,21 @@ def project_clusters(meta_len):
     pos = np.searchsorted(ids, ref.row.values)
     assert np.array_equal(ids[pos], ref.row.values)
     zr = np.asarray(z[pos], 'f4'); lab = ref.cluster.values
-    nr = (zr ** 2).sum(1)
     ncl = lab.max() + 1
     out = np.full(meta_len, -1, 'i2'); vote = np.zeros(meta_len, 'f4')
     from threadpoolctl import threadpool_limits
-    step, k = 4000, 15
+    from sklearn.neighbors import NearestNeighbors
+    step, k = 200000, 15
+    # Exact brute-force kNN (sklearn ArgKmin, OpenMP-parallel); numpy argpartition was single-threaded.
+    nnm = NearestNeighbors(n_neighbors=k, algorithm='brute').fit(zr)
     with threadpool_limits(limits=int(os.environ.get('L0_THREADS', '16'))):
         for lo in range(0, len(ids), step):
             q = np.asarray(z[lo:lo + step], 'f4')
-            d = nr[None, :] - 2 * q @ zr.T
-            nn = np.argpartition(d, k, axis=1)[:, :k]
+            nn = nnm.kneighbors(q, return_distance=False)
             c = np.zeros((len(q), ncl), 'i2')
             np.add.at(c, (np.repeat(np.arange(len(q)), k), lab[nn].ravel()), 1)
             out[ids[lo:lo + step]] = c.argmax(1); vote[ids[lo:lo + step]] = c.max(1) / k
-            if lo % 400000 == 0:
-                log('projected', lo)
+            log('projected', lo + len(q))
     out[ref.row.values] = lab; vote[ref.row.values] = 1.0
     return out, vote
 
@@ -159,12 +159,24 @@ def merge():
     log('PASS merge', pd.Series(status).value_counts().to_dict())
 
 
+def summary_only():
+    """Rebuild aggregate summaries from an existing cell table (no recomputation)."""
+    meta = pd.read_pickle(V2 / 'meta.pkl')
+    cells = pd.read_csv(OUT / 'cell_status_private.tsv.gz', sep='\t', index_col='row')
+    assert len(cells) == len(meta) and (cells.index.values == np.arange(len(meta))).all()
+    libs = pd.concat([pd.read_csv(OUT / 'units' / f'{i}.libs.tsv', sep='\t') for i in range(len(raw.a))], ignore_index=True)
+    review = pd.read_csv(V2 / 'scVI_cluster_review.tsv', sep='\t', index_col=0)
+    ss = R.single_source_clusters(review)
+    summarize(meta, cells.reset_index(drop=True), libs, ss, review)
+    log('PASS summary', cells.status.value_counts().to_dict())
+
+
 def summarize(meta, cells, libs, ss, review):
     S = OUT / 'summary'; S.mkdir(exist_ok=True)
     src = pd.Series(raw.sources[meta.source.values], name='source')
     lin = pd.Series(np.where(meta.marker.values >= 0, np.array(R.MARKER_NAMES)[meta.marker.values.clip(0)], 'unmarked'), name='lineage')
     st = cells.status
-    flags = raw.a.flags.values
+    flags = raw.a['flags'].values  # not .flags: that is the DataFrame.flags attribute
     group = pd.Series(np.select([pd.Series(flags).str.contains('zero_doublets').values[meta.unit.values],
                                  pd.Series(flags).str.contains('high_contam').values[meta.unit.values]],
                                 ['zero_doublets', 'high_contam'], 'other'), name='unit_group')
@@ -210,5 +222,7 @@ if __name__ == '__main__':
         run_units(sys.argv[2])
     elif sys.argv[1] == 'merge':
         merge()
+    elif sys.argv[1] == 'summary':
+        summary_only()
     else:
-        raise SystemExit('usage: l0_triage.py units test|all | merge')
+        raise SystemExit('usage: l0_triage.py units test|all | merge | summary')
