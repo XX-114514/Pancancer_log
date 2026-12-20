@@ -1,0 +1,9 @@
+row_0	DC.cDC1|high	DC.cDC2|high	DC.mregDC|high	DC.pDC|high	Myeloid.DC|parent	Myeloid.Gran|parent	Myeloid.Mac|parent	Myeloid.Mono|parent	Myeloid|parent
+DC.cDC1|high	4771	0	0	0	0	0	0	0	0
+DC.cDC2|high	0	18349	3	0	4465	0	0	0	1608
+DC.pDC|high	0	0	0	11258	0	0	0	0	0
+Myeloid.DC|parent	0	4111	4775	0	6931	0	0	0	0
+Myeloid.Gran|parent	0	0	0	0	0	14933	0	0	0
+Myeloid.Mac|parent	0	0	0	0	0	0	325407	0	0
+Myeloid.Mono|parent	0	0	0	0	0	0	0	8305	0
+Myeloid|parent	0	98	0	0	0	0	0	0	12576

@@ -60,3 +60,11 @@
 - 三个子簇因配对患者不足未检验，其细胞退回父类。
 - 来源留出只能用冻结 PCA，与选中的 Harmony 嵌入不一致。
 - 没有蛋白或谱系数据，DC3 与单核来源 DC 无法区分。
+
+## 回填：v2e（2026-12-20）
+- `backfill_dc.py` 把 run3 的 DC 标签写回 v2d 的 DC 列，再用与 v2d 相同的代码重算最终标签，输出到服务器 `v2e/`。
+- 只改 DC 试点范围内的行，共 16,349 行；范围外无变化，有断言检查。父类中未检验子簇的细胞，原因记为 untested_cluster。
+- 校验通过：行号唯一、L2 未变、父子守恒、QC 与路由敏感细胞不进入 high/medium、每个拒识都有原因。
+- 最终标签：DC.cDC2 high 22,558（比试点少 985 个，这些细胞同属单核分支，按 v2d 规则退回 Myeloid）、DC.mregDC high 4,778。主四区室合计 high 492,265、medium 640,555、父类 1,242,475、QC 400,994。
+- 非 QC 细胞全部有 parent_label。TNK 中 524,860 个只到区室一级，没有分到 CD4/CD8/NK（见 [ADR-0005](../decisions/ADR-0005-atlas31-hierarchy-downstream-use.md)）。
+- 汇总表：[inventories/analysis/2026-12-20/atlas31_hierarchy_v2e](../inventories/analysis/2026-12-20/atlas31_hierarchy_v2e/)。

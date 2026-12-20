@@ -1,3 +1,14 @@
+## 2026-12-20 atlas31 分层精注释（v2e）
+
+[v2 记录](runs/20261220_atlas31_hierarchy_v2.md)、[DC 试点](runs/20261220_atlas31_dc_pilot_cdc2_split.md)、[下游用法 ADR-0005](decisions/ADR-0005-atlas31-hierarchy-downstream-use.md)、[后续计划](docs/ATLAS31_HIERARCHY_NEXT_PLAN_20261220.md)。
+
+- [x] 身份层对照、分支覆盖、13 分支判定（v2d）。
+- [x] DC 试点：cDC2 拆分、mregDC 单列，回填为 v2e，校验通过。
+- [ ] A. CD8 状态（TCF7/耗竭/驻留/TEMRA）与 CD8 父类门控：先写规则文件。
+- [ ] B. 巨噬 TAM 连续程序与候选身份；环境 RNA 检验强制 ≥3 来源。
+- [ ] C. 放宽门控敏感性（不替换主标签）。
+- [ ] 回到 Tissue 精注释的三项待定（3CA MP 下载、CNV 补洞、癌种优先级）。
+
 ## 2026-12-09 T2 免疫治疗图谱 v2：整合准备
 
 [运行记录](runs/20261209_ici_atlas_v2_full_integration_prep_v1.md)。
