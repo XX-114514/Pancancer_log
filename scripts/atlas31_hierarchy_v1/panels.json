@@ -1,0 +1,437 @@
+{
+ "DC": {
+  "cDC1": [
+   "CLEC9A",
+   "XCR1",
+   "CADM1",
+   "WDFY4",
+   "BATF3"
+  ],
+  "cDC2": [
+   "CD1C",
+   "CLEC10A",
+   "FCER1A",
+   "CD1E"
+  ],
+  "pDC": [
+   "LILRA4",
+   "CLEC4C",
+   "IL3RA",
+   "TCF4",
+   "GZMB"
+  ],
+  "Mono_like": [
+   "FCN1",
+   "CD14",
+   "VCAN",
+   "S100A8",
+   "S100A9"
+  ]
+ },
+ "TNK": {
+  "CD4_T": [
+   "CD4",
+   "IL7R",
+   "LTB",
+   "CD40LG",
+   "MAL"
+  ],
+  "CD8_T": [
+   "CD8A",
+   "CD8B",
+   "CCL5",
+   "CST7",
+   "GZMK"
+  ],
+  "NK": [
+   "KLRD1",
+   "FCER1G",
+   "TYROBP",
+   "KLRF1",
+   "NCR1"
+  ],
+  "gdT_like": [
+   "TRDC",
+   "TRGC1",
+   "TRGC2",
+   "TRDV2"
+  ],
+  "MAIT_like": [
+   "SLC4A10",
+   "TRAV1-2",
+   "ZBTB16",
+   "KLRB1",
+   "RORC"
+  ],
+  "ILC_like": [
+   "KIT",
+   "IL7R",
+   "IL1R1",
+   "AREG",
+   "RORC"
+  ]
+ },
+ "CD4": {
+  "Treg": [
+   "FOXP3",
+   "IL2RA",
+   "CTLA4",
+   "IKZF2",
+   "TNFRSF18"
+  ],
+  "Naive_Tcm": [
+   "CCR7",
+   "SELL",
+   "LEF1",
+   "TCF7",
+   "MAL"
+  ],
+  "Helper_CXCL13": [
+   "CXCL13",
+   "PDCD1",
+   "ICOS",
+   "MAF",
+   "TOX2"
+  ],
+  "Th17_like": [
+   "IL17A",
+   "IL23R",
+   "CCR6",
+   "RORC",
+   "IL26"
+  ],
+  "Th1_like": [
+   "IFNG",
+   "TBX21",
+   "CXCR3",
+   "IL12RB2"
+  ]
+ },
+ "CD8": {
+  "Naive_Tcm": [
+   "CCR7",
+   "SELL",
+   "LEF1",
+   "TCF7",
+   "MAL"
+  ],
+  "Tem": [
+   "GZMK",
+   "EOMES",
+   "CCL5",
+   "CD8B"
+  ],
+  "Temra": [
+   "GZMH",
+   "FGFBP2",
+   "CX3CR1",
+   "KLRG1"
+  ]
+ },
+ "NK": {
+  "NK_bright": [
+   "NCAM1",
+   "XCL1",
+   "XCL2",
+   "KLRC1",
+   "SELL"
+  ],
+  "NK_CD16": [
+   "FCGR3A",
+   "FGFBP2",
+   "PRF1",
+   "KLRF1",
+   "SPON2"
+  ]
+ },
+ "B": {
+  "Naive": [
+   "TCL1A",
+   "IGHD",
+   "FCER2",
+   "IL4R"
+  ],
+  "Memory": [
+   "CD27",
+   "TNFRSF13B",
+   "AIM2",
+   "SCIMP"
+  ],
+  "Atypical": [
+   "ITGAX",
+   "FCRL5",
+   "FCRL3",
+   "TBX21"
+  ],
+  "GC": [
+   "RGS13",
+   "AICDA",
+   "SERPINA9",
+   "BCL6",
+   "LMO2"
+  ]
+ },
+ "Plasma": {
+  "Plasmablast_like": [
+   "MKI67",
+   "TYMS",
+   "STMN1",
+   "UBE2C"
+  ],
+  "Plasma_like": [
+   "MZB1",
+   "SDC1",
+   "PRDM1",
+   "XBP1",
+   "JCHAIN"
+  ]
+ },
+ "Mono": {
+  "Classical": [
+   "CD14",
+   "FCN1",
+   "VCAN",
+   "S100A8",
+   "S100A9"
+  ],
+  "Nonclassical": [
+   "FCGR3A",
+   "MS4A7",
+   "CDKN1C",
+   "CX3CR1"
+  ]
+ },
+ "Mac": {
+  "Resident_like": [
+   "FOLR2",
+   "LYVE1",
+   "TIMD4",
+   "SELENOP"
+  ],
+  "Alveolar_like": [
+   "FABP4",
+   "MARCO",
+   "PPARG",
+   "MCEMP1"
+  ],
+  "Microglia_like": [
+   "P2RY12",
+   "TMEM119",
+   "SALL1",
+   "GPR34"
+  ],
+  "Kupffer_like": [
+   "VSIG4",
+   "CD5L",
+   "CETP",
+   "MARCO"
+  ]
+ },
+ "Gran": {
+  "Neutrophil": [
+   "FCGR3B",
+   "CXCR2",
+   "CSF3R",
+   "CMTM2",
+   "PROK2"
+  ],
+  "Mast": [
+   "TPSAB1",
+   "TPSB2",
+   "CPA3",
+   "KIT",
+   "HDC"
+  ]
+ },
+ "Fib": {
+  "Matrix": [
+   "COL11A1",
+   "CTHRC1",
+   "POSTN",
+   "LRRC15",
+   "MMP11"
+  ],
+  "PI16": [
+   "PI16",
+   "CD34",
+   "DPT",
+   "PCOLCE2"
+  ],
+  "Myo": [
+   "ACTA2",
+   "TAGLN",
+   "MYL9",
+   "TPM2"
+  ],
+  "Inflam": [
+   "IL6",
+   "CXCL12",
+   "CXCL14",
+   "CFD"
+  ]
+ },
+ "EC": {
+  "Venous": [
+   "ACKR1",
+   "SELP",
+   "SELE",
+   "VCAM1"
+  ],
+  "Arterial": [
+   "GJA5",
+   "EFNB2",
+   "SOX17",
+   "HEY1"
+  ],
+  "Lymphatic": [
+   "PROX1",
+   "LYVE1",
+   "PDPN",
+   "CCL21"
+  ],
+  "Capillary": [
+   "CA4",
+   "RGCC",
+   "EMCN",
+   "EDNRB"
+  ]
+ },
+ "Mural": {
+  "Pericyte": [
+   "RGS5",
+   "NOTCH3",
+   "KCNJ8",
+   "CSPG4"
+  ],
+  "SMC": [
+   "MYH11",
+   "CNN1",
+   "ACTG2",
+   "MYOCD"
+  ]
+ },
+ "States": {
+  "Migration": [
+   "LAMP3",
+   "CCR7",
+   "FSCN1",
+   "CCL19",
+   "CCL22"
+  ],
+  "Exhaustion": [
+   "HAVCR2",
+   "LAYN",
+   "PDCD1",
+   "TOX",
+   "ENTPD1",
+   "LAG3"
+  ],
+  "Residency": [
+   "ZNF683",
+   "ITGAE",
+   "ITGA1",
+   "CD69",
+   "CXCR6"
+  ],
+  "Progenitor": [
+   "TCF7",
+   "SLAMF6",
+   "IL7R"
+  ],
+  "Cycle": [
+   "MKI67",
+   "TOP2A",
+   "CDK1",
+   "CENPF",
+   "TYMS"
+  ],
+  "IFN": [
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "MX1",
+   "OAS1"
+  ],
+  "Stress": [
+   "HSPA1A",
+   "HSPA1B",
+   "DNAJB1",
+   "HSPH1"
+  ],
+  "IgA": [
+   "IGHA1",
+   "IGHA2"
+  ],
+  "IgG": [
+   "IGHG1",
+   "IGHG2",
+   "IGHG3",
+   "IGHG4"
+  ],
+  "Activation": [
+   "CD69",
+   "CD83",
+   "NR4A1",
+   "EGR3"
+  ],
+  "SPP1": [
+   "SPP1",
+   "VEGFA",
+   "ADM",
+   "BNIP3"
+  ],
+  "CXCL9": [
+   "CXCL9",
+   "CXCL10",
+   "GBP1",
+   "STAT1"
+  ],
+  "C1QC": [
+   "C1QA",
+   "C1QB",
+   "C1QC",
+   "APOE"
+  ],
+  "AP": [
+   "CD74",
+   "HLA-DRA",
+   "HLA-DRB1"
+  ],
+  "Tip": [
+   "ESM1",
+   "ANGPT2",
+   "APLN",
+   "KDR"
+  ],
+  "TCR": [
+   "CD3D",
+   "CD3E",
+   "TRAC",
+   "TRBC1"
+  ],
+  "Cytotoxic": [
+   "GZMB",
+   "PRF1",
+   "GNLY",
+   "NKG7"
+  ],
+  "Endothelium": [
+   "PECAM1",
+   "VWF",
+   "CLDN5",
+   "CDH5"
+  ],
+  "Fibroblast": [
+   "DCN",
+   "COL1A1",
+   "COL1A2",
+   "LUM"
+  ],
+  "Bcell": [
+   "CD79A",
+   "MS4A1",
+   "CD19",
+   "CD22"
+  ]
+ }
+}

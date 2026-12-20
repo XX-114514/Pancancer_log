@@ -1,0 +1,7 @@
+	DC_migration	DC_migration	DC_mono_evidence	DC_mono_evidence	DC_macrophage_evidence	DC_macrophage_evidence
+	mean	sum	mean	sum	mean	sum
+DC_label						
+DC.cDC1	0.013	62.0	0.021	101.0	0.115	548.0
+DC.cDC2	0.073	1841.0	0.221	5548.0	0.547	13749.0
+DC.pDC	0.009	100.0	0.039	437.0	0.051	569.0
+Myeloid.DC	0.326	7068.0	0.445	9646.0	0.371	8054.0
