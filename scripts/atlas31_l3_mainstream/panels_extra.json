@@ -1,0 +1,8 @@
+{
+ "CD8T": {"CD8_Tpex": ["TCF7", "PDCD1", "XCL1", "CXCR5", "SLAMF6"], "CD8_Tex_term": ["HAVCR2", "LAYN", "ENTPD1", "CXCL13"], "CD8_KIR_NKlike": ["KIR2DL4", "KIR3DL1", "TYROBP", "KLRC2"]},
+ "CD4T": {"CD4_Th1_like": ["IFNG", "TBX21", "CXCR3", "GZMK"], "CD4_CTL": ["GZMH", "GNLY", "PRF1", "NKG7"], "Treg_TNFRSF9": ["TNFRSF9", "TNFRSF4", "LAYN", "CCR8"]},
+ "NKILC": {"gdT_Vd2": ["TRDV2", "TRGV9"], "gdT_Vd1": ["TRDV1"], "ILC3": ["KIT", "IL1R1", "RORC", "IL23R"]},
+ "MonoMac": {"Mac_SPP1": ["SPP1", "FN1", "VEGFA", "ADM"], "Mac_C1QC": ["C1QA", "C1QB", "C1QC", "APOE"], "Mac_TREM2_LA": ["TREM2", "GPNMB", "CD9", "FABP5"], "Mac_FOLR2": ["FOLR2", "LYVE1", "SELENOP", "F13A1"], "Mac_CXCL9": ["CXCL9", "CXCL10", "GBP1", "IDO1"], "Mono_IL1B": ["IL1B", "CXCL8", "EREG", "NLRP3"]},
+ "DC": {"DC_CD1A_LC": ["CD1A", "CD207"], "AS_DC": ["AXL", "SIGLEC6"], "DC3": ["CD163", "CD14", "S100A8", "S100A9"]},
+ "FibMural": {"CAF_CTHRC1": ["CTHRC1", "POSTN", "COL11A1", "MMP11"], "CAF_PI16": ["PI16", "DPT", "CD34", "MFAP5"], "CAF_apCAF": ["CD74", "HLA-DRA", "SLPI", "SAA1"]}
+}
