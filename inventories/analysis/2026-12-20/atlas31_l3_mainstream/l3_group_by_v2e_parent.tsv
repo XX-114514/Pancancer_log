@@ -1,0 +1,15 @@
+parent_label	B	CD4T	CD8T	DC	EC	FibMural	Gran	MonoMac	NKILC	Plasma
+BPlasma.B	195979	0	0	0	0	0	0	0	0	0
+BPlasma.Plasma	0	0	0	0	0	0	0	0	0	118568
+Myeloid	0	0	0	0	0	0	0	40571	0	0
+Myeloid.DC	0	0	0	53800	0	0	0	0	0	0
+Myeloid.Gran	0	0	0	0	0	0	80719	0	0	0
+Myeloid.Mac	0	0	0	0	0	0	0	327659	0	0
+Myeloid.Mono	0	0	0	0	0	0	0	66425	0	0
+Stroma.EC	0	0	0	0	108133	0	0	0	0	0
+Stroma.Fib	0	0	0	0	0	127924	0	0	0	0
+Stroma.Mural	0	0	0	0	0	75365	0	0	0	0
+TNK	0	255576	176914	0	0	0	0	0	92370	0
+TNK.CD4_T	0	225015	8156	0	0	0	0	0	101	0
+TNK.CD8_T	0	14453	378216	0	0	0	0	0	5899	0
+TNK.NK	0	19	200	0	0	0	0	0	23233	0
