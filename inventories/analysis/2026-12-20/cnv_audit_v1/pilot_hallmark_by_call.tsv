@@ -1,0 +1,58 @@
+cancer	unit	cls	n	all_hall	any_hall	chr1q_hit	chr16q_hit	chr3p_hit	chr7_hit	chr10_hit	chr3_hit	chr8q_hit
+BRCA	BRCA_1	obs_non_malignant	3495	0.0	0.013	0.002	0.011					
+BRCA	BRCA_1	obs_uncertain	501	0.0	0.026	0.006	0.02					
+BRCA	BRCA_1	ref_control	471	0.0	0.021	0.011	0.011					
+BRCA	BRCA_1	ref_reference	1529	0.0	0.016	0.002	0.014					
+BRCA	BRCA_2	obs_malignant	163	0.497	1.0	1.0	0.497					
+BRCA	BRCA_2	obs_non_malignant	5422	0.0	0.014	0.011	0.004					
+BRCA	BRCA_2	obs_uncertain	571	0.002	0.012	0.009	0.005					
+BRCA	BRCA_2	ref_control	541	0.0	0.022	0.011	0.011					
+BRCA	BRCA_2	ref_reference	1459	0.001	0.017	0.012	0.006					
+BRCA	BRCA_3	obs_malignant	123	0.016	0.902	0.894	0.024					
+BRCA	BRCA_3	obs_non_malignant	4757	0.0	0.029	0.013	0.016					
+BRCA	BRCA_3	obs_uncertain	810	0.02	0.685	0.68	0.025					
+BRCA	BRCA_3	ref_control	502	0.0	0.024	0.012	0.012					
+BRCA	BRCA_3	ref_reference	1498	0.0	0.037	0.015	0.022					
+BRCA	BRCA_4	obs_malignant	1595	0.078	0.787	0.109	0.757					
+BRCA	BRCA_4	obs_non_malignant	635	0.0	0.011	0.008	0.003					
+BRCA	BRCA_4	obs_uncertain	15	0.0	0.0	0.0	0.0					
+BRCA	BRCA_4	ref_control	521	0.0	0.023	0.012	0.012					
+BRCA	BRCA_4	ref_reference	1464	0.0	0.02	0.01	0.01					
+CCRCC	CCRCC_1	obs_malignant	548	0.978	0.978			0.978				
+CCRCC	CCRCC_1	obs_non_malignant	7135	0.019	0.019			0.019				
+CCRCC	CCRCC_1	obs_uncertain	613	0.478	0.478			0.478				
+CCRCC	CCRCC_1	ref_control	505	0.012	0.012			0.012				
+CCRCC	CCRCC_1	ref_reference	1495	0.026	0.026			0.026				
+CCRCC	CCRCC_2	obs_malignant	5642	0.829	0.829			0.829				
+CCRCC	CCRCC_2	obs_non_malignant	1415	0.015	0.015			0.015				
+CCRCC	CCRCC_2	obs_uncertain	137	0.766	0.766			0.766				
+CCRCC	CCRCC_2	ref_control	493	0.01	0.01			0.01				
+CCRCC	CCRCC_2	ref_reference	1507	0.019	0.019			0.019				
+CCRCC	CCRCC_3	obs_malignant	3998	0.743	0.743			0.743				
+CCRCC	CCRCC_3	obs_non_malignant	3084	0.022	0.022			0.022				
+CCRCC	CCRCC_3	obs_uncertain	153	0.667	0.667			0.667				
+CCRCC	CCRCC_3	ref_control	478	0.01	0.01			0.01				
+CCRCC	CCRCC_3	ref_reference	1522	0.018	0.018			0.018				
+CCRCC	CCRCC_4	obs_non_malignant	6506	0.01	0.01			0.01				
+CCRCC	CCRCC_4	obs_uncertain	102	0.304	0.304			0.304				
+CCRCC	CCRCC_4	ref_control	530	0.011	0.011			0.011				
+CCRCC	CCRCC_4	ref_reference	1470	0.005	0.005			0.005				
+GB	GB_1	obs_malignant	1246	0.083	0.824				0.158	0.749		
+GB	GB_1	obs_uncertain	88	0.034	0.932				0.034	0.932		
+GB	GB_1	ref_control	75	0.0	0.027				0.013	0.013		
+GB	GB_1	ref_reference	261	0.0	0.042				0.004	0.038		
+UM	UM_1	obs_malignant	1757	0.36	0.717						0.467	0.61
+UM	UM_1	obs_non_malignant	969	0.0	0.011						0.011	0.0
+UM	UM_1	obs_uncertain	1204	0.161	0.55						0.314	0.397
+UM	UM_1	ref_control	424	0.009	0.014						0.012	0.012
+UM	UM_1	ref_reference	1279	0.002	0.021						0.014	0.009
+UM	UM_2	obs_malignant	2845	0.001	0.072						0.014	0.059
+UM	UM_2	obs_non_malignant	433	0.002	0.053						0.032	0.023
+UM	UM_2	obs_uncertain	2144	0.0	0.024						0.003	0.021
+UM	UM_2	ref_control	55	0.0	0.036						0.018	0.018
+UM	UM_2	ref_reference	166	0.0	0.024						0.006	0.018
+UM	UM_3	obs_malignant	6865	0.698	0.993						0.714	0.977
+UM	UM_3	obs_non_malignant	991	0.005	0.029						0.015	0.019
+UM	UM_3	obs_uncertain	1808	0.275	0.931						0.287	0.919
+UM	UM_3	ref_control	519	0.0	0.023						0.012	0.012
+UM	UM_3	ref_reference	1481	0.001	0.036						0.016	0.021
