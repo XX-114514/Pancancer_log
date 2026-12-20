@@ -1,0 +1,149 @@
+l3_group	l3_name	l3_name_v1_1	l3_review_flag	l3_main_analysis	cells
+B	B_ACB_CCL22	B_ACB_CCL22		True	9012
+B	B_ACB_EGR3	B_ACB_EGR3		True	17352
+B	B_ACB_TNFSF9	B_ACB_TNFSF9		True	26267
+B	B_GC_Prolif_MKI67	B_GC_Prolif_MKI67		True	6298
+B	B_GC_SUGCT	B_GC_SUGCT		True	6371
+B	B_ISG_IFIT3	B_ISG_IFIT3		True	6743
+B	B_MT1G_singlesource	B_MT1G_singlesource	singlesource	True	3747
+B	B_MyeMix_S100A8	B_MyeMix_S100A8	doublet_like	False	2297
+B	B_StromaMix_singlesource	B_StromaMix_singlesource	doublet_like	False	410
+B	B_TSTR_HSPA1A	B_TSTR_HSPA1A		True	10424
+B	B_atypical_FCRL4	B_atypical_FCRL4		True	6604
+B	B_mem_CD1C	B_mem_CD1C		True	18718
+B	B_mem_HOPX	B_mem_HOPX		True	25750
+B	B_mem_TOX	B_mem_TOX		True	9899
+B	B_naive_NR4A3	B_naive_NR4A3		True	21922
+B	B_naive_TCL1A	B_naive_TCL1A		True	24165
+CD4T	CD4_CD8mix_ZNF683	T_CD8like_ZNF683		True	6537
+CD4T	CD4_EpiMix_KRT14	CD4_EpiMix_KRT14	doublet_like	False	1132
+CD4T	CD4_ISG_IFIT1	CD4_ISG_IFIT1		True	18328
+CD4T	CD4_MT1G_singlesource	CD4_MT1G_singlesource	singlesource	True	6847
+CD4T	CD4_Prolif_MKI67	CD4_Prolif_MKI67		True	15066
+CD4T	CD4_TSTR_HSPA1A	CD4_TSTR_HSPA1A		True	18897
+CD4T	CD4_Tcm_S1PR1	CD4_Tcm_S1PR1		True	28242
+CD4T	CD4_Temra_CX3CR1	CD4_Temra_CX3CR1		True	6284
+CD4T	CD4_TfhTh1_IFNG	CD4_TfhTh1_IFNG		True	17817
+CD4T	CD4_Tfh_CXCL13	CD4_Tfh_CXCL13		True	36673
+CD4T	CD4_Th17_IL17A	CD4_Th17_IL17A		True	41178
+CD4T	CD4_Th17_SLC4A10	CD4_Th17_SLC4A10		True	55173
+CD4T	CD4_Tm_ANXA1_CD8mix	CD4_Tm_ANXA1		True	24998
+CD4T	CD4_Tm_CREM	CD4_Tm_CREM		True	42624
+CD4T	CD4_Tn_TCF7	CD4_Tn_TCF7		True	43321
+CD4T	CD4_Treg_RTKN2	CD4_Treg_RTKN2		True	90633
+CD4T	CD4_Treg_TNFRSF9	CD4_Treg_TNFRSF9		True	40969
+CD4T	CD4_Unresolved_singlesource	CD4_Unresolved_singlesource	unresolved	False	344
+CD8T	CD8_ISG_IFIT1	CD8_ISG_IFIT1		True	31601
+CD8T	CD8_MAIT_SLC4A10	CD8_MAIT_SLC4A10		True	12905
+CD8T	CD8_MT1G_singlesource	CD8_MT1G_singlesource	singlesource	True	2158
+CD8T	CD8_Prolif_MKI67	CD8_Prolif_MKI67		True	34112
+CD8T	CD8_TSTR_HSPA1A	CD8_TSTR_HSPA1A		True	43219
+CD8T	CD8_Tem_CXCR5	CD8_Tem_CXCR5		True	33007
+CD8T	CD8_Tem_GZMK	CD8_Tem_GZMK		True	61338
+CD8T	CD8_Tem_GZMK_AREG	CD8_Tem_GZMK_AREG		True	24789
+CD8T	CD8_Tem_GZMK_IFNG	CD8_Tem_GZMK_IFNG		True	32755
+CD8T	CD8_Temra_CX3CR1	CD8_Temra_CX3CR1		True	42346
+CD8T	CD8_Tex_CXCL13_HSP	CD8_Tex_CXCL13_HSP		True	27339
+CD8T	CD8_Tex_HAVCR2	CD8_Tex_HAVCR2		True	39065
+CD8T	CD8_Tex_LAYN	CD8_Tex_LAYN		True	31734
+CD8T	CD8_Tex_ZNF683	CD8_Tex_ZNF683		True	41592
+CD8T	CD8_Tk_KIR2DL4	CD8_Tk_KIR2DL4		True	16131
+CD8T	CD8_Tn_CCR7	T_Tn_Tcm_CCR7		True	22441
+CD8T	CD8_Tpex_XCL1	CD8_Tex_XCL1		True	15689
+CD8T	CD8_Trm_ZNF683	CD8_Trm_ZNF683		True	51265
+DC	ASDC_SIGLEC6	ASDC_SIGLEC6		True	1062
+DC	DC_ISG_CXCL10	DC_ISG_CXCL10		True	2511
+DC	DC_LC_CD207	DC_LC_CD207		True	2441
+DC	DC_MacLike_C1QC	DC_MacLike_C1QC		True	8326
+DC	DC_Mix_PDGFRB	DC_Mix_PDGFRB	doublet_like	False	1595
+DC	DC_MonoLike_EREG	DC_MonoLike_EREG		True	10671
+DC	DC_Tdoublet_CD3D	DC_Tdoublet_CD3D	doublet_like	False	1013
+DC	cDC1_CLEC9A	cDC1_CLEC9A		True	5710
+DC	cDC2_CD1C	cDC2_CD1C		True	2673
+DC	mregDC_IL2RA	mregDC_IL2RA		True	1952
+DC	mregDC_LAMP3	mregDC_LAMP3		True	4818
+DC	pDC_LILRA4	pDC_LILRA4		True	11028
+EC	EC_ISG_CXCL10	EC_ISG_CXCL10		True	1742
+EC	EC_LSEC_CLEC1B	EC_LSEC_CLEC1B		True	1225
+EC	EC_MuralMix_PDGFRB	EC_MuralMix_PDGFRB	doublet_like	False	2138
+EC	EC_Prolif_MKI67	EC_Prolif_MKI67		True	2093
+EC	EC_SELL_IGFBP5	EC_SELL_IGFBP5		True	7416
+EC	EC_SPP1_lowUMI	EC_SPP1_lowUMI		True	12861
+EC	EC_aCap_lung_singlesource	EC_aCap_lung_singlesource	singlesource	True	1523
+EC	EC_angiogenic_PGF	EC_angiogenic_PGF		True	6335
+EC	EC_artery_GJA5	EC_artery_GJA5		True	13544
+EC	EC_capillary_CD300LG	EC_capillary_CD300LG		True	7118
+EC	EC_capillary_brain_singlesource	EC_capillary_brain_singlesource	singlesource	True	450
+EC	EC_lymphatic_CCL21	EC_lymphatic_CCL21		True	3114
+EC	EC_tip_ESM1	EC_tip_ESM1		True	18368
+EC	EC_venous_ACKR1	EC_venous_ACKR1		True	11548
+EC	EC_venous_CPE	EC_venous_CPE		True	10228
+EC	EC_venous_SELE	EC_venous_SELE		True	8430
+FibMural	CAF_COL11A1	CAF_COL11A1		True	18258
+FibMural	CAF_COMP	CAF_COMP		True	7663
+FibMural	CAF_ISG_CXCL10	CAF_ISG_CXCL10		True	7846
+FibMural	CAF_POSTN	CAF_POSTN		True	11405
+FibMural	CAF_hypoxic_CA9	CAF_hypoxic_CA9		True	5549
+FibMural	FibMural_Prolif_MKI67	FibMural_Prolif_MKI67		True	15018
+FibMural	Fib_ADH1B	Fib_ADH1B		True	20003
+FibMural	Fib_CCL19_CCL21	Fib_CCL19_CCL21		True	3630
+FibMural	Fib_COL7A1	Fib_COL7A1		True	1307
+FibMural	Fib_HSD17B2_WNT4	Fib_HSD17B2_WNT4		True	4606
+FibMural	Fib_PI16	Fib_PI16		True	11596
+FibMural	Fib_Tdoublet_NKG7	Fib_Tdoublet_NKG7	doublet_like	False	1790
+FibMural	Fib_WNT2_singlesource	Fib_WNT2_singlesource	singlesource	True	370
+FibMural	Mural_RERGL	Mural_RERGL		True	22705
+FibMural	Pericyte_ANGPT2	Pericyte_ANGPT2		True	8337
+FibMural	Pericyte_DACH1_singlesource	Pericyte_DACH1_singlesource	singlesource	True	876
+FibMural	Pericyte_RGS5	Pericyte_RGS5		True	21144
+FibMural	SMC_DES_ACTG2	SMC_DES_ACTG2		True	2000
+FibMural	SMC_MYH11	SMC_MYH11		True	15941
+FibMural	iCAF_MMP1	iCAF_MMP1		True	15285
+FibMural	iCAF_PTGS2	iCAF_PTGS2		True	7960
+Gran	Basophil_CLC	Basophil_CLC		True	160
+Gran	Gran_MacMix_CSF1R	Gran_MacMix_CSF1R	doublet_like	False	4059
+Gran	Gran_Tdoublet_CD3D	Gran_Tdoublet_CD3D	doublet_like	False	1171
+Gran	Mast_Prolif_MKI67	Mast_Prolif_MKI67		True	912
+Gran	Mast_TPSAB1	Mast_TPSAB1		True	32539
+Gran	Neu_CXCL8	Neu_CXCL8		True	11538
+Gran	Neu_ISG_IFIT1	Neu_ISG_IFIT1		True	6301
+Gran	Neu_S100A12	Neu_S100A12		True	24039
+MonoMac	Macro_Alveolar_CES1	Macro_Alveolar_CES1		True	14829
+MonoMac	Macro_C1QC	Macro_C1QC		True	33668
+MonoMac	Macro_C1QC_HSP	Macro_C1QC_HSP		True	23863
+MonoMac	Macro_C1QC_SPP1	Macro_C1QC_SPP1		True	28641
+MonoMac	Macro_CD209	Macro_CD209		True	20243
+MonoMac	Macro_CXCL9	Macro_CXCL9		True	14399
+MonoMac	Macro_FOLR2_LYVE1	Macro_FOLR2_LYVE1		True	20951
+MonoMac	Macro_HepMix_singlesource	Macro_HepMix_singlesource	doublet_like	False	762
+MonoMac	Macro_IL1B	Macro_IL1B		True	19615
+MonoMac	Macro_ISG_IFIT1	Macro_ISG_IFIT1		True	16576
+MonoMac	Macro_LA_CHIT1	Macro_LA_CHIT1		True	38974
+MonoMac	Macro_LA_MMP7	Macro_LA_MMP7		True	4903
+MonoMac	Macro_LYVE1_singlesource	Macro_LYVE1_singlesource	singlesource	True	2231
+MonoMac	Macro_MT1G	Macro_MT1G		True	25411
+MonoMac	Macro_Prolif_MKI67	Macro_Prolif_MKI67		True	33011
+MonoMac	Macro_SPP1	Macro_SPP1		True	25214
+MonoMac	MoDC_CD1C	MoDC_CD1C		True	23584
+MonoMac	MonoMac_TSTR_HSPA1A	MonoMac_TSTR_HSPA1A		True	4070
+MonoMac	Mono_CD14_FCN1	Mono_CD14_FCN1		True	44252
+MonoMac	Mono_CD16_CDKN1C	Mono_CD16_CDKN1C		True	12063
+MonoMac	Mono_THBS1	Mono_THBS1		True	27395
+NKILC	ILC3_KIT	ILC3_KIT		True	4579
+NKILC	NKILC_Prolif_MKI67	NKILC_Prolif_MKI67		True	3870
+NKILC	NKT_like_CD3D	NKT_like_CD3D		True	19245
+NKILC	NK_CD16_FCER1G	NK_CD16_FCER1G		True	16232
+NKILC	NK_CD16_FGFBP2	NK_CD16_FGFBP2		True	15991
+NKILC	NK_CD56bright_CXCR6	NK_CD56bright_CXCR6		True	20501
+NKILC	NK_CD56bright_SELL	NK_CD56bright_SELL		True	9908
+NKILC	NK_EpiMix_KRT17	NK_EpiMix_KRT17	doublet_like	False	345
+NKILC	NK_ISG_IFIT1	NK_ISG_IFIT1		True	3950
+NKILC	NK_TSTR_HSPA1A	NK_TSTR_HSPA1A		True	5359
+NKILC	gdT_Vd1_ZNF683	gdT_like_ZNF683		True	17230
+NKILC	gdT_Vd2_CD160	gdT_like_CD160		True	4393
+Plasma	Plasma_IFITM1	Plasma_IFITM1		True	31293
+Plasma	Plasma_IgG	Plasma_c0		True	29188
+Plasma	Plasma_KCNQ1OT1	Plasma_KCNQ1OT1		True	10404
+Plasma	Plasma_MS4A1	Plasma_MS4A1		True	9761
+Plasma	Plasma_NFKBIA	Plasma_NFKBIA		True	35792
+Plasma	Plasmablast_MKI67	Plasmablast_MKI67		True	2130

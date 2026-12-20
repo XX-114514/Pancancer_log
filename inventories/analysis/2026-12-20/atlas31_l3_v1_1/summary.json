@@ -1,0 +1,46 @@
+{
+ "rows": 2776289,
+ "cols": 145,
+ "l3_cells": 2375295,
+ "main_analysis_false_cells": 17056,
+ "flag_cells": {
+  "": 2340037,
+  "singlesource": 18202,
+  "doublet_like": 16712,
+  "unresolved": 344
+ },
+ "flag_conf": {
+  "": {
+   "high": 1488325,
+   "low": 376719,
+   "medium": 474993
+  },
+  "doublet_like": {
+   "high": 9334,
+   "low": 4494,
+   "medium": 2884
+  },
+  "singlesource": {
+   "high": 9389,
+   "low": 5571,
+   "medium": 3242
+  },
+  "unresolved": {
+   "high": 0,
+   "low": 344,
+   "medium": 0
+  }
+ },
+ "lineage_cells": {
+  "CD4T|CD4": 470541,
+  "CD4T|CD8": 24522,
+  "CD8T|CD4": 9192,
+  "CD8T|CD8": 547626,
+  "CD8T|unresolved": 6668
+ },
+ "lineage_total": {
+  "CD8": 572148,
+  "CD4": 479733,
+  "unresolved": 6668
+ }
+}
