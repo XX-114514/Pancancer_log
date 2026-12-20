@@ -1,0 +1,21 @@
+embedding	k	resolution	clusters	decisions	decisions_excluding_mregDC
+scVI	15	0.2	3	DC3_like:1,mregDC:1	
+scVI	30	0.2	2	DC3_like:1,mregDC:1	
+scVI	50	0.2	2	DC3_like:1,mregDC:1	
+Harmony3000	15	0.2	5	cDC2:2,DC3_like:1,mregDC:1	cDC2:3
+Harmony3000	15	0.4	9	cDC2:5,DC3_like:1,mregDC:1	cDC2:6
+Harmony3000	15	0.6	13	cDC2:8,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1
+Harmony3000	15	0.8	14	cDC2:7,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1
+Harmony3000	15	1.0	15	cDC2:7,Mono_overlap:1,mregDC:1	cDC2:6,Mono_overlap:1
+Harmony3000	15	1.5	21	cDC2:3,Mono_overlap:1,mregDC:1	cDC2:3,Mono_overlap:1
+Harmony3000	30	0.2	3	DC3_like:1,mregDC:1,cDC2:1	cDC2:2
+Harmony3000	30	0.4	6	cDC2:3,DC3_like:1,mregDC:1	cDC2:4
+Harmony3000	30	0.6	9	cDC2:5,Mono_overlap:1,mregDC:1	cDC2:5,Mono_overlap:1
+Harmony3000	30	0.8	12	cDC2:7,Mac_overlap:1,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1
+Harmony3000	30	1.0	14	cDC2:8,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1
+Harmony3000	30	1.5	19	cDC2:6,Mono_overlap:1,mregDC:1	cDC2:6,Mono_overlap:1
+Harmony3000	50	0.2	3	DC3_like:1,cDC2:1,mregDC:1	cDC2:2
+Harmony3000	50	0.6	8	cDC2:5,DC3_like:1,mregDC:1	cDC2:4,Mac_overlap:1,DC3_like:1
+Harmony3000	50	0.8	11	cDC2:5,Mac_overlap:1,Mono_overlap:1,mregDC:1	cDC2:5,Mac_overlap:1,Mono_overlap:1
+Harmony3000	50	1.0	12	cDC2:7,DC3_like:1,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1
+Harmony3000	50	1.5	15	cDC2:8,Mono_overlap:1,mregDC:1	cDC2:7,Mono_overlap:1

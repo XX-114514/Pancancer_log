@@ -1,0 +1,119 @@
+{
+ "_note": "Written 2026-12-20 before any sub-clustering of the cDC2/unresolved DC cells. Programs are scored only on the genes listed; decisions use paired patient x tissue pseudobulk against sibling subclusters (FDR<0.05, |median log2FC|>=1, >=3 sources, >=75% of sources in the same direction).",
+ "scope": "DC branch reference cells (train split) in v2d DC clusters 0 (cDC2) and 3 (unresolved), scVI k50 r0.2",
+ "programs": {
+  "cDC2_core": [
+   "CD1C",
+   "FCER1A",
+   "CLEC10A",
+   "CD1E"
+  ],
+  "cDC1_core": [
+   "CLEC9A",
+   "XCR1",
+   "CADM1",
+   "BATF3"
+  ],
+  "DC3": [
+   "CD163",
+   "CD14",
+   "S100A8",
+   "S100A9"
+  ],
+  "Mono": [
+   "FCN1",
+   "VCAN",
+   "CD300E",
+   "S100A12"
+  ],
+  "Mac": [
+   "C1QA",
+   "C1QB",
+   "C1QC",
+   "APOC1",
+   "MAFB"
+  ],
+  "mregDC": [
+   "LAMP3",
+   "CCR7",
+   "FSCN1",
+   "CCL19",
+   "CCL22",
+   "BIRC3"
+  ],
+  "CD1A": [
+   "CD1A",
+   "CD207"
+  ],
+  "AS_DC": [
+   "AXL",
+   "SIGLEC6"
+  ],
+  "ISG": [
+   "ISG15",
+   "IFIT1",
+   "IFIT3",
+   "MX1"
+  ],
+  "IL1B": [
+   "IL1B",
+   "CXCL8",
+   "EREG"
+  ],
+  "Cycle": [
+   "MKI67",
+   "TOP2A",
+   "CDK1"
+  ],
+  "T_contam": [
+   "CD3D",
+   "CD3E",
+   "TRAC"
+  ],
+  "B_contam": [
+   "MS4A1",
+   "CD79A"
+  ],
+  "Epi_contam": [
+   "KRT8",
+   "KRT18"
+  ]
+ },
+ "ambient_genes": [
+  "C1QA",
+  "C1QB",
+  "C1QC",
+  "APOE",
+  "APOC1",
+  "S100A8",
+  "S100A9",
+  "FCN1",
+  "CD14",
+  "LYZ"
+ ],
+ "decision": {
+  "mregDC": ">=3 mregDC genes pass up. Named DC.mregDC (maturation state). Origin attribute cDC1 if >=2 cDC1_core genes pass up versus the cDC2 siblings, cDC2 if no cDC2_core gene passes down, else unassigned.",
+  "Mono_overlap": ">=2 Mono genes pass up AND >=2 cDC2_core genes pass down. Leaves DC; parent Myeloid, reason mono_overlap.",
+  "Mac_overlap": ">=2 of C1QA/C1QB/C1QC pass up AND >=2 cDC2_core genes pass down AND C1Q excess over same-unit T cells (ambient test) > 0.5 of the macrophage level. Leaves DC; parent Myeloid, reason mac_overlap.",
+  "DC3_like": ">=2 DC3 genes pass up AND no cDC2_core gene passes down. Named DC.DC3_like, capped at medium (DC3 and monocyte-derived DC are not separable without protein or lineage data).",
+  "Doublet_like": ">=2 genes of one *_contam program pass up OR median UMI > 1.5x the sibling median. Parent, reason doublet_like.",
+  "states": "CD1A, AS_DC, ISG, IL1B, Cycle are recorded as cluster-level state flags when >=2 genes pass up; they do not create identities.",
+  "otherwise": "DC.cDC2",
+  "order": [
+   "Doublet_like",
+   "mregDC",
+   "Mac_overlap",
+   "Mono_overlap",
+   "DC3_like",
+   "otherwise"
+  ]
+ },
+ "ambient_test": "Per unit with >=20 DC cells and >=50 T cells and >=20 macrophage cells: CP10k mean of each ambient gene in subcluster cells (c), same-unit TNK.CD4_T/CD8_T pass cells (t) and Mac branch cells (m). Excess fraction = (c - t) / (m - t), clipped to [-1, 2]; median over units with >=3 sources reported. C1Q excess <= 0.1 is called ambient-compatible.",
+ "clustering": "Re-cluster the scoped reference cells on DC scVI and Harmony3000 latents: k 15/30/50 x Leiden 0.2/0.4/0.6/0.8/1.0/1.5; 20x 80% patient resampling, 3 seeds. Choose, among settings with median J >= 0.75 and no cluster < 30 cells, the fewest clusters that separate every decision category reached in any setting; ties -> scVI. Cluster J >= 0.75 candidate, 0.6-0.75 medium, < 0.6 parent.",
+ "transfer": "All DC branch cells whose v2d DC cluster is 0 or 3: 25-NN vote in the DC scVI latent among scoped reference cells, by decision name, share >= 0.6.",
+ "validation": "Source hold-out: held-out-source sample cells in clusters 0/3 projected to the frozen latent are re-clustered with the chosen k/res; ARI and per-cluster Jaccard against transferred names. Old L2 clusters 18/28 and labels DC_cDC2_mregDC / MonoMac_* are compared only as a crosstab.",
+ "cell_gate": "Added before any result (same day, while counts were extracting): a cell keeps DC.cDC2 or DC.DC3_like only with >=1 cDC2_core gene detected, DC.mregDC only with >=2 mregDC genes detected; otherwise parent with reason weak_cell_evidence. Cells v2d rejected for qc, route_change or insufficient_data keep the v2d result.",
+ "comparison_note": "'Against sibling subclusters' is implemented as each subcluster versus the pooled other subclusters of the scope in the same patient x site.",
+ "holdout_note": "Source hold-out uses the frozen first-pass PCA (scVI/Harmony cannot place unseen sources without retraining); the hold-out Leiden resolution is the one giving the same number of clusters as the chosen setting.",
+ "revision_1": "Post hoc, after run 2: EPCAM removed from Epi_contam (now KRT8 and KRT18 both up). Run 2 called the CD1A+/CD207+ cluster Doublet_like on EPCAM +2.4 and KRT18 +1.0 log2FC, but in that cluster KRT8/KRT18 detection (9%/14%) matched the other subclusters (4-12%), its median UMI was not higher (8,054 vs 4,420-10,259), and EPCAM is expressed by Langerhans cells. Run 2 outputs are kept in run2/."
+}
