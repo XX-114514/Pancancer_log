@@ -1,0 +1,11 @@
+# res=0.4
+cluster	l3_name	basis
+0	Mast_TPSAB1	mast cells (CTSG CMA1 FCER1A); not distinct from cluster 1 by the DE rule; lower UMI
+1	Mast_TPSAB1	mast cells; not distinct from cluster 0, merged by name
+2	Gran_MacMix_CSF1R	CSF1R MRC1 CD86 MS4A7 VCAN in neutrophil-labelled cells (macrophage mix)
+3	Neu_CXCL8	CXCL8 PI3 SLPI CCL3 CCL20 IL1A SUCNR1 (activated tumour-associated neutrophil)
+4	Gran_Tdoublet_CD3D	CD3D GZMA GZMK LCK (T-cell doublet-like)
+5	Neu_S100A12	MME CXCR1/2 PROK2 S100A12 MGAM (circulating-like neutrophil)
+6	Basophil_CLC	CLC IL4 CD244 (basophil); 160 cells
+7	Neu_ISG_IFIT1	IFIT1 IFI44L HERC5 GBP5 (top source share 0.43); state ISG
+8	Mast_Prolif_MKI67	MKI67 TOP2A UBE2C; state Cycling

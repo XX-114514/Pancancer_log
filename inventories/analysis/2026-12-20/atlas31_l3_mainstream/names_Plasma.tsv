@@ -1,0 +1,8 @@
+# res=0.4
+cluster	l3_name	basis
+0	Plasma_IgG	no distinct genes; IgG 69% by the isotype column (IG genes are excluded from HVG, so isotype does not separate clusters)
+1	Plasma_MS4A1	MS4A1 LTB with PTGS2 CXCL8 CLU SPARCL1 (early / B-like plasma)
+2	Plasma_NFKBIA	NFKBIA TNFAIP3 KLF6 DUSP5 BAG3, high UMI (NF-kB activated)
+3	Plasma_IFITM1	HCST IFITM1 FXYD5, high UMI; IgA 45%
+4	Plasma_KCNQ1OT1	KCNQ1OT1 ANKRD36C GOLGA8A/B NPIPB5 histone genes (nuclear-transcript rich)
+5	Plasmablast_MKI67	MKI67 TOP2A RRM2 UBE2C; state Cycling

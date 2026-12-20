@@ -1,0 +1,18 @@
+# res=0.8
+cluster	l3_name	basis
+0	EC_SELL_IGFBP5	SELL IGFBP5 LAMP3 P2RY6 APLNR with FCN3 NID2 PIEZO2 (tip/venous mixed by L2)
+1	EC_tip_ESM1	ESM1 ANGPT2 FOLH1 KCNE3 PLEK2 UNC5B (tip cell)
+2	EC_venous_ACKR1	ACKR1 CCL14 CCL23 SELP (post-capillary venule); lower UMI
+3	EC_angiogenic_PGF	PGF LY6H PRND KIT LOX APLN COL22A1 (immature angiogenic)
+4	EC_venous_SELE	SELE CSF3 IL6 CXCL8 CCL2 G0S2 (activated venous)
+5	EC_venous_CPE	CPE PTGDS VCAN ADAMTS18 ACKR4 CMKLR1
+6	EC_capillary_CD300LG	CD300LG RBP7 with SNAI1 EGR3 SOCS3 (capillary)
+7	EC_aCap_lung_singlesource	IL1RL1 EDA HPGD CA4 SOSTDC1 (lung aCap); top single-source share 0.74
+8	EC_artery_GJA5	GJA5 SEMA3G FBLN5 DKK2 GJA4 (artery)
+9	EC_SPP1_lowUMI	SPP1 CDA INHBB, no distinct one-vs-rest genes; low UMI
+10	EC_lymphatic_CCL21	CCL21 PDPN PROX1 RELN STAB2 (lymphatic)
+11	EC_ISG_CXCL10	CXCL9/10/11 IDO1 IFIT1 GBP5; state ISG
+12	EC_LSEC_CLEC1B	CLEC1B FCGR2B CRHBP (liver sinusoidal)
+13	EC_MuralMix_PDGFRB	PDGFRB NOTCH3 RGS5 NDUFA4L2 (pericyte doublet-like)
+14	EC_Prolif_MKI67	MKI67 TOP2A UBE2C; state Cycling
+15	EC_capillary_brain_singlesource	SLC7A5 TFRC SLC38A5 FOXF2 (blood-brain barrier capillary); top single-source share 0.62

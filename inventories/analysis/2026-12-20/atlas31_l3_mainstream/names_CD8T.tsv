@@ -1,0 +1,21 @@
+# res=1.2
+cluster	l3_name	basis
+0	CD8_Tex_CXCL13_HSP	CXCL13 LAYN HAVCR2 ENTPD1 up vs neighbour; vs rest dominated by HSPA1A/BAG3/DNAJB (stress-response Tex, TSTR-like, Chu 2023); state Stress
+1	CD8_TSTR_HSPA1A	HSPA1A/B BAG3 DNAJB4 with IL2 TNF EGR3 NR4A1 CCL20, IL7R; no exhaustion markers (TSTR, Chu 2023)
+2	CD8_Tex_HAVCR2	HAVCR2 VCAM1 TNFRSF9 TNFSF4 ZBED2 PMCH vs rest; top panel CD8_Tex (terminal Tex, Zheng 2021 c12)
+3	CD8_Tk_KIR2DL4	KIR2DL4 KIR2DL3 KIR3DL2 KLRC2/3 GNLY (NK-like KIR+ CD8, Zheng 2021 c09)
+4	CD8_Tex_LAYN	LAYN ENTPD1 CLNK MYO7A PDE7B TNS3 without HSP genes (non-stress counterpart of cluster 0)
+5	CD8_Tex_ZNF683	KRT86 ACP5 CXCR6 ZNF683 KLRB1 vs cluster 2 (resident-like exhausted)
+6	CD8_Tem_GZMK	GZMK EOMES KLRG1 DKK3; CXCL13/HAVCR2 slightly up vs cluster 8 (Zheng 2021 c06); lower UMI
+7	CD8_Tem_GZMK_IFNG	GZMK with IFNG FASLG CD38 CD70 HAVCR2 CCR1 up vs neighbour (activated effector memory)
+8	CD8_Tem_GZMK_AREG	GZMK with AREG NR4A3 CREM CCR7 KLF3 LMNA (recently activated Tem)
+9	CD8_Tem_CXCR5	CXCR5 CCR4 ZBTB32 DKK3 CCR7 GPR183 (Zheng 2021 c05)
+10	CD8_MAIT_SLC4A10	SLC4A10 RORC IL23R ZBTB16 CCR6 KLRB1 (MAIT, Zheng 2021 c16)
+11	CD8_Tn_CCR7	CCR7 SELL LEF1 TCF7 MAL TRABD2A (naive/central memory, Zheng 2021 c01)
+12	CD8_Trm_ZNF683	ZNF683 KLRC1 HOPX XCL1 SPRY1 ITGA1-like program; top panel CD8_Trm (Zheng 2021 c10)
+13	CD8_Temra_CX3CR1	FGFBP2 CX3CR1 FCGR3A S1PR5 PRSS23 (Zheng 2021 c07)
+14	CD8_Tpex_XCL1	XCL1/2 GNG4 CD160 CXCL13 TNFRSF4/9 CCR7 BATF3; top panel CD8_Tpex
+15	CD8_ISG_IFIT1	IFIT1/3 RSAD2 MX1 ISG15 (Zheng 2021 c15); LAYN/CXCL13 present; state ISG
+16	CD8_Prolif_MKI67	S phase (MCM2/10 TYMS E2F1); merged by name with cluster 18; state Cycling
+17	CD8_MT1G_singlesource	metallothionein genes MT1G/H/M/X; top single-source share 0.70 (42 sources)
+18	CD8_Prolif_MKI67	G2/M (TOP2A UBE2C CDC20 PLK1); merged by name with cluster 16; state Cycling

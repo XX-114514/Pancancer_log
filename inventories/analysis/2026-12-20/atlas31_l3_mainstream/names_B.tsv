@@ -1,0 +1,18 @@
+# res=0.8
+cluster	l3_name	basis
+0	B_naive_NR4A3	IGHD ZBTB16 CD200 P2RY14 with NR4A2/3 EGR3 SOCS3 (naive with early activation)
+1	B_naive_TCL1A	TCL1A IGHD FCER2 IL4R KCNG1 (naive, Ma 2024 TCL1A+ naive B); lower UMI
+2	B_ACB_TNFSF9	IL6 IL10 TNFSF9 IL2RA NR4A3 EGR3 in memory B (activated B)
+3	B_TSTR_HSPA1A	HSPA1A/B BAG3 DNAJB1 (Ma 2024 HSP+ B); state Stress
+4	B_ACB_EGR3	NR4A1/3 EGR3 AREG IL6 TNFSF9 without distinct one-vs-rest genes; lower UMI
+5	B_ACB_CCL22	CCL22 EBI3 NPW MIR155HG TNFRSF18 in TCL1A+ IGHD+ B (CCR7+ activated B-like)
+6	B_ISG_IFIT3	IFIT1/3 RSAD2 ISG15 (Ma 2024 IFIT3+ B); top source share 0.34; state ISG
+7	B_MT1G_singlesource	metallothionein MT1G/X/E MT2A; top single-source share 0.86
+8	B_mem_TOX	TOX COCH HOPX AHNAK BAIAP3 HIPK2 PDE4D (switched memory)
+9	B_mem_HOPX	HOPX COCH TESC TNFRSF17 vs cluster 4; few one-vs-rest genes; lower UMI
+10	B_mem_CD1C	CD1C FUT7 HCK CCR1 ITGB1 (marginal-zone-like memory)
+11	B_GC_SUGCT	SUGCT RGS13 AICDA SERPINA9 MEF2B LMO2 MME (germinal centre)
+12	B_MyeMix_S100A8	S100A8/9 CSTA CXCL8 TYROBP in B (myeloid doublet-like)
+13	B_atypical_FCRL4	FCRL4 ITGAX PDCD1 IL2RB DUSP4 ZBED2 (atypical memory, Ma 2024 DUSP4+ AtM)
+14	B_GC_Prolif_MKI67	MKI67 TOP2A UBE2C RRM2 (cycling GC B); state Cycling
+15	B_StromaMix_singlesource	fibroblast genes LUM DCN COL3A1; 410 cells from 2 sources

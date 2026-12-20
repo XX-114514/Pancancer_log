@@ -1,0 +1,21 @@
+# res=1.2
+cluster	l3_name	basis
+0	CD4_Th17_SLC4A10	SLC4A10 RORC IL23R IL17A GZMK KLRG1 HOPX (Zheng 2021 CD4 Th17.SLC4A10; MAIT-like program)
+1	CD4_TSTR_HSPA1A	HSPA1A/B BAG3 DNAJB ZFAND2A with IFNG NR4A1 EGR3 (TSTR, Chu 2023); state Stress
+2	CD4_Tm_ANXA1_CD8mix	ANXA1 LMNA NR4A3 EMP1 (activated memory) with CD8A/CD8B KLRC1 NKG7 co-detected; mixed with CD8 cells
+3	CD4_Tm_CREM	CREM LMNA DUSP4 CDKN1A AREG CCR7 (Zheng 2021 Tm.CREM)
+4	CD4_Tn_TCF7	TCF7 SULT1B1 AK5 TXK PLAC8 TCEA3 (naive)
+5	CD4_Tcm_S1PR1	SELL S1PR1 FUT7 GIMAP4/7 ITGB7 PI16 (central memory)
+6	CD4_CD8mix_ZNF683	CD8A CD8B ZNF683 KLRK1 KLRC1 CRTAM, CD4/CD40LG down; CD8-like cells within the CD4 group
+7	CD4_Treg_RTKN2	FOXP3 RTKN2 IKZF2 TNFRSF13B CCR8 (Zheng 2021 Treg.RTKN2); lower UMI
+8	CD4_TfhTh1_IFNG	IFNG GZMB GZMH CCL3/4 CXCL13 IL21 LAG3 KRT86 (Zheng 2021 TfhTh1.IFNG)
+9	CD4_Th17_IL17A	IL17A IL26 RORC IL23R CCL20 CA2 (Zheng 2021 Th17.IL23R)
+10	CD4_ISG_IFIT1	IFIT1/3 RSAD2 MX1 ISG15 (Zheng 2021 ISG.IFIT1); state ISG
+11	CD4_Temra_CX3CR1	FGFBP2 CX3CR1 GZMH GZMB GNLY (cytotoxic CD4, Zheng 2021 Temra.CX3CR1)
+12	CD4_Tfh_CXCL13	CXCL13 GNG4 IGFL2 IL21 PDE7B CD200 (Tfh/Tph, Zheng 2021 Tfh.CXCR5)
+13	CD4_Treg_RTKN2	FOXP3 IKZF2 RTKN2 LAYN; not distinct from cluster 7 by the DE rule (only IL1RL1 CD274 HSPH1 up), merged by name
+14	CD4_MT1G_singlesource	metallothionein MT1G/H/X MT2A; top single-source share 0.69
+15	CD4_Treg_TNFRSF9	TNFRSF9 TNFRSF4/18 CCR8 CCL22 EBI3 TNFRSF8 (Zheng 2021 Treg.TNFRSF9)
+16	CD4_EpiMix_KRT14	keratinocyte genes SFN KRT14/5/6A S100A7/8 within Treg (epithelial doublet-like)
+17	CD4_Prolif_MKI67	MKI67 TOP2A UBE2C TYMS; mostly Treg by CellTypist; state Cycling
+18	CD4_Unresolved_singlesource	344 cells from one source; no neighbour comparison possible

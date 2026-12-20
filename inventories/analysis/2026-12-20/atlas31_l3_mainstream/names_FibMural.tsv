@@ -1,0 +1,25 @@
+# res=1.2
+cluster	l3_name	basis
+0	CAF_POSTN	POSTN FN1 CDH2 MMP28 PYCR1 MMP9 TIMP1; top panel CAF_CTHRC1; top source share 0.38
+1	CAF_hypoxic_CA9	CA9 SLC2A1 MT3 VEGFA STC1/2 BNIP3 MIR210HG
+2	CAF_COL11A1	COL11A1 MMP11 COL10A1 LRRC15 EPYC SDC1 (matrix myCAF, Luo 2022)
+3	CAF_COMP	COMP CST2 LAMP5 MEOX1 ITGBL1 MOXD1 with C7 APOE NGFR
+4	Fib_Tdoublet_NKG7	NKG7 GNLY GZMB PTPRC CD7 (NK/T doublet-like)
+5	CAF_ISG_CXCL10	CXCL9/10/11 IDO1 CCL19 IFIT1/2; state ISG
+6	Fib_COL7A1	COL7A1 PRDM1 ADAMTS14 DIO2 TENM4; weak markers, lower UMI; top source share 0.33
+7	iCAF_PTGS2	LIF PTGS2 CXCL2 EGR3 KDM6B with PLA2G2A C7 ADH1B CFD (inflammatory CAF)
+8	Fib_HSD17B2_WNT4	HSD17B2 WNT4 COCH BMP7 TRPA1 (specialised stroma); 39 sources
+9	Pericyte_ANGPT2	ANGPT2 COL4A1/2 KCNJ8 with SFRP2 CTHRC1 INHBA PDGFRA (angiogenic pericyte)
+10	Mural_RERGL	DES RERGL FHL5 NOTCH3 ABCC9 (pericyte to SMC transitional); lower UMI
+11	Fib_PI16	PI16 CD34 PCOLCE2 MFAP5 SCARA5 CFD (universal adventitial fibroblast)
+12	Fib_ADH1B	ADH1B C7 SCN7A APOD ABCA8/9/10 (normal-like fibroblast)
+13	iCAF_MMP1	CXCL1/5/6/8 MMP1/3 IL11 IL24 CSF3 (inflammatory CAF)
+14	Pericyte_DACH1_singlesource	DACH1 NRG3 GRM8 in pericytes; top single-source share 0.52, 20 sources
+15	Pericyte_RGS5	RGS5 HIGD1B COX4I2 FRMD3 (classic pericyte)
+16	Fib_CCL19_CCL21	CCL21 CCL19 STEAP4 CXCL12 (fibroblastic reticular cell-like)
+17	SMC_MYH11	MYH11 KCNA5 RERGL CASQ2 PLN (vascular SMC)
+18	SMC_DES_ACTG2	DES ACTG2 CNN1 LMOD1 MYH11 (visceral SMC)
+19	FibMural_Prolif_MKI67	S phase (MCM2/5/6 E2F1); merged by name with cluster 20; state Cycling
+20	FibMural_Prolif_MKI67	G2/M (CDC20 PLK1 TOP2A); top source share 0.42; state Cycling
+21	Fib_Tdoublet_NKG7	NKG7 GNLY GZMA CD2 in pericyte-labelled cells; merged by name with cluster 4
+22	Fib_WNT2_singlesource	370 cells from 5 sources, top share 0.55

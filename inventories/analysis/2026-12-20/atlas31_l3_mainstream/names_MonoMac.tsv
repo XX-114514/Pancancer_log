@@ -1,0 +1,24 @@
+# res=1.2
+cluster	l3_name	basis
+0	Mono_THBS1	THBS1 EREG CD300E TIMP1 SERPINB2 with SPP1 FN1 CCL2 TREM2 up vs cluster 1 (monocyte-to-macrophage transition, Cheng 2021 Mono_THBS1-like); C1QC low
+1	Mono_CD14_FCN1	S100A8/9/12 FCN1 VCAN SELL PADI4 (classical monocyte)
+2	MoDC_CD1C	CD1C CD1E FCER1A CLEC10A CCR2 FCN1 (monocyte-derived DC / DC3-like; not called DC3 per DC pilot)
+3	Macro_LA_MMP7	MMP7 CHI3L1 LPL TM4SF19 GPC4 CCL22; top panel TREM2_LA (lipid-associated)
+4	Macro_CXCL9	CXCL9/10/11 IDO1 UBD CCL19 GBP1 (Nie 2026 / Cheng 2021 CXCL9 TAM)
+5	Macro_SPP1	SPP1 program with SLC2A1 BNIP3 EGLN3 HILPDA ENO2 (hypoxic SPP1 TAM)
+6	MonoMac_TSTR_HSPA1A	HSPA1A/B BAG3 DNAJA4 CRYAB with SPP1 SERPINE1; state Stress
+7	Macro_MT1G	MT1G/H/M/X with CXCL5 ANGPTL4 SERPINB2 S100A12 (metallothionein-high, SPP1-related)
+8	Macro_CD209	CD209 IGSF21 IL2RA ITGA9 MMP12 LAG3 with CXCL9-11 (FOLR2/LYVE1 lineage by L2)
+9	Macro_LA_CHIT1	CHIT1 HS3ST2 CCL18 GPNMB CHI3L1 CYP27A1 FABP3 (lipid-associated)
+10	Macro_C1QC_SPP1	C1QC panel 2.68 with SPP1 panel 1.09; RNASE1 ECM1 CCL18 MARCO; few distinct genes; top source share 0.33
+11	Macro_Alveolar_CES1	CES1 RBP4 MCEMP1 INHBA MARCO AGRP GPD1 (alveolar macrophage)
+12	Macro_LYVE1_singlesource	LYVE1 F13A1 program; top single-source share 0.87
+13	Macro_IL1B	IL1B IL1A EREG NLRP3 PTX3 CCL20 CXCL2/3 IL10 (inflammatory, Nie 2026 Inflam_IL1B)
+14	Macro_C1QC	C1QC panel 2.81; P2RY12 CX3CR1 OLFML3 GPR34 C3 (microglia-like genes but 65 sources, microglia panel 0.69)
+15	Macro_FOLR2_LYVE1	LYVE1 FOLR2 SELENOP F13A1 CXCL12 IGF1 (tissue-resident)
+16	Macro_ISG_IFIT1	IFIT1 RSAD2 CCL8 ISG15 USP18; state ISG
+17	Macro_Prolif_MKI67	S phase (MCM2/6 E2F1 TYMS); merged by name with cluster 19; state Cycling
+18	Macro_C1QC_HSP	C1QC with CX3CR1 C3 PLD4 plus HSP genes, IL1A CCL20 CCR7; top source share 0.43; state Stress
+19	Macro_Prolif_MKI67	G2/M (CDC20 PLK1 TOP2A); merged by name with cluster 17; state Cycling
+20	Mono_CD16_CDKN1C	FCGR3A CDKN1C LYPD2 SH2D1B (non-classical monocyte)
+21	Macro_HepMix_singlesource	hepatocyte genes ALDH3A1 CYP2E1 BHMT; 762 cells, top single-source share 0.97
