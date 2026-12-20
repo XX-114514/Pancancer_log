@@ -1,0 +1,15 @@
+{
+ "changed_cells": 9967,
+ "r1_total": {
+  "CD8": 576823,
+  "CD4": 475058,
+  "unresolved": 6668
+ },
+ "r1_by_group": {
+  "CD4T|CD4": 468617,
+  "CD4T|CD8": 26446,
+  "CD8T|CD4": 6441,
+  "CD8T|CD8": 550377,
+  "CD8T|unresolved": 6668
+ }
+}
