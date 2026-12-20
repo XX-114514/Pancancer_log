@@ -1,0 +1,13 @@
+design	cm	eta2_source	eta2_oncotree	max_abs_cov_pc_r	r_covPC1	r_covPC2	r_covPC3	r_covPC4	r_covPC5	seed_cosine_min	seed_top15_overlap_min	gate_seed_unstable	gate_coverage_artefact	passes_both_gates
+main	CM01	0.2546	0.1543	0.1954	0.1954	0.1875	-0.1087	-0.1087	0.1482	0.9997	15	False	False	True
+main	CM02	0.3465	0.1913	0.5502	-0.5502	-0.0715	0.0575	-0.1643	-0.0298	0.9994	15	False	True	False
+main	CM03	0.3463	0.3064	0.7357	0.0072	0.7357	0.0064	0.1383	-0.0482	0.9992	15	False	True	False
+main	CM04	0.3256	0.2194	0.4215	-0.1018	-0.3372	0.4215	-0.0073	-0.1225	0.9999	15	False	True	False
+main	CM05	0.2782	0.2002	0.4011	-0.3767	-0.4011	-0.2774	0.252	0.1123	0.9999	14	False	True	False
+s_deep	CM01	0.2151	0.1451	0.251	-0.2491	-0.1174	0.251	0.0712	-0.0961	0.9941	14	False	False	True
+s_deep	CM02	0.3565	0.2357	0.3338	0.1559	0.1658	-0.3338	-0.1402	0.1697	0.9852	14	False	False	True
+s_deep	CM03	0.2613	0.213	0.2145	-0.2145	-0.2097	0.1298	0.0952	0.0593	0.6797	9	True	False	False
+s_deep	CM04	0.3349	0.2915	0.6347	-0.0402	0.6347	-0.1556	0.0322	-0.0481	0.994	15	False	True	False
+s_deep	CM05	0.2911	0.234	0.3756	-0.3756	-0.2141	-0.1273	0.1581	0.0973	0.6511	8	True	False	False
+s_deep	CM06	0.3023	0.1276	0.3872	-0.3872	-0.015	0.106	-0.0176	-0.0483	0.9283	13	False	False	True
+s_deep	CM07	0.3669	0.2827	0.3482	-0.1628	-0.1981	0.3482	-0.0486	-0.052	0.9814	13	False	False	True
