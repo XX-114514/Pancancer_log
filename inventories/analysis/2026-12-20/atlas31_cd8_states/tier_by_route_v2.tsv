@@ -1,0 +1,16 @@
+route	fine_tier	branch_conflict	insufficient_evidence	pass	qc
+BPlasma	high	0	0	90192	0
+BPlasma	medium	0	0	64796	0
+BPlasma	parent	0	159559	0	0
+BPlasma	qc	0	0	0	6061
+Myeloid	high	0	0	194168	0
+Myeloid	parent	1022	373984	0	0
+Myeloid	qc	0	0	0	120239
+Stroma	high	0	0	59239	0
+Stroma	medium	0	0	69133	0
+Stroma	parent	0	183050	0	0
+Stroma	qc	0	0	0	93557
+TNK	high	0	0	148886	0
+TNK	medium	0	0	510547	0
+TNK	parent	0	520719	0	0
+TNK	qc	0	0	0	181137

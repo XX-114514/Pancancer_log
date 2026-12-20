@@ -1,0 +1,17 @@
+row_0	CD4.Helper_CXCL13|high	CD4.Naive_Tcm|high	CD4.Naive_Tcm|medium	CD4.Treg|high	CD8.Tem_GZMK|medium	CD8.Tex_HAVCR2|high	CD8.Tex_HAVCR2|medium	NK.NK_CD16|high	NK.NK_bright|high	QC|qc	TNK.CD4_T|high	TNK.CD4_T|medium	TNK.CD8_T|high	TNK.CD8_T|medium	TNK.NK|high	TNK.NK|medium	TNK|parent
+CD4.Helper_CXCL13|high	2833	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+CD4.Naive_Tcm|high	0	37976	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+CD4.Naive_Tcm|medium	0	0	20678	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+CD4.Treg|high	0	0	0	39125	0	0	0	0	0	0	0	0	0	0	0	0	0
+CD8.Tem|high	0	0	0	0	0	5151	0	0	0	0	0	0	13806	732	0	0	0
+CD8.Tem|medium	0	0	0	0	41510	2	13568	0	0	0	0	0	965	184544	0	0	0
+NK.NK_CD16|high	0	0	0	0	0	0	0	20638	0	0	0	0	0	0	0	0	0
+NK.NK_bright|high	0	0	0	0	0	0	0	0	891	0	0	0	0	0	0	0	0
+QC|qc	0	0	0	0	0	0	0	0	0	181137	0	0	0	0	0	0	0
+TNK.CD4_T|high	0	0	0	0	0	0	0	0	0	0	22177	0	0	0	0	0	0
+TNK.CD4_T|medium	0	0	0	0	0	0	0	0	0	0	0	110483	0	0	0	0	0
+TNK.CD8_T|high	0	0	0	0	1	994	96	0	0	0	0	0	2614	0	0	0	0
+TNK.CD8_T|medium	0	0	0	0	504	64	3196	0	0	0	0	0	0	130821	0	0	0
+TNK.NK|high	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1632	0	0
+TNK.NK|medium	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	291	0
+TNK|parent	0	0	0	0	3899	18	224	0	0	0	0	0	0	0	0	0	520719

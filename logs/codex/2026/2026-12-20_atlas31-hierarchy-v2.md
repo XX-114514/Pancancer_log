@@ -26,3 +26,8 @@
 ## 续：回填 v2e、后续计划与下游用法
 - v2e：backfill_dc.py（Slurm 29032）与 verify_v2.py（29033）均 PASS。范围外行无变化；非 QC 细胞全部有 parent_label。
 - 用户给出下游用法（分支级比例、连续程序、放宽门控只作敏感性、优先补巨噬 TAM 与 CD8 状态），整理为 ADR-0005，并据此写成后续计划文档；TODO 增加对应条目。
+
+## 续：CD8 状态（计划 A）
+- 规则 cd8_rules.json 运行前提交（4e16c060），运行后比对未改。
+- Slurm 29037–29040 均 PASS。只稳定命名 Tex_HAVCR2 与 Tem_GZMK（合计 69,227），v2e 的通用 CD8.Tem 为 260,278。连续状态分数已写入所有 TNK 细胞。
+- 详见 [CD8 run 记录](../../../runs/20261220_atlas31_cd8_states.md)。
