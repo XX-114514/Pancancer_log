@@ -1,3 +1,16 @@
+## 2026-12-20 atlas31 L3 下游细胞模块分析（预登记，未运行）
+
+[预登记方案](docs/ATLAS31_L3_DOWNSTREAM_MODULES_PREREG_20261220.md)。标签用 v1.1（[ADR-0008](decisions/ADR-0008-atlas31-l3-v1-1-external-review-revision.md)）。
+
+- [x] 输入层：单元 × L3 节点组成矩阵，节点按 `<亚谱系>:<l3_cluster>` 键入（改名不影响）。1,128 个单元、913 名患者、65 个来源、34 个癌种、141 个节点；已排除 `l3_main_analysis == False` 的 17,056 个细胞。
+- [x] 可行性：十个亚谱系同时 ≥20 细胞的单元只有 88 个（≥50 时 20 个）；五个主亚谱系同时 ≥20 的有 298 个。这决定了 DIALOGUE 只能用少数类型，MOFAcell 可用样本多一个量级。
+- [x] 科研级 L3 UMAP：10 个亚谱系各一张（坐标与命名无关，改名只需重画），全局总览图。
+- [ ] 第一阶段 CoVarNet（L3 组成，141 节点 × 1,128 单元）：输入已就绪，等用户确认后运行。
+- [ ] 第二阶段 MOFAcell：需重读 1,139 个单元的原始矩阵做伪批量，是最重的一步，单独确认。
+- [ ] 第三阶段 DIALOGUE：主分析限五个主亚谱系；留一来源重拟合是判定的一部分。
+- [ ] 跨方法一致性矩阵。
+- 限制：atlas31 的 Tissue 区室尚无 L3 标签，三种方法都不含恶性细胞；治疗后单元少（各亚谱系 27–101 个），不做治疗效应检验。
+
 ## 2026-12-20 atlas31 分层精注释（v2e）
 
 [v2 记录](runs/20261220_atlas31_hierarchy_v2.md)、[DC 试点](runs/20261220_atlas31_dc_pilot_cdc2_split.md)、[下游用法 ADR-0005](decisions/ADR-0005-atlas31-hierarchy-downstream-use.md)、[后续计划](docs/ATLAS31_HIERARCHY_NEXT_PLAN_20261220.md)。
