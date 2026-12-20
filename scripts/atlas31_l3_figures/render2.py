@@ -117,6 +117,28 @@ def scatter(ax, xy, colors, s, alpha=.75):
     ax.scatter(xy[:, 0], xy[:, 1], c=colors, s=s, lw=0, alpha=alpha, rasterized=True)
 
 
+def fit(ax, xy, margin=.045):
+    """Pad the data limits out to the axes box's own aspect ratio.
+
+    set_aspect('equal') keeps one unit of x the same length as one unit of y, and by default it does that by
+    shrinking the drawn region inside the axes box. The box itself does not move, so the title, the UMAP arrows and
+    the n-label stay pinned to the full box while the points sit in a smaller rectangle somewhere inside it - which
+    is what detached every label from its panel in the sub-lineage grid. Equalising the data aspect to the box
+    aspect first satisfies set_aspect without any shrinking, so the cloud fills its panel.
+    """
+    (x0, x1), (y0, y1) = (xy[:, 0].min(), xy[:, 0].max()), (xy[:, 1].min(), xy[:, 1].max())
+    dx, dy = max(x1 - x0, 1e-9), max(y1 - y0, 1e-9)
+    bb = ax.get_position(); fw, fh = ax.figure.get_size_inches()
+    box = (bb.width * fw) / (bb.height * fh)
+    if dx / dy < box:
+        dx = dy * box
+    else:
+        dy = dx / box
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    dx *= 1 + 2 * margin; dy *= 1 + 2 * margin
+    ax.set_xlim(cx - dx / 2, cx + dx / 2); ax.set_ylim(cy - dy / 2, cy + dy / 2)
+
+
 def pt_size(n):
     return float(np.clip(2.2e4 / n, 0.08, 2.0))
 
@@ -170,6 +192,7 @@ def group_figure(g, C, m, flags, totals_all):
     fig = plt.figure(figsize=(180 * MM, 82 * MM))
     ax = fig.add_axes([0.0, 0.0, 0.50, 1.0])
     scatter(ax, xy, [col[n] for n in c.l3_name], pt_size(len(c)))
+    fit(ax, xy)
     frame(ax, int(t.sum()))
     pts = anchors(xy, code, len(names))
     place_labels(ax, pts, {i: short(names[i], g) for i in range(len(names))},
@@ -218,6 +241,7 @@ def overview(C, m, flags):
     cg = C['global']; xy = cg[['umap1', 'umap2']].values
     gcol = {g: L.GROUP[g][1] for g in L.ORDER}
     scatter(ax, xy, [gcol[g] for g in cg.l3_group], pt_size(len(cg)) * .8)
+    fit(ax, xy)
     frame(ax, int(m.shape[0]))
     code = pd.Categorical(cg.l3_group, categories=L.ORDER).codes
     place_labels(ax, anchors(xy, code, len(L.ORDER)),
@@ -239,7 +263,9 @@ def overview(C, m, flags):
         ax2 = fig.add_axes([0.02 + (k % 5) * 0.196, 0.22 - (k // 5) * 0.21, 0.18, 0.19])
         c = C[g]; names, t = order_names(m, g)
         col = L.label_colors(g, names, flags)
-        scatter(ax2, c[['umap1', 'umap2']].values, [col[n] for n in c.l3_name], pt_size(len(c)) * .55)
+        xy2 = c[['umap1', 'umap2']].values
+        scatter(ax2, xy2, [col[n] for n in c.l3_name], pt_size(len(c)) * .55)
+        fit(ax2, xy2)
         frame(ax2)
         ax2.set_title(f'{"bcdefghijk"[k]}   {L.GROUP[g][0]}  ({len(names)})', fontsize=5.8, loc='left', pad=2)
     save(fig, 'L3_overview')
