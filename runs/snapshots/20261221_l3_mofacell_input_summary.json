@@ -1,0 +1,49 @@
+{
+  "provisional": true,
+  "min_cells": 20,
+  "min_units_per_view": 40,
+  "n_columns": 6642,
+  "n_genes": 11019,
+  "n_units": 1085,
+  "n_sources": 64,
+  "n_patients": 886,
+  "n_oncotree": 34,
+  "views_kept": [
+    "B",
+    "CD4T",
+    "CD8T",
+    "DC",
+    "EC",
+    "FibMural",
+    "Gran",
+    "MonoMac",
+    "NKILC",
+    "Plasma"
+  ],
+  "views_dropped": [],
+  "units_per_view": {
+    "B": 514,
+    "CD4T": 923,
+    "CD8T": 906,
+    "DC": 537,
+    "EC": 595,
+    "FibMural": 670,
+    "Gran": 381,
+    "MonoMac": 973,
+    "NKILC": 719,
+    "Plasma": 424
+  },
+  "units_with_all_views": 88,
+  "ambient_genes_removed_per_view": {
+    "CD4T": 157,
+    "CD8T": 158,
+    "NKILC": 167,
+    "MonoMac": 119,
+    "DC": 161,
+    "Gran": 170,
+    "B": 154,
+    "Plasma": 169,
+    "FibMural": 157,
+    "EC": 159
+  }
+}
