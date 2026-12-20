@@ -1,0 +1,57 @@
+{
+ "main": {
+  "nodes": 141,
+  "units": 1085,
+  "patients": 886,
+  "sources": 64,
+  "oncotree": 34,
+  "threshold": 20,
+  "denominator": "parent",
+  "mean_node_coverage": 0.667,
+  "units_all_groups": 88
+ },
+ "s_global": {
+  "nodes": 141,
+  "units": 1085,
+  "patients": 886,
+  "sources": 64,
+  "oncotree": 34,
+  "threshold": 20,
+  "denominator": "global",
+  "mean_node_coverage": 0.667,
+  "units_all_groups": 88
+ },
+ "s_thr50": {
+  "nodes": 141,
+  "units": 1038,
+  "patients": 854,
+  "sources": 64,
+  "oncotree": 34,
+  "threshold": 50,
+  "denominator": "parent",
+  "mean_node_coverage": 0.554,
+  "units_all_groups": 20
+ },
+ "s_nosingle": {
+  "nodes": 133,
+  "units": 1085,
+  "patients": 886,
+  "sources": 64,
+  "oncotree": 34,
+  "threshold": 20,
+  "denominator": "parent",
+  "mean_node_coverage": 0.666,
+  "units_all_groups": 88
+ },
+ "s_deep": {
+  "nodes": 89,
+  "units": 1077,
+  "patients": 879,
+  "sources": 64,
+  "oncotree": 34,
+  "threshold": 20,
+  "denominator": "parent",
+  "mean_node_coverage": 0.786,
+  "units_all_groups": 88
+ }
+}

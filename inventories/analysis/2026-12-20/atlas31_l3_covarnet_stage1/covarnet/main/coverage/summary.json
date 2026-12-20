@@ -1,0 +1,54 @@
+{
+ "design": "main",
+ "threshold": 20,
+ "units": 1085,
+ "nodes": 141,
+ "mean_group_coverage": 0.612,
+ "units_by_n_groups": {
+  "1": 55,
+  "2": 67,
+  "3": 69,
+  "4": 82,
+  "5": 145,
+  "6": 144,
+  "7": 151,
+  "8": 164,
+  "9": 120,
+  "10": 88
+ },
+ "group_coverage": {
+  "CD4T": 0.851,
+  "CD8T": 0.835,
+  "NKILC": 0.663,
+  "MonoMac": 0.897,
+  "DC": 0.495,
+  "Gran": 0.351,
+  "B": 0.474,
+  "Plasma": 0.391,
+  "FibMural": 0.618,
+  "EC": 0.548
+ },
+ "coverage_pc_var": [
+  0.332,
+  0.167,
+  0.107,
+  0.091,
+  0.083
+ ],
+ "covPC_eta2_source": {
+  "covPC1": 0.474,
+  "covPC2": 0.312,
+  "covPC3": 0.394,
+  "covPC4": 0.264,
+  "covPC5": 0.2
+ },
+ "covPC_eta2_oncotree": {
+  "covPC1": 0.284,
+  "covPC2": 0.21,
+  "covPC3": 0.245,
+  "covPC4": 0.18,
+  "covPC5": 0.112
+ },
+ "n_groups_eta2_source": 0.466,
+ "n_groups_eta2_oncotree": 0.277
+}
