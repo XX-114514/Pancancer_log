@@ -1,0 +1,5 @@
+malignancy_call	malignant	non_malignant	not_evaluable	review_cnv_high_immune	uncertain	uncertain_low_cnv	All
+malignant	818513	15708	45	3781	192665	184028	1214740
+non_malignant	6272	3089728	0	3360	39139	0	3138499
+uncertain	103984	110447	59	10372	73129	69701	367692
+All	928769	3215883	104	17513	304933	253729	4720931
