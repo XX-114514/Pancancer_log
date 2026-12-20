@@ -1,0 +1,6 @@
+cm	n_rounds	n_ref_members	median_member_recurrence	min_member_recurrence	members_at_1.0	matched_cosine_min	matched_cosine_median	verdict
+CM01	64	15	0.9844	0.6094	7	0.9002	0.998	stable
+CM02	64	15	1.0	0.5156	11	0.9762	0.9988	stable
+CM03	64	15	1.0	0.5938	10	0.9367	0.9973	stable
+CM04	64	15	1.0	0.4531	12	0.9649	0.9979	stable
+CM05	64	15	1.0	0.25	9	0.9626	0.9984	stable
