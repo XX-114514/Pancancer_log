@@ -1,0 +1,73 @@
+top_set	sample_type	Roe	n
+main_CM01	Primary Tumor	1.11007586317209	951
+main_CM01	Metastatic	0.470874407886314	6
+main_CM01	Solid Tissue Normal	0.0897489080305508	6
+main_CM01	Additional - New Primary	0	0
+main_CM01	Primary Blood Derived Cancer - Peripheral Blood	0	0
+main_CM01	Recurrent Tumor	0	0
+main_CM02	Primary Blood Derived Cancer - Peripheral Blood	15.1012773722628	3
+main_CM02	Primary Tumor	0.70255195599022	5
+main_CM02	Additional - New Primary	0	0
+main_CM02	Metastatic	0	0
+main_CM02	Recurrent Tumor	0	0
+main_CM02	Solid Tissue Normal	0	0
+main_CM03	Additional - New Primary	12.2057522123894	1
+main_CM03	Recurrent Tumor	4.06858407079646	1
+main_CM03	Solid Tissue Normal	2.93193003535202	23
+main_CM03	Metastatic	1.3376166808098	2
+main_CM03	Primary Tumor	0.855496895081896	86
+main_CM03	Primary Blood Derived Cancer - Peripheral Blood	0	0
+main_CM04	Primary Blood Derived Cancer - Peripheral Blood	14.5686953488951	106
+main_CM04	Recurrent Tumor	4.70733788395905	3
+main_CM04	Solid Tissue Normal	4.0313494149832	82
+main_CM04	Primary Tumor	0.387482580505186	101
+main_CM04	Metastatic	0.257936322408715	1
+main_CM04	Additional - New Primary	0	0
+main_CM05	Metastatic	15.1150684931507	15
+main_CM05	Primary Tumor	0.899266503667482	60
+main_CM05	Additional - New Primary	0	0
+main_CM05	Primary Blood Derived Cancer - Peripheral Blood	0	0
+main_CM05	Recurrent Tumor	0	0
+main_CM05	Solid Tissue Normal	0	0
+s_deep_CM01	Primary Tumor	1.04746545201974	1955
+s_deep_CM01	Solid Tissue Normal	0.933765092702984	136
+s_deep_CM01	Recurrent Tumor	0.657411820781697	3
+s_deep_CM01	Metastatic	0.144090262089139	4
+s_deep_CM01	Additional - New Primary	0	0
+s_deep_CM01	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM02	Recurrent Tumor	38.3125	1
+s_deep_CM02	Primary Tumor	1.03040953545232	11
+s_deep_CM02	Additional - New Primary	0	0
+s_deep_CM02	Metastatic	0	0
+s_deep_CM02	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM02	Solid Tissue Normal	0	0
+s_deep_CM03	Additional - New Primary	16.4196428571429	1
+s_deep_CM03	Metastatic	5.39823874755382	6
+s_deep_CM03	Primary Tumor	1.01702759343346	76
+s_deep_CM03	Solid Tissue Normal	0.171484520701231	1
+s_deep_CM03	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM03	Recurrent Tumor	0	0
+s_deep_CM04	Additional - New Primary	3.20011600928074	1
+s_deep_CM04	Solid Tissue Normal	2.33951039842979	70
+s_deep_CM04	Recurrent Tumor	1.06670533642691	1
+s_deep_CM04	Primary Tumor	0.936301261069101	359
+s_deep_CM04	Metastatic	0	0
+s_deep_CM04	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM05	Metastatic	2.50105449886666	23
+s_deep_CM05	Additional - New Primary	1.98453237410072	1
+s_deep_CM05	Recurrent Tumor	1.32302158273381	2
+s_deep_CM05	Primary Tumor	1.07070939825157	662
+s_deep_CM05	Solid Tissue Normal	0.145083306722768	7
+s_deep_CM05	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM06	Metastatic	4.8093399750934	14
+s_deep_CM06	Solid Tissue Normal	1.30951815808213	20
+s_deep_CM06	Primary Tumor	0.950361191375861	186
+s_deep_CM06	Additional - New Primary	0	0
+s_deep_CM06	Primary Blood Derived Cancer - Peripheral Blood	0	0
+s_deep_CM06	Recurrent Tumor	0	0
+s_deep_CM07	Primary Blood Derived Cancer - Peripheral Blood	2.14773722627737	28
+s_deep_CM07	Solid Tissue Normal	1.04262588586348	38
+s_deep_CM07	Primary Tumor	0.976346489696123	456
+s_deep_CM07	Recurrent Tumor	0.875714285714286	1
+s_deep_CM07	Metastatic	0.287906066536204	2
+s_deep_CM07	Additional - New Primary	0	0

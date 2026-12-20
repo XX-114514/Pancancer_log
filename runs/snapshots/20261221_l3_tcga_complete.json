@@ -1,0 +1,26 @@
+{
+  "provisional": true,
+  "note": "Descriptive consistency layer. The paper sets no pass threshold here and none is set.",
+  "cohort": "TCGA (UCSC Xena RSEM gene TPM, GENCODE v23)",
+  "substitution": "TCGA in place of the paper's GTEx, per the pre-registration",
+  "expression_input": "log2(TPM + 0.001) -> linear -> library 10,000 -> log1p",
+  "gene_resolution": {
+    "rows_total": 60498,
+    "rows_annotated": 60498,
+    "rows_kept": 58262,
+    "symbols_kept": 58262
+  },
+  "AddModuleScore": {
+    "ctrl": 100,
+    "nbin": 24,
+    "seed": 20261221,
+    "Seurat": "5.3.1"
+  },
+  "negatives_set_to_zero": true,
+  "score_floor": 0.2,
+  "samples_total": 10535,
+  "samples_kept": 5517,
+  "samples_dropped": 5018,
+  "sets": ["main_CM01", "main_CM02", "main_CM03", "main_CM04", "main_CM05", "s_deep_CM01", "s_deep_CM02", "s_deep_CM03", "s_deep_CM04", "s_deep_CM05", "s_deep_CM06", "s_deep_CM07"],
+  "marker_tests": 110
+}

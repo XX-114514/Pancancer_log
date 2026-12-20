@@ -1,0 +1,44 @@
+{
+  "design": "main",
+  "node": "CD8T:0",
+  "n_units": 40,
+  "n_cells": 17061,
+  "scanpy": "1.11.5",
+  "per_CMT": [
+    {
+      "CMT": "CM01",
+      "genes": 11019,
+      "max_abs_score_diff": 2.7753694809007357e-06,
+      "max_abs_log2FC_diff": 9.78983237587272e-07,
+      "max_abs_pval_diff": 9.946787038472849e-08
+    },
+    {
+      "CMT": "CM02",
+      "genes": 11019,
+      "max_abs_score_diff": 1.8818240548057474e-06,
+      "max_abs_log2FC_diff": 9.828000564482409e-07,
+      "max_abs_pval_diff": 1.0976795594697109e-07
+    },
+    {
+      "CMT": "CM03",
+      "genes": 11019,
+      "max_abs_score_diff": 1.7186887291131825e-06,
+      "max_abs_log2FC_diff": 9.747638145540805e-07,
+      "max_abs_pval_diff": 1.6488582776919003e-07
+    },
+    {
+      "CMT": "CM04",
+      "genes": 11019,
+      "max_abs_score_diff": 1.542695252254589e-05,
+      "max_abs_log2FC_diff": 9.771719646778365e-07,
+      "max_abs_pval_diff": 9.521036248294479e-08
+    },
+    {
+      "CMT": "CM05",
+      "genes": 11019,
+      "max_abs_score_diff": 1.520729107085117e-06,
+      "max_abs_log2FC_diff": 9.649004724110455e-07,
+      "max_abs_pval_diff": 1.6315366080377203e-07
+    }
+  ]
+}
