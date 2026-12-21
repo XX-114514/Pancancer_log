@@ -1,3 +1,8 @@
+
+## Atlas31 L4 v1.4 正式注释 · 2026-12-22
+
+新分析请先读[发布说明](releases/atlas31_L4_v1.4/README.md)与[ADR-0009](decisions/ADR-0009-atlas31-l4-v14.md)。按 group + cluster 联表，展示用 l4_name，泛癌准入用 l4_main_analysis=1。身份、状态、簇级对照分别为50、47、133节点。DC_3 仅为 CD1C 相关程序，cDC2/DC3 单细胞分界待验证。保留旧版以供复现。
+
 ## 2026-12-15 中英文稿均已重建
 
 中文 PDF／DOCX、英文 PDF 与 `zh-CN.sha256` 都按改后的 Markdown 重出，旧件以 `.bak_20261214` 后缀留在稿件目录。

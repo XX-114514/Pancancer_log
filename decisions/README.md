@@ -14,3 +14,5 @@ ADR 编号只递增，不复用。历史 ADR 不删除；需要纠正时新增 A
 当前决策：
 
 - [ADR-0001：项目权威记录系统](ADR-0001-project-record-system.md)
+
+- [ADR-0009 · Atlas31 L4 v1.4 正式注释](ADR-0009-atlas31-l4-v14.md)

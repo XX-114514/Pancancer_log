@@ -24,3 +24,7 @@ Current releases:
 The annotation release is the current identity/malignancy reference. The
 communication release was derived from the earlier V5 downstream CoVarNet/LIANA
 branch and must not be described as recomputed from V7.
+
+## Atlas31 正式簇级注释
+
+[Atlas31 L4 v1.4](atlas31_L4_v1.4/README.md) · 2026-12-22 UTC+8
