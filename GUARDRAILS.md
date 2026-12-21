@@ -13,7 +13,7 @@
 | 读表达矩阵、取基因交集、选 HVG、按基因过滤、判断某基因“测没测到” | [guardrails/gene-space.md](guardrails/gene-space.md) |
 | 用 atlas31 标签、给簇命名、算细胞比例，或结论涉及 DC、CD4/CD8 | [guardrails/annotation.md](guardrails/annotation.md) |
 | 运行或解读 CoVarNet、DIALOGUE、MOFAcell、CellChat、CellPhoneDB，讨论细胞类型共变 | [guardrails/modules.md](guardrails/modules.md) |
-| 做差异表达、引用 logFC、划分验证集 | [guardrails/stats.md](guardrails/stats.md) |
+| 做差异表达、引用 logFC、划分验证集，或使用治疗、应答队列 | [guardrails/stats.md](guardrails/stats.md) |
 | 在服务器上提交、终止、恢复任务，或写入、下载大量数据 | [guardrails/server.md](guardrails/server.md) |
 | 写对外发布的 skill 或文档 | [guardrails/publishing.md](guardrails/publishing.md) |
 
@@ -53,7 +53,7 @@
 2. **只在做某类操作时才会错？** 是 → 写进对应的卡片，并确认路由表里有这个动作。没有合适的卡片就新建一张，并在路由表里加一行。
 3. **只和某一个文件或某一次运行有关？** 是 → 写在那个文件旁边或 run 记录里，不进清单。
 
-格式如下，编号接着全仓库最大的 G 编号往后排（目前到 G-37），不重复使用：
+格式如下，编号接着全仓库最大的 G 编号往后排（目前到 G-38），不重复使用：
 
 ```
 - **G-xx 规则（一句话，祈使句）**。原因：日期 + 出了什么错 / 用户怎么定的。检查方法：怎么确认没犯。→ 链接
