@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## 2026-12-22 开工前先读 GUARDRAILS.md
+
+任何分析开始之前，先读 `origin/main` 上的 [GUARDRAILS.md](GUARDRAILS.md)：`git fetch origin && git show origin/main:GUARDRAILS.md`。那里汇总了现行的易错点和已定决策，适用于所有 agent。分析中发现「以后要注意」的事项时，必须写进 GUARDRAILS.md，只写在本工具的日志或私有记忆里不算。
+
 ## Atlas31 L4 v1.4 正式注释 · 2026-12-22
 
 新分析请先读[发布说明](releases/atlas31_L4_v1.4/README.md)与[ADR-0009](decisions/ADR-0009-atlas31-l4-v14.md)。按 group + cluster 联表，展示用 l4_name，泛癌准入用 l4_main_analysis=1。身份、状态、簇级对照分别为50、47、133节点。DC_3 仅为 CD1C 相关程序，cDC2/DC3 单细胞分界待验证。保留旧版以供复现。
