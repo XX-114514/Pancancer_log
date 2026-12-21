@@ -137,3 +137,18 @@
   3. 把原目录改名，在原位置建符号链接指向新位置，确认能读到文件后，删除 /data4 上的原件。
 - 结果：组配额 2045 → **2014 GB**。原路径仍可读，读 `cache/` 的脚本不用修改。迁移日志 `atlas31_hierarchy_20261220/cache_move_to_data1_20261221.log`，新目录里有 README。
 - 剩余风险：按 12-20/21 的写入速度（每天 44–70 GB），腾出的约 34 GB 撑不过一天。下一批可考虑的对象见上表，都属于其他会话的运行目录，按 G-03 需要逐项请用户决定。
+
+### raw_v2 units 迁到 /data1（2026-12-21 20:11，用户指示“挪到 /data1”）
+
+- 迁移前核对（事实）：
+  - `atlas31_raw_v2_20261218/units/` 是 1139 个单元的原始整数计数（`counts.npz`、`hvg.npz`、`qc.tsv.gz`），由 `raw.py` 从 v3.1 根目录（/data1 `preannotation_v31_1217`）的已验收单元生成，保存时未压缩。上游 `accepted.tsv` 的哈希与脚本固定值一致，可以重建。
+  - atlas31 下游几乎都直接读它：`l2_fine`、`l2_myeloid_pilot`、`l3_mainstream`、`l3_identity_v12`、`hierarchy_v2`（v2b–v2e）、`hierarchy_20261220`（读 `qc.tsv.gz`）、`l3_figures`（UMAP、CoVarNet、sufstat、DEG、DIALOGUE、通讯）、`dc_cdc2_audit_20261221`。所以只迁移，不删除。
+  - 抽 12 个单元测算，`counts.npz` 压缩后约为原大小的 26%。原地压缩作为以后的长期减量选项，没有执行。
+- 操作：
+  1. 复制到 `/data1/.../atlas31_raw_v2_20261218_units_moved_20261221/units`。
+  2. 比对文件列表和大小，再逐文件 `cmp`：4556/4556 字节一致。
+  3. 等到本账户没有运行中的作业、也没有进程打开这个目录（作业 `paired12` 结束后，约 20:10）才换链接：原目录改名，原位置建符号链接，删除 /data4 上的原件。
+- 事后核对：
+  - `paired12` 的脚本只写自己的目录 `atlas31_paired_20261221_1202`，不写 `units/`；副本中最新的文件修改时间是 12-18。
+  - 从 `l3_figures` 目录按原路径读 `counts.npz`、`hvg.npz`、`qc.tsv.gz`，都正常。
+- 结果：组配额 2014 → **1941 GB**；/data1 剩 411 → 338 GB。迁移日志 `atlas31_raw_v2_20261218/units_move_to_data1_20261221.log`，新目录里有 README。
