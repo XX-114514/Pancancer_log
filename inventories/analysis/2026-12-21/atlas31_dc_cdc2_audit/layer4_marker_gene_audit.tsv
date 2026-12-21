@@ -1,0 +1,94 @@
+query	canon	resolve_how	panels	units_raw	cell_cov_raw	units_hgnc	cell_cov_hgnc	in_common_11019	in_old_gspace	in_new_gspace	in_old_dc_hvg	old_dc_hvg_pos	in_new_dc_hvg	new_dc_hvg_pos	old_dc_rank_sources	new_dc_rank_sources	in_old_mm_hvg	in_new_mm_hvg	new_mm_hvg_pos
+CD1C	CD1C	approved	cDC2_classic,cDC2_CD5,DC3_like	1139	1.0	1139	1.0	True	True	True	True	119	True	118	57	57	True	True	75
+FCER1A	FCER1A	approved	cDC2_classic,cDC2_CD5	1139	1.0	1139	1.0	True	True	True	True	110	True	108	57	57	True	True	18
+CLEC10A	CLEC10A	approved	cDC2_classic	1139	1.0	1139	1.0	True	True	True	True	133	True	131	57	57	True	True	51
+CD1E	CD1E	approved	cDC2_classic	1138	0.99997	1138	0.99997	False	True	True	True	118	True	116	57	57	True	True	181
+FCGR2B	FCGR2B	approved	cDC2_classic	1139	1.0	1139	1.0	True	True	True	True	210	True	209	55	55	True	True	279
+CD5	CD5	approved	cDC2_CD5	1136	0.99969	1136	0.99969	False	True	True	True	289	True	285	53	53	True	True	2507
+BTLA	BTLA	approved	cDC2_CD5	1131	0.999	1131	0.999	False	True	True	True	441	True	505	49	47	False	False	-1
+CD163	CD163	approved	DC3_like	1139	1.0	1139	1.0	True	True	True	True	398	True	395	50	50	True	True	637
+CD14	CD14	approved	DC3_like	1139	1.0	1139	1.0	True	True	True	True	24	True	23	59	59	True	True	731
+FCGR2A	FCGR2A	approved	DC3_like	1139	1.0	1139	1.0	True	True	True	True	269	True	266	54	54	True	True	1981
+CD36	CD36	approved	DC3_like	1139	1.0	1139	1.0	True	True	True	True	273	True	269	54	54	True	True	108
+FCN1	FCN1	approved	Mono_classical	1137	0.99978	1137	0.99978	False	True	True	True	51	True	51	58	58	True	True	133
+VCAN	VCAN	approved	Mono_classical	1139	1.0	1139	1.0	True	True	True	True	73	True	72	58	58	True	True	191
+S100A8	S100A8	approved	Mono_classical	1138	0.99983	1138	0.99983	False	True	True	True	102	True	100	57	57	True	True	24
+S100A9	S100A9	approved	Mono_classical	1139	1.0	1139	1.0	True	True	True	True	5	True	3	59	59	True	True	46
+S100A12	S100A12	approved	Mono_classical	1132	0.99928	1132	0.99928	False	True	True	True	785	True	782	39	39	True	True	25
+C5AR1	C5AR1	approved	Mono_classical	1139	1.0	1139	1.0	True	True	True	True	196	True	197	55	55	True	True	1972
+FCAR	FCAR	approved	Mono_classical	1137	0.99974	1137	0.99974	False	True	True	False	-1	False	-1	-1	-1	True	True	1898
+C1QA	C1QA	approved	Macrophage	1139	1.0	1139	1.0	True	True	True	True	13	True	12	59	59	True	True	757
+C1QB	C1QB	approved	Macrophage	1139	1.0	1139	1.0	True	True	True	True	8	True	9	59	59	True	True	556
+C1QC	C1QC	approved	Macrophage	1139	1.0	1139	1.0	True	True	True	True	9	True	6	59	59	True	True	627
+APOE	APOE	approved	Macrophage	1139	1.0	1139	1.0	True	True	True	True	107	True	105	57	57	True	True	125
+MERTK	MERTK	approved	Macrophage	1139	1.0	1139	1.0	True	True	True	True	2164	True	2158	17	17	True	True	1107
+LAMP3	LAMP3	approved	mregDC	1139	1.0	1139	1.0	True	True	True	True	53	True	53	58	58	True	True	425
+CCR7	CCR7	approved	mregDC	1139	1.0	1139	1.0	True	True	True	True	100	True	99	57	57	True	True	377
+FSCN1	FSCN1	approved	mregDC	1139	1.0	1139	1.0	True	True	True	True	10	True	8	59	59	True	True	212
+CCL19	CCL19	approved	mregDC	1131	0.99909	1131	0.99909	False	True	True	True	189	True	188	55	55	True	True	381
+CCL22	CCL22	approved	mregDC	1137	0.99976	1137	0.99976	False	True	True	True	1	True	1	59	59	True	True	458
+HSPA1A	HSPA1A	approved	Stress_HSP	1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+HSPA1B	HSPA1B	approved	Stress_HSP	1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+DNAJB1	DNAJB1	approved	Stress_HSP	1139	1.0	1139	1.0	True	True	True	True	154	True	153	56	56	True	True	496
+BAG3	BAG3	approved	Stress_HSP	1139	1.0	1139	1.0	True	True	True	True	230	True	230	54	54	True	True	126
+HSPH1	HSPH1	approved	Stress_HSP	1139	1.0	1139	1.0	True	True	True	True	171	True	171	56	56	True	True	201
+CLEC9A	CLEC9A	approved	cDC1	1137	0.99984	1137	0.99984	False	True	True	True	50	True	50	58	58	True	True	1337
+XCR1	XCR1	approved	cDC1	1134	0.99919	1134	0.99919	False	True	True	True	157	True	155	56	56	False	False	-1
+CADM1	CADM1	approved	cDC1	1139	1.0	1139	1.0	True	True	True	True	72	True	71	58	58	True	True	486
+CD1B	CD1B	approved		1128	0.99869	1128	0.99869	False	True	True	True	66	True	66	58	58	True	True	517
+CD1D	CD1D	approved		1139	1.0	1139	1.0	True	True	True	True	674	True	676	42	42	True	True	1364
+ENHO	ENHO	approved		1132	0.99931	1132	0.99931	False	True	True	True	315	True	310	52	52	True	True	1017
+PKIB	PKIB	approved		1139	1.0	1139	1.0	True	True	True	True	177	True	141	56	57	True	True	151
+FLT3	FLT3	approved		1138	0.9999	1138	0.9999	False	True	True	True	689	True	806	42	39	True	True	1503
+ZBTB46	ZBTB46	approved		1139	1.0	1139	1.0	True	True	True	False	-1	False	-1	6	6	False	False	-1
+IRF4	IRF4	approved		1139	1.0	1139	1.0	True	True	True	True	92	True	90	58	58	True	True	329
+SPIB	SPIB	approved		1137	0.99975	1137	0.99975	False	True	True	True	88	True	86	58	58	True	True	521
+CCR2	CCR2	approved		1139	1.0	1139	1.0	True	True	True	True	1033	True	1032	34	34	True	True	743
+CCR6	CCR6	approved		1114	0.98037	1114	0.98037	False	True	True	True	466	True	496	48	47	True	True	914
+CD2	CD2	approved		1139	1.0	1139	1.0	True	True	True	True	181	True	181	56	56	True	True	693
+CLIC2	CLIC2	approved		1139	1.0	1139	1.0	True	True	True	True	583	True	615	45	44	True	True	1125
+HLA-DQA1	HLA-DQA1	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+HLA-DPB1	HLA-DPB1	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+HLA-DQB1	HLA-DQB1	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+HLA-DRA	HLA-DRA	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+CD74	CD74	approved		1139	1.0	1139	1.0	True	True	True	False	-1	False	-1	2	1	False	False	-1
+SIRPA	SIRPA	approved		1139	1.0	1139	1.0	True	True	True	True	1613	True	1627	24	24	False	False	-1
+CLEC4A	CLEC4A	approved		1139	1.0	1139	1.0	True	True	True	True	1018	True	1068	34	33	True	True	2973
+EREG	EREG	approved		1139	1.0	1139	1.0	True	True	True	True	15	True	14	59	59	True	True	27
+THBS1	THBS1	approved		1139	1.0	1139	1.0	True	True	True	True	191	True	191	55	55	True	True	29
+IL1B	IL1B	approved		1139	1.0	1139	1.0	True	True	True	True	12	True	11	59	59	True	True	136
+NLRP3	NLRP3	approved		1139	1.0	1139	1.0	True	True	True	True	141	True	139	57	57	True	True	365
+CD300E	CD300E	approved		1137	0.9997	1137	0.9997	False	True	True	True	296	True	296	53	53	True	True	243
+LYZ	LYZ	approved		1139	1.0	1139	1.0	True	True	True	True	32	True	30	59	59	True	True	276
+SELL	SELL	approved		1138	0.99993	1138	0.99993	False	True	True	True	294	True	293	53	53	True	True	549
+CD52	CD52	approved		1139	1.0	1139	1.0	True	True	True	True	216	True	217	55	55	True	True	89
+TREM2	TREM2	approved		1139	1.0	1139	1.0	True	True	True	True	279	True	276	53	53	True	True	303
+STAB1	STAB1	approved		1139	1.0	1139	1.0	True	True	True	True	534	True	536	46	46	True	True	641
+MAFB	MAFB	approved		1139	1.0	1139	1.0	True	True	True	True	71	True	70	58	58	True	True	1193
+CSF1R	CSF1R	approved		1139	1.0	1139	1.0	True	True	True	True	620	True	623	43	43	False	False	-1
+MARCO	MARCO	approved		1137	0.99979	1137	0.99979	False	True	True	True	875	True	911	37	36	True	True	15
+SPP1	SPP1	approved		1137	0.99983	1137	0.99983	False	True	True	True	104	True	102	57	57	True	True	5
+FOLR2	FOLR2	approved		1139	1.0	1139	1.0	True	True	True	True	962	True	967	35	35	True	True	227
+MRC1	MRC1	approved		1129	0.99884	1008	0.93233	False	True	False	True	156	False	-1	56	-1	True	False	-1
+CD209	CD209	approved		1138	0.99983	1138	0.99983	False	True	True	True	2481	True	2467	14	14	True	True	439
+CD68	CD68	approved		1139	1.0	1139	1.0	True	True	True	True	1029	True	1027	34	34	True	True	1335
+CD163L1	CD163L1	approved		1139	1.0	1139	1.0	True	True	True	False	-1	False	-1	5	5	True	True	433
+DNAJA4	DNAJA4	approved		1139	1.0	1139	1.0	True	True	True	True	280	True	275	53	53	True	True	109
+SERPINH1	SERPINH1	approved		1139	1.0	1139	1.0	True	True	True	True	345	True	339	51	51	True	True	337
+ZFAND2A	ZFAND2A	approved		1139	1.0	1139	1.0	True	True	True	True	195	True	195	55	55	True	True	124
+HSP90AA1	HSP90AA1	approved		1139	1.0	1139	1.0	True	True	True	True	392	True	392	50	50	True	True	869
+HSPD1	HSPD1	approved		1139	1.0	1139	1.0	True	True	True	True	353	True	347	51	51	True	True	242
+HSPE1	HSPE1	approved		1139	1.0	1139	1.0	True	True	True	True	654	True	618	42	43	True	True	691
+FOS	FOS	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+JUN	JUN	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+ATF3	ATF3	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+LILRA4	LILRA4	approved		1133	0.99912	1133	0.99912	False	True	True	True	76	True	75	58	58	True	True	1183
+CLEC4C	CLEC4C	approved		1127	0.99846	1127	0.99846	False	True	True	True	317	True	313	52	52	False	False	-1
+SIGLEC6	SIGLEC6	approved		1085	0.99091	1085	0.99091	False	True	True	True	1188	True	1183	30	30	False	False	-1
+AXL	AXL	approved		1139	1.0	1139	1.0	True	True	True	True	395	True	394	50	50	True	True	662
+CD1A	CD1A	approved		1136	0.99971	1136	0.99971	False	True	True	True	17	True	16	59	59	True	True	454
+CD207	CD207	approved		1139	1.0	1139	1.0	True	True	True	True	99	True	97	57	57	True	True	1176
+MKI67	MKI67	approved		1139	1.0	1139	1.0	True	False	False	False	-1	False	-1	-1	-1	False	False	-1
+CXCL10	CXCL10	approved		1139	1.0	1139	1.0	True	True	True	True	152	True	150	56	56	True	True	1
+IFIT1	IFIT1	approved		1139	1.0	1139	1.0	True	True	True	True	385	True	384	50	50	True	True	22
+CSF1	CSF1	approved		1139	1.0	1139	1.0	True	True	True	True	821	True	822	38	38	True	True	129
