@@ -152,3 +152,15 @@
   - `paired12` 的脚本只写自己的目录 `atlas31_paired_20261221_1202`，不写 `units/`；副本中最新的文件修改时间是 12-18。
   - 从 `l3_figures` 目录按原路径读 `counts.npz`、`hvg.npz`、`qc.tsv.gz`，都正常。
 - 结果：组配额 2014 → **1941 GB**；/data1 剩 411 → 338 GB。迁移日志 `atlas31_raw_v2_20261218/units_move_to_data1_20261221.log`，新目录里有 README。
+
+### 重复 private.pkl / counts_hvg.npz 核对（2026-12-21 20:30，只读）
+
+状态：组配额 1941 / 2048 GB，20:11 之后几乎没有新写入；/data1 剩 338 GB。
+
+- 全项目共 71 个 `*private*.pkl` 和 `counts_hvg.npz`，合计 54.8 GB。按字节完全相同的只有两份几 KB 的 `dc_pilot` 文件。
+- 按内容比对（DataFrame 逐列哈希，npz 逐数组哈希）：
+  - **L3 master 与 v1.1**：`l3_v1_1/atlas31_v2e1_l3_v1_1_private.pkl` 是 `l3_mainstream/master/atlas31_v2e1_l3_private.pkl` 的全部 142 列，再加 5 个 v1.1 新列。master 在内容上被 v1.1 完全包含，可省约 2.2 GB；但它仍是 `l3_v1_1.py` 的输入（脚本断言了它的形状），也是 `render.py` 的默认输入。
+  - **hierarchy_v2 的 7 个版本**（根目录、v2b、v2c、v2d、v2e、cd8_states、v2e1，各 1.65–2.11 GB）：每个版本都存了完整的细胞表，彼此只共享 40–79 列。v2e 和 v2e1 没有独有的列，但也不等于其中任何一个版本，要去重只能改存储结构，不能直接删。
+  - **counts_hvg：l3_mainstream 与 l3_identity_v12**（10 个谱系，各约 7 GB）：形状相同，非零元素数不同，相差 0.2–1.5%。`identity_v12/base3.py` 先用 `atlas31_identity_20261220/v1` 规范化基因符号，再选 HVG，所以两套基因集不同，不是重复。两套都能由 raw_v2 units 用 `base3.py` 重建；`l3_mainstream` 目录仍被 `l3_v1_1`、`l3_figures/umap_coords.py` 和今天的 `dc_cdc2_audit` 读取。
+- 结论：这一类文件里没有可以直接删的重复，有把握能省的最多约 2 GB，不值得改动。
+- 另外发现：`from_WEHI_20261107/integration_benchmark_20261213/data/counts_hvg.npz`（15.9 GB，12-13 生成）在 atlas31 各目录和 12 月 runs 里没有找到引用，尚未进一步核对。
