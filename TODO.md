@@ -100,7 +100,7 @@
 - [ ] 原服务器存储清理（2026-12-17 下午）：经用户同意删除三项和 12 个公开包（10x、GEO、Zenodo，校验值和下载地址已存档），组配额 2031 → 1847 GB。四个旧目录细查后均为当前数据上游且仍在被读，不整块删除。待办：今天的 preannotation 结束后删它在读的三处公开原始包（约 120 GB）；archival_shards 与 concat.zarr 核对去重（约 16 GB）。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。
 - [x] archival_shards 核对完成并已删除（2026-12-17）：38 个分片与 archival_shards_concat.zarr 的计数矩阵、obs、var 逐值相同，7-26 之后的计算都读 concat。用户同意后已导出 uns 元信息、删除分片（组配额 1847 → 1831 GB），两个链接换成说明文件，keep 清单旁追加勘误。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。
 - [ ] 存储复查（2026-12-21）：/data4 组配额 4 天内又涨回 2045/2048 GB，新增主要是 12-18 之后的 atlas31 系列目录。已把 `atlas31_hierarchy_20261220/cache`（31 GB）和 `atlas31_raw_v2_20261218/units`（74 GB）迁到 /data1，原位改为链接，配额降到 1941 GB；/data1 剩 338 GB。可选的长期减量：把 units 原地压缩（约为原大小的 26%），未执行。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。
-- [ ] integration_benchmark 的 `counts_hvg.npz` 和 `X_hvg.npz`（共 31.8 GB）核对完成（2026-12-22）：可由 `prep.py` 从 `integration_v2.zarr` 重建，抽样 20/20 区块逐值相同，下游输出都在。待用户决定是否删除。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。
+- [x] integration_benchmark 的 `counts_hvg.npz` 和 `X_hvg.npz`（共 31.8 GB）核对完成并已删除（2026-12-22）：可由 `prep.py` 从 `integration_v2.zarr` 重建，抽样 20/20 区块逐值相同，下游输出都在。用户同意后已删除，组配额 1942 → 1911 GB。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。
 - [x] 原服务器 9 个过期排队作业已按用户指示取消（2026-12-17）：26072–26074、26076、26081（7 月 pc_* 依赖永不满足）、26082–26083（7 月挂起）、26093–26094（8 月挂起的 geo_gse201347、geo24_to_h5ad）。sacct 状态均为 CANCELLED；正在运行的 iciA2_dx、v31c_*、geodl 未受影响。
 - [ ] 层 A：下载后做 A1 盘点和质控。论文补充表 S1（含登录号）尚未取得。
 - [ ] S3（用户 12/09 指示，试点完成后做）：层 A，全量 Visium 的 niche 发现，第一轮按约 12 个大类节点；细状态第二轮在 niche 内比较。见计划 v2 第六节。

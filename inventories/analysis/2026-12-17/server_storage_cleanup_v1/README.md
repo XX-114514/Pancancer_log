@@ -176,3 +176,9 @@
 - 引用扫描：在 `from_WEHI_20261107`、`atlas31_*`、`Project_v5` 和 /data1 本账户目录的代码和文档中，没有找到其他引用；没有符号链接指向该目录；没有进程打开它。本仓库 `assets/publication/20261214_umap_integration` 引用该目录，但只用到上述小文件。
 - 重建实测：每个文件抽 10 个区块（每块最多 5 万个细胞，均匀分布，各约 2.02 亿个非零值，占 9.5%），从现在的 zarr 重新切出，与存盘内容逐值相同（20/20）。没有做全量比对。原日志中 `prep.py` 切这两个矩阵共用约 9 分钟（24 核）；脚本在本仓库有副本。
 - 结论：两个文件都是可重建的中间产物，删除可省约 31.8 GB。代价是重跑 scVI 或 ComBat 之前要先重跑 `prep.py`，并且依赖 `integration_v2.zarr` 保持不变。其余约 4 GB（嵌入、UMAP、`meta.npz`、模型、scIB 结果）应保留。待用户决定。
+
+执行（2026-12-22 07:52，用户指示“两个都删”）：
+
+- 删除前复查：文件大小与核对时一致，没有进程打开，`prep.py`、源 zarr、`X_scvi.npy`、`X_combat.npy`、`meta.npz` 和 scVI 模型都在。
+- 只删除了 `counts_hvg.npz`（md5 `ac6a30e7c7b01b69319ac3e7f69e49a5`）和 `X_hvg.npz`（md5 `c7a0a1abcd827687aa3f849e59bb59a5`），目录里其他文件未动。组配额 1942 → **1911 GB**。
+- 日志：该目录下的 `hvg_matrices_deletion_20261222.log`；重建说明：`data/HVG_MATRICES_REMOVED_20261222.txt`。注意重跑 `prep.py` 也会重写同目录的 PCA、Harmony、`meta.npz` 等文件。
