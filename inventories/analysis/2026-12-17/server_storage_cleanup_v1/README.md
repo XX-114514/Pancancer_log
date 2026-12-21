@@ -164,3 +164,15 @@
   - **counts_hvg：l3_mainstream 与 l3_identity_v12**（10 个谱系，各约 7 GB）：形状相同，非零元素数不同，相差 0.2–1.5%。`identity_v12/base3.py` 先用 `atlas31_identity_20261220/v1` 规范化基因符号，再选 HVG，所以两套基因集不同，不是重复。两套都能由 raw_v2 units 用 `base3.py` 重建；`l3_mainstream` 目录仍被 `l3_v1_1`、`l3_figures/umap_coords.py` 和今天的 `dc_cdc2_audit` 读取。
 - 结论：这一类文件里没有可以直接删的重复，有把握能省的最多约 2 GB，不值得改动。
 - 另外发现：`from_WEHI_20261107/integration_benchmark_20261213/data/counts_hvg.npz`（15.9 GB，12-13 生成）在 atlas31 各目录和 12 月 runs 里没有找到引用，尚未进一步核对。
+
+### integration_benchmark 的两个 HVG 矩阵核对（2026-12-22 07:40，只读，未删除）
+
+读过的卡片：`guardrails/server.md`。状态：组配额 1942 / 2048 GB。
+
+对象：`from_WEHI_20261107/integration_benchmark_20261213/data/` 下的 `counts_hvg.npz` 和 `X_hvg.npz`，各 15.9 GB，合计 31.8 GB。整个目录 36 GB。
+
+- 来源（事实）：两个文件都由同目录 `code/prep.py` 从 `integration_v2.zarr` 切出（4,720,931 个细胞 × 4000 个 HVG，未压缩），分别取自 `layers/counts` 和 `X`，内容不同，互相不是重复。
+- 用途（事实）：`counts_hvg.npz` 只被 `scvi_train.py` 读取，`X_hvg.npz` 只被 `combat_run.py` 读取。两步的输出 `X_scvi.npy`、`X_combat.npy`、scVI 模型都在。UMAP、scIB 评测、作图和 `verify_umap.py` 只读嵌入、UMAP 坐标和 `meta.npz`，不读这两个矩阵。
+- 引用扫描：在 `from_WEHI_20261107`、`atlas31_*`、`Project_v5` 和 /data1 本账户目录的代码和文档中，没有找到其他引用；没有符号链接指向该目录；没有进程打开它。本仓库 `assets/publication/20261214_umap_integration` 引用该目录，但只用到上述小文件。
+- 重建实测：每个文件抽 10 个区块（每块最多 5 万个细胞，均匀分布，各约 2.02 亿个非零值，占 9.5%），从现在的 zarr 重新切出，与存盘内容逐值相同（20/20）。没有做全量比对。原日志中 `prep.py` 切这两个矩阵共用约 9 分钟（24 核）；脚本在本仓库有副本。
+- 结论：两个文件都是可重建的中间产物，删除可省约 31.8 GB。代价是重跑 scVI 或 ComBat 之前要先重跑 `prep.py`，并且依赖 `integration_v2.zarr` 保持不变。其余约 4 GB（嵌入、UMAP、`meta.npz`、模型、scIB 结果）应保留。待用户决定。
