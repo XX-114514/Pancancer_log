@@ -2,7 +2,7 @@
 
 ## 2026-12-22 开工前先读 GUARDRAILS.md
 
-任何分析开始之前，先读 `origin/main` 上的 [GUARDRAILS.md](GUARDRAILS.md)：`git fetch origin && git show origin/main:GUARDRAILS.md`。那里汇总了现行的易错点和已定决策，适用于所有 agent。分析中发现「以后要注意」的事项时，必须写进 GUARDRAILS.md，只写在本工具的日志或私有记忆里不算。
+任何分析开始之前，先读 `origin/main` 上的 [GUARDRAILS.md](GUARDRAILS.md)：`git fetch origin && git show origin/main:GUARDRAILS.md`。那里汇总了现行的易错点和已定决策，适用于所有 agent。读完后按其中的路由表，只打开与本次操作有关的 [guardrails/](guardrails/) 卡片。分析中发现「以后要注意」的事项时，必须写进 GUARDRAILS.md 或对应卡片，只写在本工具的日志或私有记忆里不算。
 
 ## Atlas31 L4 v1.4 正式注释 · 2026-12-22
 

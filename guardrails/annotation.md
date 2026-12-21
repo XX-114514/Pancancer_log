@@ -1,0 +1,26 @@
+# 注释、标签与细胞比例
+
+> **什么时候读**：准备使用 atlas31 标签、给簇命名、计算细胞比例，或结论涉及 DC、CD4/CD8。
+> 其他任务不必读。全局规则见 [GUARDRAILS.md](../GUARDRAILS.md)，新增条目的写法也在那里。文中的仓库路径都从仓库根目录算起。
+
+## 通用
+
+- **G-06 新的 atlas31 分析一律用 L4 v1.4**（ADR-0009，2026-12-22，取代 ADR-0008 的名称与准入规则）：
+  - 按 `group` + `cluster` 联合匹配，名称用 `l4_name`；泛癌分析用 `l4_main_analysis=1`（136 簇），不要再用 `unresolved_frac` 或 `marker_check` 额外过滤；
+  - 身份主分析用 `identity_node`，状态补充用 `state_node`，精细探索用 `cluster_node`，三种视图不相加；分母是同一单元、同一 group 内的全部准入细胞；
+  - 功能差异用连续的 `States.*` 分数，不只看簇名（ADR-0005）；
+  - CD4/CD8 比例要另核谱系，**不要用 `parent_label`**，因为 v2e 面板混入了状态基因，会把 naive CD8 判成 CD4；
+  - 新矩阵要重新拟合，不沿用旧模块结果。L3 v1.1（`l3_name_v1_1`、`l3_main_analysis`、`l3_lineage_r1`）只用于复现历史结果。
+  → `releases/atlas31_L4_v1.4/README.md`、ADR-0005、ADR-0009
+  - 状态：现行。失效条件：发布取代 L4 v1.4 的新注释版本。
+- **G-07 读 L4（L3 重算）的证据表时，先去代码里确认字段极性，不要按字面理解**。`evidence.tsv` 的 `marker_check` 是 `len(shared) < 2`，**`True` 才是「共享标志基因少于 2 个」的问题标记**，全表 145/159 的 `False` 是正常值。命名规则是 `ok = frac >= .5 and (len(shared) >= 2 or frac >= .8)`，不满足的簇被命名为 `<谱系>_review_c<N>`。原因：2026-12-21，差点把 145 个正常簇读成「标志基因检查未通过」。检查方法：引用任何布尔字段前先 grep 其赋值处。命名和准入现以 L4 v1.4 为准（G-06）。→ `docs/L4_DOWNSTREAM_PLAN_20261221.md` §3.1
+  - 状态：现行。失效条件：证据表改版并修正字段名。
+- **G-18 选型时报告最大单一来源占比**。≥ 0.5 的簇要标注出来（`_singlesource`），不能把它当成泛癌结论；L4 v1.4 的主分析已直接排除这类簇。→ ADR-0007、ADR-0009
+  - 状态：现行。失效条件：无，长期有效。
+- **G-36 给簇命名不能只看 one-vs-rest 差异基因，还要看标志基因的绝对阳性率**。原因：某个谱系在群内占多数时，它的共有标志（如 `CD1C`、`FCER1A`、`CLEC10A`）在 one-vs-rest 里会被洗掉，2026-12-21 的审计发现多个高表达 cDC2 核心基因的簇被命名成了 MonoLike 或 MacLike。检查方法：命名表里同时列出谱系面板的检出率。→ `runs/20261221_atlas31_dc_cdc2_disappearance_audit.md`
+  - 状态：现行。失效条件：无，长期有效。
+
+## DC 专题
+
+- **G-37 DC 的簇名只描述表达程序，不能换算成亚型数量**。`DC_3` 是 CD1C 相关程序，cDC2-like 与 DC3-like 并列为候选；不能据此报告两者的细胞数，也不能把六个 DC 簇整体归为 cDC2。旧版 `cDC2_CD1C` 名称消失，可由簇边界变化和迁移门槛解释，不代表这群细胞没了。审计建议的 `cDC2_*` 命名**没有采用**：v1.4 改用中性的程序名（如 `DC_Stress_BAG3`、`DC_CD1Cprog_FCN1`），`identity` 列记为 `Unresolved`；分辨率也暂不切换。以 ADR-0009 为准。→ `releases/atlas31_L4_v1.4/README.md`、ADR-0009
+  - 状态：待验证。失效条件：DC 专项验证完成，并发布新版注释。
