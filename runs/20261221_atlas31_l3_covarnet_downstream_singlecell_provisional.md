@@ -281,8 +281,123 @@ covar = "cellQ", pheno = NULL, find.genes = TRUE)`，DIALOGUE 1.0。
 | t_mono_nk | CD4T, CD8T, MonoMac, NKILC | 666 | 128,813（CD4T 32,934 / CD8T 33,075 / MonoMac 32,431 / NKILC 30,373） |
 
 **三组输入都已建好并核对**（每个亚谱系在每个入选单元里都有细胞，`units_per_view` 全等于
-`n_units`）。DIALOGUE 本身**仍在运行**，结果落地后另行追加；本文到此只保证输入与参数可复现，
-不报告任何 MCP。
+`n_units`）。
+
+### 5.4 运行结局：模型跑完，写出环节崩掉，已无损补回
+
+三个作业（各 2:06–2:31）在 Slurm 里都记为 FAILED，但**失败点不在模型**。日志显示
+`DIALOGUE2_out.rds`、`DLG.full.output_out.rds`、`dialogue_result.rds` 和 MCP 基因表都已写出，
+崩在紧接着的一句：
+
+```
+Error in (function (..., row.names = NULL, check.rows = FALSE, ...
+  arguments imply differing number of rows: 1152, 1143
+Calls: write.table ... as.data.frame -> as.data.frame.list -> do.call
+```
+
+报错里的数字个数恰好等于各组的**细胞类型数**（fib_mono 2 个、t_mono_nk 4 个、main_cm01 6 个），
+由此定位：`res$gene.pval` 不是一个表，而是**按细胞类型存的 data.frame 列表**，每个细胞类型只在
+自己那 2,000 个高变基因上打分，所以行数天然不等（1152 vs 1143）；而且每个表里还带一列以**对方
+细胞类型命名**的 F 统计量，细胞类型一多列集合也不同。原脚本对它做 `data.frame()`，必然失败。
+这是本轮运行脚本的缺陷，不是 DIALOGUE 的问题。
+
+**修法不重跑模型。** 新增 `dialogue_finalize.R`，直接读已落盘的 `dialogue_result.rds`，把
+`gene.pval` 融成长表（`cell_type` + 公共列），伙伴 F 统计量另写一张
+`PROVISIONAL_MCP_gene_partnerF.tsv`，无损。三组都已补齐，`complete.json` 均已生成。
+`dialogue_run.R` 也改为统一调用这个写出器，使同样的崩溃不会再付出一次 2 小时的代价。
+
+### 5.5 emp.p 全部贴在检验下界上，不能用来分级
+
+三组全部 66 个 `emp.p`（fib_mono 3×1、t_mono_nk 3×6、main_cm01 3×15）是**同一个数**，
+`sort -u` 每个文件都只有一行：
+
+```
+0.0448015891309706
+```
+
+读 DIALOGUE 源码定位了它的来历。`DIALOGUE1.PMD.empirical(X, k, n1 = 100)` 跑 **1 次真实的**
+MultiCCA（`seed = 0`，不打乱）加 **99 次置换**，然后对每个 MCP 做
+`ranksum.test.mat(..., c(TRUE, rep(FALSE, 99)))[, "more"]` —— 一个 **1 对 99** 的单侧秩和检验。
+n=1、m=99、观测值排第一时，带连续性校正的正态近似给出
+
+```
+z = (99 - 0.5 - 49.5) / sqrt(99*101/12) = 49 / 28.8661 = 1.6974946683
+p = 0.0448015891
+```
+
+**与结果里的数字精确吻合到小数点后 8 位。** 所以 0.04480159 是这个检验的**下界**：它表示真实
+CCA 相关系数排在全部 99 次置换之上，是能取到的最极端值。两个推论必须写明：
+
+1. **在 n1 = 100 下，DIALOGUE 的 emp.p 永远不可能小于 0.0448。** 任何打赢全部置换的 MCP 都自动
+   "p < 0.05"，而且所有这类 MCP 拿到**完全一样**的数。它是删失在下界上的，**不分级**——
+   既不能区分 MCP1 和 MCP3，也不能区分这三次数据完全不同的运行。
+2. **它比的那个零假设很弱。** 置换的做法是
+   `X2 <- apply(X1, 2, function(x) sample(x, length(x)))`，即把主成分嵌入的**每一列各自独立打乱**，
+   细胞与细胞的对应关系被彻底破坏。打赢这个零假设只说明"存在某种跨视图的共享结构"，
+   **不说明这个结构是生物学的**。下一节表明，这里的共享结构主要不是生物学的。
+
+按本项目既定的推断口径，`emp.p` 确实是置换 p、可以采信，但它在这里承载的信息只有一个比特：
+"赢过 99/99"。任何把它当作模块强度或显著性梯度的说法都是错的。
+
+### 5.6 跨细胞类型共享的程序主要是技术轴
+
+DIALOGUE 的 MCP 真正的东西是"同一个程序在多个细胞类型里共享的基因"，所以取每个
+MCP × 方向在**全部**入选细胞类型里的基因交集（下称核心集）。为避免凭基因名下印象，先写死一份
+技术类别表（`mcp_classify.py`，类别成员在脚本里逐个列出，不用通配推测）：热激/伴侣、
+即早基因、上皮 ambient、线粒体与 MTRNR2L 假基因、核糖体蛋白。对某些谱系确有生物学意义的基因
+（如 TREM2 巨噬里的 APOC1）**不**计入 ambient。
+
+| 入选细胞类型数 | 核心集大小 | 技术基因占比 |
+|---|---|---|
+| 2（fib_mono） | 12–63 | 0.07–0.39 |
+| 4（t_mono_nk） | 3–69 | 0.27–0.53 |
+| 6（main_cm01） | 3–12 | **0.00–1.00；6 个里 3 个 ≥0.67，2 个 = 1.000** |
+
+**趋势本身就是结论：要求一致的细胞类型越多，共享核心塌得越狠，活下来的越是技术轴。**
+逐条：
+
+- `main_cm01` MCP2.down 核心集 = {MT-ATP6, MTRNR2L12, MTRNR2L8}，MCP3.down =
+  {MT-ATP8, MT-ND4L, MT-ND6, MTRNR2L12} —— **纯线粒体/假基因，技术占比 1.000**。
+- `main_cm01` MCP2.up 核心集 = {AGR2, APOC1, IFI30, KRT19, LCN2, RPL17, S100P}，
+  技术占比 0.714。**AGR2/KRT19/LCN2/S100P 同时出现在 CD4T、CD8T、NK、内皮、成纤维里，
+  这不是生物学，是肿瘤上皮的 ambient mRNA。**
+- `main_cm01` MCP1.up 核心集 12 个里 5 个是热激（BAG3, DNAJB1, HSPA1B, HSPA6, ZFAND2A），
+  技术占比 0.667。
+- `t_mono_nk` 里最大的程序 MCP3.down（69 个核心基因、跨 4 个细胞类型）有 14 个热激 + 12 个即早
+  基因（HSPA1A/1B/6、HSPB1、HSPD1、HSPE1、HSPH1、HSP90AB1、DNAJB1/B4、BAG3、CACYBP、
+  SERPINH1；ATF3、NR4A1/2/3、DUSP2/4、GADD45B、CREM、BHLHE40、RHOB、GEM），技术占比 0.449。
+- `fib_mono` MCP3.up 同样带 HSPA1A/HSPA1B/HSPH1/BAG3 加 AP-1/NF-κB（ATF3, FOSB, JUND, NR4A3,
+  NFKB1, TNFAIP3, NFIL3）。
+
+把热激与即早基因判为技术的，不止是基因名：**§4.3 的 TCGA 层已经给出针对性的证据**——
+解离应激是组织处理的产物，bulk RNA-seq 没有解离这一步，预期就没有对应物，而 s_deep CM06
+（HSP 轴）在 TCGA 里确实只有 6/10 个基因显著、组内中位 0.028，没有 bulk 对应物。两层互相印证。
+
+**一个例外要记下来，但不作结论。** `main_cm01` MCP3.up 是 6 细胞类型设定下**唯一**技术占比为
+0 的核心集（12 个基因：ARL15, BCAS3, CXCL2, ELL2, EXT1, EZH2, FAF1, KIAA0825, SIK3, SMYD3,
+WWOX, ZSWIM6）。但它只有 12 个基因，且其中 WWOX、EXT1、BCAS3、KIAA0825、SMYD3 都是**超长基因**，
+稀疏数据里长基因检出率偏高是已知假象。**本轮没有检验长度偏倚**，所以它只是一个待查的候选，
+不是一个发现。
+
+还有一项要写明的局限：部分程序的基因成员**是被截断卡住的，不是被选择出来的**。
+`t_mono_nk` MCP3 在 8 个侧里有 6 个顶到 200 的上限（200/200/199/200 与 200/200/192/200），
+`main_cm01` MCP1 的 down 侧 183–198 也贴近上限。对这些侧，"哪些基因入选"由上限而非统计量决定。
+
+### 5.7 §4.4 的结论
+
+在原文粒度（父亚谱系）上，DIALOGUE 能跑通、能收敛、每组都给出 3 个非空 MCP（返回 5 个槽位，
+MCP4/MCP5 为空，与日志里的 "Removing MCP4/MCP5" 一致）。但是：
+
+- `emp.p` 全部删失在下界，**不提供任何分级信息**；
+- 跨细胞类型共享的程序**以技术轴为主**，细胞类型越多越明显；
+- 真正想问的问题——s_deep 的 CM01/CM06/CM07 彼此是否不同——**在这个粒度上问不出来**，
+  因为三者收拢后落到完全相同的四个亚谱系（见 5.2）；
+- 而在能区分它们的 L3 成员粒度上，DIALOGUE **跑不了**（见 5.1，≥10 细胞时成员俱全的单元只有
+  1–6 个）。
+
+所以 §4.4 **既没有支持、也没有反驳任何一个 CoVarNet 模块**，它给出的是一条独立于成员列表的
+技术性读数：这些模块所在的细胞群之间，最稳定的跨类型共变是解离应激、即早反应与 ambient 污染。
+这与 §4.3 的方向一致，也与"扛过全部稳健性关口的两个模块恰恰确认最弱"这一结论相容。
 
 ---
 
@@ -305,8 +420,15 @@ downstream/PROVISIONAL_cmt_deg_summary_{main,s_deep}.tsv     逐比较汇总
 downstream/PROVISIONAL_cmt_deg_equivalence_check.json        与 Scanpy 的等价性核验
 downstream/PROVISIONAL_bulk_signatures.{tsv,json}            §4.3 每 CMT 前 10 签名
 downstream/tcga/                                             §4.3 TCGA 打分与描述层
-downstream/dialogue/<set>/                                   §4.4 输入与结果
+downstream/dialogue/<set>/input/                             §4.4 输入
+downstream/dialogue/<set>/out/                               §4.4 结果（rds + 下列 tsv）
+  PROVISIONAL_MCP_genes.tsv          每 MCP × 细胞类型 × 方向的基因
+  PROVISIONAL_MCP_sizes.tsv          每侧基因数（可见 200 上限的截断）
+  PROVISIONAL_MCP_gene_pval.tsv      gene.pval 融成的长表
+  PROVISIONAL_MCP_gene_partnerF.tsv  伙伴细胞类型的 F 统计量
+  PROVISIONAL_MCP_emp_p.tsv          emp.p（全部 = 0.0448015891309706，见 5.5）
+downstream/dialogue/PROVISIONAL_MCP_core_technical.tsv       5.6 的核心集技术占比
 ```
 
 代码（已脱敏）：`downstream/code/{sc_sufstat.py,sc_deg.py,sc_signature.py,bulk_score.R,
-dialogue_input.py,dialogue_run.R,npz2mtx.py}`。
+dialogue_input.py,dialogue_run.R,dialogue_finalize.R,npz2mtx.py,mcp_classify.py}`。
