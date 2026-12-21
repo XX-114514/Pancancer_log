@@ -2164,3 +2164,4 @@ Stage1 structure and inherited labels independently accepted; native-marker supe
 
 
 2026-11-07 UTC关键组成扩展：[14张Visium实测结果和成像接续](inventories/analysis/2026-11-07/v4_breast_vascular_v1/keymodule_v1/README.md)。缺IGHD/XCL1不再阻断大类；原两条边优先、第三边探索，不改原CM。完整53张和Xenium身份/通讯继续。
+\n- [ ] 存储复查（2026-12-21）：/data4 组配额 4 天内又涨回 2045/2048 GB，新增主要是 12-18 之后的 atlas31 系列目录。已把 `atlas31_hierarchy_20261220/cache`（31 GB）迁到 /data1，原位改为链接，配额降到 2014 GB；按当前写入速度仍不够一天，待用户决定下一批。见[清理记录](inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md)。

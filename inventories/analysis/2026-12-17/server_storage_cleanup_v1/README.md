@@ -103,3 +103,37 @@
 - 两个指向分片的链接（`Project_v3/run_catalog/current_objects/archival_shards`、5M 合并准备 `objects/2M_archival_shards`）已删除，原位置各留一个 `*.REMOVED_20261217.txt` 说明，指向 concat 和导出文件。
 - 5M 合并准备的 keep 清单没有改写，旁边追加了 `manifests/keep_2M_cohort_manifest_ERRATUM_20261217.md`。
 - `archival_shards_concat.zarr`、`archival_shards_smoke/`、`archival_shards_obs_backup/`、`model_counts.zarr` 链接及其目标都保持原样。
+
+## 12-21 复查：12-17 之后新增的数据，与 hierarchy cache 迁移
+
+### 复查时的状态（服务器时间 12-21 17:51，事实）
+
+- `/data4` 组配额 **2045 / 2048 GB**。12-17 清理后是 1831 GB，4 天新增约 214 GB；按天计，12-18 写入 78 GB、12-19 写入 22 GB、12-20 写入 70 GB、12-21 写入 44 GB。
+- `/data1` 整盘 99%，剩 442 GB。本账户目录 766 GB，12-17 之后新增约 210 GB，全部是 12-17/18 写入的。`/home` 100%。
+
+`/data4` 新增（按 mtime 统计 12-17 18:00 之后写入的文件，实占）：
+
+| 目录 | 新增 | 日期 |
+|---|---|---|
+| `atlas31_raw_v2_20261218/units`（1139 个 unit 的原始计数 `counts.npz` 和 `hvg.npz`） | 74 GB | 12-18 |
+| `atlas31_hierarchy_20261220/cache`（按 unit 编号的 `.npz`） | 31 GB | 12-20 |
+| `atlas31_l3_figures_20261220`（通讯、MOFAcell、sufstat、DIALOGUE 输入），复查时仍在写入 | 约 35 GB | 12-20/21 |
+| `atlas31_l2_fine_20261219` | 约 19 GB | 12-19/20 |
+| `atlas31_l3_mainstream`、`l3_identity_v12`、`hierarchy_v2`、`l3_v1_1`（每个版本一份约 2 GB 的 `*_private.pkl`） | 各 13–15 GB | 12-20/21 |
+
+`/data1` 新增：`preannotation_v31_1217/atlas31` 107 GB、`v31_coarse` 加 `public` 67 GB、`full318` 15 GB、`20261217_ici_atlas_v2_upstream_remediation_v1` 21 GB。
+
+`atlas31_raw_v2_20261218/units`（/data4，原始计数）与 `preannotation_v31_1217/atlas31/data`（/data1，整合结果）内容不同，不是重复。
+
+### hierarchy cache 迁到 /data1（2026-12-21 18:35，用户指示“先暂时挪到 data1 紧急腾出空间”）
+
+- 迁移前核对（事实）：
+  - cache 由 `atlas31_hierarchy_20261220/prepare.py` 生成，只有同目录的 `audit.py`、`screen.py` 读取（相对路径 `cache/{i}.npz`）。
+  - 其他引用该目录的脚本（`hierarchy_v2/*/common_v2.py`、`l3_mainstream/assign3.py`、`tnk_explore.py`）只读 `screen/cohort.pkl` 和目录本身，不读 `cache/`。
+  - 当时运行和排队的作业（`l3cchat2`、`l3mofaA/B`、preannotation_v3 残留数组）的脚本里都没有引用这个 cache；也没有进程打开它。最近访问时间停在 12-20 07:22。
+- 操作：
+  1. 把 cache 复制到 `/data1/.../atlas31_hierarchy_20261220_cache_moved_20261221/cache`。
+  2. 比对文件列表和大小，再逐文件 `cmp`：1139/1139 字节一致。
+  3. 把原目录改名，在原位置建符号链接指向新位置，确认能读到文件后，删除 /data4 上的原件。
+- 结果：组配额 2045 → **2014 GB**。原路径仍可读，读 `cache/` 的脚本不用修改。迁移日志 `atlas31_hierarchy_20261220/cache_move_to_data1_20261221.log`，新目录里有 README。
+- 剩余风险：按 12-20/21 的写入速度（每天 44–70 GB），腾出的约 34 GB 撑不过一天。下一批可考虑的对象见上表，都属于其他会话的运行目录，按 G-03 需要逐项请用户决定。
