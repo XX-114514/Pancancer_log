@@ -7,3 +7,5 @@
 git diff、工作簿内容检查、validate_releases.sh 和运行快照验证通过。validate_repository.sh 新增 TSV 列数与凭据扫描通过，仓库历史超限文件、10份旧 names 表、旧手稿断链和路径警告仍在。初检时 daily 指向本日志的链接待创建，提交前补齐并核验。cloud_check.sh 默认 Python 缺分析包，改用项目环境仍有6项既有测试环境错误（线程、只读缓存、参考配置和依赖），9项跳过。未改变历史输入。普通推送后核对 main 和服务器项目指引。后续在新矩阵上独立拟合，验证 DC 深度及状态边界。
 
 建议提交 Publish Atlas31 L4 v1.4 cluster annotations and agent guidance。
+
+23:19 UTC / 07:19 UTC+8 发布验收。普通推送 f6970435 后首次远端查询出现 HTTP 503，重试 git ls-remote 和 git fetch 均确认 main 为 f6970435。服务器同名发布目录再次通过 SHA256SUMS 与 verify.py。项目根新增 AGENTS.md、CLAUDE.md、GEMINI.md，三份入口 cmp 一致，SHA256 前缀 66ea946d7d51。未改全局配置，未确认在运行的助手是否重新读入。
