@@ -3,7 +3,10 @@
 
 新分析请先读[发布说明](releases/atlas31_L4_v1.4/README.md)与[ADR-0009](decisions/ADR-0009-atlas31-l4-v14.md)。按 group + cluster 联表，展示用 l4_name，泛癌准入用 l4_main_analysis=1。身份、状态、簇级对照分别为50、47、133节点。DC_3 仅为 CD1C 相关程序，cDC2/DC3 单细胞分界待验证。保留旧版以供复现。
 
-- [ ] v1.4 下游 P3（未开始）：先查 CM06/CM10 的血液成分与 CM05/Factor5 的处理效应，再定通讯模块；外部验证另写规则。见[运行记录](runs/20261222_atlas31_v14_downstream.md)。
+- [x] v1.4 混杂排查（2026-12-23 完成）：CM05 与 Factor5 支持混杂，CM06/CM10 弱支持（须以血红蛋白作协变量），CM03/CM04/CM07/CM01/CM09 未见支持。[规则](docs/ATLAS31_V14_CONFOUND_PREREG_20261222.md) · [运行记录](runs/20261222_atlas31_v14_downstream.md)
+- [x] v1.4 P3 第一步 CM03 模块内通讯（2026-12-23 完成，结论阴性）：预登记 maxT 无一通过，事后版本 10 条但不比随机对照强。[规则](docs/ATLAS31_V14_CM03_COMMUNICATION_PREREG_20261223.md)
+- [ ] v1.4 P3 续作：三选一并先写规则——(a) 降低每节点 20 细胞阈值或改以患者为观测，把 22 个无法检验的节点对补回来；(b) CM03 高/低样本的单细胞 CellChat，只作描述；(c) 先做 CM07（跨 8 谱系 ISG）或带血红蛋白协变量的 CM06/CM10。
+- [ ] v1.4 外部验证（TCGA、ICI、空间）：另写规则，ICI 队列按 G-38 逐人核对治疗组。
 
 ## 2026-12-20 atlas31 L3 下游细胞模块分析（预登记，未运行）
 

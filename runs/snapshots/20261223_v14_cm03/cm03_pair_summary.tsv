@@ -1,0 +1,15 @@
+sender	receiver	interactions	units	sources	pair_null_q95	max_abs_rho
+CD4T_Activation	FibMural_Inflammation	1676	58	13	0.5303	0.4699
+CD4T_Activation	Gran_Inflammation	1051	37	7	0.6139	0.6011
+CD4T_Activation	MonoMac_Hypoxia	1219	56	11	0.5166	0.3938
+CD4T_Activation	MonoMac_Inflammation	1348	205	34	0.2836	0.275
+CD4T_Cytotoxic	MonoMac_Inflammation	1328	132	27	0.3673	0.5247
+FibMural_Inflammation	CD4T_Activation	1647	58	13	0.5277	0.6054
+FibMural_Inflammation	MonoMac_Inflammation	1821	59	13	0.5286	0.4679
+Gran_Inflammation	CD4T_Activation	1096	37	7	0.6313	0.5184
+Gran_Inflammation	MonoMac_Inflammation	1287	38	8	0.6179	0.5663
+MonoMac_Hypoxia	CD4T_Activation	1180	56	11	0.5173	0.3917
+MonoMac_Inflammation	CD4T_Activation	1330	205	34	0.2839	0.303
+MonoMac_Inflammation	CD4T_Cytotoxic	1291	132	27	0.3609	0.3575
+MonoMac_Inflammation	FibMural_Inflammation	1758	59	13	0.525	0.5011
+MonoMac_Inflammation	Gran_Inflammation	1196	38	8	0.6096	0.555

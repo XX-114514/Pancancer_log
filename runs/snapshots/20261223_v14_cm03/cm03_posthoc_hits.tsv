@@ -1,0 +1,11 @@
+sender	receiver	interaction	pathway	rho	perm_p	units	sources	ambient	pair_null_q95	maxT_pair_p	maxT_p	sources_same_sign	sources_ge10
+CD4T_Cytotoxic	MonoMac_Inflammation	CD55_ADGRE5	ADGRE	-0.5247	0.0002	132	27	False	0.3673	0.0002	0.9238	1.0	1.0
+FibMural_Inflammation	CD4T_Activation	CX3CL1_CX3CR1	CX3C	-0.6054	0.0004	58	13	True	0.5277	0.0016	0.2694	1.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_BMPR1A_ACVR2A	BMP	0.4288	0.0002	132	27	False	0.3673	0.0026	1.0	0.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_BMPR1A_BMPR2	BMP	0.4288	0.0002	132	27	False	0.3673	0.0026	1.0	0.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_ACVR1_BMPR2	BMP	0.4131	0.0002	132	27	False	0.3673	0.0064	1.0	0.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_ACVR1_ACVR2A	BMP	0.4131	0.0002	132	27	False	0.3673	0.0064	1.0	0.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_BMPR1A_ACVR2B	BMP	0.4104	0.0002	132	27	False	0.3673	0.0066	1.0	0.0	1.0
+CD4T_Cytotoxic	MonoMac_Inflammation	BMP8B_ACVR1_ACVR2B	BMP	0.4104	0.0002	132	27	False	0.3673	0.0066	1.0	0.0	1.0
+MonoMac_Inflammation	CD4T_Activation	TGFB3_TGFBR1_TGFBR2	TGFb	0.303	0.0004	205	34	False	0.2839	0.0176	1.0	1.0	6.0
+CD4T_Cytotoxic	MonoMac_Inflammation	ANXA1_FPR1	ANNEXIN	-0.3711	0.0002	132	27	False	0.3673	0.0316	1.0	1.0	1.0

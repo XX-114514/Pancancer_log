@@ -119,14 +119,17 @@ def table(pairs, tag):
             A /= np.linalg.norm(A) or 1
         obs = A @ RS
         null = An.T @ RS                        # N x K
-        nullmax = np.maximum(nullmax, np.abs(null).max(1))
+        pmax = np.abs(null).max(1)                 # post hoc: maxT within this node pair only
+        nullmax = np.maximum(nullmax, pmax)
         pp = (1 + (np.abs(null) >= np.abs(obs)).sum(0))/(N + 1)
         for j, i in enumerate(keep):
             rows.append(dict(sender=s, receiver=r, interaction=lr.interaction_name[i], pathway=lr.pathway_name[i],
                              rho=obs[j], perm_p=pp[j], units=len(ix), sources=src.nunique(),
                              ambient=any(g in ambient.get(lineage[s], ()) for g in lr.L[i])
                                      or any(g in ambient.get(lineage[r], ()) for g in lr.R[i]),
-                             _ix=ix, _j=j))
+                             pair_null_q95=float(np.quantile(pmax, .95)),
+                             maxT_pair_p=(1 + (pmax >= abs(obs[j])).sum())/(N + 1),
+                             ix_=ix, j_=j))
         print(tag, s, "->", r, "units", len(ix), "sources", src.nunique(), "interactions", len(keep), flush=True)
     t = pd.DataFrame(rows)
     if t.empty:
@@ -134,9 +137,9 @@ def table(pairs, tag):
     t["maxT_p"] = [(1 + (nullmax >= abs(r)).sum())/(N + 1) for r in t.rho]
     sign = []
     for row in t.itertuples():
-        if row.maxT_p >= .05:
+        if min(row.maxT_p, row.maxT_pair_p) >= .05:
             sign.append((np.nan, np.nan)); continue
-        ix = row._ix; src = u.source.loc[ix]
+        ix = row.ix_; src = u.source.loc[ix]
         a = act.loc[ix]
         n = 0; tot = 0
         for g, i in src.groupby(src.values).groups.items():
@@ -150,7 +153,7 @@ def table(pairs, tag):
                     n += np.sign(np.corrcoef(pd.Series(a.loc[i]).rank(), pd.Series(sc).rank())[0, 1]) == np.sign(row.rho)
         sign.append((int(n), tot))
     t["sources_same_sign"] = [x[0] for x in sign]; t["sources_ge10"] = [x[1] for x in sign]
-    return t.drop(columns=["_ix", "_j"]), nullmax
+    return t.drop(columns=["ix_", "j_"]), nullmax
 
 
 # ---- main: ordered cross-lineage pairs among CM03 members -------------------
@@ -161,6 +164,8 @@ t, nm = table(main_pairs, "main")
 t.sort_values("maxT_p").round(5).to_csv(C/"association.tsv", sep="\t", index=False)
 print("null max|rho| q95", round(float(np.quantile(nm, .95)), 3))
 print(t[t.maxT_p < .05].sort_values("rho").round(3).to_string(index=False))
+print("post hoc per-pair maxT p<0.05:", int((t.maxT_pair_p < .05).sum()))
+print(t[t.maxT_pair_p < .05].sort_values("rho").head(40).round(3).to_string(index=False))
 
 w, _ = table(within, "within")
 w.sort_values("maxT_p").round(5).to_csv(C/"within_lineage_descriptive.tsv", sep="\t", index=False)
@@ -173,6 +178,8 @@ c.sort_values("maxT_p").round(5).to_csv(C/"control_pairs.tsv", sep="\t", index=F
 rep = dict(covariate=covar, interactions_tested_main=int(len(t)), pairs_main=int(t.groupby(["sender", "receiver"]).ngroups) if len(t) else 0,
            null_max_rho_q95=round(float(np.quantile(nm, .95)), 4), significant_maxT=int((t.maxT_p < .05).sum()) if len(t) else 0,
            significant_no_ambient=int(((t.maxT_p < .05) & ~t.ambient).sum()) if len(t) else 0,
+           significant_maxT_pair_posthoc=int((t.maxT_pair_p < .05).sum()) if len(t) else 0,
+           significant_maxT_pair_posthoc_no_ambient=int(((t.maxT_pair_p < .05) & ~t.ambient).sum()) if len(t) else 0,
            control_pairs_sampled=len(pick), control_pairs_tested=int(c.groupby(["sender", "receiver"]).ngroups) if len(c) else 0,
            control_abs_rho_q95=round(float(np.quantile(np.abs(c.rho), .95)), 4) if len(c) else None,
            control_null_max_rho_q95=round(float(np.quantile(cnm, .95)), 4),

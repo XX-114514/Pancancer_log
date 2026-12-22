@@ -1,0 +1,7 @@
+sender	receiver	interaction	pathway	rho	perm_p	units	sources	ambient	pair_null_q95	maxT_pair_p	maxT_p	sources_same_sign	sources_ge10
+Plasma_HSP	B_Activation	DSC2_DSG2	DESMOSOME	0.5437	0.0002	78	16	False	0.4862	0.004	1.0	2.0	2.0
+MonoMac_IEG	Plasma_IEG	LAMB1_ITGA6_ITGB4	LAMININ	0.6387	0.0002	46	11	False	0.5962	0.0124	0.8336	0.0	0.0
+CD4T_ISG	MonoMac_IEG	TGFB1_ACVR1_TGFBR1	TGFb	0.6894	0.0002	36	9	False	0.6533	0.017	0.3837	0.0	0.0
+B_IEG	Plasma_IEG	SPP1_ITGAV_ITGB1	SPP1	0.6193	0.0002	42	8	True	0.5883	0.0206	0.9432	0.0	0.0
+DC_Inflammation	NKILC_Cytotoxic	IGFBP3_TMEM219	IGFBP	0.5963	0.0002	56	11	False	0.5853	0.0358	0.995	0.0	0.0
+DC_C1Qhigh	MonoMac_Cycling	ICAM2_ITGAL_ITGB2	ICAM	-0.6931	0.0002	34	8	False	0.6893	0.0456	0.3593	0.0	0.0

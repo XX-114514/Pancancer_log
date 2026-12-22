@@ -1,0 +1,15 @@
+{
+ "covariate": null,
+ "interactions_tested_main": 19228,
+ "pairs_main": 14,
+ "null_max_rho_q95": 0.6609,
+ "significant_maxT": 0,
+ "significant_no_ambient": 0,
+ "significant_maxT_pair_posthoc": 10,
+ "significant_maxT_pair_posthoc_no_ambient": 9,
+ "control_pairs_sampled": 200,
+ "control_pairs_tested": 47,
+ "control_abs_rho_q95": 0.2821,
+ "control_null_max_rho_q95": 0.7632,
+ "main_abs_rho_q95": 0.2645
+}
