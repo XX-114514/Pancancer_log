@@ -182,3 +182,31 @@
 - 删除前复查：文件大小与核对时一致，没有进程打开，`prep.py`、源 zarr、`X_scvi.npy`、`X_combat.npy`、`meta.npz` 和 scVI 模型都在。
 - 只删除了 `counts_hvg.npz`（md5 `ac6a30e7c7b01b69319ac3e7f69e49a5`）和 `X_hvg.npz`（md5 `c7a0a1abcd827687aa3f849e59bb59a5`），目录里其他文件未动。组配额 1942 → **1911 GB**。
 - 日志：该目录下的 `hvg_matrices_deletion_20261222.log`；重建说明：`data/HVG_MATRICES_REMOVED_20261222.txt`。注意重跑 `prep.py` 也会重写同目录的 PCA、Harmony、`meta.npz` 等文件。
+
+### 旧阶段（tme / integration）数据迁到 /data1（2026-12-22 08:36–08:55，用户指示）
+
+现行正式版是 Atlas31 L4 v1.4（ADR-0009），相关目录都留在 /data4 原位。迁移对象在 `from_WEHI_20261107/` 下：
+
+| 对象 | 大小 | 文件数 |
+|---|---:|---:|
+| `zarr/integration_v2.zarr` | 106.2 GB | 16,164 |
+| `zarr/tme_v1.zarr` | 63.1 GB | 215,753 |
+| `annotation_v5_20261212` | 43.3 GB | 573 |
+
+- 做法：复制，逐文件比对内容（全部一致），确认没有进程占用、原件在复制期间没有变化，原位置换成链接，再删原件。日志：`from_WEHI_20261107/move_to_data1_20261222.log`。
+- `annotation_v5_20261212` 有 4 个只读的冻结发布目录，删原件时因此中断。复核残留的 401 个文件与副本一致后，只给旧残留的这 4 个目录加写权限并删除。副本中的只读权限保留。
+- 该目录的脚本用 `../..` 和 `../../../Pan-cancer` 找上级目录，所以在 /data1 侧保持同样的目录结构，并为没有迁移的兄弟目录和 `Pan-cancer` 建了指回 /data4 的链接。
+- 读取测试：两个 zarr 按原路径打开正常，三种相对路径都能找到文件。v1.4 的 `master.py` 只读 `integration_v2.zarr` 的 obs，原路径仍可用。
+- 结果：组配额 1912 → **1699 GB**。/data1 整盘剩 338 → **124 GB**。预设下限为 120 GB，所以没有继续迁移其他旧目录（`from_WEHI_20261107` 其余约 28 GB、Project_v5 的 TME 旧运行、Project_v3 的 2M/5M 整合与 `annotation_rebuild`）。
+- 本账户目录在 /data1 共占 **1083 GB**：`PanCancer_preprocessing` 433.6、`preannotation_v31_1217` 302.0、`from_WEHI_20261107` 213.1、raw_v2 units 73.6、hierarchy cache 31.0、`20261217_ici_atlas_v2_upstream_remediation_v1` 20.5、`state_models_20261014_recovery_v2` 9.3 GB。
+
+### 新的清理候选（2026-12-22，只读核对，均未删除）
+
+| 候选 | 盘 | 可省 | 证据 | 删除前还要做 |
+|---|---|---:|---|---|
+| `PanCancer_preprocessing/runs/20261012_doublet_ambient_prepare_v3/objects` 的 1268 个 `.mtx` | /data1 | 212 GB | decontX 的文本输入和输出。抽 8 个与同目录 `prepared.zarr` 比对：`input_counts` 与 `layers/counts` 完全相同，`corrected_counts` 与 `layers/counts_decontx` 最大差 5e-5（float32 舍入）。下游清单只引用 `prepared.zarr` 和 keep mask | 634 个单元全量比对 |
+| `20261013_immunotherapy_atlas_v1` 的 `immune_annotated.zarr`、`immune_model_integrate.zarr` 的矩阵 | /data1 | 约 49 GB | 与 `immune_refined.zarr` 的 `X`、`layers/counts` 的 indptr 相同，各抽 8 段数值相同；三者的 obs 列不同 | 全量比对，保留各自的 obs、obsm |
+| `incident_20261206/candidate_copies_v2.tsv` | /data4 | 18.6 GB | 12-06 事件的路径匹配明细，纯文本，可压缩，结论已写入恢复报告 | 压缩并校验后删原文件 |
+| `Project_v1/Data/data/addition/GSE222556/suppl/GSE222556_RAW.tar` | /data4 | 4.6 GB | 文件损坏，tar 只能读出 16 个成员；上级目录的同名文件完整，有 201 个成员 | 引用扫描 |
+
+不建议动：`20261209_ici_atlas_v2_full_integration_prep_claude_v1/v2_candidate/counts_panel`（44 GB），12-17 的 ICI 上游修复脚本仍在读。
