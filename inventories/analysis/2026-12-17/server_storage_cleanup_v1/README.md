@@ -210,3 +210,11 @@
 | `Project_v1/Data/data/addition/GSE222556/suppl/GSE222556_RAW.tar` | /data4 | 4.6 GB | 文件损坏，tar 只能读出 16 个成员；上级目录的同名文件完整，有 201 个成员 | 引用扫描 |
 
 不建议动：`20261209_ici_atlas_v2_full_integration_prep_claude_v1/v2_candidate/counts_panel`（44 GB），12-17 的 ICI 上游修复脚本仍在读。
+
+执行 `.mtx` 一项（2026-12-22 09:16，用户指示“比对后删除”）：
+
+- 全量比对 1268 个文件（634 个单元，共 111.4 亿个非零值），全部通过：`input_counts` 与 `layers/counts` 完全相同；`corrected_counts` 转成 float32 后与 `layers/counts_decontx` 逐值相同，最大相对差 6e-8，即 float32 舍入。原文本保留的更高精度不再保存。
+- 代码核对：两个文件只由 `preprocess_doublet_ambient.py` 和 `decontx_library_worker.R` 在 Python 与 R 之间交换数据，没有其他读取者。
+- 删除前复查了大小、修改时间和进程占用。共删除 212.3 GB，/data1 整盘剩 124 → **336 GB**。`prepared.zarr` 和其余文件未动。
+- 每个文件的 md5 和比对结果、删除日志、重建说明在该运行目录的 `mtx_removal_20261222/`。
+- 其余三项候选未处理。
