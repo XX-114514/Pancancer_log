@@ -238,3 +238,16 @@
 - `20261207_tme_v1_MOFAcell_pilot_claude_v1`（4.7 GB）：12-09 留下的一个等待进程的工作目录仍在里面。
 - 小于 1 GB 的零碎目录，以及 `from_WEHI_20261107` 其余约 3 GB。
 - `Project_v3/annotation_rebuild`（142 GB）和 `20260725_120105_unified_pancancer_covarnet`（165 GB）：任何一个都会使 /data1 剩余低于 120 GB 的下限；后者的原始包还在 preannotation 排队作业的输入清单里。
+
+### 其余 3 项清理候选（2026-12-22 11:08，用户指示“核对后清理”）
+
+| 项目 | 核对 | 处理 | 释放 |
+|---|---|---|---:|
+| `20261013_immunotherapy_atlas_v1` 的 `immune_annotated.zarr`、`immune_model_integrate.zarr` 的 `X` 和 `layers/counts` | 与 `immune_refined.zarr` 解码后全量逐位比对，1100 段全部相同；obs、var 索引和顺序相同 | 换成指向 `immune_refined.zarr` 的相对链接，再删重复数据；各自的 obs、obsm、obsp 未动 | 49.0 GB（/data1） |
+| `incident_20261206/candidate_copies_v2.tsv` | 压缩文件解压后的 md5 与原文件一致 | 换成 `candidate_copies_v2.tsv.gz`（297 MB） | 18.3 GB（/data4） |
+| `GSE222556/suppl/GSE222556_RAW.tar` | 从约 299 MB 处开始与完好的一份不同，只能读出 12 个成员（前文写的 16 个以此为准），其中 1 个内容已损坏。上级目录的一份有 201 个成员，大小与 GEO 清单一致 | 删除，原处留 `REMOVED.txt` | 4.6 GB（/data4） |
+
+- 引用核对：代码中没有读取损坏 tar 的地方。preannotation 的 `files.tsv` 里有它的路径，但那是全目录的文件快照；3 个下载记录 json 里的命中是 GEO 网址。
+- 读取测试：三个 immune zarr 的 obs、`X` 和 counts 切片都能读，抽查的数据段 md5 与比对清单一致。
+- **`immune_refined.zarr` 现在是三个 zarr 共用的矩阵来源，不能单独删除，也不要就地改写。** 说明和比对清单在该运行目录的 `matrix_dedup_20261222/`。
+- 结果：组配额 1531 → **1507 GB**，/data1 整盘剩 166 → **215 GB**。运行中的作业没有失败。
