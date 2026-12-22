@@ -1,0 +1,17 @@
+module	factor	rho	perm_p	maxT_p	sources_same_sign	sources_ge10
+identity:CM06	Factor1	-0.06411	0.03899	0.38952	25	42
+identity:CM06	Factor5	-0.10762	0.0004	0.007	28	42
+state:CM03	Factor1	-0.03605	0.22695	0.97201	18	42
+state:CM03	Factor5	0.11099	0.0006	0.005	29	42
+state:CM04	Factor1	-0.28491	0.0002	0.0002	35	41
+state:CM04	Factor5	-0.1323	0.0002	0.0002	27	41
+state:CM07	Factor1	-0.12586	0.0002	0.0004	34	42
+state:CM07	Factor5	-0.10139	0.001	0.0152	33	42
+cluster:CM01	Factor1	-0.2938	0.0002	0.0002	34	41
+cluster:CM01	Factor5	-0.02521	0.40572	0.9984	20	41
+cluster:CM05	Factor1	0.38822	0.0002	0.0002	40	42
+cluster:CM05	Factor5	0.4045	0.0002	0.0002	38	42
+cluster:CM09	Factor1	-0.22864	0.0002	0.0002	34	41
+cluster:CM09	Factor5	-0.10325	0.0006	0.012	27	41
+cluster:CM10	Factor1	-0.06959	0.02659	0.27235	25	42
+cluster:CM10	Factor5	-0.1561	0.0002	0.0002	27	42
