@@ -1,0 +1,172 @@
+{
+ "identity": {
+  "nodes": 50,
+  "units": 1084,
+  "all_zero_units": 2,
+  "patients": 885,
+  "sources": 64,
+  "oncotree": 34,
+  "cells": 2152883,
+  "mean_measured": 0.611,
+  "units_per_group": {
+   "B": 514,
+   "CD4T": 923,
+   "CD8T": 906,
+   "DC": 540,
+   "EC": 587,
+   "FibMural": 669,
+   "Gran": 381,
+   "MonoMac": 973,
+   "NKILC": 719,
+   "Plasma": 408
+  },
+  "node_share": {
+   "B": 0.937,
+   "CD4T": 0.503,
+   "CD8T": 0.643,
+   "DC": 0.4,
+   "EC": 0.85,
+   "FibMural": 0.814,
+   "Gran": 0.703,
+   "MonoMac": 0.63,
+   "NKILC": 0.354,
+   "Plasma": 0.0
+  }
+ },
+ "state": {
+  "nodes": 47,
+  "units": 1084,
+  "all_zero_units": 3,
+  "patients": 885,
+  "sources": 64,
+  "oncotree": 34,
+  "cells": 2152883,
+  "mean_measured": 0.611,
+  "units_per_group": {
+   "B": 514,
+   "CD4T": 923,
+   "CD8T": 906,
+   "DC": 540,
+   "EC": 587,
+   "FibMural": 669,
+   "Gran": 381,
+   "MonoMac": 973,
+   "NKILC": 719,
+   "Plasma": 408
+  },
+  "node_share": {
+   "B": 0.453,
+   "CD4T": 0.325,
+   "CD8T": 0.416,
+   "DC": 0.61,
+   "EC": 0.45,
+   "FibMural": 0.245,
+   "Gran": 0.311,
+   "MonoMac": 0.414,
+   "NKILC": 0.53,
+   "Plasma": 0.574
+  }
+ },
+ "cluster": {
+  "nodes": 133,
+  "units": 1084,
+  "all_zero_units": 0,
+  "patients": 885,
+  "sources": 64,
+  "oncotree": 34,
+  "cells": 2152883,
+  "mean_measured": 0.611,
+  "units_per_group": {
+   "B": 514,
+   "CD4T": 923,
+   "CD8T": 906,
+   "DC": 540,
+   "EC": 587,
+   "FibMural": 669,
+   "Gran": 381,
+   "MonoMac": 973,
+   "NKILC": 719,
+   "Plasma": 408
+  },
+  "node_share": {
+   "B": 1.0,
+   "CD4T": 1.0,
+   "CD8T": 1.0,
+   "DC": 1.0,
+   "EC": 1.0,
+   "FibMural": 1.0,
+   "Gran": 1.0,
+   "MonoMac": 1.0,
+   "NKILC": 1.0,
+   "Plasma": 1.0
+  }
+ },
+ "identity_thr50": {
+  "nodes": 50,
+  "units": 1039,
+  "all_zero_units": 3,
+  "patients": 855,
+  "sources": 64,
+  "oncotree": 34,
+  "cells": 2152883,
+  "mean_measured": 0.488,
+  "units_per_group": {
+   "B": 409,
+   "CD4T": 835,
+   "CD8T": 814,
+   "DC": 277,
+   "EC": 388,
+   "FibMural": 502,
+   "Gran": 223,
+   "MonoMac": 839,
+   "NKILC": 515,
+   "Plasma": 272
+  },
+  "node_share": {
+   "B": 0.937,
+   "CD4T": 0.503,
+   "CD8T": 0.643,
+   "DC": 0.4,
+   "EC": 0.85,
+   "FibMural": 0.814,
+   "Gran": 0.703,
+   "MonoMac": 0.63,
+   "NKILC": 0.354,
+   "Plasma": 0.0
+  }
+ },
+ "identity_lib": {
+  "nodes": 50,
+  "units": 1089,
+  "all_zero_units": 2,
+  "patients": 889,
+  "sources": 64,
+  "oncotree": 34,
+  "cells": 2305675,
+  "mean_measured": 0.636,
+  "units_per_group": {
+   "B": 546,
+   "CD4T": 942,
+   "CD8T": 924,
+   "DC": 569,
+   "EC": 601,
+   "FibMural": 685,
+   "Gran": 420,
+   "MonoMac": 986,
+   "NKILC": 733,
+   "Plasma": 525
+  },
+  "node_share": {
+   "B": 0.922,
+   "CD4T": 0.503,
+   "CD8T": 0.639,
+   "DC": 0.401,
+   "EC": 0.84,
+   "FibMural": 0.817,
+   "Gran": 0.673,
+   "MonoMac": 0.629,
+   "NKILC": 0.365,
+   "Plasma": 0.0
+  }
+ }
+}

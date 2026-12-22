@@ -17,10 +17,19 @@ shuffle <- function(X) {
   }
   X
 }
+# same early stop as the main fits (rank.R)
+fast <- function(object, i, y, x, stopconv = 40, check.interval = 10, ...) {
+  if (i == 0L) { last_partition <<- NULL; stable_checks <<- 0L; return(FALSE) }
+  if (i %% check.interval != 0L) return(FALSE)
+  m <- max.col(t(coef(x, all = FALSE)), ties.method = "first"); p <- match(m, unique(m))
+  if (identical(p, last_partition)) stable_checks <<- stable_checks + 1L else { last_partition <<- p; stable_checks <<- 0L }
+  stable_checks > stopconv
+}
+method <- getNMFMethod("nsNMF"); method@Stop <- fast
 fit <- function(X, seed) {
   x <- X; x[is.na(x)] <- 0
   x <- x - apply(x, 1L, min); x <- x / apply(x, 1L, max); x <- x[, colSums(x) > 0]
-  basis(nmf(x, K, method = "nsNMF", nrun = 10L, seed = seed, .options = "-p", maxIter = 2000L))
+  basis(nmf(x, K, method = method, nrun = 10L, seed = seed, .options = "-p", maxIter = 2000L))
 }
 score <- function(X, W) {
   C <- X
