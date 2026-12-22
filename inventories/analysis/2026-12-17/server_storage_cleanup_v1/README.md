@@ -218,3 +218,23 @@
 - 删除前复查了大小、修改时间和进程占用。共删除 212.3 GB，/data1 整盘剩 124 → **336 GB**。`prepared.zarr` 和其余文件未动。
 - 每个文件的 md5 和比对结果、删除日志、重建说明在该运行目录的 `mtx_removal_20261222/`。
 - 其余三项候选未处理。
+
+### 第二批旧目录迁到 /data1（2026-12-22 09:31–09:46，用户指示“继续搬”）
+
+共 18 个目录，170.7 GB，全部逐文件比对一致后换成链接，再删原件：
+
+- `from_WEHI_20261107/` 下 5 个（28.1 GB）：`w2o_records_tree`、`CM_validation_20261118_v1`、`integration_benchmark_20261213`、`CM_goal_archive_20261119`、`r3_handoff_20261108`。
+- `Project_v5/runs/` 下 12 个（34.5 GB）：`20261029_CM02_original9_UMAP_compare_v1`、`20261208_integration_v2_MOFAcell_malignant_view_v1`、`20261029_TME_standard_HVG_PCA_Harmony_v1`、`20261030_CM02_original9_identity_resolution_v1`、`20261028_TME_all_lineage_hierarchy_v1`、`20261030_TME_native_UCell_newscope_full_v2`、`20261029_TME_standard_Harmony_graph_UMAP_v2`、`20261030_TME_raw_PCA_graph_UMAP_v1`、`20261030_TME_scVI_graph_UMAP_v3`、`20261027_TME_full_native_evidence_v1`、`20261030_CM02_original9_scvi_graph_writable_v1`、`20261207_integration_v2_tumor_covarnet_v1`。
+- `Project_v3/runs/20260818_pancancer_5M_merge_prep`（108.2 GB，82,360 个文件）。
+
+说明：
+
+- 后两类的实体放在 /data1 的 `from_data4_20261222/`，保持原目录层级；没有迁移的兄弟目录用指回 /data4 的链接补齐，脚本用 `__file__` 或 `..` 找上级目录时仍然有效。迁移日志是同级的 `from_data4_20261222_move.log`。
+- 迁移后检查：没有断链（5M 内部 1,418 个链接都有效），没有残留临时目录，两个 5M zarr 按原路径能打开，相对路径可用。运行中的 v1.4 作业没有失败。
+- 结果：组配额 1700 → **1528 GB**；/data1 整盘剩 336 → **166 GB**；本账户在 /data1 约占 1043 GB（872 GB 实测加本批 171 GB）。
+
+没有迁移的：
+
+- `20261207_tme_v1_MOFAcell_pilot_claude_v1`（4.7 GB）：12-09 留下的一个等待进程的工作目录仍在里面。
+- 小于 1 GB 的零碎目录，以及 `from_WEHI_20261107` 其余约 3 GB。
+- `Project_v3/annotation_rebuild`（142 GB）和 `20260725_120105_unified_pancancer_covarnet`（165 GB）：任何一个都会使 /data1 剩余低于 120 GB 的下限；后者的原始包还在 preannotation 排队作业的输入清单里。
