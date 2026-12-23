@@ -1,0 +1,14 @@
+cm	label	status	members	ordered_pairs	testable_pairs	tests	covariate	maxT_hits	pairs_with_maxT_hit	marker_flagged	random_median_rho	lr_median_rho	median_difference	random_abs_q95	lr_abs_q95	module_verdict	candidates
+CM01	gate_pass	run	10	74	54	53578		17	12	9433	-0.0049	-0.0121	-0.0055	0.2166	0.2035	no specific information in the ligand-receptor layer	0
+CM02	coverage_artifact	run	13	130	60	70197		3	3	7148	0.0024	0.0048	-0.0	0.2526	0.2437	no specific information in the ligand-receptor layer	0
+CM03	coverage_artifact	run	15	184	20	22861		1	1	1651	0.019	0.0246	0.0029	0.3521	0.3439	no specific information in the ligand-receptor layer	0
+CM04	unstable_seed	run	15	176	24	31186		4	3	6731	-0.0045	0.0087	-0.0006	0.2952	0.2849	no specific information in the ligand-receptor layer	0
+CM05	gate_pass;confounded	run	15	180	124	153156	hsp	29	22	22779	-0.0031	-0.0019	0.0001	0.2497	0.2392	no specific information in the ligand-receptor layer	4
+CM06	coverage_artifact	run	15	156	28	41155		4	3	6525	-0.0088	-0.0108	0.0004	0.3533	0.3449	no specific information in the ligand-receptor layer	0
+CM07	coverage_artifact	run	15	136	14	21839		5	4	3842	0.0018	-0.0113	-0.0118	0.3519	0.3486	no specific information in the ligand-receptor layer	0
+CM08	unstable_seed	run	15	124	2	2905		1	1	404	0.0179	0.0179	-0.0	0.4146	0.3779	no specific information in the ligand-receptor layer	0
+CM09	gate_pass	run	13	120	92	104900		26	14	14586	0.0096	0.009	0.0006	0.2469	0.2437	no specific information in the ligand-receptor layer	2
+CM10	gate_pass;confound_weak	run	15	180	72	79072	hb	35	17	8502	0.0108	0.0043	-0.0081	0.2169	0.209	no specific information in the ligand-receptor layer	6
+CM11	coverage_artifact	run	15	146	68	70943		27	16	20432	0.0137	0.0006	-0.0106	0.2366	0.2376	no specific information in the ligand-receptor layer	6
+CM12	coverage_artifact	run	15	188	62	73992	ieg	6	3	13716	0.0097	0.0215	0.0083	0.2414	0.2347	no specific information in the ligand-receptor layer	1
+CM13	unstable_seed;loso_fail	run	15	148	106	125945		35	27	18717	0.0133	0.0071	-0.0037	0.2466	0.2374	no specific information in the ligand-receptor layer	7

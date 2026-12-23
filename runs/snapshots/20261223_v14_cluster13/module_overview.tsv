@@ -1,0 +1,14 @@
+cm	label	members	lineages	lineage_mix	top3	weight_top	samples_nonzero	samples	max_abs_cov_rho	eta2_source	eta2_oncotree	seed_cosine_min	loso_median	maxT_p	net_nodes	net_edges	net_nodes_r05	net_edges_r05
+CM01	gate_pass	10	4	CD4T:3,CD8T:3,NKILC:2,MonoMac:2	CD4T_MemoryLike_GZMK,CD4T_Treg_FOXP3,CD8T_TemLike_PTGDR	0.1895	784	1084	0.3904	0.1984	0.1392	0.9853	0.875	0.005	15	27	4	2
+CM02	coverage_artifact	14	6	Plasma:5,DC:3,MonoMac:2,CD4T:2,CD8T:1,B:1	Plasma_IEG_NR4A1,Plasma_Unresolved_NA,Plasma_Stress_BAG3	0.2293	506	1084	0.5713	0.3016	0.1702	0.9951	1.0	0.005	15	31	2	1
+CM03	coverage_artifact	15	8	DC:5,CD4T:2,MonoMac:2,NKILC:2,FibMural:1,CD8T:1,B:1,EC:1	DC_pDC_LILRA4,CD8T_ISG_IFIT1,DC_ISG_CXCL10	0.1552	653	1084	0.4101	0.2686	0.1982	0.9986	1.0	0.005	15	65	6	14
+CM04	unstable_seed	15	6	MonoMac:5,EC:3,FibMural:3,DC:2,Gran:1,CD4T:1	EC_VenousLike_SELE,Gran_NeutrophilLike_PI3,MonoMac_MonoLike_THBS1	0.1304	676	1084	0.2488	0.229	0.1992	0.8416	0.8906	0.005	14	33	0	0
+CM05	gate_pass;confounded	15	6	CD4T:4,CD8T:4,B:2,NKILC:2,MonoMac:2,DC:1	NKILC_Unresolved_CRTAM,NKILC_CD16NKLike_FCGR3A,B_MemoryLike_TNFSF9	0.1069	684	1084	0.3984	0.2573	0.1111	0.9925	0.9688	0.005	15	50	6	4
+CM06	coverage_artifact	15	4	FibMural:6,EC:5,MonoMac:2,DC:2	Mural_Pericyte_HIGD1B,EC_TipLike_FOLH1,Mural_PericyteLike_RGS5	0.1362	648	1084	0.7028	0.2663	0.2362	0.978	1.0	0.0348	14	32	2	1
+CM07	coverage_artifact	15	3	FibMural:7,EC:6,MonoMac:2	EC_Venous_ACKR1,EC_Venous_IL6,EC_Arterial_GJA5	0.1519	629	1084	0.6274	0.2684	0.2247	0.9952	1.0	0.005	12	24	0	0
+CM08	unstable_seed	15	3	MonoMac:9,FibMural:4,DC:2	MonoMac_MacLike_GINS2,MonoMac_MacLike_SPP1,MonoMac_MacLike_CDC20	0.1259	786	1084	0.2538	0.3048	0.2289	0.8582	0.8281	0.005	10	12	4	2
+CM09	gate_pass	13	4	CD8T:5,CD4T:4,NKILC:2,MonoMac:2	CD4T_Treg_TNFRSF9,CD8T_Cycling_MCM2,CD8T_TexLike_HAVCR2	0.1958	748	1084	0.2126	0.2152	0.1587	0.992	1.0	0.005	15	41	3	2
+CM10	gate_pass;confound_weak	15	7	CD4T:5,NKILC:3,MonoMac:2,CD8T:2,Gran:1,DC:1,EC:1	NKILC_CD16NK,MonoMac_ClassicalMono_FCN1,CD8T_TemraLike_CX3CR1	0.22	785	1084	0.3842	0.3304	0.2477	0.9825	0.9375	0.005	15	40	6	3
+CM11	coverage_artifact	15	5	B:8,CD4T:3,NKILC:2,CD8T:1,MonoMac:1	B_Memory,CD4T_TnTcm_TCF7,B_Naive_TCL1A	0.2139	614	1084	0.4709	0.2213	0.1622	0.995	1.0	0.005	15	30	2	1
+CM12	coverage_artifact	15	8	DC:4,MonoMac:3,NKILC:2,FibMural:2,Gran:1,CD8T:1,B:1,CD4T:1	Gran_Mast,Fib_WNT4Like_HSD17B2,DC_Inflammatory_EREG	0.3821	585	1084	0.6086	0.3372	0.2768	0.9967	0.8125	0.005	14	22	0	0
+CM13	unstable_seed;loso_fail	15	3	MonoMac:6,CD8T:5,CD4T:4	CD4T_MemoryLike_S1PR1,CD4T_Th17_IL17A,CD8T_TrmLike_ZNF683	0.1819	834	1084	0.3148	0.2241	0.2136	0.7886	0.7188	0.005	10	11	0	0
