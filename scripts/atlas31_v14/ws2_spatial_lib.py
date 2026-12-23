@@ -62,8 +62,14 @@ def usable_broad(name, usable):
 
 
 def load_cells(annot_dir, usable):
-    """the annotator's per-cell table, low-depth cells and cells without coordinates dropped"""
+    """the annotator's per-cell table, low-depth cells and cells without coordinates dropped.
+
+    The 2026-12-09 TNBC tier-B table predates the generic annotator and carries no `section`
+    column. TNBC has one section per patient (44 patients, 44 sections, identical keys, Stage 0),
+    so the patient key is the section key there; the fallback is recorded in the receipt."""
     m = pd.read_pickle(f"{annot_dir}/cells_pred_PRIVATE.pkl")
+    if "section" not in m.columns:
+        m = m.assign(section=m.patient, section_from_patient=True)
     keep = (m.pred != "low_depth") & m.x.notna() & m.y.notna()
     row = np.flatnonzero(keep.to_numpy())
     m = m[keep].reset_index(drop=True)

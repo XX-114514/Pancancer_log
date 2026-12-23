@@ -355,6 +355,24 @@ class G43AllRadiusControls(unittest.TestCase):
         self.assertIsNone(L.prox_test(xy, a, b, np.ones(200, bool), 30.0, 50, rng))
 
 
+class Loading(unittest.TestCase):
+    def test_missing_section_column_falls_back_to_the_patient_key(self):
+        """the 2026-12-09 TNBC table has no section column; TNBC is one section per patient"""
+        import tempfile
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as d:
+            pd.DataFrame(dict(cell=list("abcd"), patient=["P1", "P1", "P2", "P2"],
+                              x=[1., 2., 3., 4.], y=[1., 2., 3., 4.],
+                              pred=["Mye_Mono", "low_depth", "CD8T_Temra", "Str_CAF_matrix"],
+                              prob=[.9] * 4)).to_pickle(f"{d}/cells_pred_PRIVATE.pkl")
+            m, row = L.load_cells(d, {"Mye_Mono", "CD8T_Temra", "Str_CAF_matrix"})
+        self.assertEqual(len(m), 3)
+        self.assertEqual(m.section.tolist(), ["P1", "P2", "P2"])
+        self.assertTrue(m.section_from_patient.all())
+        self.assertEqual(row.tolist(), [0, 2, 3])
+        self.assertEqual(m.broad.tolist(), ["Mono_Mac", "CD8T", "Fib"])
+
+
 class Reporting(unittest.TestCase):
     def test_perm_p_has_an_explicit_floor(self):
         """G-19: p cannot be smaller than 1/(nboot+1); report the floor, never 'highly significant'"""
