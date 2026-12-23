@@ -1,0 +1,11 @@
+pair	kind	radius	sections	units	median_log2_enrich	units_positive	frac_units_positive	sections_p05	pooled_obs	pooled_p	control_log2_q95	beats_control
+CM09_CHIT1mac__CXCL13cd4	candidate	15.0	13	5	0.8291	5	1.0	3	0.8291	0.009	1.8409	False
+CM09_CHIT1mac__CXCL13cd4	candidate	30.0	13	5	0.8731	4	0.8	4	0.8731	0.001	1.8409	False
+CM09_CHIT1mac__CXCL13cd4	candidate	50.0	13	5	0.6663	3	0.6	2	0.6663	0.001	1.8409	False
+CM09_CHIT1mac__CXCL13cd4	lineage_control:B_naive	30.0	9	4	-1.3095	0	0.0	0			1.8409	False
+CM09_CHIT1mac__CXCL13cd4	lineage_control:Str_Pericyte	30.0	23	8	-0.271	0	0.0	0			1.8409	False
+CM10_FCN1mono__PTGDRcd8	candidate	15.0	25	9	0.5813	8	0.8889	0	0.5813	0.014	0.9928	False
+CM10_FCN1mono__PTGDRcd8	candidate	30.0	25	10	0.1639	7	0.7	1	0.1639	0.0629	0.9928	False
+CM10_FCN1mono__PTGDRcd8	candidate	50.0	25	10	-0.0321	4	0.4	3	-0.0321	0.4875	0.9928	False
+CM10_FCN1mono__PTGDRcd8	lineage_control:B_naive	30.0	15	9	-0.154	3	0.3333	0			0.9928	False
+CM10_FCN1mono__PTGDRcd8	lineage_control:Str_Pericyte	30.0	34	10	-0.0765	0	0.0	0			0.9928	False

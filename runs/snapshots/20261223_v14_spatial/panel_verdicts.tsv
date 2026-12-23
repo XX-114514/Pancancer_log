@@ -1,0 +1,7 @@
+panel	pair	kind	radius	sections	units	median_log2_enrich	units_positive	frac_units_positive	sections_p05	pooled_obs	pooled_p	control_log2_q95	beats_control	maxT_p	control_q95_gene	control_q95_gene_unit	control_genes	c1_positive	c2_maxT	c3_beats_control	c3_strict_gene_unit	c4_units	criteria_passed	panel_pass
+MEL_Xenium5K	CM09_CHIT1mac__CXCL13cd4	candidate	30.0	7	7	-0.1906	2	0.2857	1	-0.1906	0.991	0.6036	False	1.0	0.1774	0.6036	20	False	False	False	False	False	0	False
+MEL_Xenium5K	CM10_FCN1mono__PTGDRcd8	candidate	30.0	11	11	0.1481	8	0.7273	2	0.1481	0.1129	0.6385	False	0.8282	0.2096	0.6385	20	True	False	False	False	True	2	False
+TNBC_Xenium5K	CM09_CHIT1mac__CXCL13cd4	candidate	30.0	21	19	-0.0697	7	0.3684	3	-0.0697	0.9301	0.5989	False	1.0	0.1447	0.5989	20	False	False	False	False	False	0	False
+TNBC_Xenium5K	CM10_FCN1mono__PTGDRcd8	candidate	30.0	20	18	0.2766	10	0.5556	0	0.2766	0.027	0.9024	False	0.5465	0.1892	0.9024	20	True	False	True	False	False	2	False
+RCC_Xenium5K	CM09_CHIT1mac__CXCL13cd4	candidate	30.0	13	5	0.8731	4	0.8	4	0.8731	0.001	1.8409	False	0.01	0.8007	1.8408	20	True	True	True	False	True	4	True
+RCC_Xenium5K	CM10_FCN1mono__PTGDRcd8	candidate	30.0	25	10	0.1639	7	0.7	1	0.1639	0.0629	0.9928	False	0.8022	0.3124	0.9928	20	True	False	False	False	True	2	False

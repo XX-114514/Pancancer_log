@@ -1,0 +1,70 @@
+{
+ "CM09_CHIT1mac__CXCL13cd4": {
+  "panels_tested": 3,
+  "panels_pass": 1,
+  "verdict": "partial",
+  "per_panel": {
+   "MEL_Xenium5K": {
+    "log2_enrich": -0.1906,
+    "control_q95_gene": 0.1774,
+    "control_q95_gene_unit": 0.6036,
+    "frac_units_positive": 0.286,
+    "units": 7,
+    "maxT_p": 1.0,
+    "criteria": 0
+   },
+   "TNBC_Xenium5K": {
+    "log2_enrich": -0.0697,
+    "control_q95_gene": 0.1447,
+    "control_q95_gene_unit": 0.5989,
+    "frac_units_positive": 0.368,
+    "units": 19,
+    "maxT_p": 1.0,
+    "criteria": 0
+   },
+   "RCC_Xenium5K": {
+    "log2_enrich": 0.8731,
+    "control_q95_gene": 0.8007,
+    "control_q95_gene_unit": 1.8408,
+    "frac_units_positive": 0.8,
+    "units": 5,
+    "maxT_p": 0.01,
+    "criteria": 4
+   }
+  }
+ },
+ "CM10_FCN1mono__PTGDRcd8": {
+  "panels_tested": 3,
+  "panels_pass": 0,
+  "verdict": "not supported",
+  "per_panel": {
+   "MEL_Xenium5K": {
+    "log2_enrich": 0.1481,
+    "control_q95_gene": 0.2096,
+    "control_q95_gene_unit": 0.6385,
+    "frac_units_positive": 0.727,
+    "units": 11,
+    "maxT_p": 0.8282,
+    "criteria": 2
+   },
+   "TNBC_Xenium5K": {
+    "log2_enrich": 0.2766,
+    "control_q95_gene": 0.1892,
+    "control_q95_gene_unit": 0.9024,
+    "frac_units_positive": 0.556,
+    "units": 18,
+    "maxT_p": 0.5465,
+    "criteria": 2
+   },
+   "RCC_Xenium5K": {
+    "log2_enrich": 0.1639,
+    "control_q95_gene": 0.3124,
+    "control_q95_gene_unit": 0.9928,
+    "frac_units_positive": 0.7,
+    "units": 10,
+    "maxT_p": 0.8022,
+    "criteria": 2
+   }
+  }
+ }
+}

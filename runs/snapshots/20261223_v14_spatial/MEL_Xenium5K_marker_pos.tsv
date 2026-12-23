@@ -1,0 +1,12 @@
+flag	compartment	compartment_cells	pos_cells	pos_frac
+CD4_CXCL13_pos	CD4T|T_NK	65960	8131	0.12327
+CD4_FOXP3_pos	CD4T|T_NK	65960	5555	0.08422
+CD8_Tex_mk_pos	CD8T|T_NK	49385	10310	0.20877
+Mye_CXCL9_10_pos	DC|Mono_Mac|Myeloid	146944	44027	0.29962
+DC_LAMP3_pos	DC|Mono_Mac|Myeloid	146944	3035	0.02065
+EC_tip_mk_pos	Endothelial	42836	9618	0.22453
+MonoMac_CHIT1_pos	Mono_Mac|Myeloid	124188	4116	0.03314
+MonoMac_FCN1_pos	Mono_Mac|Myeloid	124188	2759	0.02222
+CD8T_PTGDR_pos	CD8T|T_NK	49385	2160	0.04374
+CD8T_ITGAL_ITGB2_pos	CD8T|T_NK	49385	23752	0.48096
+MonoMac_ICAM2_pos	Mono_Mac|Myeloid	124188	2244	0.01807
