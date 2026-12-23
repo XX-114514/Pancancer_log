@@ -1,5 +1,5 @@
-"""P3: pseudobulk per state node and unit, raw UMI, for the CM03 communication prereg.
-Run from the v3.1 root. usage: comm_pb.py ROOT BASE"""
+"""P3: pseudobulk per state node and unit, raw UMI, for the module communication preregs.
+Run from the v3.1 root. usage: comm_pb.py ROOT BASE [MIN_CELLS]"""
 import gzip
 import json
 import multiprocessing as mp
@@ -9,11 +9,12 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-R, B = [Path(p).resolve() for p in sys.argv[1:]]
+R, B = [Path(p).resolve() for p in sys.argv[1:3]]
+MIN = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+sfx = "" if MIN == 20 else f"_min{MIN}"
 out = B/"comm"
 sys.path[:0] = [str(R/"atlas31_l3_identity_v12")]
 import base3 as b
-MIN = 20
 genes = np.load(R/"atlas31_l3_identity_v12/gene_space.npy", allow_pickle=True)
 assert len(genes) == len(set(genes)) == 16048
 offset = np.load(b.O/"offset.npy")
@@ -67,9 +68,9 @@ if __name__ == "__main__":
     assert counts.max() < 2**31
     cd["total_umi"] = counts.sum(1)
     assert cd.total_umi.min() > 0
-    cd.to_csv(out/"pb_columns.tsv", sep="\t", index=False)
-    np.savez_compressed(out/"pb.npz", counts=counts.astype(np.int32), measured=mask, genes=genes.astype(str))
-    rep = dict(columns=len(cd), nodes=int(cd.node.nunique()), units=int(cd.unit.nunique()), cells=int(cd.cells.sum()),
+    cd.to_csv(out/f"pb_columns{sfx}.tsv", sep="\t", index=False)
+    np.savez_compressed(out/f"pb{sfx}.npz", counts=counts.astype(np.int32), measured=mask, genes=genes.astype(str))
+    rep = dict(min_cells=MIN, columns=len(cd), nodes=int(cd.node.nunique()), units=int(cd.unit.nunique()), cells=int(cd.cells.sum()),
                columns_per_node=cd.node.value_counts().to_dict())
-    (out/"pb_summary.json").write_text(json.dumps(rep, indent=1))
+    (out/f"pb_summary{sfx}.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1)); print("PASS comm_pb")
