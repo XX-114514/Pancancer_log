@@ -10,8 +10,10 @@ import pandas as pd
 
 B = Path(sys.argv[1]); MOD = sys.argv[2]; MIN = int(sys.argv[3])
 C = B/f"comm_{MOD}_min{MIN}"; C.mkdir(exist_ok=True)
-PB = B/"comm"/("pb.npz" if MIN == 20 else f"pb_min{MIN}.npz")
-PBC = B/"comm"/("pb_columns.tsv" if MIN == 20 else f"pb_columns_min{MIN}.tsv")
+rd0 = lambda f, **k: pd.read_csv(f, sep="\t", **k)
+design = "state" if MOD in rd0(B/"state/gate.tsv", index_col=0).index else "cluster"
+sfx = ("" if design == "state" else f"_{design}") + ("" if MIN == 20 else f"_min{MIN}")
+PB = B/"comm"/f"pb{sfx}.npz"; PBC = B/"comm"/f"pb_columns{sfx}.tsv"
 N = 5000; NCTRL = 200; MINU, MINS = 30, 5
 rng = np.random.default_rng(20261223)
 rd = lambda f, **k: pd.read_csv(f, sep="\t", **k)
@@ -28,7 +30,6 @@ SETS = dict(hb="HBA1 HBA2 HBB", platelet="PPBP PF4",
 cd = rd(PBC)
 z = np.load(PB); genes = pd.Index(z["genes"]); meas = z["measured"]
 E = np.log2(z["counts"]/cd.total_umi.values[:, None]*1e6 + 1).astype(np.float32)
-design = "state" if MOD in rd(B/"state/gate.tsv", index_col=0).index else "cluster"
 act = rd(B/f"{design}/assemble/sample_CM_activity.tsv", index_col=0)[MOD]
 u = rd(B/"units_private.tsv", index_col=0)
 mem = rd(B/f"{design}/members.tsv"); mem = mem[mem.cm == MOD]
@@ -44,6 +45,19 @@ inside = lambda g: all(x in genes for x in g)
 lr = lr[lr.L.map(inside) & lr.R.map(inside)].reset_index(drop=True)
 lr["famA"] = [bool(set(l) & FAMILY_A) for l in lr.L]
 lr["isg"] = [bool((set(l) | set(r)) & ISG) for l, r in zip(lr.L, lr.R)]
+# circularity at the cluster level: a ligand or receptor that is itself a member cluster's marker
+marks = set()
+if design == "cluster":
+    ev = rd(B/"../atlas31_l3_identity_v12/evidence.tsv")
+    m = pd.read_pickle(B/"master_v14_private.pkl")
+    m = m.loc[m.admit, ["group", "cluster", "cluster_node"]].astype({"group": str, "cluster_node": str}).drop_duplicates()
+    key = m[m.cluster_node.isin(nodes)].merge(ev, on=["group", "cluster"], how="left")
+    for c in ("markers_vs_rest", "top_up_vs_nearest"):
+        for v in key[c].dropna():
+            marks |= {x.split(":")[0] for x in str(v).split(",") if x}
+    del m
+lr["marker"] = [bool((set(l) | set(r)) & marks) for l, r in zip(lr.L, lr.R)]
+print("member-marker genes", len(marks), "marker-flagged interactions", int(lr.marker.sum()), flush=True)
 gi = {g: genes.get_loc(g) for g in {x for c in ("L", "R") for g in lr[c] for x in g}}
 cols = {n: pd.Series(g.index.values, index=g.unit.values) for n, g in cd.groupby("node")}
 print(MOD, "min", MIN, "members", len(nodes), "interactions", len(lr), "family A", int(lr.famA.sum()),
@@ -146,7 +160,7 @@ def table(pairs, tag):
             rows.append(dict(family="A" if lr.famA[i] else "B", sender=s, receiver=r,
                              interaction=lr.interaction_name[i], pathway=lr.pathway_name[i],
                              rho=obs[j], perm_p=pp[j], units=len(ix), sources=src.nunique(),
-                             tnk_sender=s in TNK, isg=bool(lr.isg[i]),
+                             tnk_sender=s in TNK, isg=bool(lr.isg[i]), marker=bool(lr.marker[i]),
                              ambient=any(g in ambient.get(lineage[s], ()) for g in lr.L[i])
                                      or any(g in ambient.get(lineage[r], ()) for g in lr.R[i]),
                              pair_null_q95=float(np.quantile(pairmax, .95)),
@@ -163,7 +177,7 @@ def table(pairs, tag):
            for x in t.itertuples()]
     t["sources_same_sign"] = [x[0] for x in sup]; t["sources_ge10"] = [x[1] for x in sup]
     t["finding"] = (((t.family == "A") & (t.maxT_familyA_p < .05)) | ((t.family == "B") & (t.maxT_pair_p < .05))) \
-        & (t.sources_ge10 >= 2) & (t.sources_same_sign == t.sources_ge10) & ~t.isg
+        & (t.sources_ge10 >= 2) & (t.sources_same_sign == t.sources_ge10) & ~t.isg & ~t.marker
     return t.drop(columns=["idx_", "ix_"]), nullA, nullB
 
 
@@ -193,6 +207,8 @@ rep = dict(module=MOD, min_cells=MIN, covariate=covar, members=len(nodes),
            familyB_global_sig=int((t.maxT_global_p < .05).sum()) if len(t) else 0,
            familyB_perpair_sig=int((t[t.family == "B"].maxT_pair_p < .05).sum()) if len(t) else 0,
            findings=int(t.finding.sum()) if len(t) else 0,
+           marker_flagged=int(t.marker.sum()) if len(t) else 0,
+           median_rho_by_pair=t.groupby(["sender", "receiver"]).rho.median().round(4).to_dict() if len(t) else {},
            findings_no_ambient=int((t.finding & ~t.ambient).sum()) if len(t) else 0,
            abs_rho_q95=round(float(np.quantile(np.abs(t.rho), .95)), 4) if len(t) else None,
            control_pairs_sampled=len(pick), control_pairs_tested=int(c.groupby(["sender", "receiver"]).ngroups) if len(c) else 0,

@@ -1,5 +1,5 @@
 """P3: pseudobulk per state node and unit, raw UMI, for the module communication preregs.
-Run from the v3.1 root. usage: comm_pb.py ROOT BASE [MIN_CELLS]"""
+Run from the v3.1 root. usage: comm_pb.py ROOT BASE [MIN_CELLS] [state|cluster]"""
 import gzip
 import json
 import multiprocessing as mp
@@ -11,7 +11,9 @@ import scipy.sparse as sp
 
 R, B = [Path(p).resolve() for p in sys.argv[1:3]]
 MIN = int(sys.argv[3]) if len(sys.argv) > 3 else 20
-sfx = "" if MIN == 20 else f"_min{MIN}"
+LEVEL = sys.argv[4] if len(sys.argv) > 4 else "state"
+NODE = f"{LEVEL}_node"
+sfx = ("" if LEVEL == "state" else f"_{LEVEL}") + ("" if MIN == 20 else f"_min{MIN}")
 out = B/"comm"
 sys.path[:0] = [str(R/"atlas31_l3_identity_v12")]
 import base3 as b
@@ -20,10 +22,10 @@ assert len(genes) == len(set(genes)) == 16048
 offset = np.load(b.O/"offset.npy")
 umi = pd.read_pickle(b.O/"meta.pkl").umi.values
 m = pd.read_pickle(B/"master_v14_private.pkl")
-m = m.loc[m.admit, ["row", "group", "state_node", "unit"]].astype({"group": str, "state_node": str, "unit": str})
-m = m[m.state_node.ne("") & m.state_node.ne("nan") & m.unit.ne("nan")]
-m["col"] = m.state_node + "@@" + m.unit
-cd = m.groupby("col").agg(node=("state_node", "first"), lineage=("group", "first"), unit=("unit", "first"), cells=("row", "size"))
+m = m.loc[m.admit, ["row", "group", NODE, "unit"]].astype({"group": str, NODE: str, "unit": str})
+m = m[m[NODE].ne("") & m[NODE].ne("nan") & m.unit.ne("nan")]
+m["col"] = m[NODE] + "@@" + m.unit
+cd = m.groupby("col").agg(node=(NODE, "first"), lineage=("group", "first"), unit=("unit", "first"), cells=("row", "size"))
 cd = cd[cd.cells >= MIN].sort_values(["node", "unit"]).reset_index()
 codes = np.full(len(umi), -1, dtype=int)
 codes[m.row] = pd.Index(cd.col).get_indexer(m.col)
@@ -70,7 +72,7 @@ if __name__ == "__main__":
     assert cd.total_umi.min() > 0
     cd.to_csv(out/f"pb_columns{sfx}.tsv", sep="\t", index=False)
     np.savez_compressed(out/f"pb{sfx}.npz", counts=counts.astype(np.int32), measured=mask, genes=genes.astype(str))
-    rep = dict(min_cells=MIN, columns=len(cd), nodes=int(cd.node.nunique()), units=int(cd.unit.nunique()), cells=int(cd.cells.sum()),
+    rep = dict(level=LEVEL, min_cells=MIN, columns=len(cd), nodes=int(cd.node.nunique()), units=int(cd.unit.nunique()), cells=int(cd.cells.sum()),
                columns_per_node=cd.node.value_counts().to_dict())
     (out/f"pb_summary{sfx}.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1)); print("PASS comm_pb")
