@@ -15,7 +15,7 @@
 
 - 远端 `origin/main` 位于 `5b164295`；已拉取远端并在临时 worktree（`tmp-ws1-audit-20261223`）中操作，未动本机脏克隆。
 - 服务器无并行会话执行 `panpairs` 后续；`Project_v5/runs/20261223_ici_atlas_v2_p0_p2_recheck_v1` 与 Slurm 作业 `p11scib`/`p13*` 在执行 ICI v2 重查，已严格隔离不触碰。
-- 核对 `/data4` 组配额余量约 523 GiB（G-22）；核对既有 9 套空间面板基因表，确认 Xenium 5K 完整覆盖 ISG 与上游配体（`IFNG`、`IFNB1`、`IFNL1`）及 `CA9`/`SLC2A1`/`BNIP3`，缺 `HILPDA`/`SPP1`；CosMx 1k 含 `HILPDA`/`SPP1`/`IFNG`/`IFNB1`，缺 `CA9`/`BNIP3`。
+- 核对主数据卷组配额余量约 523 GiB（G-22）；核对既有 9 套空间面板基因表，确认 Xenium 5K 完整覆盖 ISG 与上游配体（`IFNG`、`IFNB1`、`IFNL1`）及 `CA9`/`SLC2A1`/`BNIP3`，缺 `HILPDA`/`SPP1`；CosMx 1k 含 `HILPDA`/`SPP1`/`IFNG`/`IFNB1`，缺 `CA9`/`BNIP3`。
 
 ## 执行记录与验证
 
