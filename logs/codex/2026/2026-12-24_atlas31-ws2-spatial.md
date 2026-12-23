@@ -1,0 +1,98 @@
+# 2026-12-24｜Atlas31 L4 v1.4 WS2 空间验证（WEHI 第二台空间服务器）
+
+## 用户要求
+
+在 WEHI 上启动 WS2：对 panpairs 与 WS1 审计锁定的两项生物学问题，用单细胞/高分辨空间数据区分
+**多谱系共同应答／共享组织梯度 vs 局部空间微环境富集**。
+先做阶段 0（只读盘点与面板基因核对，严禁读取坐标或计算邻近统计量），整理队列清单与预登记草案交用户确认；
+确认后提交预登记并投递 Slurm 作业。两条主线：Track 2A（ISG 弥漫 vs 局灶、I/II 型双轴、上游配体溯源、增殖对照）、
+Track 2B（HYPO 两步法：共享梯度 vs 梯度内残余局部富集）。
+
+## 开始前的项目状态
+
+- `origin/main` = `81a5a4ce`。本地 clone 落后 435 个提交且有 3 处未提交修改（`scripts/v7_cm_blisa/jobs/*.sbatch` ×2、未跟踪 `scripts/nmf_benchmark/`），
+  按 G-01/G-30 全部内容读自 `origin/main`，写入用 `origin/main` 的临时 worktree。
+- G-02 并行会话检查：仓库内无 WS2 相关提交、`runs/` 无 WS2 目录、日志无相关条目 → 无人重复。
+- 上游：panpairs（12-23）与 WS1 审计（12-23）均已完成并推送；P3 第五步空间邻近 0/2 通过，教训写成 G-43。
+
+## 已读卡片与文档
+
+卡片：`gene-space`、`annotation`、`modules`、`stats`、`server`（全部读自 `origin/main`）。
+文档：`GUARDRAILS.md`、`docs/WEHI_SERVER_WORKFLOW.md`、`scripts/wehi_xenium/README.md`、
+`runs/20261223_atlas31_panpairs.md`、`runs/20261223_atlas31_ws1_audit.md`、
+`docs/ATLAS31_V14_SPATIAL_PROXIMITY_PREREG_20261223.md`、`runs/20261222_atlas31_v14_downstream.md`（P3 第五步与失败/修正全节）、
+复用参考代码 `scripts/atlas31_v14/spatial_prox.py`、`spatial_control_genes.py`、`spatial_combine.py`，
+以及 `scripts/F9_spatial_replication_RCC_MEL_v1/10_annotate_panel.py`（通用面板注释器）。
+
+## 阶段 0：只读盘点与面板核对
+
+读取范围限于：面板 `var` 基因名表、`obs` 列名与分类标签计数、既有 S0 关口聚合表、QC 汇总表、迁移清单。
+**未读取任何空间坐标，未计算任何邻近统计量。**
+
+完整结果见[预登记附录](../../../docs/ATLAS31_V14_WS2_SPATIAL_PANPAIRS_PREREG_20261224.md)。关键发现：
+
+1. **逐细胞标签只有 TNBC 现成。** `20261216_spatial_layered_annotation_v1` 与 `atlas31_v14_spatial_20261223` 均**未迁移**到 WEHI
+   （12-09/12-10 的 43 项迁移早于这两次运行）。本机只有 `20261209_spatial_tierB_TNBC_pilot_v1/annot/cells_pred_PRIVATE.pkl`。
+   重跑所需的一切都在本机（S0 参考 461 MB + 9 个面板关口 + 仓库内通用注释器），**不需要再向旧服务器要数据**；
+   新增前置步骤 WS2-0 重跑 RCC / MEL / CRC-CosMx / PDAC-CosMx 的逐细胞 S0 类预测。
+2. **两半 HYPO 代理在成像平台上严格互斥**：HILPDA 与 SPP1 不在本机任何 Xenium 5K 面板（16 个本机来源逐一核对，唯一例外 GSE350571 有 SPP1）；
+   CA9 与 BNIP3 不在任何 CosMx 面板。`SLC2A1 & BNIP3` 与 `CA9`/`CA9 & FAP` 在三套 Xenium 5K 上确实全含，证实 WS1 的判断。
+3. **CRC Visium HD（全转录组 18,085 基因）是唯一两半都有的数据集**，升格为本轮唯一桥接数据集（仍只作描述，8 µm bin 不是细胞）。
+4. **独立非循环缺氧核心在 CosMx 上塌缩**：PDAC/NSCLC CosMx 只有 `NDRG1`（缺 LDHA/PGK1/ADM），CRC CosMx 有 3/4（缺 ADM）；
+   PDAC CosMx 另有 `Malignant` 经 S0 判为不可测 → **Track 2B 第一步在 PDAC CosMx 上无法进行**，该面板只进第二步。
+5. **角蛋白门控不对称**：KRT8/18/19 在 RCC/MEL 5K 完全缺失（只有 EPCAM）；TNBC 只有 5101 子集（≈2.90M/3.25M 细胞）有；
+   三套 CosMx 全有且另带 `Mean.PanCK` 蛋白通道（正是 WS1 要求湿实验用的 Pan-CK 门控）。
+   → WS1 那条 39% 角蛋白发现只能在 TNBC 上复现；RCC/MEL 改用 EPCAM + 上皮距离替代扣除，三档一并报。
+6. **ISG15 不在任何 Xenium 5K 面板**（I 型集定为 6 基因）；CosMx 的 I 型只剩 IFIT1/MX1/OAS1（CRC 另有 IFIT3），
+   II 型缺 CXCL11/GBP1，缺 IFNL1，缺 MCM2。IFNG/IFNB1 在 CosMx 都有。
+7. **患者键质量参差**：MEL 的 15 个键是 region；**PDAC CosMx 的 8 个键是 `unknown_slide*`，其中 slide5/5b2/5b3 很可能是同一张切片的三段**，独立单元 ≤6。
+   RCC 的 Post-ICB 单元确认只有一个（50,324 细胞），按既有规格排除出主检验。
+8. **T 细胞细类可测性局限**：没有任何面板有经 S0 验证的广义 CD8T 类；`T_NK_other` 在除 TNBC 外的四个面板上都不可测（F1 .59–.63），
+   CD8 侧分母系统性偏窄；TNBC 则是 `CD8T_Tex` 不可测。
+9. **本机 5K 库另有 16 个来源 / 173 切片 / 18.9M 细胞 / 9 个癌种**（含 GSE343070 PDAC 66 切片带作者注释），
+   但 `obs` 只有 `sample_id`、无患者键、S0 未单独关口 → 单列为 WS2b，不进本轮。
+10. `raw/` 里 **S20_GSE299786、S21_GSE287472、S22_GSE299886、S23_GSE328481、V01_GSE273952 五套尚无 processed h5ad**
+    （V01 的处理版在迁移集 `GSE273952` 中存在）。
+11. 资源：labshare 已用 88%（剩约 1.3 TB）、inode 1%、本项目目录 670,685 个文件（对照 2M 上限）
+    → 运行目录写 scratch，仅聚合快照进 labshare 与仓库。
+    Slurm 无 `TimeLimit=UNLIMITED` 作业排在前（G-39 通过）；本账户基线 73 个线程。
+    `${PC_SPATIAL_ENV}` 依赖齐备（sklearn 1.9.1、scipy 1.17.1、numpy 2.4.6、pandas 2.3.3、anndata 0.12.19、h5py）。
+
+## 预登记的设计决定（用户 2026-12-24 确认）
+
+- 正式检验范围：TNBC、RCC（排 Post-ICB 单元）、MEL（按区域）、CRC CosMx（分 pMMR/dMMR）、PDAC CosMx（仅第二步）；
+  CRC Visium HD 作描述性桥接。排除 NSCLC He2022 CosMx（缺 FAP/CA9/LDHA/PGK1 且仅 5 患者）与本机 5K 库。
+- **maxT 按平台 × track 分别校正**（G-40）：TNBC 44 患者 vs PDAC ≤6 单元相差近 8 倍，共用一个 maxT 会把阈值推到最小组的零分布上，
+  P3.5 的 CM03 正是这样失败的。
+- **G-43 对照 30 个基因、四个半径（15/30/50/80 µm）全做**；主判据用**基因级**聚合 95 分位，同时报 (基因×患者) 级严格版
+  （修补 P3.5 只在 30 µm 算对照的缺口，并执行其修正 9 的两版并报要求）。
+- 置换 p 按 G-19 报下限与 nboot；关联检验只解读置换 p 与匹配基因零分布 p（G-10）。
+
+## 修改过的文件
+
+- 新增 `docs/ATLAS31_V14_WS2_SPATIAL_PANPAIRS_PREREG_20261224.md`（预登记 + 阶段 0 附录），**在读取任何坐标之前提交并推送**（G-11）。
+- 新增本任务日志；更新 `logs/daily/2026/2026-12-24.md`。
+
+## 验证
+
+- G-30 路径扫描：预登记与日志中无绝对路径、主机名、用户名、患者行。
+- 预登记推送后才开始 WS2-0 注释与任何坐标读取。
+
+## 未验证内容
+
+- 本次提交时尚无任何真实空间计算结果；脚本、合成单元测试与 Slurm 作业在预登记推送之后交付。
+
+## 尚未解决的问题
+
+- 本机 5K 库（WS2b）的患者键需要从 GEO 元数据另行构建，S0 关口也需对这些来源补跑。
+- `raw/` 中五套未入库数据集的处理优先级待定。
+
+## 建议的下一步
+
+1. 写 `scripts/atlas31_v14/ws2_spatial_*.py` 与合成单元测试（网格分解、两步梯度条件置换、G-43 全半径对照）。
+2. 单测全通过后投递 WS2-0 注释作业（RCC / MEL / CRC-CosMx / PDAC-CosMx），再投 Track 2A / 2B 主作业。
+3. 完成后写 `runs/20261224_atlas31_ws2_spatial.md` 与 `runs/snapshots/20261224_ws2_spatial/`。
+
+## 建议的 Git commit message
+
+`Pre-register Atlas31 v1.4 WS2 spatial separation of shared gradient vs local enrichment`
