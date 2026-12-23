@@ -1,0 +1,16 @@
+{
+ "candidates": 21,
+ "passed": 5,
+ "partial": 11,
+ "failed": 5,
+ "replicated": 13,
+ "beats_both_end_null": 17,
+ "median_null_shift": -0.0461,
+ "by_criterion": {
+  "c1_sign_size": 19,
+  "c2_maxT": 5,
+  "c3_beats_matched_null": 17,
+  "c4_three_sources": 19,
+  "c5_hb_low": 21
+ }
+}
