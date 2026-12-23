@@ -20,6 +20,9 @@
 - **G-36 给簇命名不能只看 one-vs-rest 差异基因，还要看标志基因的绝对阳性率**。原因：某个谱系在群内占多数时，它的共有标志（如 `CD1C`、`FCER1A`、`CLEC10A`）在 one-vs-rest 里会被洗掉，2026-12-21 的审计发现多个高表达 cDC2 核心基因的簇被命名成了 MonoLike 或 MacLike。检查方法：命名表里同时列出谱系面板的检出率。→ `runs/20261221_atlas31_dc_cdc2_disappearance_audit.md`
   - 状态：现行。失效条件：无，长期有效。
 
+- **G-48 引用 L4 v1.4 簇名里的基因或状态前，先看 `marker_support`**。只标“近邻”的簇，命名基因只比最近邻簇高，不代表在整个谱系里突出。主分析中有两个：`B_7`（B_Memory_HOPX）和 `Plasma_1`（Plasma_IEG_NR4A1）。`Plasma_IEG` 节点只含 Plasma_1，不宜解释为浆细胞 IEG 激活。原因：2026-12-24 核对发现，HOPX 和 NR4A1 在这两个簇中都低于同谱系其余细胞。检查方法：同时报告命名基因对最近邻和对其余细胞的 log2FC。→ `logs/codex/2026/2026-12-23_google-drive-share.md`
+  - 状态：现行。失效条件：发布取代 L4 v1.4 的新注释版本。
+
 ## DC 专题
 
 - **G-37 DC 的簇名只描述表达程序，不能换算成亚型数量**。`DC_3` 是 CD1C 相关程序，cDC2-like 与 DC3-like 并列为候选；不能据此报告两者的细胞数，也不能把六个 DC 簇整体归为 cDC2。旧版 `cDC2_CD1C` 名称消失，可由簇边界变化和迁移门槛解释，不代表这群细胞没了。审计建议的 `cDC2_*` 命名**没有采用**：v1.4 改用中性的程序名（如 `DC_Stress_BAG3`、`DC_CD1Cprog_FCN1`），`identity` 列记为 `Unresolved`；分辨率也暂不切换。以 ADR-0009 为准。→ `releases/atlas31_L4_v1.4/README.md`、ADR-0009
