@@ -1,0 +1,101 @@
+"""Combine the WS2 panels: maxT per platform x track (G-40), then the pre-registered verdicts.
+usage: ws2_spatial_combine.py BASE PANEL [PANEL ...]
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ws2_spatial_lib as L  # noqa: E402
+
+B = Path(sys.argv[1]); PANELS = sys.argv[2:]
+OUT = B / "combined"; OUT.mkdir(parents=True, exist_ok=True)
+
+# one maxT family per (platform, track): a family whose smallest group has a far wider null must
+# not raise the threshold for the others (G-40, and the P3.5 CM03 failure).
+fam, tabs = {}, []
+for p in PANELS:
+    plat = L.panel_platform(p)
+    for track, sub in (("2A", "isg"), ("2B", "hypo")):
+        d = B / p / sub
+        f = d / "pooled_null.npz"
+        s = d / "summary.tsv"
+        if s.exists():
+            t = pd.read_csv(s, sep="\t")
+            t.insert(0, "track", track); t.insert(0, "panel", p); t.insert(0, "platform", plat)
+            tabs.append(t)
+        if not f.exists():
+            print("no pooled null for", p, track, flush=True)
+            continue
+        z = np.load(f, allow_pickle=False)
+        if not len(z["obs"]):
+            continue
+        k = (plat, track)
+        fam.setdefault(k, ([], [], []))
+        fam[k][0].extend(z["obs"].tolist())
+        fam[k][1].extend(list(z["null"]))
+        fam[k][2].extend([f"{p}|{s_}" for s_ in z["keys"]])
+
+mt = []
+for (plat, track), (obs, null, lab) in sorted(fam.items()):
+    t = L.maxt(obs, null, lab)
+    t.insert(0, "track", track); t.insert(0, "platform", plat)
+    t["family_tests"] = len(obs)
+    mt.append(t)
+if mt:
+    MT = pd.concat(mt, ignore_index=True)
+    MT[["panel", "track_tag", "rest"]] = MT.test.str.split("|", n=2, expand=True)
+    MT.round(5).to_csv(OUT / "maxT.tsv", sep="\t", index=False)
+    print(MT[["platform", "track", "test", "pooled_obs", "maxT_p", "family_null_q95",
+              "family_tests"]].round(4).to_string(index=False), flush=True)
+else:
+    MT = pd.DataFrame(columns=["platform", "track", "test", "maxT_p"])
+
+T = pd.concat(tabs, ignore_index=True) if tabs else pd.DataFrame()
+if len(T):
+    T.round(4).to_csv(OUT / "panel_summary.tsv", sep="\t", index=False)
+
+    # pre-registered four criteria, evaluated at every radius; the main radius is 30 um
+    def key(r):
+        rest = []
+        for c in ("programme", "lineage_a", "lineage_b", "proxy"):
+            if c in T.columns and pd.notna(getattr(r, c, np.nan)):
+                rest.append(str(getattr(r, c)))
+        return f"{r.panel}|{r.track}|" + "|".join(rest) + f"|{r.radius}"
+    mp = dict(zip(MT.test, MT.maxT_p)) if len(MT) else {}
+    rows = []
+    for r in T.itertuples():
+        tag2a = f"{r.panel}|2A|{getattr(r, 'programme', '')}|{getattr(r, 'lineage_a', '')}|" \
+                f"{getattr(r, 'lineage_b', '')}|{r.radius}"
+        tag2b = f"{r.panel}|2B|{getattr(r, 'proxy', '')}|{r.radius}"
+        pm = mp.get(tag2a, mp.get(tag2b, np.nan))
+        c1 = bool(r.median_log2_enrich > 0) if pd.notna(r.median_log2_enrich) else False
+        c2 = bool(pm < .05) if pd.notna(pm) else False
+        c3 = bool(r.beats_control_gene) if pd.notna(r.beats_control_gene) else False
+        c4 = bool(r.frac_units_positive >= .6 and r.units_positive >= 3) \
+            if pd.notna(r.frac_units_positive) else False
+        rows.append(dict(platform=r.platform, panel=r.panel, track=r.track, radius=r.radius,
+                         test=key(r), maxT_p=pm,
+                         c1_positive=c1, c2_maxT=c2, c3_beats_control_gene=c3, c4_units=c4,
+                         c3_strict_gene_unit=bool(r.beats_control_gene_unit)
+                         if pd.notna(r.beats_control_gene_unit) else None,
+                         criteria_passed=int(c1) + int(c2) + int(c3) + int(c4),
+                         panel_pass=bool(c1 and c2 and c3 and c4)))
+    V = pd.DataFrame(rows)
+    V.round(4).to_csv(OUT / "verdicts.tsv", sep="\t", index=False)
+    main = V[V.radius == L.R_MAIN]
+    print(main.to_string(index=False), flush=True)
+    verdict = {}
+    for t, g in main.groupby("track"):
+        n = int(g.panel_pass.sum())
+        verdict[t] = dict(panels_tested=int(g.panel.nunique()), tests=int(len(g)),
+                          tests_pass=n,
+                          verdict="spatially supported" if n >= 2 else
+                                  ("partial" if n == 1 else "not supported"))
+    (OUT / "complete.json").write_text(json.dumps(verdict, indent=1, ensure_ascii=False))
+    print(json.dumps(verdict, indent=1), flush=True)
+print("PASS ws2_spatial_combine", flush=True)
