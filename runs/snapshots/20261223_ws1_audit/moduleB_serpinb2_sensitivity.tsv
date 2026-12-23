@@ -1,0 +1,6 @@
+test	mode	codes	n	sources	largest	positive	mean	omit_min	omit_max	p
+MonoMac_Hypoxia_plus_SERPINB2	main	12	375	30	0.082667	11	0.450122	0.421928	0.505504	0.000100
+MonoMac_Hypoxia_plus_SERPINB2	primary	8	297	22	0.104377	7	0.349415	0.318180	0.422058	NA
+MonoMac_Hypoxia_plus_SERPINB2	depth50	8	218	20	0.133028	7	0.429068	0.398064	0.536047	NA
+MonoMac_Hypoxia_plus_SERPINB2	multi	11	360	29	0.086111	10	0.437103	0.404787	0.496722	NA
+MonoMac_Hypoxia_plus_SERPINB2	one	12	375	30	0.082667	11	0.451794	0.420476	0.511535	NA

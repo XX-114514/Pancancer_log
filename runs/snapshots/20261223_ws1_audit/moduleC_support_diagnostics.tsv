@@ -1,0 +1,5 @@
+observed	n_keys	codes	sources	med_den_mono	med_den_fib	med_depth	frac_primary	frac_recorded_pid	frac_fresh	treatments	technologies
+neither	121	12	26	127.0000	137.0000	78.0000	0.8760	0.1736	0.2479	"{""mixed"": 1, ""on_or_after_treatment"": 8, ""unknown"": 66, ""untreated_or_pretreatment"": 46}"	"{""10x"": 52, ""scRNA (see source registry)"": 69}"
+myeloid_only	107	11	27	241.0000	70.0000	69.0000	0.8972	0.2991	0.4299	"{""mixed"": 2, ""on_or_after_treatment"": 6, ""unknown"": 42, ""untreated_or_pretreatment"": 57}"	"{""10x"": 48, ""scRNA (see source registry)"": 59}"
+fib_only	10	7	7	227.0000	346.0000	95.0000	0.7000	0.1000	0.4000	"{""unknown"": 7, ""untreated_or_pretreatment"": 3}"	"{""10x"": 7, ""scRNA (see source registry)"": 3}"
+both	137	12	30	332.0000	227.0000	169.0000	0.7518	0.2190	0.4672	"{""mixed"": 8, ""on_or_after_treatment"": 4, ""unknown"": 54, ""untreated_or_pretreatment"": 71}"	"{""10x"": 64, ""scRNA (see source registry)"": 73}"

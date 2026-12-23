@@ -1,0 +1,8 @@
+oncotree	source	n_keys	both	myeloid_only	fib_only	neither	med_den_mono	med_den_fib	sites	treatments	fresh_frozen	technologies
+BRCA	GSE161529	27	9	8	0	10	203.0000	126.0000	"{""metastatic_site"": 1, ""mixed"": 2, ""primary_organ_site"": 24}"	"{""untreated_or_pretreatment"": 27}"	"{""unknown"": 27}"	"{""scRNA (see source registry)"": 27}"
+BRCA	GSE176078	24	4	8	0	12	124.5000	216.5000	"{""primary_organ_site"": 24}"	"{""unknown"": 24}"	"{""unknown"": 24}"	"{""10x"": 24}"
+BRCA	GSE305078	31	17	8	1	5	383.0000	190.0000	"{""primary_organ_site"": 31}"	"{""untreated_or_pretreatment"": 31}"	"{""fresh"": 31}"	"{""scRNA (see source registry)"": 31}"
+COADREAD	GSE132465	11	5	4	0	2	195.0000	68.0000	"{""primary_organ_site"": 11}"	"{""unknown"": 11}"	"{""cryopreserved_or_frozen"": 11}"	"{""scRNA (see source registry)"": 11}"
+COADREAD	GSE178341	24	9	10	0	5	178.5000	37.5000	"{""primary_organ_site"": 24}"	"{""untreated_or_pretreatment"": 24}"	"{""fresh"": 24}"	"{""scRNA (see source registry)"": 24}"
+COADREAD	GSE188711	6	2	1	0	3	215.0000	96.0000	"{""primary_organ_site"": 6}"	"{""untreated_or_pretreatment"": 6}"	"{""unknown"": 6}"	"{""scRNA (see source registry)"": 6}"
+COADREAD	GSE205506	13	6	4	0	3	123.5000	88.0000	"{""primary_organ_site"": 13}"	"{""mixed"": 2, ""on_or_after_treatment"": 6, ""untreated_or_pretreatment"": 5}"	"{""unknown"": 13}"	"{""10x"": 13}"

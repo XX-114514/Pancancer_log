@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETE",
+  "prereg": "docs/ATLAS31_V14_WS1_AUDIT_PREREG_20261223.md",
+  "cells_admit_total": 2152883,
+  "cells_fib_admit": 186468,
+  "cells_mono_admit": 405408,
+  "genes_audited": 29,
+  "baseline_hypo_replicated": {
+    "codes": 12,
+    "n": 375,
+    "mean": 0.5107745838671024
+  },
+  "gate_a_verdict": "CAUTION",
+  "fib_ca9_purity": {
+    "cells": 5280,
+    "fib_clean_frac": 0.5865530303030303,
+    "fib_strict_frac": 0.21950757575757576,
+    "any_epi_core_frac": 0.06136363636363636,
+    "epi_panel_ge2_frac": 0.39015151515151514
+  },
+  "clean_support": {
+    "raw_baseline": {
+      "n_keys": 375,
+      "codes": 12,
+      "neither": 121,
+      "right_only": 10,
+      "left_only": 107,
+      "both": 137
+    },
+    "fib_clean": {
+      "n_keys": 375,
+      "codes": 12,
+      "neither": 126,
+      "right_only": 5,
+      "left_only": 118,
+      "both": 126
+    },
+    "fib_strict": {
+      "n_keys": 350,
+      "codes": 11,
+      "neither": 119,
+      "right_only": 2,
+      "left_only": 141,
+      "both": 88
+    }
+  }
+}

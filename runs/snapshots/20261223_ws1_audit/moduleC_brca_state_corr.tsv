@@ -1,0 +1,7 @@
+	MonoMac_Hypoxia	FibMural_Hypoxia	MonoMac_Inflammation	FibMural_Inflammation	MonoMac_ISG	FibMural_ISG
+MonoMac_Hypoxia	1.0000	0.5079	0.3629	0.3338	-0.0636	0.1361
+FibMural_Hypoxia	0.5079	1.0000	0.2426	0.4098	0.0616	0.2124
+MonoMac_Inflammation	0.3629	0.2426	1.0000	0.3070	0.0931	0.1523
+FibMural_Inflammation	0.3338	0.4098	0.3070	1.0000	-0.0077	0.1964
+MonoMac_ISG	-0.0636	0.0616	0.0931	-0.0077	1.0000	0.6625
+FibMural_ISG	0.1361	0.2124	0.1523	0.1964	0.6625	1.0000
