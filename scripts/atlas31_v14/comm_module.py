@@ -1,6 +1,7 @@
 """Module-internal communication tests, per docs/ATLAS31_V14_CM07_COMMUNICATION_PREREG_20261223.md.
 Family A (upstream interferon ligands) gets its own maxT; family B (everything) is corrected per node pair (G-40).
-usage: comm_module.py BASE MODULE MIN_CELLS"""
+usage: comm_module.py BASE MODULE MIN_CELLS [state|cluster]
+A module name such as CM01 exists in more than one design, so the design is taken from where it passes all four gates."""
 import itertools
 import json
 import sys
@@ -11,7 +12,14 @@ import pandas as pd
 B = Path(sys.argv[1]); MOD = sys.argv[2]; MIN = int(sys.argv[3])
 C = B/f"comm_{MOD}_min{MIN}"; C.mkdir(exist_ok=True)
 rd0 = lambda f, **k: pd.read_csv(f, sep="\t", **k)
-design = "state" if MOD in rd0(B/"state/gate.tsv", index_col=0).index else "cluster"
+def which_design():
+    if len(sys.argv) > 4:
+        return sys.argv[4]
+    p = [d for d in ("identity", "state", "cluster")
+         if MOD in (g := rd0(B/d/"gate.tsv", index_col=0)).index and bool(g.pass_all[MOD])]
+    assert len(p) == 1, f"{MOD} passes the gates in {p}; name the design explicitly"
+    return p[0]
+design = which_design()
 sfx = ("" if design == "state" else f"_{design}") + ("" if MIN == 20 else f"_min{MIN}")
 PB = B/"comm"/f"pb{sfx}.npz"; PBC = B/"comm"/f"pb_columns{sfx}.tsv"
 N = 5000; NCTRL = 200; MINU, MINS = 30, 5
@@ -208,7 +216,8 @@ rep = dict(module=MOD, min_cells=MIN, covariate=covar, members=len(nodes),
            familyB_perpair_sig=int((t[t.family == "B"].maxT_pair_p < .05).sum()) if len(t) else 0,
            findings=int(t.finding.sum()) if len(t) else 0,
            marker_flagged=int(t.marker.sum()) if len(t) else 0,
-           median_rho_by_pair=t.groupby(["sender", "receiver"]).rho.median().round(4).to_dict() if len(t) else {},
+           median_rho_by_pair={f"{a}->{b}": round(float(v), 4) for (a, b), v in
+                               (t.groupby(["sender", "receiver"]).rho.median().items() if len(t) else [])},
            findings_no_ambient=int((t.finding & ~t.ambient).sum()) if len(t) else 0,
            abs_rho_q95=round(float(np.quantile(np.abs(t.rho), .95)), 4) if len(t) else None,
            control_pairs_sampled=len(pick), control_pairs_tested=int(c.groupby(["sender", "receiver"]).ngroups) if len(c) else 0,

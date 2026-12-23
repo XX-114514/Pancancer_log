@@ -1,0 +1,22 @@
+{
+ "module": "CM07",
+ "min_cells": 20,
+ "covariate": null,
+ "members": 10,
+ "pairs_possible": 86,
+ "pairs_tested": 18,
+ "tests_total": 21845,
+ "tests_familyA": 18,
+ "familyA_null_q95": 0.5132,
+ "familyA_maxT_sig": 1,
+ "familyB_global_null_q95": 0.7138,
+ "familyB_global_sig": 0,
+ "familyB_perpair_sig": 155,
+ "findings": 110,
+ "findings_no_ambient": 94,
+ "abs_rho_q95": 0.3407,
+ "control_pairs_sampled": 200,
+ "control_pairs_tested": 41,
+ "control_abs_rho_q95": 0.2766,
+ "control_perpair_sig": 13
+}

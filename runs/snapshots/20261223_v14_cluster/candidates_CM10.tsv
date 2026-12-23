@@ -1,0 +1,18 @@
+module	family	sender	receiver	interaction	pathway	rho	perm_p	units	sources	tnk_sender	isg	marker	ambient	pair_null_q95	maxT_pair_p	maxT_familyA_p	maxT_global_p	sources_same_sign	sources_ge10	finding	random_abs_q95	random_median_rho	lr_median_rho	beats_random
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemraLike_CX3CR1	NECTIN2_TIGIT	NECTIN	-0.3754	0.0002	167	25	False	False	False	False	0.2987	0.0004		1.0	5.0	5.0	True	0.2637	0.0987	0.0653	True
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemLike_PTGDR	ICAM2_ITGAL_ITGB2	ICAM	0.4124	0.0002	145	24	False	False	False	False	0.332	0.0014		1.0	5.0	5.0	True	0.1728	0.0451	0.0323	True
+CM10	B	NKILC_CD16NKLike_FCGR3A	CD8T_TemraLike_CX3CR1	IL10_IL10RA_IL10RB	IL10	0.4799	0.0002	89	14	False	False	False	False	0.4026	0.0014		1.0	2.0	2.0	True	0.2156	0.0577	0.0513	True
+CM10	B	NKILC_CD16NK	MonoMac_ClassicalMono_FCN1	APOA1_ABCA1	ApoA	0.3837	0.0002	143	18	False	False	False	False	0.3176	0.002		1.0	5.0	5.0	True	0.2843	0.0904	0.0561	True
+CM10	B	CD4T_MemoryLike_GZMK	CD8T_TemraLike_CX3CR1	COL1A2_CD44	COLLAGEN	-0.3004	0.0006	205	28	False	False	False	False	0.2709	0.0102		1.0	5.0	5.0	True	0.1928	0.0591	0.0381	True
+CM10	B	CD8T_TemraLike_CX3CR1	CD4T_MemoryLike_GZMK	CCL28_CCR10	CCL	0.2912	0.0004	205	28	False	False	False	True	0.2717	0.018		1.0	6.0	6.0	True	0.1942	0.0585	0.0393	True
+CM10	B	CD8T_TemraLike_CX3CR1	CD4T_MemoryLike_GZMK	VTN_ITGAV_ITGB1	VTN	0.286	0.0002	205	28	False	False	False	False	0.2717	0.0238		1.0	4.0	4.0	True	0.1942	0.0585	0.0393	True
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemraLike_CX3CR1	SEMA3C_PLXND1	SEMA3	0.3114	0.0006	167	25	False	False	False	False	0.2987	0.0258		1.0	5.0	5.0	True	0.2637	0.0987	0.0653	True
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemraLike_CX3CR1	TNFSF14_LTBR	LIGHT	0.3103	0.0002	167	25	False	False	False	False	0.2987	0.0278		1.0	4.0	4.0	True	0.2637	0.0987	0.0653	True
+CM10	B	CD8T_TemraLike_CX3CR1	CD4T_MemoryLike_S1PR1	LAMA2_ITGA1_ITGB1	LAMININ	0.3401	0.0006	137	21	False	False	False	True	0.3264	0.0282		1.0	3.0	3.0	True	0.2195	0.0768	0.0465	True
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemraLike_CX3CR1	LRRC4_NTNG2	NGL	0.3097	0.0004	167	25	False	False	False	False	0.2987	0.0284		1.0	3.0	3.0	True	0.2637	0.0987	0.0653	True
+CM10	B	CD8T_TemraLike_CX3CR1	CD4T_MemoryLike_GZMK	VTN_PLAUR	VTN	0.2815	0.0048	205	28	False	False	False	False	0.2717	0.0298		1.0	5.0	5.0	True	0.1942	0.0585	0.0393	True
+CM10	B	MonoMac_ClassicalMono_FCN1	CD8T_TemraLike_CX3CR1	ICAM2_ITGAL_ITGB2	ICAM	0.3064	0.0002	167	25	False	False	False	False	0.2987	0.033		1.0	5.0	5.0	True	0.2637	0.0987	0.0653	True
+CM10	B	NKILC_CD16NK	MonoMac_ClassicalMono_FCN1	OSM_LIFR_IL6ST	OSM	0.325	0.0006	143	18	False	False	False	False	0.3176	0.0338		1.0	4.0	4.0	True	0.2843	0.0904	0.0561	True
+CM10	B	CD8T_TemraLike_CX3CR1	MonoMac_ClassicalMono_FCN1	VTN_ITGAV_ITGB1	VTN	0.3048	0.0004	167	25	False	False	False	False	0.2984	0.0364		1.0	4.0	4.0	True	0.2647	0.0911	0.065	True
+CM10	B	CD8T_TemLike_PTGDR	CD4T_TnTcm_TCF7	COL6A3_CD44	COLLAGEN	-0.4061	0.0002	102	16	False	False	False	False	0.3943	0.0364		1.0	3.0	3.0	True	0.1603	0.0152	-0.0311	True
+CM10	B	NKILC_CD16NKLike_FCGR3A	CD8T_TemraLike_CX3CR1	COL4A1_SDC4	COLLAGEN	0.4029	0.0002	89	14	False	False	False	False	0.4026	0.0496		1.0	2.0	2.0	True	0.2156	0.0577	0.0513	True

@@ -1,6 +1,6 @@
 """POST HOC (added after seeing the CM07 scan): is the pair-wide positive shift specific to ligand-receptor pairs?
 Repeats the same scoring with random expression-decile-matched gene pairs that are absent from CellChatDB.
-usage: comm_genenull.py BASE MODULE MIN_CELLS [N_RANDOM]"""
+usage: comm_genenull.py BASE MODULE MIN_CELLS [N_RANDOM] [state|cluster]"""
 import itertools
 import json
 import sys
@@ -13,7 +13,14 @@ NR = int(sys.argv[4]) if len(sys.argv) > 4 else 2000
 C = B/f"comm_{MOD}_min{MIN}"
 rng = np.random.default_rng(20261223)
 rd = lambda f, **k: pd.read_csv(f, sep="\t", **k)
-design = "state" if MOD in rd(B/"state/gate.tsv", index_col=0).index else "cluster"
+def which_design():
+    if len(sys.argv) > 5:
+        return sys.argv[5]
+    p = [d for d in ("identity", "state", "cluster")
+         if MOD in (g := rd(B/d/"gate.tsv", index_col=0)).index and bool(g.pass_all[MOD])]
+    assert len(p) == 1, f"{MOD} passes the gates in {p}; name the design explicitly"
+    return p[0]
+design = which_design()
 sfx = ("" if design == "state" else f"_{design}") + ("" if MIN == 20 else f"_min{MIN}")
 PB = B/"comm"/f"pb{sfx}.npz"; PBC = B/"comm"/f"pb_columns{sfx}.tsv"
 

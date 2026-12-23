@@ -1,0 +1,5 @@
+module	family	sender	receiver	interaction	pathway	rho	perm_p	units	sources	tnk_sender	isg	marker	ambient	pair_null_q95	maxT_pair_p	maxT_familyA_p	maxT_global_p	sources_same_sign	sources_ge10	finding	random_abs_q95	random_median_rho	lr_median_rho	beats_random
+CM09	B	CD4T_Treg_TNFRSF9	CD8T_Cycling_TOP2A	CD40LG_CD40	CD40	0.3786	0.0002	158	28	False	False	False	False	0.3138	0.0014		1.0	4.0	4.0	True	0.2369	0.0742	0.0404	True
+CM09	B	CD4T_TfhTphLike_CXCL13	MonoMac_LAMLike_CHIT1	IGFBP3_TMEM219	IGFBP	0.4178	0.0002	107	18	False	False	False	False	0.3784	0.009		1.0	3.0	3.0	True	0.2193	0.0368	0.0195	True
+CM09	B	CD4T_Treg_TNFRSF9	CD8T_Cycling_TOP2A	CD48_CD244A	CD48	0.3372	0.0002	158	28	False	False	False	False	0.3138	0.0122		1.0	4.0	4.0	True	0.2369	0.0742	0.0404	True
+CM09	B	MonoMac_LAMLike_CHIT1	CD4T_TfhTphLike_CXCL13	MDK_ITGA4_ITGB1	MK	0.3837	0.0002	107	18	False	False	False	False	0.3827	0.0494		1.0	4.0	4.0	True	0.2228	0.0388	0.0254	True

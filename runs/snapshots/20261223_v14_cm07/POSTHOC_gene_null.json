@@ -1,0 +1,9 @@
+{
+ "module": "CM07",
+ "min_cells": 20,
+ "random_pairs_per_node_pair": 2000,
+ "random_median_rho": 0.1326,
+ "lr_median_rho": 0.1157,
+ "random_frac_positive": 0.7973,
+ "lr_frac_positive": 0.8023
+}
