@@ -106,3 +106,9 @@ Drive 上的文件只是供查看和绘图的副本，服务器 run 目录仍是
 - **Plasma_1**：“IEG 状态”证据不足。与 Plasma_0 比有 73 个上调、0 个下调基因；NR4A1、PPP1R15A、DUSP5、DUSP2、KLF6、NFKBIA 对其余均为负（-0.25 到 -0.44），且都低于 Plasma_4。对其余没有任何达标标志。Plasma_0 的中位 UMI 为 3,940、基因数 430，Plasma_1 为 12,337、1,265；差异可能部分来自 Plasma_0 的低复杂度，这是假设，未做降采样验证。FOS、JUN、FOSB、EGR1、IER2、ATF3 不在该计数表的基因列表中，未能核对。
 
 **使用建议（未改 v1.4）**：B_7 按 `B_Memory` 节点使用。`Plasma_IEG` 节点只含 Plasma_1，涉及它的状态或通讯结果不宜解释为浆细胞 IEG 激活。若要改名，需用户决定并另发版本。提点已写入 G-48。
+
+## 续：两个簇的改名方案草案（2026-12-24）
+
+用户要求起草。方案见 [docs/ATLAS31_V14_RENAME_PROPOSAL_20261224.md](../../../docs/ATLAS31_V14_RENAME_PROPOSAL_20261224.md)：B_7 建议改为 B_Memory_SSPN，Plasma_1 建议改为 Plasma_Unresolved_c1。待用户决定，v1.4 未改。
+
+**对上一节的更正**：上一节把 Plasma_1 与 Plasma_0 的差异部分归因于 Plasma_0 低复杂度（当时标为假设）。补查显示，从文库总量中去掉免疫球蛋白基因后，NR4A1 对 Plasma_0 仍为 +1.45，免疫球蛋白占比不能解释该差异；比较所用的 CPM 本身也已按总量归一化。更贴切的描述是 Plasma_0 的即时反应基因偏低，原因未知。
