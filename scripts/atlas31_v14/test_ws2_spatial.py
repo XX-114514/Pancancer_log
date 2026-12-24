@@ -4,11 +4,16 @@ Covers the three areas the plan names: the grid decomposition, the two-step grad
 permutation, and the G-43 all-radius matched control. Each area gets a planted-effect case and a
 null case, plus the regression test for revision R1 (a within-grid permutation is degenerate).
 """
+import json
 import os
+import subprocess
 import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ws2_spatial_lib as L  # noqa: E402
@@ -451,6 +456,163 @@ class Reporting(unittest.TestCase):
         self.assertEqual(L.usable_broad("Mono_Mac", usable), ["Mye_Mono", "Myeloid_other"])
         self.assertEqual(L.usable_broad("EC", usable), [])
 
+
+
+class SharedHypoxiaGradient(unittest.TestCase):
+    """2026-12-25: step 1 read the surrounding malignant cells' core score while step 2 strata on
+    each cell's OWN binary flag, so step 2 was not conditional on the gradient step 1 tested."""
+
+    def test_local_hypoxia_is_a_neighbourhood_mean_of_malignant_cells(self):
+        rng = np.random.default_rng(0)
+        xy = np.column_stack([rng.uniform(0, 400, 600), rng.uniform(0, 400, 600)])
+        mal = np.zeros(600, bool); mal[:300] = True
+        core = np.zeros(600, bool)
+        core[:300] = xy[:300, 0] > 200          # malignant cells hypoxic on the right half
+        core[300:] = True                       # non-malignant own flag: deliberately all positive
+        local = L.local_hypoxia(xy, mal, core, radius=60.0)
+        ok = np.isfinite(local)
+        # the read-out must track the NEIGHBOURHOOD, not the cell's own flag
+        self.assertGreater(np.nanmean(local[ok & (xy[:, 0] > 250)]),
+                           np.nanmean(local[ok & (xy[:, 0] < 150)]) + .5)
+        # every non-malignant cell carries own flag True; on the left their neighbourhood is
+        # hypoxia-negative, so a score near 0 proves the own flag never enters the read-out
+        left_non_mal = local[300:][np.isfinite(local[300:]) & (xy[300:, 0] < 140)]
+        self.assertLess(left_non_mal.mean(), .2, "own all-positive flag leaked into the score")
+
+    def test_local_hypoxia_is_nan_when_malignant_cells_are_too_few(self):
+        xy = np.column_stack([np.arange(200.0), np.zeros(200)])
+        mal = np.zeros(200, bool); mal[:5] = True
+        out = L.local_hypoxia(xy, mal, np.ones(200, bool))
+        self.assertTrue(np.all(np.isnan(out)))
+        self.assertTrue(np.all(np.isnan(L.local_hypoxia(xy, mal.copy(), None))))
+
+    def test_hypoxia_strata_degrade_to_one_constant_level_not_minus_one(self):
+        """an uncuttable gradient must not drop every cell from the stratification"""
+        t, n = L.hypoxia_strata(np.full(500, np.nan))
+        self.assertEqual(n, 0)
+        self.assertTrue(np.all(t == 0), "all -1 would drop every cell from every stratum")
+        g = np.repeat([0.0, 0.5, 1.0], 200)
+        t2, n2 = L.hypoxia_strata(g)
+        self.assertGreaterEqual(n2, 2)
+        self.assertEqual(L.n_levels(t2), n2)
+
+    def test_binary_own_flag_cannot_form_the_gradient_the_prereg_names(self):
+        """the old step-2 variable: tertiles of a 0/1 value can never give three levels"""
+        own = np.repeat([0.0, 1.0], 400)
+        self.assertLessEqual(L.n_levels(L.tertile(own)), 2)
+
+
+class StratifiedControls(unittest.TestCase):
+    """G-43 requires the control to run at the candidate's own aggregation level."""
+
+    def _fixture(self, n=2400, seed=3):
+        rng = np.random.default_rng(seed)
+        xy = np.column_stack([rng.uniform(0, 900, n), rng.uniform(0, 900, n)])
+        pool = np.zeros(n, bool); pool[: n // 2] = True
+        a = ~pool & (rng.random(n) < .5)
+        codes = (xy[:, 0] // 450).astype(int) + 2 * (xy[:, 1] // 450).astype(int)
+        cpos = np.zeros((n, 6), bool)
+        for g in range(6):
+            cpos[:, g] = rng.random(n) < .25
+        return xy, a, pool, codes, cpos, np.array([f"G{g}" for g in range(6)]), rng
+
+    def test_controls_run_through_the_same_strata_as_the_candidate(self):
+        xy, a, pool, codes, cpos, cg, rng = self._fixture()
+        rows = L.stratified_radius_controls(xy, a, pool, cpos, cg, [0, 1, 2], codes,
+                                            (30.0,), 100, rng, "U1", "B1", min_stratum=100)
+        self.assertTrue(rows, "no stratified control rows produced")
+        self.assertTrue(all(d["stratified"] for d in rows))
+        self.assertTrue(all(d["strata"] >= 1 for d in rows))
+        self.assertEqual({d["gene"] for d in rows}, {"G0", "G1", "G2"})
+
+    def test_stratified_and_unstratified_controls_are_not_interchangeable(self):
+        """the two were silently mixed before 2026-12-25; show they differ on the same data"""
+        xy, a, pool, codes, cpos, cg, rng = self._fixture(seed=7)
+        st = L.stratified_radius_controls(xy, a, pool, cpos, cg, [0], codes, (30.0,), 200,
+                                          np.random.default_rng(1), "U1", "B1", min_stratum=100)
+        un = L.radius_controls(xy, a, pool, cpos, cg, [0], (30.0,), 200,
+                               np.random.default_rng(1), "U1", "B1")
+        self.assertTrue(st and un)
+        self.assertEqual(st[0]["gene"], un[0]["gene"])
+        self.assertNotIn("strata", un[0], "the unstratified control reports no strata at all")
+
+    def test_controls_use_each_blocks_own_strata(self):
+        """the control loop sits outside the per-block loop; a leaked `codes` would mis-stratify"""
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "ws2_spatial_hypo.py")).read()
+        self.assertIn("codes_by_block[sec] = codes", src)
+        self.assertIn("codes_by_block[sec], L.RADII", src)
+
+
+class JointVerdict(unittest.TestCase):
+    """Codex counterexample 2026-12-25: one panel with two passing pairs read as replicated."""
+
+    def _panel(self, base, panel, pairs, premise=True):
+        for track, sub in (("2A", "isg"), ("2B", "hypo")):
+            d = base / panel / sub
+            d.mkdir(parents=True, exist_ok=True)
+            rows, obs, keys = [], [], []
+            for name in pairs:
+                prog, la, lb = name
+                r = dict(radius=30.0, median_log2_enrich=1.0, beats_control_gene=True,
+                         beats_control_gene_unit=True, frac_units_positive=.8, units_positive=4)
+                if track == "2A":
+                    r.update(programme=prog, lineage_a=la, lineage_b=lb)
+                    keys.append(f"2A|{prog}|{la}|{lb}|30.0")
+                else:
+                    r.update(proxy=f"raw|mye_{la}|fib_{lb}")
+                    keys.append(f"2B|raw|mye_{la}|fib_{lb}|30.0")
+                rows.append(r); obs.append(1.0)
+            pd.DataFrame(rows).to_csv(d / "summary.tsv", sep="\t", index=False)
+            np.savez(d / "pooled_null.npz", obs=np.array(obs),
+                     null=np.zeros((len(obs), 200)), keys=np.array(keys))
+            if track == "2B":
+                v = [dict(side=s, gradient="vessel_distance", units=5,
+                          median_rho=.4 if premise else -.4,
+                          frac_units_positive=.8 if premise else .2, sections=5)
+                     for s in ("myeloid", "fibroblast")]
+                pd.DataFrame(v).to_csv(d / "step1_verdict.tsv", sep="\t", index=False)
+
+    def _run(self, base, panels):
+        here = os.path.dirname(os.path.abspath(__file__))
+        r = subprocess.run([sys.executable, os.path.join(here, "ws2_spatial_combine.py"),
+                            str(base), *panels], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return json.loads((base / "combined" / "complete.json").read_text())
+
+    def test_one_panel_with_two_passing_pairs_is_not_replicated(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            self._panel(base, "TNBC_Xenium5K",
+                        [("typeI", "Mono_Mac", "CD8T"), ("typeII", "Mono_Mac", "EC")])
+            v = self._run(base, ["TNBC_Xenium5K"])
+            for track in ("2A", "2B"):
+                self.assertEqual(v[track]["panels_tested"], 1)
+                self.assertEqual(v[track]["pairs_pass_on_2plus_panels"], 0)
+                self.assertNotEqual(v[track]["verdict"], "spatially supported")
+
+    def test_the_same_pair_on_two_panels_is_replicated(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            self._panel(base, "TNBC_Xenium5K", pair)
+            self._panel(base, "RCC_Xenium5K", pair)
+            v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
+            self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1)
+            self.assertEqual(v["2A"]["verdict"], "spatially supported")
+
+    def test_track_2b_needs_the_gradient_premise_on_the_same_panel(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            self._panel(base, "TNBC_Xenium5K", pair, premise=False)
+            self._panel(base, "RCC_Xenium5K", pair, premise=False)
+            v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
+            self.assertEqual(v["2B"]["pairs_pass_on_2plus_panels"], 0,
+                             "residual enrichment claimed where no gradient was established")
+            self.assertEqual(v["2B"]["gradient_premise_panels"], [])
+            self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1,
+                             "the 2B premise must not gate track 2A")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

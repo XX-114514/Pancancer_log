@@ -84,6 +84,7 @@ for gname, gate_mask in GATES.items():
         poolf = (pred == "Str_CAF_matrix") & gate_mask
         b_all = poolf & FIB[fk]
         per_unit = {r: {} for r in L.RADII}
+        codes_by_block = {}          # the control loop below must reuse each block's OWN strata
         for sec in pd.unique(sec_of):
             i = np.flatnonzero(sec_of == sec)
             d_xy = xy[i]
@@ -96,17 +97,11 @@ for gname, gate_mask in GATES.items():
                 dist = L.vessel_distance(d_xy, vm)
                 bins = L.bin_index(dist)
                 mal = pred[i] == "Malignant"
-                if mal.sum() >= L.MIN_CELLS_SECTION:
-                    tree = cKDTree(d_xy[mal])
-                    nb = tree.query_ball_point(d_xy, 50.0)
-                    hc = hypo_core[i][mal].astype(float)
-                    local = np.array([hc[v].mean() if len(v) else np.nan for v in nb])
-                else:
-                    local = np.full(len(i), np.nan)
+                local = L.local_hypoxia(d_xy, mal, hypo_core[i])
                 for side, flag, lin in (("myeloid", a_all[i], broad[i] == "Mono_Mac"),
                                         ("fibroblast", b_all[i], pf)):
                     for gradname, gbins in (("vessel_distance", bins),
-                                            ("independent_hypoxia", L.tertile(local))):
+                                            ("independent_hypoxia", L.hypoxia_strata(local)[0])):
                         r1 = L.gradient_step1(flag, gbins, lin, L.NPERM_GRAD, rng)
                         if r1 is None:
                             continue
@@ -129,23 +124,26 @@ for gname, gate_mask in GATES.items():
                 comp = np.zeros(len(i), int)
             dens = L.tertile(np.asarray([len(v) for v in cKDTree(d_xy).query_ball_point(d_xy, 50.0)],
                                         float))
-            hyp = L.tertile(hypo_core[i].astype(float)) if hypo_core is not None else np.zeros(len(i), int)
+            # the same independent gradient step 1 tests, so step 2 is genuinely conditional
+            hyp, hyp_levels = L.hypoxia_strata(
+                L.local_hypoxia(d_xy, pred[i] == "Malignant", hypo_core[i] if hypo_core is not None else None))
             # R2 ladder: rung chosen by cell counts alone, and reported for every test
             rung, codes, n_test = L.choose_rung(bins, comp, dens, hyp, a, b, pf)
+            codes_by_block[sec] = codes
             for r in L.RADII:
                 res = L.stratified_step2(d_xy, a, b, pf, codes, r, L.NPERM, rng)
                 if res is None:
                     step2_rows.append(dict(proxy=tag, gate=gname, mye=mk, fib=fk, radius=float(r),
                                            block=str(sec), unit=unit, a_cells=int(a.sum()),
                                            b_cells=int(b.sum()), b_lineage=int(pf.sum()),
-                                           rung=rung, testable_strata=n_test, strata=0,
+                                           rung=rung, hypo_levels=hyp_levels, testable_strata=n_test, strata=0,
                                            log2_enrich=np.nan, p_block=np.nan,
                                            nperm=L.NPERM, status="no_testable_stratum"))
                     continue
                 step2_rows.append(dict(proxy=tag, gate=gname, mye=mk, fib=fk, radius=float(r),
                                        block=str(sec), unit=unit, a_cells=int(a.sum()),
                                        b_cells=int(b.sum()), b_lineage=int(pf.sum()),
-                                       rung=rung, testable_strata=n_test,
+                                       rung=rung, hypo_levels=hyp_levels, testable_strata=n_test,
                                        strata=res["strata"], log2_enrich=res["pooled_log2_enrich"],
                                        p_block=res["p"], nperm=res["nperm"], status="tested"))
                 per_unit[r].setdefault(unit, []).append((res["pooled_log2_enrich"], res["null"]))
@@ -162,9 +160,12 @@ for gname, gate_mask in GATES.items():
             sel, _ = L.control_genes(cpos, cgenes, poolf, target, n=L.N_CTRL)
             print(f"{tag} control target {target:.4f} matched {len(sel)}", flush=True)
             for sec in pd.unique(sec_of):
+                if sec not in codes_by_block:
+                    continue
                 i = np.flatnonzero(sec_of == sec)
-                rows = L.radius_controls(xy[i], a_all[i], poolf[i], cpos[i], cgenes, sel, L.RADII,
-                                         L.NPERM_CTRL, rng, str(unit_of[i][0]), str(sec))
+                rows = L.stratified_radius_controls(xy[i], a_all[i], poolf[i], cpos[i], cgenes,
+                                                    sel, codes_by_block[sec], L.RADII,
+                                                    L.NPERM_CTRL, rng, str(unit_of[i][0]), str(sec))
                 for d in rows:
                     d.update(proxy=tag, gate=gname, mye=mk, fib=fk)
                 ctrl_rows += rows

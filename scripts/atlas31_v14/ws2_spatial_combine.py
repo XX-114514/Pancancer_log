@@ -55,6 +55,26 @@ if mt:
 else:
     MT = pd.DataFrame(columns=["platform", "track", "test", "maxT_p"])
 
+# Track 2B gradient premise per panel (prereg 4.1): on some gradient BOTH the myeloid and the
+# fibroblast side must rise together, by the same unit-level bar the proximity tests use.
+premise = {}
+for panel in PANELS:
+    f = B / panel / "hypo" / "step1_verdict.tsv"
+    premise[panel] = False
+    if not f.exists():
+        continue
+    v = pd.read_csv(f, sep="\t")
+    if not len(v):
+        continue
+    for grad, g in v.groupby("gradient"):
+        sides = {r.side: r for r in g.itertuples()}
+        if len(sides) < 2:
+            continue
+        if all(x.median_rho > 0 and x.frac_units_positive >= .6 and x.units >= 3
+               for x in sides.values()):
+            premise[panel] = True
+print("2B gradient premise per panel:", premise, flush=True)
+
 T = pd.concat(tabs, ignore_index=True) if tabs else pd.DataFrame()
 if len(T):
     T.round(4).to_csv(OUT / "panel_summary.tsv", sep="\t", index=False)
@@ -89,13 +109,36 @@ if len(T):
     V.round(4).to_csv(OUT / "verdicts.tsv", sep="\t", index=False)
     main = V[V.radius == L.R_MAIN]
     print(main.to_string(index=False), flush=True)
+    # Prereg 5: the joint verdict is per PAIR and counts DISTINCT PANELS, not passing rows. The
+    # first version summed panel_pass across all rows of a track, so one panel contributing two
+    # passing pairs read as "spatially supported" (Codex counterexample, 2026-12-25). Track 2B
+    # additionally requires its gradient premise (step 1) on the SAME panel: residual enrichment
+    # inside a gradient is only interpretable where the gradient itself was established.
+    main = main.copy()
+    def col(name):
+        return (main[name].astype(str) if name in main.columns
+                else pd.Series([""] * len(main), index=main.index))
+    main["pair"] = np.where(main.track == "2A",
+                            col("programme") + "|" + col("lineage_a") + "|" + col("lineage_b"),
+                            col("proxy"))
+    main["premise_ok"] = [True if r.track == "2A" else bool(premise.get(r.panel, False))
+                          for r in main.itertuples()]
+    main["pair_pass"] = main.panel_pass & main.premise_ok
+    main.round(4).to_csv(OUT / "verdicts_main_radius.tsv", sep="\t", index=False)
     verdict = {}
     for t, g in main.groupby("track"):
-        n = int(g.panel_pass.sum())
+        per_pair = (g[g.pair_pass].groupby("pair").panel.nunique().sort_values(ascending=False))
+        n = int((per_pair >= 2).sum())
         verdict[t] = dict(panels_tested=int(g.panel.nunique()), tests=int(len(g)),
-                          tests_pass=n,
-                          verdict="spatially supported" if n >= 2 else
-                                  ("partial" if n == 1 else "not supported"))
+                          rows_pass=int(g.panel_pass.sum()),
+                          pairs_pass_on_one_panel=int((per_pair == 1).sum()),
+                          pairs_pass_on_2plus_panels=n,
+                          panels_per_passing_pair={k: int(v) for k, v in per_pair.items()},
+                          gradient_premise_panels=sorted(k for k, v in premise.items() if v)
+                          if t == "2B" else None,
+                          verdict="spatially supported" if n >= 1 else
+                                  ("single-panel only, not replicated"
+                                   if int((per_pair == 1).sum()) else "not supported"))
     (OUT / "complete.json").write_text(json.dumps(verdict, indent=1, ensure_ascii=False))
     print(json.dumps(verdict, indent=1), flush=True)
 print("PASS ws2_spatial_combine", flush=True)

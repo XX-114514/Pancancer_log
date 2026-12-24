@@ -53,6 +53,7 @@ ALL_TARGETS = tuple(sorted(set(ISG_TYPE1 + ISG_TYPE2 + ISG_DESCRIPTIVE + IFN_LIG
                                + HYPO_CORE + VESSEL + EPI_GATE + KERATIN
                                + ("SLC2A1", "BNIP3", "HILPDA", "SPP1", "CA9", "FAP", "COL11A1"))))
 
+HYPO_NB = 50.0        # radius of the malignant neighbourhood the independent hypoxia score is read over
 DIST_BINS = (0.0, 20.0, 50.0, 100.0, 200.0, np.inf)
 
 
@@ -401,6 +402,35 @@ def strata_codes(bins, compartment, density, hypo):
     return np.where(bad, -1, code)
 
 
+def local_hypoxia(xy, mal_mask, core_flag, radius=HYPO_NB):
+    """Prereg 4.1/4.2: the independent, non-circular hypoxia read-out is the SURROUNDING MALIGNANT
+    cells' core-gene score (LDHA/PGK1/NDRG1/ADM, never CA9/HILPDA/SPP1) - a neighbourhood mean, not
+    the cell's own flag. Both steps must read the same variable: step 2 is only a conditional test
+    if it strata on the very gradient step 1 tests. The first version of ws2_spatial_hypo.py used
+    this mean in step 1 but each cell's OWN binary core flag in step 2 (found 2026-12-25), which
+    conditioned on the wrong variable and could not form tertiles from a 0/1 value.
+
+    Returns nan for cells with no malignant neighbour, and nan everywhere when malignant cells are
+    too few to define the gradient at all."""
+    xy = np.asarray(xy, float)
+    mal_mask = np.asarray(mal_mask, bool)
+    if core_flag is None or mal_mask.sum() < MIN_CELLS_SECTION:
+        return np.full(len(xy), np.nan)
+    hc = np.asarray(core_flag, float)[mal_mask]
+    nb = cKDTree(xy[mal_mask]).query_ball_point(xy, radius)
+    return np.array([hc[v].mean() if len(v) else np.nan for v in nb])
+
+
+def hypoxia_strata(local):
+    """tertiles of local_hypoxia for the R2 ladder, degraded to a single constant level (not -1)
+    when the gradient cannot be cut, so the remaining factors still stratify instead of every cell
+    being dropped. Count-based only - never keyed on any effect size (G-11)."""
+    t = tertile(np.asarray(local, float))
+    if n_levels(t) >= 2:
+        return t, int(n_levels(t))
+    return np.zeros(len(t), int), 0
+
+
 def tertile(v, want=3):
     """Tie-aware quantile grouping, -1 for nan. A heavily tied variable (for example the mean of a
     0/1 hypoxia flag over a cell's malignant neighbours, which piles up at 0) cannot be cut with
@@ -488,6 +518,25 @@ def radius_controls(xy, a_mask, pool_mask, cpos, cgenes, sel, radii, nperm, rng,
             o, nm, _ = res
             out.append(dict(gene=str(cgenes[gi]), radius=float(r), block=block, unit=unit,
                             obs=o, null_mean=nm, log2_enrich=log2e(o, nm)))
+    return out
+
+
+def stratified_radius_controls(xy, a_mask, pool_mask, cpos, cgenes, sel, codes, radii, nperm, rng,
+                               unit, block, min_stratum=MIN_CELLS_STRATUM):
+    """G-43 for Track 2B. The candidate there is stratified_step2, so the matched random markers
+    must run through the SAME strata and the same pooling - the first version compared a stratified
+    candidate against an unstratified control (found 2026-12-25), so the two were not comparable and
+    the control percentile did not bound the candidate's own null."""
+    out = []
+    for gi in sel:
+        b = pool_mask & cpos[:, gi]
+        for r in radii:
+            res = stratified_step2(xy, a_mask, b, pool_mask, codes, r, nperm, rng, min_stratum)
+            if res is None:
+                continue
+            out.append(dict(gene=str(cgenes[gi]), radius=float(r), block=block, unit=unit,
+                            strata=res["strata"], log2_enrich=res["pooled_log2_enrich"],
+                            stratified=True))
     return out
 
 
