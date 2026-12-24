@@ -73,6 +73,11 @@ def load_cells(annot_dir, usable):
     keep = (m.pred != "low_depth") & m.x.notna() & m.y.notna()
     row = np.flatnonzero(keep.to_numpy())
     m = m[keep].reset_index(drop=True)
+    # Spatial unit = one patient's tissue inside one section. CRC CosMx multiplexes 2-4 donors per
+    # section (one donor spans up to 4 sections), so looping over sections alone both mislabels the
+    # unit and mixes donors in one permutation pool. Blocking is a no-op where a section holds one
+    # patient, which is every other panel in this round.
+    m["block"] = m.section.astype(str) + "|" + m.patient.astype(str)
     m["broad"] = ""
     for b in ("Mono_Mac", "CD8T", "CD4T", "EC", "Fib"):
         mem = usable_broad(b, usable)
@@ -244,7 +249,7 @@ def control_genes(cpos, cgenes, pool_mask, target, n=N_CTRL, exclude=()):
 
 
 def aggregate(df, value="log2_enrich", unit="unit"):
-    """section values -> per-unit median (the prereg's aggregation order)"""
+    """block values -> per-unit median (the prereg's aggregation order)"""
     return df.groupby(unit)[value].median().dropna()
 
 
@@ -264,7 +269,7 @@ def control_q95(ctrl, value="log2_enrich"):
 
 def grid_decompose(x, y, broad, flag_a, flag_b, lin_a, lin_b, size, nperm, rng,
                    min_cells=MIN_CELLS_GRID, min_lin=10):
-    """Prereg 3.1 component 2: within one section, the grid-level correlation between the two
+    """Prereg 3.1 component 2: within one block, the grid-level correlation between the two
     lineages' programme-positive rates. Null is the R1 grid-pairing permutation.
     Returns None when fewer than 3 grids carry enough cells of both lineages."""
     g = grid_id(x, y, size)
@@ -470,7 +475,7 @@ def stratified_step2(xy, a_mask, b_mask, pool_mask, codes, r, nperm, rng,
                 nperm=nperm, rows=rows, null=pooled_null)
 
 
-def radius_controls(xy, a_mask, pool_mask, cpos, cgenes, sel, radii, nperm, rng, unit, section):
+def radius_controls(xy, a_mask, pool_mask, cpos, cgenes, sel, radii, nperm, rng, unit, block):
     """G-43 at EVERY radius: repeat the main test with each matched random marker. P3.5 only did
     this at 30 um, which left its 15 um observation incomparable."""
     out = []
@@ -481,7 +486,7 @@ def radius_controls(xy, a_mask, pool_mask, cpos, cgenes, sel, radii, nperm, rng,
             if res is None:
                 continue
             o, nm, _ = res
-            out.append(dict(gene=str(cgenes[gi]), radius=float(r), section=section, unit=unit,
+            out.append(dict(gene=str(cgenes[gi]), radius=float(r), block=block, unit=unit,
                             obs=o, null_mean=nm, log2_enrich=log2e(o, nm)))
     return out
 
@@ -531,7 +536,7 @@ def summarise(sections, ctrl, radii=RADII, unit="unit"):
         c = ctrl[ctrl.radius == r] if len(ctrl) else ctrl
         q_gene, q_gene_unit, ng = control_q95(c)
         med = float(per.median()) if len(per) else np.nan
-        out.append(dict(radius=float(r), sections=int(len(g)), units=int(len(per)),
+        out.append(dict(radius=float(r), blocks=int(len(g)), units=int(len(per)),
                         median_log2_enrich=med,
                         units_positive=int((per > 0).sum()),
                         frac_units_positive=float((per > 0).mean()) if len(per) else np.nan,

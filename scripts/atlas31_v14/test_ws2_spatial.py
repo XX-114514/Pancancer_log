@@ -287,7 +287,7 @@ class G43AllRadiusControls(unittest.TestCase):
         xy, pool, cpos, cgenes = self._panel(rng)
         a = rng.random(len(xy)) < .2
         sel, _ = L.control_genes(cpos, cgenes, pool, target=.2, n=8)
-        rows = L.radius_controls(xy, a, pool, cpos, cgenes, sel, L.RADII, 50, rng, "U1", "S1")
+        rows = L.radius_controls(xy, a, pool, cpos, cgenes, sel, L.RADII, 50, rng, "U1", "S1|U1")
         got = {r["radius"] for r in rows}
         self.assertEqual(got, set(L.RADII), "a radius is missing its G-43 control")
         self.assertEqual(len(rows), len(sel) * len(L.RADII))
@@ -368,9 +368,41 @@ class Loading(unittest.TestCase):
             m, row = L.load_cells(d, {"Mye_Mono", "CD8T_Temra", "Str_CAF_matrix"})
         self.assertEqual(len(m), 3)
         self.assertEqual(m.section.tolist(), ["P1", "P2", "P2"])
+        self.assertEqual(m.block.tolist(), ["P1|P1", "P2|P2", "P2|P2"])
         self.assertTrue(m.section_from_patient.all())
         self.assertEqual(row.tolist(), [0, 2, 3])
         self.assertEqual(m.broad.tolist(), ["Mono_Mac", "CD8T", "Fib"])
+
+
+    def test_multiplexed_sections_split_into_one_block_per_patient(self):
+        """CRC CosMx puts 2-4 donors in one section. Looping over sections alone would label the
+        whole section with one donor and mix donors in a single permutation pool."""
+        import tempfile
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as d:
+            pd.DataFrame(dict(cell=list("abcdef"),
+                              patient=["D1", "D1", "D2", "D2", "D3", "D1"],
+                              section=["S1", "S1", "S1", "S1", "S1", "S2"],
+                              x=[1., 2., 3., 4., 5., 6.], y=[1.] * 6,
+                              pred=["Mye_Mono"] * 6,
+                              prob=[.9] * 6)).to_pickle(f"{d}/cells_pred_PRIVATE.pkl")
+            m, _ = L.load_cells(d, {"Mye_Mono"})
+        self.assertEqual(m.section.nunique(), 2)
+        self.assertEqual(m.block.nunique(), 4)
+        self.assertEqual(m.groupby("block").patient.nunique().max(), 1,
+                         "a block must hold exactly one patient")
+
+    def test_blocking_is_a_no_op_for_one_patient_per_section(self):
+        import tempfile
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as d:
+            pd.DataFrame(dict(cell=list("abcd"), patient=["P1", "P1", "P2", "P2"],
+                              section=["P1", "P1", "P2", "P2"],
+                              x=[1., 2., 3., 4.], y=[1.] * 4,
+                              pred=["Mye_Mono"] * 4, prob=[.9] * 4)).to_pickle(
+                                  f"{d}/cells_pred_PRIVATE.pkl")
+            m, _ = L.load_cells(d, {"Mye_Mono"})
+        self.assertEqual(m.block.nunique(), m.section.nunique())
 
 
 class Reporting(unittest.TestCase):

@@ -24,7 +24,8 @@ cpos, cgenes = L.read_random_positivity(H5, 400, 20261224, rows=row)
 cgenes = np.array(cgenes)
 unit_col = "patient"
 print(json.dumps(dict(panel=PANEL, cells=int(len(m)), units=int(m[unit_col].nunique()),
-                      sections=int(m.section.nunique()), targets_found=found,
+                      sections=int(m.section.nunique()), blocks=int(m.block.nunique()),
+                      targets_found=found,
                       control_pool=int(len(cgenes))), ensure_ascii=False), flush=True)
 
 # programmes: at least 2 of the panel's measurable member genes (main), 1 (sensitivity)
@@ -46,7 +47,7 @@ PAIRS = [p for p in PAIRS if f"{p[0]}_k2" in PROG
 
 broad = m.broad.to_numpy()
 xy = m[["x", "y"]].to_numpy()
-sec_of = m.section.to_numpy()
+sec_of = m.block.to_numpy()          # (section x patient) block, see load_cells
 unit_of = m[unit_col].to_numpy()
 
 # ---------------------------------------------------------------- 3.1 grid decomposition
@@ -62,8 +63,8 @@ for prog, la, lb, _ in PAIRS:
             if r is None:
                 continue
             grid_rows.append(dict(programme=prog, lineage_a=la, lineage_b=lb, grid_um=size,
-                                  section=str(sec), unit=str(unit_of[i][0]), grids=r["grids"],
-                                  rho=r["rho"], p_section=r["p"], nperm=r["nperm"]))
+                                  block=str(sec), unit=str(unit_of[i][0]), grids=r["grids"],
+                                  rho=r["rho"], p_block=r["p"], nperm=r["nperm"]))
             per_unit.setdefault(str(unit_of[i][0]), []).append((r["rho"], r["null"]))
         if size == L.GRID_MAIN and len(per_unit) >= 2:
             o = np.median([np.median([x for x, _ in v]) for v in per_unit.values()])
@@ -89,10 +90,10 @@ for prog, la, lb, _ in PAIRS:
             o, nm, null = res
             e = L.log2e(o, nm)
             sec_rows.append(dict(programme=prog, lineage_a=la, lineage_b=lb, kind="candidate",
-                                 radius=float(r), section=str(sec), unit=str(unit_of[i][0]),
+                                 radius=float(r), block=str(sec), unit=str(unit_of[i][0]),
                                  a_cells=int(a.sum()), b_cells=int(b.sum()),
                                  b_lineage=int(pool.sum()), obs=o, null_mean=nm, log2_enrich=e,
-                                 p_section=L.perm_p(o, null), nperm=L.NPERM))
+                                 p_block=L.perm_p(o, null), nperm=L.NPERM))
             if np.isfinite(e) and nm > 0:
                 with np.errstate(divide="ignore", invalid="ignore"):
                     per_unit[r].setdefault(str(unit_of[i][0]), []).append(
@@ -107,7 +108,7 @@ for prog, la, lb, _ in PAIRS:
                 continue
             o, nm, _ = res
             lin_rows.append(dict(programme=prog, lineage_a=la, lineage_b=lb, control=cl,
-                                 radius=L.R_MAIN, section=str(sec), unit=str(unit_of[i][0]),
+                                 radius=L.R_MAIN, block=str(sec), unit=str(unit_of[i][0]),
                                  obs=o, null_mean=nm, log2_enrich=L.log2e(o, nm)))
     for r in L.RADII:
         if len(per_unit[r]) >= 2:
@@ -138,7 +139,7 @@ for prog in [p for p in ("typeI", "typeII") if f"{p}_k2" in PROG]:
         for sec in pd.unique(sec_of):
             i = np.flatnonzero(sec_of == sec)
             if lf[i].sum() < L.MIN_CELLS_SECTION:
-                lig_rows.append(dict(programme=prog, ligand=gene, section=str(sec),
+                lig_rows.append(dict(programme=prog, ligand=gene, block=str(sec),
                                      unit=str(unit_of[i][0]), ligand_pos=int(lf[i].sum()),
                                      status="below_detection_minimum"))
                 continue
@@ -157,10 +158,10 @@ for prog in [p for p in ("typeI", "typeII") if f"{p}_k2" in PROG]:
             obs = float(lf[i][hi].mean() - lf[i][lo].mean())
             keep = ok[inv]
             null = L.label_shuffle_null(lf[i][keep], inv[keep], L.NPERM, rng)
-            lig_rows.append(dict(programme=prog, ligand=gene, section=str(sec),
+            lig_rows.append(dict(programme=prog, ligand=gene, block=str(sec),
                                  unit=str(unit_of[i][0]), ligand_pos=int(lf[i].sum()),
                                  ligand_frac=float(lf[i].mean()), grids=int(ok.sum()),
-                                 diff_hi_minus_lo=obs, p_section=L.perm_p(obs, null),
+                                 diff_hi_minus_lo=obs, p_block=L.perm_p(obs, null),
                                  nperm=L.NPERM, status="tested"))
 
 # ---------------------------------------------------------------- write
@@ -194,6 +195,7 @@ if gk:
 (OUT / "complete.json").write_text(json.dumps(dict(
     panel=PANEL, platform=L.panel_platform(PANEL), cells=int(len(m)),
     units=int(m[unit_col].nunique()), sections=int(m.section.nunique()),
+    blocks=int(m.block.nunique()),
     pairs=[list(p[:3]) for p in PAIRS],
     programme_genes={k: v[1] for k, v in PROG.items()},
     descriptive_only=sorted(DESCRIPTIVE), ligands_on_panel=sorted(LIG),

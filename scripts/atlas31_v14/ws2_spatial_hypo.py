@@ -32,7 +32,7 @@ cgenes = np.array(cgenes)
 xy = m[["x", "y"]].to_numpy()
 broad = m.broad.to_numpy()
 pred = m.pred.to_numpy()
-sec_of = m.section.to_numpy()
+sec_of = m.block.to_numpy()          # (section x patient) block, see load_cells
 unit_of = m.patient.to_numpy()
 
 mye_main, mye_aux = L.HYPO_MYE[PLAT]
@@ -46,7 +46,7 @@ ker2, ker_used = L.programme_score(pos, found, L.KERATIN, k=2)
 step1_possible = hypo_core is not None and len(core_used) >= 3 and "Malignant" in usable
 
 receipt = dict(panel=PANEL, platform=PLAT, cells=int(len(m)), units=int(m.patient.nunique()),
-               sections=int(m.section.nunique()),
+               sections=int(m.section.nunique()), blocks=int(m.block.nunique()),
                mye_main=list(mye_main) if MYE["main"] is not None else None,
                mye_aux=list(mye_aux) if MYE["aux"] is not None else None,
                fib_main=list(fib_main) if FIB["main"] is not None else None,
@@ -111,8 +111,8 @@ for gname, gate_mask in GATES.items():
                         if r1 is None:
                             continue
                         step1_rows.append(dict(gate=gname, side=side, gradient=gradname,
-                                               section=str(sec), unit=unit, cells=r1["cells"],
-                                               bins=r1["bins"], rho=r1["rho"], p_section=r1["p"],
+                                               block=str(sec), unit=unit, cells=r1["cells"],
+                                               bins=r1["bins"], rho=r1["rho"], p_block=r1["p"],
                                                nperm=r1["nperm"]))
 
             # ---- step 2: residual enrichment inside matched strata
@@ -136,18 +136,18 @@ for gname, gate_mask in GATES.items():
                 res = L.stratified_step2(d_xy, a, b, pf, codes, r, L.NPERM, rng)
                 if res is None:
                     step2_rows.append(dict(proxy=tag, gate=gname, mye=mk, fib=fk, radius=float(r),
-                                           section=str(sec), unit=unit, a_cells=int(a.sum()),
+                                           block=str(sec), unit=unit, a_cells=int(a.sum()),
                                            b_cells=int(b.sum()), b_lineage=int(pf.sum()),
                                            rung=rung, testable_strata=n_test, strata=0,
-                                           log2_enrich=np.nan, p_section=np.nan,
+                                           log2_enrich=np.nan, p_block=np.nan,
                                            nperm=L.NPERM, status="no_testable_stratum"))
                     continue
                 step2_rows.append(dict(proxy=tag, gate=gname, mye=mk, fib=fk, radius=float(r),
-                                       section=str(sec), unit=unit, a_cells=int(a.sum()),
+                                       block=str(sec), unit=unit, a_cells=int(a.sum()),
                                        b_cells=int(b.sum()), b_lineage=int(pf.sum()),
                                        rung=rung, testable_strata=n_test,
                                        strata=res["strata"], log2_enrich=res["pooled_log2_enrich"],
-                                       p_section=res["p"], nperm=res["nperm"], status="tested"))
+                                       p_block=res["p"], nperm=res["nperm"], status="tested"))
                 per_unit[r].setdefault(unit, []).append((res["pooled_log2_enrich"], res["null"]))
         for r in L.RADII:
             if len(per_unit[r]) >= 2:
@@ -181,7 +181,7 @@ if len(S1):
         s1v.append(dict(side=side, gradient=grad, units=int(len(per)),
                         median_rho=float(per.median()), units_positive=int((per > 0).sum()),
                         frac_units_positive=float((per > 0).mean()),
-                        sections_p05=int((g.p_section < .05).sum()), sections=int(len(g)),
+                        blocks_p05=int((g.p_block < .05).sum()), blocks=int(len(g)),
                         bins_min=int(g.bins.min()), nperm=int(g.nperm.max())))
 pd.DataFrame(s1v).round(4).to_csv(OUT / "step1_verdict.tsv", sep="\t", index=False)
 
