@@ -1,0 +1,43 @@
+cluster	label	confidence	evidence
+0	Contam_epithelial	high	EPCAM 0.618; CellTypist Epithelial 0.76; author c87_Goblet_MUC2 0.52
+1	mregDC_LAMP3	high	LAMP3 0.938, CCR7 0.910, FSCN1 0.922; R4 Mye_mregDC_LAMP3 0.93; CellTypist Migratory DCs 0.74
+2	Mono_CD14	medium	CD14 0.764, VCAN 0.646, FCN1 0.757, S100A8 0.781; R4 Mye_Mono_VCAN 0.68; vote 0.436
+3	cDC2	medium	CD1C 0.523, FCER1A 0.455, AXL 0.523, LAMP3 0.345 (activated cDC2/DC3); R4 Mye_cDC2_CD1C 0.80
+4	Mac_SPP1_TREM2	medium	SPP1 0.597, TREM2 0.820, APOE 0.812, LGMN 0.745, C1QA 0.974, IL1B 0.822; 95% tumour
+5	Mac_C1Q_FOLR2	medium	C1QA 0.970, CD163 0.731, MRC1 0.552, FOLR2 0.411, SPP1 0.095; transitional C1Q/FOLR2 mac; vote 0.443
+6	Mac_SPP1_TREM2	medium	TREM2 0.732, APOE 0.961, LGMN 0.916, SPP1 0.440, C1QA 0.942; R4 Mye_Mac_LGMN 0.39; 96% tumour
+7	Mac_CXCL9_IFN	high	CXCL9 0.587, CXCL10 0.535, GBP1 0.681, STAT1 0.885, ISG15 0.743, CD68 0.986, C1QA 0.981; 12 sources, 93% tumour
+8	Mac_C1Q_FOLR2	high	C1QA 0.989, FOLR2 0.732, MRC1 0.639, CD163 0.764, APOE 0.852; R4 Mye_Mac_FOLR2 0.69
+9	Mac_SPP1_TREM2	medium	TREM2 0.871, APOE 0.942, LGMN 0.853, SPP1 0.518, FABP4 0.305, C1QA 0.956; lipid/TREM2/SPP1 TAM
+10	Mac_C1Q_FOLR2	high	C1QA 0.999, FOLR2 0.913, MRC1 0.771, CD163 0.915, MARCO 0.800, SPP1 0.037; CellTypist Kupffer 0.51, R4 Mye_Mac_FOLR2 0.67
+11	cDC2	high	CD1C 0.753, FCER1A 0.638, LYZ 0.984; R4 Mye_cDC2_CD1C 0.89; CellTypist DC2 0.77; 12 sources
+12	Mac_SPP1_TREM2	high	SPP1 0.925, TREM2 0.882, APOE 0.955, LGMN 0.726 (lipid/MARCO 0.386 co-expressed); 99% tumour
+13	Mac_SPP1_TREM2	medium	SPP1 0.601, TREM2 0.617, LGMN 0.794, CD14 0.826, IL1B 0.725, CXCL8 0.758; monocyte-derived SPP1/TREM2 TAM
+14	Mac_CXCL9_IFN	medium	CXCL9 0.459, CXCL10 0.470, GBP1 0.543, STAT1 0.758, ISG15 0.761, C1QA 0.970; 98% tumour; vote 0.368
+15	Contam_doublet_T	high	CD3D 0.495 (non-lineage T 0.536) with CD68 0.803, LYZ 0.854; T-myeloid doublet
+16	Mye_prolif	high	MKI67 0.616, TOP2A 0.506, CD68 0.942, C1QA 0.909; median genes 3408; 96% tumour
+17	Unresolved_small	low	22 cells, 100% single source GSE286827
+18	Mono_CD14	low	CD14 0.606, VCAN 0.578, FCN1 0.561, S100A8 0.563, FCGR3B 0.025, CXCR2 0.016; low-depth classical monocyte (median genes 1308)
+19	Mono_CD14	high	CD14 0.789, VCAN 0.791, FCN1 0.859, S100A8 0.872, C1QA 0.171; CellTypist Classical mono 0.70, R4 Mye_Mono_VCAN 0.76
+20	Mono_CD14	medium	CD14 0.709, VCAN 0.649, FCN1 0.712, S100A8 0.729; R4 Mye_Mono_VCAN 0.62; 60% blood
+21	Mac_SPP1_TREM2	medium	SPP1 0.662, TREM2 0.727, APOE 0.882, LGMN 0.821, C1QA 0.911; 95% tumour, 13 sources
+22	Mono_CD14	high	CD14 0.841, VCAN 0.795, FCN1 0.862, S100A8 0.925, ISG15 0.759; ISG-high classical monocyte; R4 Mye_Mono_VCAN 0.72
+23	Mac_IL1B_inflam	medium	IL1B 0.738, NLRP3 0.500, CXCL8 0.611, CD14 0.790, FCGR3A 0.707, FCN1 0.723; inflammatory mono-mac, 77% tumour
+24	Mac_IL1B_inflam	high	IL1B 0.884, NLRP3 0.692, CXCL8 0.740, G0S2 0.766, CD14 0.764, FCN1 0.909, FCGR3B 0.013; inflammatory mono-mac, 80% tumour
+25	Mono_CD14	high	CD14 0.870, VCAN 0.811, FCN1 0.907, S100A8 0.923, C1QA 0.146; CellTypist Classical mono 0.76, R4 Mye_Mono_VCAN 0.81
+26	Unresolved_small	low	46 cells, 96% single source GSE169246
+27	Mono_CD14	high	CD14 0.810, VCAN 0.921, FCN1 0.935, S100A8 0.993, C1QA 0.041; CellTypist Classical mono 0.89, R4 Mye_Mono_VCAN 0.76
+28	Mye_ISG	low	ISG15 0.686, CXCL9 0.446, CXCL10 0.406, FCN1 0.871, CD14 0.664; 271 cells, vote 0.415
+29	Mac_SPP1_TREM2	medium	SPP1 0.825, APOE 0.629, LGMN 0.563, C1QA 0.555 with IL1B 0.732, CXCL8 0.864; inflammatory SPP1 TAM, 98% tumour
+30	Unresolved_mixed_mast_mac	low	TPSAB1 0.235, R4 Mye_Mast_TPSAB1 0.31 mixed with SPP1 0.745, APOE 0.845 (1038 cells)
+31	Mac_MARCO	high	MARCO 0.790, FABP4 0.285, C1QA 0.980, APOE 0.937; CellTypist Alveolar mac 0.65, R4 Mye_Mac_MARCO 0.75
+32	Contam_doublet_B	high	MS4A1 0.485 (non-lineage B 0.607) with CD68 0.778, LYZ 0.828; B-myeloid doublet
+33	Mac_C1Q_FOLR2	high	C1QA 0.920, APOE 0.843, LGMN 0.654, CD163 0.540, FOLR2 0.357, IL1B 0.151; R4 Mye_Mac_FOLR2 0.52; 95% tumour
+34	Mono_CD16	high	FCGR3A 0.952, FCN1 0.921, CD14 0.305; CellTypist Non-classical mono 0.93, R4 Mye_Mono_VCAN 0.94
+35	pDC	high	LILRA4 0.909, CD68 0.832, LYZ 0.086; CellTypist pDC 0.98, R4 Mye_pDC_LILRA4 0.99; vote 0.988
+36	AS_DC	high	AXL 0.689, SIGLEC6 0.598, LILRA4 0.810, LYZ 0.952 (canonical AXL+SIGLEC6+ AS-DC; deviation D1); 13 sources
+37	cDC1	high	CLEC9A 0.895, XCR1 0.547, LYZ 0.987; CellTypist DC1 0.99, R4 Mye_cDC1_CLEC9A 0.99; vote 0.977
+38	Unresolved_small	low	179 cells, 90% single source GSE235863
+39	Neutrophil	high	CSF3R 0.857, FCGR3B 0.781, CXCR2 0.522, G0S2 0.936, S100A8 0.944; R4 Mye_Neutrophil_G0S2 1.00
+40	Unresolved_small	low	121 cells, 97% single source GSE266919
+41	Unresolved_small	low	6 cells, 100% single source GSE256326

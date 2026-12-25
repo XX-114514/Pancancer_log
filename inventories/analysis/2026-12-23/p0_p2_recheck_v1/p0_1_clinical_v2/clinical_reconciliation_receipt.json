@@ -1,0 +1,28 @@
+{
+  "total_cells": 4757021,
+  "total_units": 873,
+  "total_patients": 400,
+  "manifest_match_by_source": {
+    "GSE123813": "28/28",
+    "GSE169246": "77/77",
+    "GSE176021": "33/33",
+    "GSE200996": "25/25",
+    "GSE206325": "48/68",
+    "GSE235863": "46/46",
+    "GSE236581": "168/168",
+    "GSE241934": "11/45",
+    "GSE246613": "103/103",
+    "GSE256326": "9/9",
+    "GSE266919": "61/61",
+    "GSE286827": "57/57",
+    "GSE294109": "15/15",
+    "GSE294273": "12/12",
+    "GSE305078": "0/32",
+    "GSE315928": "94/94"
+  },
+  "true_ici_tumour_patients_with_R_NR_pathological": 148,
+  "true_ici_tumour_patients_with_R_NR_imaging": 135,
+  "non_ici_chemo_or_tki_or_untreated_tumour_patients": 72,
+  "paired_true_ici_tumour_patients": 149,
+  "seconds": 151.5
+}

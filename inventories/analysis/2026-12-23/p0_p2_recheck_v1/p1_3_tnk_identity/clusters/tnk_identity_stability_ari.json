@@ -1,0 +1,14 @@
+{
+  "n_cells": 3079360,
+  "n_subsample": 300000,
+  "n_clusters_r1": 13,
+  "n_clusters_r2": 32,
+  "n_clusters_harmony_r2": 24,
+  "unbiased_raw_leiden_seed1_vs_seed2_ARI": 0.5847,
+  "unbiased_raw_leiden_seed1_vs_seed2_NMI": 0.6285,
+  "knn_vote_smoothing_S1_agreement": 0.8951,
+  "knn_vote_smoothing_S1_ARI": 0.8074,
+  "independent_S1_vs_S2_post_vote_full_ARI": 0.5171,
+  "independent_S1_vs_S2_post_vote_full_NMI": 0.5694,
+  "harmony_vs_scvi_r2_cluster_ARI": 0.2594
+}

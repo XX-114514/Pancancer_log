@@ -1,0 +1,49 @@
+cluster	label	confidence	evidence
+0	Fib_subepithelial	medium	DCN 0.88, CFD 0.71, CXCL14 0.69, CXCL12 0.59, PDGFRA 0.34, author c73_Fibro_ADAMDEC1 0.57 (44% normal_adjacent)
+1	Fib_subepithelial	high	DCN 0.99, CFD 0.95, CXCL14 0.91, CXCL12 0.83, PDGFRA 0.55, author c73_Fibro_ADAMDEC1 0.79 (63% normal_adjacent)
+2	Fib_PI16	high	PI16 0.28, DPT 0.73, MFAP5 0.42, CD34 0.34, CXCL12 0.86, CFD 0.82, C3 0.85, R4 Str_Fib_PI16 0.56
+3	CAF_inflam	medium	CXCL12 0.94, C3 0.79, CFD 0.77, IL6 0.29, PDGFRA 0.74, FAP 0.49, LRRC15 0.17, author iCAF 0.66
+4	CAF_inflam	high	CXCL8 0.55, IL6 0.38, C3 0.62, INHBA 0.73, FAP 0.77, PDGFRA 0.74, R4 Str_CAF-inflam_CXCL8 0.62
+5	Fib_subepithelial	medium	PDGFRA 0.94, CFD 0.97, CXCL14 0.80, DCN 1.00, R4 Str_Fib-subepithelial_PDGFRA 0.46 (35 cells)
+6	Fib_subepithelial	medium	DCN 0.98, CXCL14 0.78, CFD 0.76, CXCL12 0.73, PDGFRA 0.62, author c73_Fibro_ADAMDEC1 0.54 (46% normal_adjacent)
+7	CAF_matrix	high	FAP 0.83, POSTN 0.86, LRRC15 0.57, MMP11 0.53, CTHRC1 0.93, COL11A1 0.59, INHBA 0.72
+8	CAF_matrix	high	POSTN 0.94, LRRC15 0.55, MMP11 0.68, CTHRC1 0.94, COL11A1 0.74, FAP 0.78, R4 Str_CAF-matrix_COL11A1 0.76
+9	CAF_matrix	low	POSTN 0.92, MMP11 0.83, CTHRC1 0.92, COL11A1 0.50, R4 Str_CAF-matrix_COL11A1 0.83 (12 cells)
+10	Fib_APOD	high	APOD 0.82, DCN 1.00, DPT 0.74, CXCL14 0.78, CXCL12 0.73, CFD 0.65, C3 0.70, PDGFRA 0.73 (5 sources)
+11	CAF_matrix	high	POSTN 0.92, LRRC15 0.50, MMP11 0.79, CTHRC1 0.92, COL11A1 0.58, FAP 0.79, INHBA 0.66
+12	CAF_matrix	medium	POSTN 0.68, LRRC15 0.36, MMP11 0.45, CTHRC1 0.60, COL11A1 0.48, FAP 0.54 (lower depth median 1371 genes)
+13	CAF_matrix	high	POSTN 0.92, LRRC15 0.57, MMP11 0.63, CTHRC1 0.95, COL11A1 0.57, COMP 0.36, FAP 0.83
+14	CAF_matrix	high	POSTN 0.91, LRRC15 0.62, MMP11 0.83, CTHRC1 0.97, COL11A1 0.77, FAP 0.81, R4 Str_CAF-matrix_COL11A1 0.76
+15	Fib_APOD	medium	APOD 0.62, DCN 1.00, CFD 0.86, C3 0.78, CXCL12 0.68, DPT 0.64, R4 Str_Fib_APOD 0.33 (GSE241934 0.82)
+16	CAF_matrix	medium	POSTN 0.82, MMP11 0.57, CTHRC1 0.75, FAP 0.58, LRRC15 0.27 (88 cells, 6 sources)
+17	CAF_matrix	medium	POSTN 0.74, LRRC15 0.38, MMP11 0.40, CTHRC1 0.91, COL11A1 0.34, COMP 0.36, FAP 0.71
+18	CAF_inflam	medium	C3 0.87, CXCL12 0.73, CFD 0.49, HAS1 0.32, IL6 0.22, CXCL8 0.17, LRRC15 0.13 (5 sources)
+19	CAF_matrix	high	POSTN 0.72, LRRC15 0.45, MMP11 0.55, CTHRC1 0.93, COL11A1 0.56, FAP 0.56, R4 Str_CAF-matrix_COL11A1 0.57
+20	CAF_matrix	high	POSTN 0.73, LRRC15 0.38, MMP11 0.62, CTHRC1 0.90, COL11A1 0.39, FAP 0.69
+21	CAF_matrix	high	POSTN 0.90, LRRC15 0.60, MMP11 0.77, CTHRC1 0.93, COL11A1 0.73, FAP 0.76, R4 Str_CAF-matrix_COL11A1 0.61
+22	CAF_matrix	medium	CTHRC1 0.86, POSTN 0.56, LRRC15 0.36, MMP11 0.36, FAP 0.47, author myCAF 0.56 (median 4353 genes)
+23	CAF_matrix	high	POSTN 0.85, LRRC15 0.62, MMP11 0.68, CTHRC1 0.96, COL11A1 0.78, FAP 0.79, R4 Str_CAF-matrix_COL11A1 0.76
+24	Fib_PI16	high	DPT 0.76, MFAP5 0.60, CD34 0.34, PI16 0.15, CXCL12 0.96, CFD 0.90, C3 0.91, R4 Str_Fib_PI16 0.67
+25	Fib_CCL19	high	CCL19 0.64, CD74 0.88, C3 0.86, CXCL12 0.85, HLA-DRA 0.33, DCN 0.98, R4 Str_Fib_CCL19 0.75
+26	Fib_APOD	high	APOD 0.88, DCN 0.98, CXCL12 0.86, CFD 0.65, CXCL14 0.60, DPT 0.51, PI16 0.09, MFAP5 0.13
+27	CAF_matrix	high	POSTN 0.86, LRRC15 0.67, MMP11 0.53, CTHRC1 0.92, COL11A1 0.73, FAP 0.68
+28	CAF_matrix	high	POSTN 0.81, LRRC15 0.49, MMP11 0.49, CTHRC1 0.86, COL11A1 0.65, INHBA 0.67, FAP 0.70
+29	Contam_Epithelial_doublet	high	EPCAM 0.20, KRT18 0.40, SLPI 0.27 with reduced COL1A1 0.75/DCN 0.74 (stromal-epithelial doublet)
+30	Pericyte	low	PDGFRB 0.83, NOTCH3 0.56, NDUFA4L2 0.56, ABCC9 0.61, R4 Str_Pericyte_RGS5 0.67 (18 cells)
+31	SMC	high	MYH11 0.83, ACTA2 0.93, TAGLN 0.95, CNN1 0.65, author c77_Fibro_ACTA2 0.76 (muscularis mucosae SMC)
+32	Fib_prolif	high	MKI67 0.56, TOP2A 0.56, COL1A1 0.98, POSTN 0.84, FAP 0.68, ACTA2 0.78 (7 sources)
+33	Unresolved_Fib_low_depth	low	Low-depth fibroblast cluster (median_genes 895, COL1A1 0.76, DCN 0.78), clean of non-stromal markers
+34	Fib_PI16	high	PI16 0.65, DPT 0.82, MFAP5 0.85, CD34 0.57, CFD 0.91, C3 0.90, CXCL12 0.81, R4 Str_Fib_PI16 0.84
+35	Contam_T_doublet	high	PTPRC 0.46, CD3D 0.29, HLA-DRA 0.47, CD74 0.80 co-expressed on COL1A1 0.89/DCN 0.87 fibroblast background
+36	Contam_Myeloid_doublet	high	LYZ 0.56, PTPRC 0.46, HLA-DRA 0.84, CD74 0.92, PECAM1 0.22 co-expressed on stromal background
+37	Pericyte	high	PDGFRB 0.91, MCAM 0.85, NOTCH3 0.78, NDUFA4L2 0.88, HIGD1B 0.87, COX4I2 0.88, R4 Str_Pericyte_RGS5 0.88
+38	Pericyte	high	PDGFRB 0.84, MCAM 0.73, NOTCH3 0.81, NDUFA4L2 0.86, HIGD1B 0.64, COX4I2 0.68, KCNJ8 0.59, ABCC9 0.58, R4 0.88
+39	SMC	high	MYH11 0.85, ACTA2 0.97, TAGLN 0.99, CNN1 0.58, MCAM 0.81, R4 Str_SMC_MYH11 0.89
+40	SMC	high	MYH11 0.83, ACTA2 0.88, TAGLN 0.97, CNN1 0.59, DES 0.56, R4 Str_SMC_MYH11 0.82
+41	Contam_Endothelial_doublet	high	PECAM1 0.62, VWF 0.61, CD34 0.41, CellTypist Endothelial 0.68 on stromal background
+42	Fib_subepithelial	high	PDGFRA 0.87, CXCL14 0.93, POSTN 0.86, R4 Str_Fib-subepithelial_PDGFRA 0.79, author c72_Fibro_SOX6 0.91
+43	Contam_Immune_doublet	low	PTPRC 0.19, PECAM1 0.16, CD74 0.79 on mixed fibroblast background (160 cells, 8 sources)
+44	CAF_inflam	medium	C3 0.90, CXCL12 0.86, CFD 0.57, IL6 0.24, PDGFRA 0.74, FAP 0.66, DCN 1.00 (5 sources)
+45	CAF_matrix	high	POSTN 0.70, LRRC15 0.57, MMP11 0.79, CTHRC1 0.94, COL11A1 0.70, FAP 0.82, R4 Str_CAF-matrix_COL11A1 0.75
+46	Fib_PI16	medium	PI16 0.58, MFAP5 0.57, CD34 0.27, APOD 0.92, C3 0.64, CFD 0.54 (90 cells, 7 sources)
+47	Unresolved_Fib_rare	low	19-cell KRT18 0.84/HLA-DRA 0.90/CCL21 0.42/PDGFRA 0.95/CD74 1.00 rare cluster (GSE305078 NR1H4+)

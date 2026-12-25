@@ -1,0 +1,39 @@
+cluster	label	confidence	evidence
+0	SUB	high	Level-2 subcluster composite non-immune contaminant cluster (epithelial/stromal/endothelial/mast doublets)
+1	CD8_Tex	medium	CD8A/B+ PDCD1+ HAVCR2+ LAG3+ TOX+ CXCL13+ stress-activated terminal Tex (R4 CD8T_Tex_LAG3=0.67)
+2	T_memory_mixed	low	HSP/CREM-enriched mixed CD4/CD8 IL7R+ ANXA1+ memory T cells (T_DNAJB1; R4 CD4Tm 0.38 / CD8Tem 0.31)
+3	SUB	high	Level-2 subcluster composite myeloid/B/plasma/pDC doublet and residual CD8 Tem cluster
+4	CD8_Tem_GZMK	low	Small stress/CCL4-activated CD8A/B+ GZMK+ GZMH+ NKG7+ effector-memory T cluster (low KNN vote 0.25)
+5	SUB	high	Level-2 subcluster separating terminal CD8_Tex (s0,1,3,4) from ZNF683/ITGAE/IL7R/XCL1+ CD8_Trm (s2)
+6	SUB	high	Level-2 subcluster separating canonical CD8_Tem_GZMK (s0,1) from PDCD1/TOX/LAG3+ CD8_Tex_GZMK (s2,3)
+7	T_memory_mixed	low	Tiny low-vote (0.27) CREM/ICOS+ mixed CD4/CD8 IL7R+ memory boundary cluster
+8	CD8_Tem_GZMK	low	Tiny low-vote (0.24) CD8A/B+ GZMK+ GZMH+ effector-memory boundary cluster
+9	T_memory_mixed	low	Tiny low-vote (0.25) mixed CD4/CD8 IL7R+ ANXA1+ GZMK+ memory boundary cluster
+10	TNK_ISG	high	Canonical type-I interferon-stimulated T cells (ISG15=0.91, MX1=0.85, IFI6=0.88, IFIT1=0.66) across CD4/CD8
+11	SUB	high	Level-2 subcluster separating ILC (s5), NK_CD56bright (s4), NK_CD56dim (s6,7), CD8_Trm (s0,3), and CD8_NKlike (s1,2)
+12	CD4_Tcm_Tm	high	Canonical CD4+ CD40LG+ IL7R+ ANXA1+ GPR183+ central/effector memory helper T (CT helper=0.72, R4 CD4T_Tm_IL7R=0.59)
+13	CD8_Tex_GZMK	low	High-depth activated CD8A/B+ GZMK+ PDCD1+ LAG3+ TIGIT+ TOX+ effector-exhausted T (minor helper admixture)
+14	T_memory_mixed	low	Tiny 12-cell low-vote (0.22) mixed memory T fragment
+15	T_memory_mixed	low	Tiny low-vote (0.26) mixed CD4/CD8 IL7R+ GZMK+ memory boundary cluster
+16	CD4_Tcm_Tm	medium	Tissue-adapted CREM/IL7R/ANXA1/GPR183+ memory T enriched for CD4 Tm (R4 CD4T_Tm_IL7R=0.52; ~27% CD8 IL7R+ Tm admixture under leak-free HVG)
+17	SUB	high	Level-2 subcluster separating non-cycling terminal CD8_Tex (s0) from CD8_prolif (s2-6,8), CD4_Treg_prolif (s9,11), NK_prolif (s7,10), and TNK_prolif (s1)
+18	CD8_Trm	low	Tiny low-vote (0.27) CD8A/B+ ZNF683+ ITGAE+ GZMK+ Trm-like boundary cluster
+19	CD8_Tem_GZMK	medium	Circulating/tumour KLRG1/KLRB1-enriched CD8A/B+ GZMK+ PRF1+ NKG7+ effector-memory T (minor MAIT/Temra admixture)
+20	SUB	high	Level-2 subcluster separating CCR7/TCF7+ CD8_Tn (s0) from CCR7/TCF7/IL7R+ CD4_Tn (s1,2,5)
+21	CD4_Tph_CXCL13	high	Canonical CD4+ CD40LG+ CXCL13+ PDCD1+ TOX+ ICOS+ MAF+ FOXP3- peripheral/follicular helper T (R4 CD4T_Tfh-like_CXCL13=0.58)
+22	T_memory_mixed	medium	Mixed CD4/CD8 IL7R+ ANXA1+ GZMK+ CD40LG+ memory T cluster (R4 CD4Tm 0.44 / CD8Tem 0.27; CT 39% helper / 33% cytotoxic)
+23	SUB	high	Level-2 subcluster refining KLRB1+ SLC4A10+ ZBTB16+ CCR6+ GZMK+ CD8_MAIT core (s0) and MAIT-enriched innate-like T subclusters (s1-4)
+24	ILC	medium	CD3D-low IL7R+ (0.98) KLRB1+ (0.97) ZBTB16+ (0.61) AREG+ KIT+ (0.26) innate lymphoid cells (ILC2/ILC3-enriched)
+25	CD8_Temra	high	Canonical CD8A/B+ GZMH+ GZMB+ GNLY+ PRF1+ FGFBP2+ CX3CR1+ KLRG1+ Temra (R4 CD8T_Temra_GZMH=0.61, CT=0.54)
+26	NK_CD56dim	high	Canonical CD3D- FCGR3A+ FGFBP2+ GZMB+ PRF1+ GNLY+ KLRD1+ KLRF1+ TYROBP+ CD56dim NK (CT=0.73, R4=0.75)
+27	NK_CD56bright	high	Canonical CD3D-low XCL1+ XCL2+ KLRC1+ GZMK+ NCAM1+ KLRD1+ TYROBP+ AREG+ CD56bright NK (CT=0.69, R4=0.78)
+28	T_memory_mixed	low	Tiny low-vote (0.28) mixed CD4/CD8 IL7R+ CCR7+ memory boundary cluster
+29	T_memory_mixed	low	Tiny low-vote (0.28) mixed CD4/CD8 IL7R+ GZMK+ memory boundary cluster
+30	CD8_Temra	low	Small CREM-high CD8A/B+ GZMH+ GZMB+ FGFBP2+ effector/Temra cluster (R4 CD8T_Temra_GZMH=0.45)
+31	T_memory_mixed	low	Tiny low-vote (0.28) mixed CD4/CD8 IL7R+ ANXA1+ memory boundary cluster
+32	CD8_Tem_GZMK	medium	Tumour-infiltrating stress/HSP-enriched CD8A/B+ GZMK+ GZMH+ NKG7+ effector-memory T (CT cytotoxic=0.44)
+33	Unresolved_T_doublet_or_DNT	low	High-depth (medG=2034) paradoxical CCR7/SELL/LEF1/TCF7+ GZMK(0.94)+ HAVCR2/TIGIT/CTLA4+ PECAM1(0.55)+ CD8B+ CD8A-low cluster (candidate T-T doublet or DNT-like)
+34	Unresolved_T_low_depth	low	Low-depth (medG=960) nuclear/XIST/NEAT1-enriched T cells with weak CD3D (0.38) and flat lineage assignments
+35	CD8_Tex_GZMK	low	Tiny low-vote (0.31) CD8A/B+ GZMK+ LAG3+ TIGIT+ PDCD1+ boundary cluster
+36	CD4_Treg	high	Canonical CD4+ FOXP3+ (0.63) IL2RA+ CCR8+ CTLA4+ TIGIT+ TNFRSF4+ TNFRSF18+ Treg (CT=0.93, R4=0.80)
+37	Unresolved_T_low_depth	low	3-cell singleton low-vote fragment
