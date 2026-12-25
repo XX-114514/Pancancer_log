@@ -547,7 +547,7 @@ class StratifiedControls(unittest.TestCase):
 class JointVerdict(unittest.TestCase):
     """Codex counterexample 2026-12-25: one panel with two passing pairs read as replicated."""
 
-    def _panel(self, base, panel, pairs, premise=True):
+    def _panel(self, base, panel, pairs, premise=True, units=4):
         for track, sub in (("2A", "isg"), ("2B", "hypo")):
             d = base / panel / sub
             d.mkdir(parents=True, exist_ok=True)
@@ -555,7 +555,7 @@ class JointVerdict(unittest.TestCase):
             for name in pairs:
                 prog, la, lb = name
                 r = dict(radius=30.0, median_log2_enrich=1.0, beats_control_gene=True,
-                         beats_control_gene_unit=True, frac_units_positive=.8, units_positive=4)
+                         beats_control_gene_unit=True, frac_units_positive=.8, units_positive=units, units=units)
                 if track == "2A":
                     r.update(programme=prog, lineage_a=la, lineage_b=lb)
                     keys.append(f"2A|{prog}|{la}|{lb}|30.0")
@@ -588,7 +588,7 @@ class JointVerdict(unittest.TestCase):
             v = self._run(base, ["TNBC_Xenium5K"])
             for track in ("2A", "2B"):
                 self.assertEqual(v[track]["panels_tested"], 1)
-                self.assertEqual(v[track]["pairs_pass_on_2plus_panels"], 0)
+                self.assertEqual(v[track]["pairs_pass_on_2plus_platforms"], 0)
                 self.assertNotEqual(v[track]["verdict"], "spatially supported")
 
     def test_different_pairs_on_one_panel_do_not_collapse_into_one_key(self):
@@ -611,8 +611,9 @@ class JointVerdict(unittest.TestCase):
             self._panel(base, "TNBC_Xenium5K", pair)
             self._panel(base, "RCC_Xenium5K", pair)
             v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
-            self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1)
-            self.assertEqual(v["2A"]["verdict"], "spatially supported")
+            self.assertEqual(v["2A"]["pairs_pass_on_one_platform"], 1)
+            self.assertEqual(v["2A"]["cohort_panels_per_passing_pair"],
+                             {"typeI|Mono_Mac|CD8T": 2})
 
     def test_a_panel_whose_step1_was_impossible_does_not_break_the_combine(self):
         """PDAC writes an empty step1_verdict.tsv when Malignant is not measurable"""
@@ -625,6 +626,47 @@ class JointVerdict(unittest.TestCase):
             v = self._run(base, ["TNBC_Xenium5K", "PDAC_CosMx1k"])
             self.assertNotIn("PDAC_CosMx1k", v["2B"]["gradient_premise_panels"])
 
+    def test_three_cohorts_on_one_platform_are_partial_not_supported(self):
+        """prereg 5 counts measurable platforms; three Xenium cohorts are one platform"""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            for panel in ("TNBC_Xenium5K", "RCC_Xenium5K", "MEL_Xenium5K"):
+                self._panel(base, panel, pair)
+            v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K", "MEL_Xenium5K"])
+            self.assertEqual(v["2A"]["pairs_pass_on_2plus_platforms"], 0)
+            self.assertEqual(v["2A"]["pairs_pass_on_one_platform"], 1)
+            self.assertEqual(v["2A"]["cohort_panels_per_passing_pair"],
+                             {"typeI|Mono_Mac|CD8T": 3})
+            self.assertEqual(v["2A"]["verdict"], "partial (one platform only)")
+
+    def test_a_pair_with_too_few_units_reads_not_measurable_not_failed(self):
+        """CosMx yields 0 units for most 2A pairs at 30 um; that is a measurability limit, and
+        reporting it as a failing test implies the platform disagreed"""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            self._panel(base, "TNBC_Xenium5K", pair)
+            self._panel(base, "CRC_CosMx1k", pair, units=1)
+            v = self._run(base, ["TNBC_Xenium5K", "CRC_CosMx1k"])
+            self.assertEqual(v["2A"]["tests_not_measurable"], 1)
+            self.assertEqual(v["2A"]["platforms_evaluable"], ["xenium"])
+            self.assertEqual(v["2A"]["verdict"], "partial (one platform only)")
+            V = pd.read_csv(base / "combined" / "verdicts_main_radius.tsv", sep="\t")
+            self.assertEqual(set(V[V.panel == "CRC_CosMx1k"].status), {"not_measurable"})
+            self.assertFalse(V[V.panel == "CRC_CosMx1k"].pair_pass.any(),
+                             "a row that was never measured must not count as passing")
+
+    def test_two_platforms_on_the_same_pair_is_supported(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            self._panel(base, "TNBC_Xenium5K", pair)
+            self._panel(base, "CRC_CosMx1k", pair)
+            v = self._run(base, ["TNBC_Xenium5K", "CRC_CosMx1k"])
+            self.assertEqual(v["2A"]["pairs_pass_on_2plus_platforms"], 1)
+            self.assertEqual(v["2A"]["verdict"], "spatially supported")
+
     def test_track_2b_needs_the_gradient_premise_on_the_same_panel(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
@@ -632,10 +674,10 @@ class JointVerdict(unittest.TestCase):
             self._panel(base, "TNBC_Xenium5K", pair, premise=False)
             self._panel(base, "RCC_Xenium5K", pair, premise=False)
             v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
-            self.assertEqual(v["2B"]["pairs_pass_on_2plus_panels"], 0,
+            self.assertEqual(v["2B"]["pairs_pass_on_2plus_platforms"], 0,
                              "residual enrichment claimed where no gradient was established")
             self.assertEqual(v["2B"]["gradient_premise_panels"], [])
-            self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1,
+            self.assertEqual(v["2A"]["pairs_pass_on_one_platform"], 1,
                              "the 2B premise must not gate track 2A")
 
 

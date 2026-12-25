@@ -110,6 +110,13 @@ if len(T):
                          c1_positive=c1, c2_maxT=c2, c3_beats_control_gene=c3, c4_units=c4,
                          c3_strict_gene_unit=bool(r.beats_control_gene_unit)
                          if pd.notna(r.beats_control_gene_unit) else None,
+                         units=float(getattr(r, "units", np.nan)),
+                         # count-based and pre-specified: c4 already requires >= 3 units, so a row
+                         # below that was never measured. Reporting it as a failing test implies
+                         # the platform disagreed, when it simply could not measure the pair.
+                         status="not_measurable"
+                         if not (pd.notna(getattr(r, "units", np.nan))
+                                 and getattr(r, "units", 0) >= 3) else "tested",
                          criteria_passed=int(c1) + int(c2) + int(c3) + int(c4),
                          panel_pass=bool(c1 and c2 and c3 and c4)))
     V = pd.DataFrame(rows)
@@ -133,22 +140,37 @@ if len(T):
     assert not (main.pair == "").any(), "empty pair key: the test key format changed"
     main["premise_ok"] = [True if r.track == "2A" else bool(premise.get(r.panel, False))
                           for r in main.itertuples()]
-    main["pair_pass"] = main.panel_pass & main.premise_ok
+    # a row that was never measured cannot pass, whatever the other columns say
+    main["pair_pass"] = main.panel_pass & main.premise_ok & (main.status == "tested")
     main.round(4).to_csv(OUT / "verdicts_main_radius.tsv", sep="\t", index=False)
+    # Prereg 5 counts MEASURABLE PLATFORMS, not panels: "可测平台中至少 2 个通过". Three Xenium 5K
+    # cohorts are three cohort repeats on ONE platform, which the rules call "partial", not
+    # "spatially supported" (counting panels here over-called the headline, found 2026-12-26).
+    # Panels within a platform are reported alongside, as cohort repeats.
     verdict = {}
     for t, g in main.groupby("track"):
-        per_pair = (g[g.pair_pass].groupby("pair").panel.nunique().sort_values(ascending=False))
-        n = int((per_pair >= 2).sum())
-        verdict[t] = dict(panels_tested=int(g.panel.nunique()), tests=int(len(g)),
+        ok = g[g.pair_pass]
+        plat = ok.groupby("pair").platform.nunique().sort_values(ascending=False)
+        pan = ok.groupby("pair").panel.nunique()
+        n2 = int((plat >= 2).sum())
+        n1 = int((plat == 1).sum())
+        ev = g[g.status == "tested"]
+        verdict[t] = dict(platforms_tested=int(g.platform.nunique()),
+                          platforms_evaluable=sorted(set(ev.platform)),
+                          panels_tested=int(g.panel.nunique()),
+                          panels_evaluable=sorted(set(ev.panel)),
+                          tests=int(len(g)), tests_evaluable=int(len(ev)),
+                          tests_not_measurable=int((g.status == "not_measurable").sum()),
                           rows_pass=int(g.panel_pass.sum()),
-                          pairs_pass_on_one_panel=int((per_pair == 1).sum()),
-                          pairs_pass_on_2plus_panels=n,
-                          panels_per_passing_pair={k: int(v) for k, v in per_pair.items()},
+                          pairs_pass_on_one_platform=n1,
+                          pairs_pass_on_2plus_platforms=n2,
+                          platforms_per_passing_pair={k: int(v) for k, v in plat.items()},
+                          cohort_panels_per_passing_pair={k: int(v) for k, v in pan.items()},
+                          passing_platforms=sorted(set(ok.platform)) if len(ok) else [],
                           gradient_premise_panels=sorted(k for k, v in premise.items() if v)
                           if t == "2B" else None,
-                          verdict="spatially supported" if n >= 1 else
-                                  ("single-panel only, not replicated"
-                                   if int((per_pair == 1).sum()) else "not supported"))
+                          verdict="spatially supported" if n2 >= 1 else
+                                  ("partial (one platform only)" if n1 else "not supported"))
     (OUT / "complete.json").write_text(json.dumps(verdict, indent=1, ensure_ascii=False))
     print(json.dumps(verdict, indent=1), flush=True)
 print("PASS ws2_spatial_combine", flush=True)
