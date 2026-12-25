@@ -7,7 +7,7 @@
 
 ---
 
-> **2026-12-25 补充：第 6 节的五个前提已核对，结果见第 7 节。第 2、3、5 节的三处方案因此要改（三联体改到 ICI atlas v2、癌旁改到 ICI atlas v2、空间要等 WS2）。以第 7 节为准。**
+> **2026-12-25 补充：第 6 节的五个前提已核对，结果见第 7 节；7.4 的 VDJ 清单随后补到了文件一级。第 2、3、5 节的三处方案因此要改（三联体改到 ICI atlas v2、癌旁改到 ICI atlas v2、空间要等 WS2）。以第 7 节为准。**
 
 > **并行工作（G-02）：** 同日另一会话写了 [ICI L4 CoVarNet / DIALOGUE 研究与重跑方案](ICI_ATLAS_V2_L4_COVARNET_DIALOGUE_RESEARCH_PLAN_20261225.md)，它独立得出了与本文 7.2 相同的结论——**最新 ICI identity 节点无法直接表示 Tex / Tph**。本文第 2.4 节（通讯层改用共识方法）与该方案的范围相邻，动手前以该方案为准。
 
@@ -208,26 +208,45 @@
 **→ 顺带的收获：18.8 万个淋巴结细胞是现成的**，可以直接接第 3 层里提到的引流淋巴结那条线（Wijesinghe 2025、Schenkel 2021、Hor 2025）。这一点上一版完全没看到。
 **→ 待核对：** 这 46 万癌旁细胞覆盖几个来源、几个患者、几个癌种，以及是否有配对的同患者肿瘤样本。没有患者级配对的话，「肿瘤 vs 癌旁」就只能做跨患者比较，说服力大减。
 
-### 7.4 VDJ：项目从未盘点过；GEO 记录显示至少 7/14 个来源有 TCR
+### 7.4 VDJ：14 个准入来源里 9 个 GEO 上就有克隆型表，3 个建了文库但没放，2 个没有
 
-仓库里只有 HVG 排除 `TR[ABDG][VDJ]` 这类基因的记录，**没有任何 VDJ 可得性清单**。对 14 个 `ici_arm_admissible = True` 的来源查 GEO（esummary，标题 + 摘要 + 数据类型）：
+仓库里只有 HVG 排除 `TR[ABDG][VDJ]` 这类基因的记录，**没有任何 VDJ 可得性清单**。本轮对 14 个 `ici_arm_admissible = True` 的来源做了两级核对：先查 GEO 摘要，再**逐个查 series 补充文件目录与 `RAW.tar` 的成员清单**（`filelist.txt`），摘要和文件都没有的再查样本层的 `extract_protocol` / `data_processing`。
 
-| 来源 | GEO 明写 TCR | 单元 / 患者 | 标题要点 |
-|---|---|---:|---|
-| GSE123813 | **是** | 28 / 14 | Clonal replacement of tumor-specific T cells following PD-1 blockade |
-| **GSE206325** | **是** | 24 / 24 | **Intratumoral mregDC and Tfh-like niches enable local reinvigoration of CD8 T cells** |
-| GSE235863 | **是** | 20 / 14 | T cell populations correlate with response and resistance to anti-PD-1 + lenvatinib |
-| GSE315928 | **是** | 94 / 33 | Differential T cell clonal dynamics underlie outcomes to frontline chemoimmunotherapy |
-| GSE176021 | **是** | 15 / 15 | Distinct transcriptional programs characterize neoantigen-specific T cells |
-| GSE241934 | **是** | 45 / 45 | Neoadjuvant sintilimab + chemo in EGFR-mutant NSCLC（骨架来源） |
-| **GSE286827** | **是** | 57 / 29 | **4-1BB⁺ Tregs and inhibitory progenitor exhausted T cells confer resistance**（骨架来源） |
-| GSE169246 / GSE236581 / GSE266919 / GSE294273 / GSE200996 / GSE246613 / GSE294109 | 摘要未提 | — | 摘要不提不等于没有，需逐样本查补充文件（GSE200996 按原文应当有） |
+**A 类：GEO 上有可直接用的克隆型表（9 个）**
 
-**这是本轮最重要的发现：GSE206325 的标题就是三联体假说本身**——mregDC + Tfh 样 niche 让 CD8 就地复活——而它**已经在图谱里**（24 单元 / 24 患者，带 TCR）。GSE286827 则直接讲 4-1BB⁺ Treg 与祖细胞耗竭 T，而 `ATLAS31_V14_PANPAIRS` 固定的 10 对里正好有 `CD4T TNFRSF9`（TNFRSF9 = 4-1BB）。
+| 来源 | 单元 / 患者 | 证据文件 |
+|---|---:|---|
+| GSE123813 | 28 / 14 | `GSE123813_bcc_tcr.txt.gz`、`GSE123813_scc_tcr.txt.gz` |
+| GSE176021 | 15 / 15 | `RAW.tar` 内 107 个成员，如 `GSM5352886_MD01-024_tumor_1.vdj.tar.gz` |
+| GSE200996 | 25 / 19 | `RAW.tar` 内 163 个成员，`GSM*_filtered_contig_annotations_*_TCR_sc_tumor.csv.gz` |
+| GSE206325 | 24 / 24 | `GSE206325_revised_processed_TCR.csv.gz` |
+| GSE235863 | 20 / 14 | `GSE235863_five_patients_TCR.csv.gz`、`..._nine_patients_TCR.csv.gz` |
+| **GSE236581** | **57 / 22**（骨架） | `GSE236581_VDJ_merge.txt.gz` |
+| GSE241934 | 45 / 45（骨架） | `RAW.tar` 内 129 个成员，`GSM*_all_contig_annotations.csv.gz` |
+| **GSE246613** | **103 / 35**（骨架） | `GSE246613_TCRtable_annotation_expansion_detection.csv.gz`（已带扩增判定） |
+| **GSE286827** | **57 / 29**（骨架） | `GSE286827_metadata_CD4T_TCR.rds.gz`、`..._CD8T_TCR.rds.gz` |
 
-两点必须注意：
-- 这两个来源是三联体假说的**出处**，在它们身上"验证"三联体是循环论证。正确用法是**把它们作为阳性对照**，判定规则写成"在剔除这两个来源后，其余来源是否仍然支持"。
-- G-38：称任何来源为"免疫治疗队列"之前要逐人核对治疗组。GSE266919 已经因此被撤回过一次。
+**四个骨架来源（GSE236581、GSE241934、GSE246613、GSE286827）全部在 A 类**，合计 262 个单元 / 131 名患者。这是第 3.1 节那条克隆分析线的实际底座，比上一版估计的要好。
+
+**B 类：建了 TCR 文库，但 GEO 上没有处理结果（3 个）**
+
+| 来源 | 单元 / 患者 | 情况 |
+|---|---:|---|
+| GSE169246 | 22 / 12 | 样本协议写 "10x Chromium Single cell 5' + VDJ Library"，`data_processing` 写 Cell Ranger 用于 "identify TCR sequences"，但 83 个样本的 `supplementary_file` 全是 `NONE`，series 只有 RNA 与 ATAC 矩阵。要用就得从 SRA 取原始数据自己跑 |
+| GSE294273 | 12 / 8 | 协议写明 TCR 文库按每细胞 5,000 reads 测序，但 `RAW.tar` 里没有任何 TCR 成员 |
+| GSE315928 | 94 / 33 | 有 `GSE315928_Paired_scRNA_TCR-seq_Sample_metadata.xlsx`，但那是**样本元数据表，不是克隆型表**；series 其余文件都是逐样本 `.h5ad`。克隆型可能写在 `.h5ad` 的 `obs` 里，**待查** |
+
+**C 类：没有任何 TCR 迹象（2 个）**：GSE266919（24 / 15）、GSE294109（12 / 12）。样本层协议与处理说明里都没有提到 TCR 或 VDJ。
+
+**对方案的影响**
+
+1. 第 3.1 节的「先盘点 VDJ 可得性」这一步**已经做完**，不必再排进 P0。可以直接进到用克隆扩增而不是比例做读数。
+2. 可用范围比预期大：光 A 类就有 9 个来源，其中 4 个是骨架来源。GSE246613 的表里已经带了扩增判定，可以省一步。
+3. GSE315928 值得先花十分钟查一下 `.h5ad` 的 `obs`——它是单来源里单元数最多的（94 个单元 / 33 人），落在 A 类还是 B 类对功效影响不小。
+4. **循环论证的风险点**：GSE206325 的标题就是「Intratumoral mregDC and Tfh-like niches enable local reinvigoration of CD8 T cells」，GSE286827 的标题是「4-1BB⁺ Tregs and inhibitory progenitor exhausted T cells confer resistance」。两者分别是三联体假说和 4-1BB⁺ Treg 那条线的出处，只能作阳性对照，判定规则里要写明剔除后其余来源是否仍然支持。
+5. G-38 仍然适用：称任何来源为「免疫治疗队列」之前要逐人核对治疗组。
+
+**这一级核对查不到的**：A 类文件里真正有多少细胞能和表达矩阵的条码对上、每个单元的克隆数，都要下载后才知道；B 类三个来源的 SRA 重跑成本没有估算。
 
 ### 7.5 并行会话（G-02）：有，而且和第 3.3 节直接冲突
 
@@ -243,7 +262,8 @@ WS2 要分离的正是「共同梯度 vs 局部富集」——**和第 3.3 节�
 | 顺序 | 事项 | 相对上一版的改动 |
 |---|---|---|
 | P0 | 算 ICI atlas v2 里 **mregDC ≥20 细胞的单元数** | 新增；是三联体的生死线（全库只有 7,878 个 mregDC） |
-| P0 | 逐样本查 7 个"摘要未提"来源的 VDJ 文件 | 新增；GEO 查询只给了下限 |
+| ~~P0~~ | ~~逐样本查 7 个"摘要未提"来源的 VDJ 文件~~ | **已完成**，结果见 7.4：9 个来源 GEO 上就有克隆型表，含全部 4 个骨架来源 |
+| P0 | 查 GSE315928 的 `.h5ad` `obs` 里有没有克隆型 | 新增；它是单来源单元数最多的（94 / 33），A 类还是 B 类影响功效 |
 | P0 | 耗竭梯度连续剖面 + 浸润量对照 | 不变，但发现 Stage-6 运行记录**已经规定**要这么做 |
 | P1 | 三联体检验，**改在 ICI atlas v2 + Stage-6 细标签上**，GSE206325/GSE286827 作阳性对照并单独剔除 | 主场从 atlas31 改到 ICI atlas v2 |
 | P1 | 肿瘤 / 癌旁 / 淋巴结三层比较，**改在 ICI atlas v2 上** | 底座从 tme_v1 改到 ICI atlas v2；新增淋巴结这一层 |
@@ -254,6 +274,6 @@ WS2 要分离的正是「共同梯度 vs 局部富集」——**和第 3.3 节�
 
 1. 逐单元的 mregDC / Tph / Tex 计数（要服务器，ssh 不通）。
 2. 46 万癌旁细胞的来源、患者、癌种分布，以及有没有同患者的肿瘤配对。
-3. 7 个"摘要未提"来源到底有没有 VDJ 文件。
+3. A 类来源的克隆型表里有多少细胞能和表达矩阵的条码对上、每单元克隆数多少（要下载才知道）；B 类三个来源从 SRA 重跑的成本。
 4. 三篇 2026 年竞品（Gu、Yang、Li）的具体方法，仍然只读了摘要。
 5. 留言板（在服务器上，同样不通）。

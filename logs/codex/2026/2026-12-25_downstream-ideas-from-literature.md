@@ -46,3 +46,27 @@
 ## 建议的 commit message
 
 `docs: record literature-based downstream ideas and the three premise checks`
+
+## 续：VDJ 清单查到文件一级（同日）
+
+- **用户要求：** 把 VDJ 可得性从 GEO 摘要层推进到文件层。
+- **做法：** 对 14 个准入来源逐个拉 `https://ftp.ncbi.nlm.nih.gov/geo/series/<stem>/<GSE>/suppl/` 的目录列表与 `filelist.txt`（`RAW.tar` 成员清单），两处都没有的再拉 `acc.cgi?targ=gsm&form=text&view=brief` 看样本层的 `extract_protocol` 与 `data_processing`。
+- **一处自查出的错误：** 第一轮用 `awk -F'\t' '{print $1}'` 取 `filelist.txt` 的文件名，但该文件第 1 列是 `#Archive/File` 类型、第 2 列才是 `Name`，于是 GSE294273、GSE294109 被误判为"0 命中"。改用第 2 列后重跑了全部 14 个来源，结论以重跑为准。
+
+### 结果
+
+- **A 类，GEO 上有克隆型表（9）**：GSE123813、GSE176021、GSE200996、GSE206325、GSE235863、GSE236581、GSE241934、GSE246613、GSE286827。四个骨架来源（GSE236581、GSE241934、GSE246613、GSE286827）全部在内，合计 262 单元 / 131 患者。GSE246613 的表已带扩增判定。
+- **B 类，建了 TCR 文库但 GEO 无处理结果（3）**：GSE169246（协议写 5'+VDJ、Cell Ranger 做过 TCR，但 83 个样本 `supplementary_file` 全为 `NONE`）、GSE294273（协议写 TCR 每细胞 5,000 reads，`RAW.tar` 无 TCR 成员）、GSE315928（只有 `Paired_scRNA_TCR-seq_Sample_metadata.xlsx` 这张样本元数据表，克隆型可能在逐样本 `.h5ad` 的 `obs` 里，待查）。
+- **C 类，无 TCR 迹象（2）**：GSE266919、GSE294109。
+
+### 修改过的文件
+
+- `docs/DOWNSTREAM_IDEAS_FROM_LITERATURE_20261225.md`：7.4 节整节改写为文件级证据表；7.6 节把"查 VDJ"一行标为已完成，新增"查 GSE315928 的 `.h5ad` `obs`"；7.7 节相应改写。
+
+### 未验证
+
+A 类文件里有多少细胞能与表达矩阵条码对上、每单元克隆数，都要下载后才知道；B 类三个来源从 SRA 重跑的成本未估算。服务器仍然连不上。
+
+### 建议的 commit message
+
+`docs: resolve the VDJ inventory to file level for all 14 ICI sources`
