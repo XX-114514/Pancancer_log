@@ -1,0 +1,63 @@
+{
+ "2A": {
+  "platforms_tested": 2,
+  "platforms_evaluable": [
+   "xenium"
+  ],
+  "panels_tested": 4,
+  "panels_evaluable": [
+   "MEL_Xenium5K",
+   "RCC_Xenium5K",
+   "TNBC_Xenium5K"
+  ],
+  "tests": 24,
+  "tests_evaluable": 18,
+  "tests_not_measurable": 6,
+  "rows_pass": 16,
+  "pairs_pass_on_one_platform": 6,
+  "pairs_pass_on_2plus_platforms": 0,
+  "platforms_per_passing_pair": {
+   "typeII|Mono_Mac|CD8T": 1,
+   "typeII|Mono_Mac|EC": 1,
+   "typeII|Mono_Mac|Fib": 1,
+   "typeI|Mono_Mac|CD8T": 1,
+   "typeI|Mono_Mac|EC": 1,
+   "typeI|Mono_Mac|Fib": 1
+  },
+  "cohort_panels_per_passing_pair": {
+   "typeII|Mono_Mac|CD8T": 3,
+   "typeII|Mono_Mac|EC": 3,
+   "typeII|Mono_Mac|Fib": 3,
+   "typeI|Mono_Mac|CD8T": 2,
+   "typeI|Mono_Mac|EC": 2,
+   "typeI|Mono_Mac|Fib": 3
+  },
+  "passing_platforms": [
+   "xenium"
+  ],
+  "gradient_premise_panels": null,
+  "verdict": "partial (one platform only)"
+ },
+ "2B": {
+  "platforms_tested": 1,
+  "platforms_evaluable": [
+   "xenium"
+  ],
+  "panels_tested": 3,
+  "panels_evaluable": [
+   "RCC_Xenium5K",
+   "TNBC_Xenium5K"
+  ],
+  "tests": 18,
+  "tests_evaluable": 9,
+  "tests_not_measurable": 9,
+  "rows_pass": 0,
+  "pairs_pass_on_one_platform": 0,
+  "pairs_pass_on_2plus_platforms": 0,
+  "platforms_per_passing_pair": {},
+  "cohort_panels_per_passing_pair": {},
+  "passing_platforms": [],
+  "gradient_premise_panels": [],
+  "verdict": "not supported"
+ }
+}

@@ -1,0 +1,5 @@
+side	gradient	units	control_genes	control_gene_q95	beats_control_gene	median_rho	units_positive	frac_units_positive	blocks_p05	blocks	bins_min	nperm
+fibroblast	independent_hypoxia	41	30	0.5	False	0.5	26	0.6341	0	41	3	9999
+fibroblast	vessel_distance	44	30	-0.1	False	-0.1	21	0.4773	8	44	4	9999
+myeloid	independent_hypoxia	37	30	0.5	True	1.0	36	0.973	0	37	3	9999
+myeloid	vessel_distance	38	30	0.0	True	0.7	29	0.7632	7	38	4	9999

@@ -1,0 +1,16 @@
+proxy	radius	blocks	units	median_log2_enrich	units_positive	frac_units_positive	control_q95_gene	control_q95_gene_unit	control_genes	beats_control_gene	beats_control_gene_unit
+epcam_krt|mye_aux|fib_main	50.0	4	4	3.2474	4	1.0	NA	NA	0	NA	NA
+epcam_krt|mye_aux|fib_main	80.0	8	8	0.4435	6	0.75	NA	NA	0	NA	NA
+epcam_krt|mye_main|fib_aux	50.0	1	1	-0.3505	0	0.0	NA	NA	0	NA	NA
+epcam_krt|mye_main|fib_aux	80.0	7	7	0.2554	5	0.7143	NA	NA	0	NA	NA
+epcam_krt|mye_main|fib_main	80.0	3	3	0.8391	3	1.0	NA	NA	0	NA	NA
+epi_distance|mye_aux|fib_main	50.0	5	5	1.9885	5	1.0	NA	NA	0	NA	NA
+epi_distance|mye_aux|fib_main	80.0	11	10	0.5894	7	0.7	NA	NA	0	NA	NA
+epi_distance|mye_main|fib_aux	50.0	3	3	1.0923	2	0.6667	NA	NA	0	NA	NA
+epi_distance|mye_main|fib_aux	80.0	9	8	0.4592	7	0.875	NA	NA	0	NA	NA
+epi_distance|mye_main|fib_main	80.0	6	5	0.4344	4	0.8	NA	NA	0	NA	NA
+raw|mye_aux|fib_main	50.0	5	5	2.0649	5	1.0	2.9396	3.3622	23	False	False
+raw|mye_aux|fib_main	80.0	11	10	0.5958	7	0.7	0.892	1.8445	30	False	False
+raw|mye_main|fib_aux	50.0	3	3	1.0518	2	0.6667	1.5886	1.9789	30	False	False
+raw|mye_main|fib_aux	80.0	9	8	0.4392	7	0.875	0.5373	1.8514	30	False	False
+raw|mye_main|fib_main	80.0	6	5	0.4737	4	0.8	0.9638	1.5437	30	False	False
