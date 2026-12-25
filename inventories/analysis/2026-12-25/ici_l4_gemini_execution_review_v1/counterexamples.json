@@ -1,0 +1,20 @@
+{
+  "synthetic_only": true,
+  "cosine_intersection_reported": 1.0,
+  "cosine_union": 0.009331948160276089,
+  "raw_paired_delta": 0.1,
+  "implemented_rank_delta": 0.3186939251876689,
+  "failed_structure_verdicts": [
+    "confirmed_candidate_q_lt_0.05",
+    "confirmed_candidate_q_lt_0.05"
+  ],
+  "two_gene_negative_side_score": -5.0,
+  "power_dtype": "float64",
+  "missing_MDE_retained_by_string_filter": 7,
+  "plot_error": "Can only use .str accessor with string values!",
+  "OOF_reference_cosines": [
+    0.9396926207859084,
+    0.9396926207859084
+  ],
+  "OOF_other_pair_cosine": 0.766044443118978
+}

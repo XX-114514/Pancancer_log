@@ -1,0 +1,113 @@
+{
+  "observed_utc": "2026-12-25T10:02:02.285282+00:00",
+  "run_logical": "${RUN_ROOT}/20261225_ici_atlas_v2_L4_niche_v1",
+  "reviewed_git_commit": "bcd4485b",
+  "total_user_threads_observed": 628,
+  "source_files": [
+    {
+      "path": "scripts/build_shared_cache.py",
+      "bytes": 18166,
+      "sha256": "87374747ab784846eba156e126aef753518efdac88e72c78a857bf133871ca75",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/frozen_author_CoVarNet_v1.R",
+      "bytes": 20280,
+      "sha256": "917c60c48af649fa41dc1d99f96f61e9a9d2988f082d910a8b906754d654894d",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_01_audit.py",
+      "bytes": 23912,
+      "sha256": "e6444c910935afbf9ba19731e472078839e7e3eb3ce280b30d2ddc0500d040b0",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_02_synth_covarnet.R",
+      "bytes": 3964,
+      "sha256": "54402198decf8f0972da5718b9e29f7efbb62360ae1ee20d1ff039a04100ef5d",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_02_synth_dialogue.R",
+      "bytes": 3036,
+      "sha256": "42e20efe0011d066497336409ec50f7a488039e1eda86de4ee2c92a7aa433cef",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_02_synth_py.py",
+      "bytes": 4498,
+      "sha256": "2fd82b6f42ad12a7e2ab31596d39685d553b9f8c9b13cce94a18956f137a90df",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_03_split_power_bench.py",
+      "bytes": 19127,
+      "sha256": "d3daddfc0e20dda8381587a01f7b829334d4903fbc8f01f50ceafaa4c3772751",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p0_04_build_feature_contract.py",
+      "bytes": 21919,
+      "sha256": "22ec42fd819d37f4eac1e483b081692207128fec692db27094dbd03413d7a8bf",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p1_legacy_candidates.py",
+      "bytes": 42834,
+      "sha256": "2e64354cd0963b8d67f6dfc512f0f0f3b3cb1c9b064d3505a591af702f6c3e2c",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p2a_covarnet_orchestrator.py",
+      "bytes": 24499,
+      "sha256": "bc08080e74f1f333d0265053f46629ca2c90422a0641eb226ef2335d8201d1fd",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p2a_covarnet_worker.R",
+      "bytes": 8651,
+      "sha256": "78c3e6b8be20f459c9cce8a96af87d00574752b74abeaef82778ee70e861323f",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p2b_dialogue_analyze_and_project.py",
+      "bytes": 32469,
+      "sha256": "33006b417c3fa960fbae3362f2a28770becdebdf8e02ddcfa1cc1bddec0f8b58",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p2b_dialogue_orchestrator.py",
+      "bytes": 26340,
+      "sha256": "27a26e810c09034ffc6363b69bcc7458a9f02853d45a59443a6f365467fc55aa",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p2b_dialogue_worker.R",
+      "bytes": 8486,
+      "sha256": "5d1bb9a2a7a9be1a05b887dad1090580df9b772c2c443b3419e7fe56478f40d1",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p3_eval_and_integration.py",
+      "bytes": 28436,
+      "sha256": "cfb085827bcbba3ddb68389e7eaef5562f97babe5055688d91c9068faecf8a79",
+      "stable_read": true
+    },
+    {
+      "path": "scripts/p4_clinical_and_figures.py",
+      "bytes": 42815,
+      "sha256": "3cd83fe789ee40dedcd9a58d2e0b295be80007c55ce83fe145bec5d473a6c2e5",
+      "stable_read": true
+    }
+  ],
+  "active_target_process_count": 36,
+  "stages_at_snapshot": {
+    "p1": "running_structural_table_written",
+    "p2a": "running",
+    "p2b": "running_3view",
+    "p3": "empty_directory",
+    "p4": "empty_directory"
+  },
+  "scope": "Read-only source/process/output-metadata review; no patient rows or expression matrices downloaded; no running jobs changed."
+}

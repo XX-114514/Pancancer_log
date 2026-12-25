@@ -1,0 +1,64 @@
+parent	sub	label	confidence	evidence
+0	0	Contam_Epithelial_doublet	high	EPCAM=0.49 KRT18=0.78 epithelial contamination/doublet (CT Epithelial=0.64)
+0	1	Contam_Epithelial_doublet	high	EPCAM=0.45 KRT18=0.66 epithelial contamination/doublet (CT Epithelial=0.67)
+0	2	Contam_Epithelial_doublet	high	EPCAM=0.37 KRT18=0.62 epithelial contamination/doublet (CT Epithelial=0.61)
+0	3	Contam_Epithelial_doublet	medium	CD3D=0.40 + EPCAM=0.22 KRT18=0.40 T-epithelial doublet (CT Epithelial=0.25)
+0	4	Contam_Stromal_doublet	high	COL1A1=0.76 fibroblast contamination/doublet (CT Fibroblasts=0.78)
+0	5	Contam_Stromal_doublet	high	COL1A1=0.89 CAF/fibroblast contamination/doublet (CT Fibroblasts=0.77)
+0	6	Contam_Stromal_doublet	medium	COL1A1=0.20 CD68=0.34 KRT18=0.23 high-depth stromal/mixed doublet (R4 CAF-inflam=0.39)
+0	7	Contam_Stromal_doublet	high	COL1A1=0.35 NCAM1=0.37 glia/stromal non-immune contaminant (au Glia_PLP1=0.95)
+0	8	Contam_Stromal_doublet	high	COL1A1=0.60 pericyte/fibroblast contamination/doublet (R4 Pericyte=0.59)
+0	9	Contam_Endothelial_doublet	high	PECAM1=0.82 endothelial contamination/doublet (CT Endothelial=0.96)
+0	10	Contam_Mast_doublet	high	TPSAB1=0.96 KIT=0.69 mast cell contamination/doublet (CT Mast=0.95, R4 Mast=0.97)
+0	11	Contam_Other_nonTNK	medium	High-depth non-T/NK progenitor/megakaryocyte/mixed contaminant (CT HSC/MPP=0.31, Megakaryocyte=0.20)
+0	*	Contam_Other_nonTNK	low	Tiny non-T/NK contaminant subcluster inside parent 0
+3	0	Contam_Plasma_doublet	high	JCHAIN=0.65 CD79A=0.51 + CD3D=0.43 T-plasma doublet (CT Plasma=0.48)
+3	1	Unresolved_T_ambient	low	CD3D=0.69 CD8A=0.46 GZMK=0.41 with mild myeloid/TYROBP (0.25) ambient signature
+3	2	Contam_Myeloid_doublet	medium	CD3D=0.76 CD8A=0.46 co-expressing TYROBP=0.42 LYZ=0.29 CD68=0.25 T-myeloid doublet
+3	3	CD8_Tem_GZMK	medium	Clean CD3D=0.74 CD8A=0.57 CD8B=0.46 GZMK=0.57 GZMH=0.49 rescued from parent 3 (LYZ=0.08, CT cytotoxic=0.50)
+3	4	Contam_B_doublet	high	MS4A1=0.63 CD79A=0.61 + CD3D=0.28 T-B doublet (CT Memory B=0.43)
+3	5	Contam_Myeloid_doublet	high	TYROBP=0.89 LYZ=0.75 CD68=0.60 CD14=0.51 monocyte contamination/doublet (R4 Mono=0.55)
+3	6	Contam_Myeloid_doublet	high	TYROBP=0.94 LYZ=0.82 CD68=0.84 CD14=0.63 macrophage contamination/doublet (CT Macrophages=0.46)
+3	8	Contam_pDC_doublet	high	GZMB=0.96 JCHAIN=0.97 TYROBP=0.97 CD68=0.83 pDC contamination/doublet (CT pDC=0.98, R4 pDC=1.00)
+3	*	Contam_Myeloid_doublet	low	Tiny contaminant subcluster inside parent 3
+5	0	CD8_Tex	high	CD8A/B+ CXCL13=0.34 LAG3=0.43 PDCD1=0.30 ITGAE=0.48 terminal/tissue-resident Tex (R4 CD8T_Tex_LAG3=0.37)
+5	1	CD8_Tex	high	Canonical CD8A/B+ CXCL13=0.43 LAG3=0.54 PDCD1=0.41 HAVCR2=0.32 TOX=0.34 terminal Tex (R4 CD8T_Tex_LAG3=0.56)
+5	2	CD8_Trm	high	CD8A/B+ ZNF683=0.31 ITGAE=0.39 IL7R=0.59 XCL1=0.36 low PDCD1/HAVCR2/CXCL13 tissue-resident memory CD8 (R4 CD8T_Tem_GZMK=0.54)
+5	3	CD8_Tex	high	CD8A/B+ CXCL13=0.38 LAG3=0.49 PDCD1=0.33 HAVCR2=0.28 ENTPD1=0.24 TOX=0.25 terminal Tex (R4 CD8T_Tex_LAG3=0.48)
+5	4	CD8_Tex	high	CD8A/B+ ITGAE=0.51 ZNF683=0.29 CXCL13=0.31 LAG3=0.44 PDCD1=0.34 ENTPD1=0.23 TOX=0.24 resident terminal Tex (R4 CD8T_Tex_LAG3=0.41)
+6	0	CD8_Tem_GZMK	high	Canonical CD8A/B+ GZMK=0.83 GZMH=0.48 low PDCD1/TOX effector-memory CD8 (CT=0.84, R4 CD8T_Tem_GZMK=0.55)
+6	1	CD8_Tem_GZMK	high	Canonical CD8A/B+ GZMK=0.85 IL7R=0.46 CCR7=0.23 low PDCD1/TOX early effector-memory CD8 (CT=0.84, R4 CD8T_Tem_GZMK=0.55)
+6	2	CD8_Tex_GZMK	medium	CD8A/B+ GZMK=0.79 GZMH=0.55 co-expressing PDCD1=0.22 TOX=0.27 LAG3=0.36 GZMK+ exhausted-leaning gradient state
+6	3	CD8_Tex_GZMK	medium	CD8A/B+ GZMK=0.84 GZMH=0.64 co-expressing PDCD1=0.28 TOX=0.28 LAG3=0.43 ITGAE=0.24 (R4 CD8T_Tex_LAG3=0.36)
+6	*	CD8_Tem_GZMK	low	Tiny residual subclusters inside parent 6 (107 cells total across s4-s13)
+11	0	CD8_Trm	high	CD3D=0.69 CD8A/B+ ZNF683=0.31 ITGAE=0.25 XCL1=0.45 IL7R=0.57 tissue-resident memory CD8 (R4 CD8T_Tem_GZMK=0.41)
+11	1	CD8_NKlike	medium	CD3D=0.63 CD8A/B+ GZMK=0.53 GZMH=0.54 TYROBP=0.39 FCGR3A=0.24 KLRC2=0.22 NK-like innate cytotoxic CD8 T
+11	2	CD8_NKlike	medium	CD3D=0.56 CD8A/B+ TYROBP=0.54 XCL1=0.54 KLRC1=0.39 KLRC2=0.32 FCGR3A=0.22 TRDC=0.38 innate/NK-like CD8 T
+11	3	CD8_Trm	medium	CD3D=0.67 CD8A/B+ ZNF683=0.50 XCL1=0.57 IL7R=0.69 TCF7=0.39 resident innate-like CD8 Trm (minor TRDV1=0.17 gdT admixture)
+11	4	NK_CD56bright	high	CD3D-low XCL1=0.81 KLRC1=0.70 NCAM1=0.35 GZMK=0.58 TYROBP=0.94 CD56bright NK (R4 ILC_NK-CD56bright_XCL1=0.88)
+11	5	ILC	high	CD3D-low KIT=0.62 IL7R=0.88 RORC=0.26 CCR6=0.29 KLRB1=0.83 TCF7=0.46 ILC3-enriched innate lymphoid cells (CT ILC3=0.72)
+11	6	NK_CD56dim	medium	CD3D-low FCGR3A=0.42 GZMH=0.64 GZMB=0.73 FGFBP2=0.32 TYROBP=0.69 CD56dim NK (CT CD16+ NK=0.38)
+11	7	NK_CD56dim	high	CD3D-low FCGR3A=0.58 KLRC2=0.51 GZMH=0.72 GZMB=0.89 TYROBP=0.78 adaptive/CD56dim NK (CT CD16+ NK=0.43, R4=0.44)
+17	0	CD8_Tex	medium	Non-cycling (MKI67=0.07, TOP2A=0.07) high-depth CD8A/B+ CXCL13=0.54 LAG3=0.62 PDCD1=0.44 HAVCR2=0.32 TOX=0.47 Tex (minor CD4 Tph admixture)
+17	1	TNK_prolif	medium	Cycling (MKI67=0.52, TOP2A=0.45) mixed CD4 (0.39) / CD8 (0.45) CXCL13=0.72 TOX=0.69 PDCD1=0.54 Tph/Tex proliferative cluster
+17	2	CD8_prolif	high	Cycling CD8A/B+ MKI67=0.51 TOP2A=0.26 PDCD1=0.50 LAG3=0.58 GZMK=0.51 GZMH=0.55 proliferative CD8 T
+17	3	CD8_prolif	high	Cycling CD8A/B+ MKI67=0.78 TOP2A=0.60 GZMK=0.82 HAVCR2=0.61 LAG3=0.59 proliferative CD8 T (R4 CD8T_prolif_MKI67=0.75)
+17	4	CD8_prolif	high	Cycling CD8A/B+ MKI67=0.53 TOP2A=0.34 GZMB=0.78 GZMH=0.66 LAG3=0.60 CXCL13=0.48 proliferative CD8 T
+17	5	CD8_prolif	high	Cycling CD8A=0.94 CD8B=0.92 MKI67=0.56 PDCD1=0.92 HAVCR2=0.81 LAG3=0.96 TOX=0.86 CXCL13=0.67 proliferative terminal Tex
+17	6	CD8_prolif	high	Cycling CD8A/B+ MKI67=0.90 TOP2A=0.82 LAG3=0.62 PDCD1=0.49 CXCL13=0.46 proliferative CD8 T (R4 CD8T_prolif_MKI67=0.70)
+17	7	NK_prolif	high	CD3D-low TYROBP=0.91 KLRB1=0.81 KLRC1=0.62 XCL1=0.62 FCGR3A=0.50 MKI67=0.86 TOP2A=0.75 proliferative NK cells
+17	8	CD8_prolif	high	Cycling CD8A/B+ MKI67=0.94 TOP2A=0.85 LAG3=0.63 PDCD1=0.53 TOX=0.53 proliferative CD8 T (R4 CD8T_prolif_MKI67=0.59)
+17	9	CD4_Treg_prolif	high	Cycling CD4=0.49 FOXP3=0.51 IL2RA=0.48 CCR8=0.26 MKI67=0.76 TOP2A=0.61 proliferative Treg (CT Regulatory T=0.67)
+17	10	NK_prolif	high	CD3D-low TYROBP=0.95 KLRC1=0.95 ZNF683=0.89 FCGR3A=0.74 GZMB=0.93 MKI67=0.55 tissue-resident proliferative NK
+17	11	CD4_Treg_prolif	medium	Lower-depth cycling FOXP3=0.28 MKI67=0.33 TOP2A=0.31 proliferative Treg (CT Regulatory T=0.49)
+20	0	CD8_Tn	high	CD3D=0.85 CD8A=0.44 CD8B=0.46 CCR7=0.65 TCF7=0.57 IL7R=0.87 naive/stem-like CD8 T (R4 CD8T_naive_CCR7=0.42)
+20	1	CD4_Tn	high	CD3D=0.80 CD4=0.26 CCR7=0.60 TCF7=0.53 IL7R=0.85 naive/Tcm CD4 T (CT=0.57, R4 CD4T_naive_CCR7=0.57)
+20	2	CD4_Tn	high	CD3D=0.79 CCR7=0.67 TCF7=0.47 IL7R=0.89 naive/Tcm CD4 T (CT=0.37, R4 CD4T_naive_CCR7=0.41)
+20	5	CD4_Tn	medium	CD3D=0.78 CCR7=0.65 TCF7=0.56 IL7R=0.90 naive CD4 T with minor CD8A/B (0.22/0.24) admixture (CT=0.51, R4 CD4T_naive_CCR7=0.52)
+20	*	CD4_Tn	low	Tiny residual naive T subclusters inside parent 20 (27 cells total across s3,4,6-9,12)
+23	0	CD8_MAIT	high	Canonical KLRB1=0.80 SLC4A10=0.30 ZBTB16=0.27 CCR6=0.37 GZMK=0.65 IL7R=0.91 CD8A=0.49 MAIT core (CT MAIT=0.51)
+23	1	CD8_MAIT	medium	KLRB1=0.72 SLC4A10=0.19 ZBTB16=0.18 CCR6=0.24 GZMK=0.59 CD8A=0.37 MAIT/innate-like T (CT MAIT=0.40)
+23	2	CD8_MAIT	medium	KLRB1=0.75 SLC4A10=0.21 ZBTB16=0.21 CCR6=0.36 GZMK=0.58 IL7R=0.91 MAIT/innate-like T with minor Th17/Tc17 admixture (CT MAIT=0.40)
+23	3	CD8_MAIT	medium	KLRB1=0.71 SLC4A10=0.15 ZBTB16=0.18 CCR6=0.25 GZMK=0.63 CD8A=0.34 MAIT/innate-like T (CT MAIT=0.37)
+23	4	CD8_MAIT	medium	KLRB1=0.66 SLC4A10=0.16 ZBTB16=0.18 CCR6=0.30 GZMK=0.52 IL7R=0.88 MAIT-enriched KLRB1+ T with minor helper/Th17 admixture (CT MAIT=0.28)
+23	*	CD8_MAIT	low	Tiny 4-cell residual subclusters inside parent 23 (s6, s7)

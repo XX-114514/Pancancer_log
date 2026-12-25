@@ -1,0 +1,14 @@
+{
+  "gse169246_patients": 22,
+  "gse266919_patients": 39,
+  "gse169246_unique_bc16": 333788,
+  "gse266919_unique_bc16": 232947,
+  "corpus_bc16_inter_all": 105881,
+  "corpus_bc16_inter_tumour": 23659,
+  "n_patient_pairs_same_id_suffix": 11,
+  "n_patient_pairs_jaccard_ge_0p15": 0,
+  "n_patient_pairs_min_overlap_ge_0p30": 9,
+  "n_patient_pairs_tumour_min_overlap_ge_0p30": 2,
+  "max_jaccard_all": 0.0001,
+  "max_min_overlap_tumour": 1.0
+}

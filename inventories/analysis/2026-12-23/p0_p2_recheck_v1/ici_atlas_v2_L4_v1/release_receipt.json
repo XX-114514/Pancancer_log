@@ -1,0 +1,23 @@
+{
+  "total_cells": 4757021,
+  "total_clusters": 234,
+  "main_analysis_clusters": 136,
+  "main_analysis_cells": 4299652,
+  "main_analysis_frac": 0.9039,
+  "excluded_Q_clusters": 37,
+  "excluded_Q_cells": 250455,
+  "excluded_G18_nonQ_clusters": 61,
+  "excluded_G18_nonQ_cells": 206914,
+  "nodes_by_view": {
+    "cluster_node": 136,
+    "identity_node": 37,
+    "state_node": 24
+  },
+  "grade_counts": {
+    "B": 104,
+    "A": 80,
+    "Q": 37,
+    "C": 13
+  },
+  "seconds": 324.5
+}

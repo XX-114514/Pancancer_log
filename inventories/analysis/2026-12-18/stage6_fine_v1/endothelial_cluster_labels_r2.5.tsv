@@ -1,0 +1,44 @@
+cluster	label	confidence	evidence
+0	Contam_Epithelial_doublet	medium	EPCAM 0.192, KRT18 0.503 with reduced PECAM1/CDH5 0.685 (EC-epithelial doublet/ambient)
+1	EC_capven_COL15A1	high	COL15A1 0.783, PLVAP 0.948, VWF 0.915, FLT1 0.653, INSR 0.539, R4 Endo_capven_COL15A1 0.59
+2	EC_tip	high	PGF 0.585, INSR 0.609, DLL4 0.572, ANGPT2 0.558, ESM1 0.405, APLN 0.395, CXCR4 0.391, R4 Endo_tip_ESM1 0.61
+3	EC_capillary	high	FLT1 0.905, RGCC 0.894, KDR 0.799, PLVAP 0.983, CD36 0.561, CA4 0.483, R4 Endo_capillary_CA4 0.66
+4	EC_capven_COL15A1	medium	COL15A1 0.812, PLVAP 0.952, RGCC 0.697, FLT1 0.705, KDR 0.668, ACKR1 0.472, CA4 0.078
+5	EC_venous	high	ACKR1 0.903, VWF 0.906, SELP 0.481, SELE 0.480, R4 Endo_venous_ACKR1 0.89
+6	EC_venous	high	ACKR1 0.972, SELP 0.674, SELE 0.598, MADCAM1 0.154, VWF 0.943, R4 Endo_venous_ACKR1 0.95
+7	EC_venous	high	ACKR1 0.896, SELE 0.673, SELP 0.571, VWF 0.909, R4 Endo_venous_ACKR1 0.88
+8	EC_venous	high	ACKR1 0.954, SELE 0.591, SELP 0.581, VWF 0.959, R4 Endo_venous_ACKR1 0.94
+9	EC_prolif	high	MKI67 0.495, TOP2A 0.441, PECAM1 0.944, VWF 0.938, PLVAP 0.966 (8 sources)
+10	EC_venous	high	ACKR1 0.955, SELP 0.623, VWF 0.982, PECAM1 0.959, R4 Endo_venous_ACKR1 0.95
+11	EC_venous	high	ACKR1 0.955, SELE 0.802, SELP 0.702, VCAM1 0.403, VWF 0.953, R4 Endo_venous_ACKR1 0.93
+12	EC_venous	high	ACKR1 0.950, SELE 0.829, SELP 0.768, COL15A1 0.899, VWF 0.968, R4 Endo_venous_ACKR1 0.68
+13	EC_venous	high	ACKR1 0.770, VWF 0.928, SELP 0.489, SELE 0.415, R4 Endo_venous_ACKR1 0.72
+14	EC_capven_COL15A1	medium	COL15A1 0.508, PLVAP 0.747, VWF 0.849, FLT1 0.655, INSR 0.480, ACKR1 0.385 (lower depth median 1233 genes)
+15	EC_venous	high	ACKR1 0.818, VWF 0.970, SELP 0.475, SELE 0.413, R4 Endo_venous_ACKR1 0.71
+16	EC_ISG	medium	ISG15 0.889, IFIT1 0.889, PECAM1 1.000 (9-cell IFN-high cluster grouped with c31)
+17	Unresolved_EC_low_depth	low	Low-depth EC cluster (median_genes 969, PECAM1 0.617, CDH5 0.286, VWF 0.360), clean of non-EC markers
+18	EC_capven_COL15A1	medium	COL15A1 0.593, PLVAP 0.853, VWF 0.775, RGCC 0.495, DLL4 0.459, author c70_Endo_COL4A1 0.45
+19	EC_venous	high	ACKR1 0.961, VWF 0.977, SELP 0.642, SELE 0.434, R4 Endo_venous_ACKR1 0.94
+20	EC_capven_COL15A1	high	COL15A1 0.895, PLVAP 0.990, FLT1 0.864, KDR 0.831, RGCC 0.829, INSR 0.670, R4 Endo_capven_COL15A1 0.38
+21	EC_venous	medium	ACKR1 0.865, VWF 0.948, SELP 0.523, SELE 0.439, R4 Endo_venous_ACKR1 0.65
+22	EC_capillary	high	CA4 0.579, CD36 0.805, RGCC 0.842, FLT1 0.876, KDR 0.718, PLVAP 0.980, R4 Endo_capillary_CA4 0.62
+23	EC_arterial	high	GJA4 0.707, GJA5 0.554, SEMA3G 0.555, EFNB2 0.827, HEY1 0.635, SOX17 0.586, R4 Endo_arterial_GJA5 0.69
+24	EC_venous	high	ACKR1 0.950, SELP 0.678, SELE 0.655, VCAM1 0.489, VWF 0.972, R4 Endo_venous_ACKR1 0.80
+25	EC_venous	high	ACKR1 0.957, VWF 0.952, SELP 0.542, PLVAP 0.921, R4 Endo_venous_ACKR1 0.93
+26	EC_capillary	medium	CA4 0.291, RGCC 0.623, CD36 0.388, FLT1 0.731, CLDN5 0.829, VWF 0.904 (GSE241934 0.80)
+27	EC_capillary	high	CD36 0.946, RGCC 0.793, CA4 0.671, CLDN5 0.828, PLVAP 0.837, R4 Endo_capillary_CA4 0.72
+28	EC_venous	high	ACKR1 0.588, SELP 0.697, VWF 0.851, PECAM1 0.908, R4 Endo_venous_ACKR1 0.96
+29	EC_venous	medium	VWF 0.897, SELP 0.441, VCAM1 0.403, ACKR1 0.233, SEMA3G 0.009, R4 Endo_venous_ACKR1 0.84 (normal-enriched vein)
+30	Contam_Myeloid_doublet	low	Mild myeloid/immune doublet signal (LYZ 0.234, CXCR4 0.271, PTPRC 0.160) on mixed EC background
+31	EC_ISG	medium	ISG15 0.696, IFIT1 0.356, VCAM1 0.494, SELE 0.605, SELP 0.535, ACKR1 0.821 (IFN-activated venous EC, 7 sources)
+32	EC_arterial	high	GJA4 0.682, SEMA3G 0.663, EFNB2 0.692, SOX17 0.658, HEY1 0.588, GJA5 0.525, R4 Endo_arterial_GJA5 0.96
+33	EC_capillary	medium	CA4 0.441, RGCC 0.831, FLT1 0.859, KDR 0.781, PLVAP 0.857, CD36 0.350, R4 Endo_capillary_CA4 0.41
+34	Contam_Myeloid_doublet	high	LYZ 0.476, PTPRC 0.295, CXCR4 0.251 co-expressed on PECAM1 0.857/VWF 0.779 background
+35	EC_sinusoidal_LYVE1	high	CD36 0.820, LYVE1 0.663, FLT1 0.752, KDR 0.637, VWF_low 0.254, PROX1 0.014, PDPN 0.002 (liver sinusoidal EC, CRHBP+)
+36	Contam_Fibroblast_doublet	high	DCN 0.645, COL1A1 0.592, PDGFRB 0.204, ACTA2 0.209 on PECAM1 0.801/VWF 0.799 background
+37	Contam_Pericyte_doublet	high	ACTA2 0.596, PDGFRB 0.568, COL1A1 0.340, DCN 0.335 on PECAM1 0.843/CD36 0.841 capillary background
+38	Contam_Pericyte_doublet	medium	ACTA2 0.923, COL1A1 0.462, PDGFRB 0.308, R4 Str_Pericyte_RGS5 0.46 on PECAM1 1.000 background (13 cells)
+39	Contam_T_doublet	high	PTPRC 0.655, CD3D 0.450, CXCR4 0.661 co-expressed on PECAM1 0.873/VWF 0.785 background
+40	EC_lymphatic	high	CCL21 0.963, TFF3 0.962, PDPN 0.840, PROX1 0.789, LYVE1 0.533, R4 Endo_lymphatic_CCL21 0.99
+41	EC_tip	high	ESM1 0.854, ANGPT2 0.927, INSR 0.951, DLL4 0.756, PGF 0.390, APLN 0.341, R4 Endo_tip_ESM1 0.66
+42	EC_venous	high	ACKR1 0.898, SELE 0.831, VCAM1 0.712, VWF 0.898, R4 Endo_venous_ACKR1 0.92

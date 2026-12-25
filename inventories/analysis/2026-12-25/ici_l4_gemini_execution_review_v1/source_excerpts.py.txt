@@ -1,0 +1,100 @@
+# Original: p2a_covarnet_orchestrator.py:146
+def w_cosine_match(W_ref: pd.DataFrame, W_cmp: pd.DataFrame):
+    common = [n for n in W_ref.index if n in W_cmp.index]
+    if len(common) < 2:
+        return {}, np.nan
+    A = W_ref.loc[common].to_numpy(dtype=float)
+    B = W_cmp.loc[common].to_numpy(dtype=float)
+    A = A / np.maximum(np.linalg.norm(A, axis=0, keepdims=True), 1e-30)
+    B = B / np.maximum(np.linalg.norm(B, axis=0, keepdims=True), 1e-30)
+    C = A.T @ B
+    r, c = linear_sum_assignment(-C)
+    out = {W_ref.columns[ri]: (W_cmp.columns[ci], float(C[ri, ci])) for ri, ci in zip(r, c)}
+    return out, float(np.mean([v[1] for v in out.values()]))
+
+# Original: p1_legacy_candidates.py:67
+def normal_score_within_source(vals, sources):
+    """Within-source van der Waerden normal scores, centered to mean 0 per source (matches 54_tex_continuous.py)."""
+    v = np.asarray(vals, dtype=float)
+    s = np.asarray(sources)
+    out = np.full(len(v), np.nan, dtype=float)
+    for src in np.unique(s):
+        idx = np.flatnonzero((s == src) & np.isfinite(v))
+        if len(idx) < 3:
+            continue
+        r = rankdata(v[idx])
+        z = norm.ppf(r / (len(idx) + 1.0))
+        z = z - z.mean()
+        out[idx] = z
+    return out
+
+# Original: p1_legacy_candidates.py:450
+def build_paired_deltas(df_u, vals, contrast="mean_post"):
+    """Compute per-patient (post - pre) on within-source normal-scored values.
+    Contrasts:
+      - mean_post: mean(all phase=='post') - pre  [legacy definition]
+      - earliest_on: GSE236581 I->II, GSE246613 Base->PD1, GSE286827 pre->post, others pre->post
+      - latest_post: GSE236581 I->IV (or latest of II/III/IV), GSE246613 Base->RTPD1, GSE286827 pre->post2 (or post), others pre->post
+    """
+    srcs = df_u["source"].to_numpy()
+    z = normal_score_within_source(vals, srcs)
+    d = df_u.assign(z=z)
+    d = d[np.isfinite(d["z"])].copy()
+    pre = d[d["phase_harmonised"].eq("pre")].groupby(["source", "pat_uid"], as_index=False)["z"].mean().rename(columns={"z": "z_pre"})
+    post_all = d[d["phase_harmonised"].eq("post")].copy()
+    if contrast == "mean_post":
+        post = post_all.groupby(["source", "pat_uid"], as_index=False)["z"].mean().rename(columns={"z": "z_post"})
+    elif contrast == "earliest_on":
+        m_on = (
+            ((post_all["source"].eq("GSE236581")) & (post_all["tp_use"].eq("II"))) |
+            ((post_all["source"].eq("GSE246613")) & (post_all["tp_use"].eq("PD1"))) |
+            ((post_all["source"].eq("GSE286827")) & (post_all["tp_use"].eq("post"))) |
+            (~post_all["source"].isin(["GSE236581", "GSE246613", "GSE286827"]))
+        )
+        post = post_all[m_on].groupby(["source", "pat_uid"], as_index=False)["z"].mean().rename(columns={"z": "z_post"})
+    elif contrast == "latest_post":
+        # Pick latest timepoint per patient
+        tp_ord = {"II": 1, "III": 2, "IV": 3, "PD1": 1, "RTPD1": 2, "post": 1, "post2": 2}
+        post_all["ord"] = post_all["tp_use"].map(tp_ord).fillna(1)
+        post = post_all.sort_values("ord").groupby(["source", "pat_uid"], as_index=False).last()[["source", "pat_uid", "z"]].rename(columns={"z": "z_post"})
+    else:
+        raise ValueError(contrast)
+    M = pre.merge(post, on=["source", "pat_uid"], how="inner")
+    M["delta"] = M["z_post"] - M["z_pre"]
+    return M
+
+# Original: p2b_dialogue_analyze_and_project.py:245
+def score_unit_signed_masked(E, n_cells, up_genes, dn_genes, min_cells=20, strict_100=False):
+    up_idx = np.array([g2i[g] for g in up_genes if g in g2i], dtype=int)
+    dn_idx = np.array([g2i[g] for g in dn_genes if g in g2i], dtype=int)
+    all_idx = np.concatenate([up_idx, dn_idx])
+    out = np.full(len(U), np.nan, dtype=float)
+    if len(all_idx) == 0:
+        return out
+    min_cov = 1.0 if strict_100 else 0.80
+    for ui in np.flatnonzero(n_cells >= min_cells):
+        ms = unit_meas_strict[ui, all_idx]
+        if float(ms.mean()) < min_cov:
+            continue
+        um = up_idx[unit_meas_strict[ui, up_idx]] if len(up_idx) else np.array([], dtype=int)
+        dm = dn_idx[unit_meas_strict[ui, dn_idx]] if len(dn_idx) else np.array([], dtype=int)
+        if len(up_idx) > 0 and len(um) < min(5, len(up_idx)):
+            continue
+        if len(dn_idx) > 0 and len(dm) < min(5, len(dn_idx)):
+            continue
+        su = float(np.nanmean(E[ui, um])) if len(um) else 0.0
+        sd = float(np.nanmean(E[ui, dm])) if len(dm) else 0.0
+        out[ui] = su - sd
+    return out
+
+# Original: p4_clinical_and_figures.py:507
+CLIN["verdict"] = np.where(
+    CLIN["status"].ne("evaluable_multi_source"), CLIN["status"],
+    np.where(
+        (CLIN["q_perm"] < 0.05) & ((CLIN["q_gene_null"] < 0.05) | CLIN["q_gene_null"].isna()),
+        "confirmed_candidate_q_lt_0.05",
+        np.where((CLIN["q_perm"] < 0.10) & ((CLIN["q_gene_null"] < 0.10) | CLIN["q_gene_null"].isna()),
+                 "exploratory_q_lt_0.10",
+                 np.where(CLIN["q_perm"] < 0.05, "perm_only_failed_gene_null", "null"))
+    )
+)

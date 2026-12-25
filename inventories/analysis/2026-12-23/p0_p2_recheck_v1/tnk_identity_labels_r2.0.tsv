@@ -1,0 +1,33 @@
+cluster	identity_node	evidence_grade	rationale
+0	CD4_conv	A	Helper/memory CD4 (cd4_share=0.846, IL7R=0.921, CD40LG=0.267, CT-Low helper 0.64, n_eff=7.54)
+1	CD4_conv	B	Helper/memory CD4 with mild boundary CD8 admixture (cd4_share=0.717, CD40LG=0.322, IL7R=0.870, CT-Low helper 0.68, n_eff=6.36)
+2	CD4_conv	A	Activated Tph/Tfh helper CD4 (cd4_share=0.916, CD4=0.442, CD40LG=0.312, held-out CXCL13=0.476/PDCD1=0.419, n_eff=7.59)
+3	CD4_conv	B	Naive/central-memory helper CD4 (cd4_share=0.870, CCR7=0.636, SELL=0.493, IL7R=0.869, KLRB1=0.751, n_eff=8.07)
+4	T_ambiguous_identity	C	HSP-stressed mixed CD4/CD8 boundary cluster (HSPA1A=0.718, cd4_share=0.264, cd4_only=0.132, cd8_only=0.370); placed in state_node TNK_Stress_HSP only
+5	CD4_conv	A	Clean naive CD4 rescued from Stage-6 mixing (cd4_share=0.804, CCR7=0.663, SELL=0.674, TCF7=0.559, CT-Low Tcm/Naive helper 0.65, n_eff=6.40)
+6	T_ambiguous_identity	C	HSP-stressed mixed cytotoxic/helper cluster (HSPA1A=0.558, cd4_share=0.349); placed in state_node TNK_Stress_HSP only
+7	T_ambiguous_identity	C	Residual cycling T cluster dominated by CD8 with 13.4% CD4/Treg (MKI67=0.628, cd8_only=0.636, cd4_only=0.134, FOXP3=0.072); placed in state_node TNK_Prolif only
+8	CD8_ab	C	Tiny CD8 cytotoxic cluster (n=13, cd8_only=0.462, cd4_only=0.0, CD8A=0.538)
+9	CD8_ab	A	Pure CD8 cytotoxic/exhausted identity (cd8_share=0.992, CD8A=0.906, CD8B=0.767, held-out LAG3=0.583/PDCD1=0.417, n_eff=8.59)
+10	CD8_ab	A	Pure CD8 tissue-resident/exhausted identity (cd8_share=0.988, CD8A=0.886, CD8B=0.702, ITGAE=0.502, n_eff=4.96)
+11	CD8_ab	B	Small CD8 effector-memory cluster (n=124, cd8_share=0.941, CD8A=0.685, GZMK=0.581)
+12	CD8_ab	A	Pure CD8 GZMK effector-memory identity (cd8_share=0.935, CD8A=0.662, CD8B=0.502, held-out GZMK=0.867, CT-Low 0.87, n_eff=7.69)
+13	NK_CD56dim	A	Canonical CD16+ CD56dim NK (TYROBP=0.862, FCGR3A=0.798, KLRD1=0.861, KLRF1=0.604, PRF1=0.919, CT-Low CD16+ NK 0.71, n_eff=5.11)
+14	gdT	B	Vdelta1 gamma-delta T cluster (TRDV1=0.459, TRDC=0.366, TRGC2=0.270, CT-Low CRTAM+ gdT 0.54); G-18 top_source_frac=0.509 flagged
+15	CD8_ab	B	CD8 effector-memory cluster (cd8_share=0.891, CD8A=0.596, CD8B=0.505, GZMK=0.528, n_eff=8.34)
+16	MAIT	B	MAIT-enriched cluster (KLRB1=0.684, SLC4A10=0.167, ZBTB16=0.160, CT-Low MAIT 0.46); G-18 top_source_frac=0.572 flagged
+17	CD8_ab	A	Pure CD8 tissue-resident/memory identity rescued from old CD4_Tcm_Tm (cd8_share=0.994, CD8A=0.818, CD8B=0.677, ZNF683=0.290, n_eff=7.51)
+18	CD8_ab	A	Ultra-pure naive CD8 rescued from old CD4_Tn (cd8_share=0.998, CD8A=0.811, CD8B=0.900, CCR7=0.742, SELL=0.743, TCF7=0.620, n_eff=5.73)
+19	NK_CD56bright	B	Canonical CD56bright NK (incl. ~3% KIT+ ILC3 minor branch not split; TYROBP=0.890, XCL1=0.608, KLRC1=0.553, NCAM1=0.247, top_source_frac=0.405 passes G-18, n_eff=4.66; Grade B as Harmony recall=0.665 < 0.70)
+21	T_ambiguous_identity	C	Small mixed low-CD3 T cluster (n=339, CD3D=0.513, cd4_share=0.361)
+22	CD8_ab	B	Small CD8 effector-memory cluster (n=122, cd8_share=0.958, CD8A=0.697, GZMK=0.697)
+23	Q_Contam_Epi_Stromal	Q	Residual non-T epithelial/stromal contamination caught by identity rebuild (n=243, CD3D=0.058, EPCAM=0.284, COL1A1=0.181, CT-Low Epithelial 0.41)
+24	CD8_ab	B	Small CD8 cytotoxic cluster (n=210, cd8_share=0.984, CD8A=0.829, CD8B=0.738)
+25	CD4_Treg	A	Canonical CD4 regulatory T cell (cd4_share=0.938, FOXP3=0.633, IL2RA=0.423, IKZF2=0.373, CCR8=0.277, CT-Low Treg 0.93, n_eff=9.72)
+26	CD4_conv	B	Small high-depth helper CD4 cluster (n=631, cd4_share=0.946, CD4=0.513, CD40LG=0.293, CD3D=0.986)
+27	CD8_ab	A	Canonical CD8 Temra cytotoxic identity (cd8_share=0.913, CD8A=0.688, CD8B=0.555, FGFBP2=0.614, GZMB=0.719, PRF1=0.731, n_eff=7.13)
+28	CD8_ab	A	Canonical activated CD8 cytotoxic identity (cd8_share=0.964, CD8A=0.798, CD8B=0.680, GZMK=0.602, PRF1=0.574, n_eff=7.88)
+29	MAIT	B	Canonical MAIT identity (KLRB1=0.931, SLC4A10=0.285, ZBTB16=0.254, IL7R=0.879, CT-Low MAIT 0.55, S2=0.793, n_eff=5.63; Grade B as Harmony recall=0.389 < 0.70, proportion tests require SLC4A10+KLRB1+ sensitivity check)
+31	CD8_ab	C	Tiny CD8 memory cluster (n=27, cd8_share=0.882, CD8A=0.556, CD8B=0.407)
+32	T_ambiguous_identity	C	Tiny DN T cluster (n=6, cd4_cd8_dn=1.0, top_source_frac=0.500)
+33	CD8_ab	C	Tiny CD8 cytotoxic cluster (n=3, cd8_share=1.0, CD8B=0.667)

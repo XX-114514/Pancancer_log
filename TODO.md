@@ -1,4 +1,10 @@
 
+## 2026-12-25 ICI Atlas v2 L4 v1 多细胞生态状态重跑规划
+
+- [x] 原始论文/作者代码、旧 ICI 试点与最新发布条件调研；[完整方案草稿](docs/ICI_ATLAS_V2_L4_COVARNET_DIALOGUE_RESEARCH_PLAN_20261225.md)已写出，未运行新拟合。
+- [ ] 先核私有单位表与用户严格计数、main/nonQ 视图、患者拆分、完整候选基因表及运行资源，提交执行配置后按方案推进 CoVarNet / DIALOGUE。
+- [ ] 将新组成/表达结果与旧固定候选分轨评价，再按终点开展基线、配对及变化×应答分析；新模块采用保留患者，功效不足保留描述结果。
+
 ## Atlas31 L4 v1.4 正式注释 · 2026-12-22
 
 新分析请先读[发布说明](releases/atlas31_L4_v1.4/README.md)与[ADR-0009](decisions/ADR-0009-atlas31-l4-v14.md)。按 group + cluster 联表，展示用 l4_name，泛癌准入用 l4_main_analysis=1。身份、状态、簇级对照分别为50、47、133节点。DC_3 仅为 CD1C 相关程序，cDC2/DC3 单细胞分界待验证。保留旧版以供复现。
@@ -2184,3 +2190,7 @@ Stage1 structure and inherited labels independently accepted; native-marker supe
 
 
 2026-11-07 UTC关键组成扩展：[14张Visium实测结果和成像接续](inventories/analysis/2026-11-07/v4_breast_vascular_v1/keymodule_v1/README.md)。缺IGHD/XCL1不再阻断大类；原两条边优先、第三边探索，不改原CM。完整53张和Xenium身份/通讯继续。
+
+## ICI L4 执行审计后续（2026-12-25）
+
+- [ ] 按[实际代码审计](docs/reviews/ICI_L4_GEMINI_EXECUTION_REVIEW_20261225.md)修复最终准入、CoVarNet 稳定性、DIALOGUE null/检验族/失败分母；保留模型并恢复原始 CD8 主估计对象，完成版本化复核后再确认候选。

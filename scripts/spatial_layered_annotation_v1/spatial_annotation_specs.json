@@ -1,0 +1,161 @@
+{
+  "broad_map": {
+    "Malignant": "Parenchyma",
+    "Epithelial_nonmalignant": "Parenchyma",
+    "Melanocytic_nonmalignant": "Parenchyma",
+    "Parenchyma": "Parenchyma",
+    "B_GC": "B",
+    "B_atypical": "B",
+    "B_mem": "B",
+    "B_naive": "B",
+    "B_other": "B",
+    "Plasma_PC": "Plasma",
+    "Plasma_other": "Plasma",
+    "CD4T_CXCL13": "CD4T",
+    "CD4T_Tm": "CD4T",
+    "CD4T_Treg": "CD4T",
+    "CD4T_naive": "CD4T",
+    "CD4T_prolif": "CD4T",
+    "CD4T_other": "CD4T",
+    "CD8T_Tem": "CD8T",
+    "CD8T_Temra": "CD8T",
+    "CD8T_Tex": "CD8T",
+    "CD8T_naive": "CD8T",
+    "CD8T_prolif": "CD8T",
+    "CD8T_other": "CD8T",
+    "ILC_NK_CD56bright": "NK_ILC",
+    "ILC_NK_CD56dim": "NK_ILC",
+    "T_NK_other": "T_NK",
+    "Mye_Mono": "Mono_Mac",
+    "Mye_Mac_FOLR2": "Mono_Mac",
+    "Mye_Mac_CCL18": "Mono_Mac",
+    "Mye_Mac_MARCO": "Mono_Mac",
+    "Mye_Neutrophil": "Neutrophil",
+    "Mye_cDC1": "DC",
+    "Mye_cDC2": "DC",
+    "Mye_mregDC": "DC",
+    "Mye_pDC": "DC",
+    "Mye_Mast": "Mast",
+    "Myeloid_other": "Myeloid",
+    "EC_arterial": "Endothelial",
+    "EC_venous": "Endothelial",
+    "EC_capillary": "Endothelial",
+    "EC_COL15A1": "Endothelial",
+    "EC_tip": "Endothelial",
+    "EC_lymphatic": "Endothelial",
+    "Endothelial_other": "Endothelial",
+    "Str_CAF_inflam": "Fibroblast",
+    "Str_CAF_matrix": "Fibroblast",
+    "Str_Fib_PI16": "Fibroblast",
+    "Str_Fib_APOD": "Fibroblast",
+    "Str_Fib_CCL19": "Fibroblast",
+    "Str_Fib_subepithelial": "Fibroblast",
+    "Str_Pericyte": "Mural",
+    "Str_SMC": "Mural",
+    "Stromal_other": "Stromal"
+  },
+  "panels": {
+    "RCC_Xenium5K": {
+      "rel_h5ad": "S-BIAD4387/S-BIAD4387_RCC_Xenium.raw_spatial.h5ad",
+      "atlas_cancer": "Renal cell carcinoma",
+      "var_flag": null,
+      "drop_ref_labels": ["Melanocytic_nonmalignant"],
+      "min_tx": 40,
+      "unit_col": "patient_key",
+      "section_col": "section_key",
+      "parenchyma_qc_genes": ["EPCAM", "CDH1", "CA9"],
+      "primary_exclude_units": ["DI10"],
+      "notes": "Post-ICB patient DI10 annotated and retained in output, excluded from treatment-naive primary spatial tests."
+    },
+    "MEL_Xenium5K": {
+      "rel_h5ad": "GSE316387/GSE316387_melanoma_Xenium.raw_spatial.h5ad",
+      "atlas_cancer": "Cutaneous melanoma",
+      "var_flag": null,
+      "drop_ref_labels": ["Melanocytic_nonmalignant"],
+      "min_tx": 40,
+      "unit_col": "sample_key",
+      "section_col": "section_key",
+      "parenchyma_qc_genes": ["MLANA", "MITF", "SOX10"],
+      "primary_exclude_units": [],
+      "notes": "15 tissue regions; Melanocytic_nonmalignant failed S0 gate (recall 0.552) and is excluded from classifier."
+    },
+    "TNBC_Xenium5K": {
+      "rel_h5ad": "GSE348499/GSE348499_TNBC_Xenium5K.raw_spatial.h5ad",
+      "atlas_cancer": "Breast cancer",
+      "var_flag": "measured_in_all_patients",
+      "drop_ref_labels": ["Melanocytic_nonmalignant"],
+      "min_tx": 40,
+      "unit_col": "patient_key",
+      "section_col": "section_key",
+      "parenchyma_qc_genes": ["EPCAM", "CDH1"],
+      "primary_exclude_units": [],
+      "notes": "CD8T_Tex failed S0 gate on TNBC (precision 0.59); Layer 3 marker/program layer provides continuous exhaustion readouts."
+    }
+  },
+  "lineage_qc_markers": {
+    "T_NK": ["CD3E", "CD8A", "CD8B", "CD4"],
+    "B_Plasma": ["MS4A1", "CD79A", "CD19", "MZB1", "XBP1"],
+    "Myeloid": ["CD68", "CSF1R", "CD14", "CD1C", "CLEC9A"],
+    "Endothelial": ["PECAM1", "CDH5", "CLDN5", "KDR"],
+    "Stromal": ["PDGFRA", "FAP", "COL5A1", "RGS5", "PDGFRB"],
+    "Parenchyma": ["EPCAM", "CDH1", "MLANA"]
+  },
+  "lineage_qc_broad_groups": {
+    "T_NK": ["CD4T", "CD8T", "NK_ILC", "T_NK"],
+    "B_Plasma": ["B", "Plasma"],
+    "Myeloid": ["Mono_Mac", "DC", "Mast", "Neutrophil", "Myeloid"],
+    "Endothelial": ["Endothelial"],
+    "Stromal": ["Fibroblast", "Mural", "Stromal"],
+    "Parenchyma": ["Parenchyma"]
+  },
+  "layer3_programs": {
+    "CD8_Tex": ["LAG3", "PDCD1", "HAVCR2", "TIGIT", "ENTPD1", "TOX", "CTLA4"],
+    "CD4_Tph": ["CXCL13", "PDCD1", "ICOS", "TOX2", "IL21"],
+    "CD4_Treg": ["FOXP3", "IL2RA", "CTLA4", "TNFRSF18", "CCR8"],
+    "Mye_CXCL9_IFN": ["CXCL9", "CXCL10", "CXCL11", "GBP1", "STAT1", "IDO1"],
+    "Mye_TAM_TREM2": ["TREM2", "LGMN", "MARCO", "CSF1R", "CD68"],
+    "Mye_FOLR2_MRC1": ["FOLR2", "MRC1", "CD163"],
+    "DC_mregDC": ["LAMP3", "CCR7", "FSCN1", "CD274"],
+    "CAF_myCAF": ["POSTN", "LRRC15", "MMP11", "CTHRC1", "COL11A1", "FAP"],
+    "CAF_iCAF": ["CXCL12", "IL6", "LIF", "PI16", "DPT"],
+    "EC_tip": ["ESM1", "ANGPT2", "PGF", "APLN", "INSR", "KDR", "DLL4"],
+    "EC_venous": ["SELP", "SELE", "VCAM1"],
+    "Pericyte": ["RGS5", "PDGFRB", "MCAM", "NOTCH3", "KCNJ8", "ABCC9"],
+    "Mal_Hypoxia": ["VEGFA", "LDHA", "PGK1", "SLC2A1", "BNIP3", "NDRG1", "CA9", "ADM", "P4HA1"],
+    "Mal_IFN": ["STAT1", "GBP1", "IFIT1", "MX1", "OAS1", "CIITA"],
+    "Mal_pEMT": ["SNAI2", "SERPINE1", "LAMC2", "ITGA5", "MMP14"],
+    "Mal_Cycle": ["MKI67", "TOP2A", "CDK1", "PCNA", "UBE2C", "BIRC5"]
+  },
+  "layer3_binary_flags": {
+    "CD4_CXCL13_pos": {
+      "broad_in": ["CD4T", "T_NK"],
+      "genes": ["CXCL13"],
+      "min_genes_pos": 1
+    },
+    "CD4_FOXP3_pos": {
+      "broad_in": ["CD4T", "T_NK"],
+      "genes": ["FOXP3"],
+      "min_genes_pos": 1
+    },
+    "CD8_Tex_mk_pos": {
+      "broad_in": ["CD8T", "T_NK"],
+      "genes": ["LAG3", "PDCD1", "HAVCR2", "TIGIT", "ENTPD1", "TOX"],
+      "min_genes_pos": 2
+    },
+    "Mye_CXCL9_10_pos": {
+      "broad_in": ["Mono_Mac", "DC", "Myeloid"],
+      "genes": ["CXCL9", "CXCL10"],
+      "min_genes_pos": 1
+    },
+    "DC_LAMP3_pos": {
+      "broad_in": ["DC", "Mono_Mac", "Myeloid"],
+      "genes": ["LAMP3"],
+      "min_genes_pos": 1
+    },
+    "EC_tip_mk_pos": {
+      "broad_in": ["Endothelial"],
+      "genes": ["ESM1", "ANGPT2", "PGF"],
+      "min_genes_pos": 1
+    }
+  }
+}

@@ -1,0 +1,59 @@
+source	scope	is_true_ici	tp_use	phase_harmonised	ici_exposed	treatment_arm	units	patients	multi_lib_units	multi_site_units
+GSE123813	query_tumour	True	post	post	on_or_post_ici	ICI_mono__AntiPD1_BCC_SCC	14	14	8	0
+GSE123813	query_tumour	True	pre	pre	pre_ici	ICI_mono__AntiPD1_BCC_SCC	14	14	7	0
+GSE169246	query_tumour	False	Post	post	chemo_only_post	Chemo_only_NO_ICI__Paclitaxel	7	7	0	0
+GSE169246	query_tumour	False	Pre	pre	chemo_only_pre	Chemo_only_NO_ICI__Paclitaxel	6	6	0	0
+GSE169246	query_tumour	False	Progression	progression	chemo_only_progression	Chemo_only_NO_ICI__Paclitaxel	1	1	0	0
+GSE169246	query_tumour	True	Post	post	on_or_post_ici	ICI_plus_chemo__Atezo_Paclitaxel	3	3	0	0
+GSE169246	query_tumour	True	Pre	pre	pre_ici	ICI_plus_chemo__Atezo_Paclitaxel	4	4	0	0
+GSE169246	query_tumour	True	Progression	progression	progression_post_ici	ICI_plus_chemo__Atezo_Paclitaxel	1	1	0	0
+GSE176021	query_tumour	True		unknown	on_or_post_ici	ICI_neoadj__Nivolumab_NSCLC	15	15	9	0
+GSE200996	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_neoadj__nivolumab	10	10	0	0
+GSE200996	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_neoadj__nivolumab+ipilimumab	9	9	0	0
+GSE200996	query_tumour	True	pre	pre	pre_ici	ICI_neoadj__nivolumab	3	3	0	0
+GSE200996	query_tumour	True	pre	pre	pre_ici	ICI_neoadj__nivolumab+ipilimumab	3	3	0	0
+GSE206325	query_tumour	True		unknown	on_or_post_ici_resection	ICI_neoadj__AntiPD1_HCC	24	24	19	0
+GSE235863	query_tumour	True	post	post	on_or_post_ici	ICI_mono_or_combo__AntiPD1_HCC	11	11	1	0
+GSE235863	query_tumour	True	pre	pre	pre_ici	ICI_mono_or_combo__AntiPD1_HCC	7	7	1	0
+GSE235863	query_tumour	True	unknown	unknown	unknown	ICI_mono_or_combo__AntiPD1_HCC	2	2	2	0
+GSE236581	backbone	True	II	post	on_ici_II	ICI_mono__AntiPD1_CRC_dMMR	21	21	1	0
+GSE236581	backbone	True	III	post	on_ici_III	ICI_mono__AntiPD1_CRC_dMMR	11	11	0	0
+GSE236581	backbone	True	IV	post	post_ici_IV	ICI_mono__AntiPD1_CRC_dMMR	3	3	0	0
+GSE236581	backbone	True	I	pre	pre_ici	ICI_mono__AntiPD1_CRC_dMMR	22	22	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Camrelizumab	3	3	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Nivolumab	9	9	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Pembrolizumab	5	5	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Sintilimab	19	19	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Sintilimab(C1)	1	1	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Sintilimab(C2-C3)	1	1	0	0
+GSE241934	backbone	True	post_neoadjuvant_resection	post	on_or_post_ici	ICI_plus_chemo_neoadj__Tislelizumab	7	7	0	0
+GSE246613	backbone	True	PD1	post	on_or_post_ici	ICI_neoadj__Pembrolizumab_pre_or_PD1	34	34	16	0
+GSE246613	backbone	True	RTPD1	post	on_or_post_ici	ICI_plus_RT__Pembrolizumab_plus_RT	34	34	15	0
+GSE246613	backbone	True	Base	pre	pre_ici	ICI_neoadj__Pembrolizumab_pre_or_PD1	35	35	14	0
+GSE256326	backbone	False		unknown	hyperprogression_special_endpoint	ICI_hyperprogression_cohort_ALL_PROGRESSED_NO_R_NR	9	9	0	0
+GSE266919	query_tumour	False	Post-treatment	post	chemo_only_post	Chemo_only_NO_ICI__NabPTX	8	8	0	0
+GSE266919	query_tumour	False	Post-treatment	post	chemo_only_post	Chemo_only_NO_ICI__PTX	3	3	0	0
+GSE266919	query_tumour	False	Pre-treatment	pre	chemo_only_pre	Chemo_only_NO_ICI__NabPTX	12	12	0	0
+GSE266919	query_tumour	False	Pre-treatment	pre	chemo_only_pre	Chemo_only_NO_ICI__PTX	2	2	0	0
+GSE266919	query_tumour	True	Post-treatment	post	on_or_post_ici	ICI_plus_chemo__NabPTX_AntiPDL1	9	9	0	0
+GSE266919	query_tumour	True	Post-treatment	post	on_or_post_ici	ICI_plus_chemo__PTX_AntiPDL1	1	1	0	0
+GSE266919	query_tumour	True	Pre-treatment	pre	pre_ici	ICI_plus_chemo__NabPTX_AntiPDL1	12	12	0	0
+GSE266919	query_tumour	True	Pre-treatment	pre	pre_ici	ICI_plus_chemo__PTX_AntiPDL1	2	2	0	0
+GSE286827	backbone	True	post	post	on_or_post_ici	ICI_combo_neoadj__Durvalumab_Tremelimumab	15	15	0	0
+GSE286827	backbone	True	post	post	on_or_post_ici	ICI_mono_neoadj__Durvalumab	13	13	0	0
+GSE286827	backbone	True	post2	post	on_or_post_ici	ICI_mono_neoadj__Durvalumab	1	1	0	0
+GSE286827	backbone	True	pre	pre	pre_ici	ICI_combo_neoadj__Durvalumab_Tremelimumab	15	15	0	0
+GSE286827	backbone	True	pre	pre	pre_ici	ICI_mono_neoadj__Durvalumab	13	13	0	0
+GSE294109	backbone	False		unknown	tki_only	TKI_only_NO_ICI__Cabozantinib	1	1	0	0
+GSE294109	backbone	False		unknown	untreated	Untreated_NO_ICI	2	2	2	0
+GSE294109	backbone	True		unknown	on_or_post_ici	ICI_combo_neoadj__Ipi_Nivo	6	6	3	0
+GSE294109	backbone	True		unknown	on_or_post_ici	ICI_plus_TKI_neoadj__Axitinib_Pembrolizumab	4	4	0	0
+GSE294109	backbone	True		unknown	on_or_post_ici	ICI_plus_TKI_neoadj__Lenvatinib_Pembrolizumab	2	2	0	0
+GSE294273	query_tumour	False	untreated	pre	untreated	Untreated_NO_ICI__Metastatic	4	4	0	0
+GSE294273	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_metastatic__Anti-CTLA-4 plus anti-PD-1	3	3	0	0
+GSE294273	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_metastatic__Anti-CTLA-4 plus anti-PD-1 plus denosumab (clinical trial)	1	1	0	0
+GSE294273	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_metastatic__Anti-PD-1	4	4	0	0
+GSE305078	backbone	False	pre_any_treatment	pre	pre_any_no_response	Pre_any_treatment_NO_RESPONSE_LABEL	32	32	0	0
+GSE315928	query_tumour	True	on_or_post	post	on_or_post_ici	ICI_plus_chemo_sequential__5FU_Plat_plus_Pembro	28	28	0	0
+GSE315928	query_tumour	True	post_chemo_pre_ici	post_chemo_pre_ici	post_chemo_pre_ici	ICI_plus_chemo_sequential__5FU_Plat_plus_Pembro	33	33	0	0
+GSE315928	query_tumour	True	pre	pre	pre_any	ICI_plus_chemo_sequential__5FU_Plat_plus_Pembro	33	33	0	0

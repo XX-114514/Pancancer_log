@@ -1,0 +1,37 @@
+source	treatment_arm_canonical	ici_arm_admissible	endpoint_family	tissue_class	n_units	n_patients	n_cells	n_pre	n_post	n_post_chemo_pre_ici	n_prog	n_pat_paired_tum	n_pat_R	n_pat_NR	n_pat_ord	resp_def
+GSE123813	ICI_mono__AntiPD1_BCC_SCC	True	imaging_clinical	tumour	28	14	74460	14	14	0	0	14	7	7	0	clinical_response_author_table
+GSE169246	ICI_plus_chemo__Atezo_Paclitaxel	True	imaging_clinical	tumour	8	5	27187	4	3	0	1	3	1	4	0	RECIST_ORR_CR_PR_vs_SD_PD(raw=PR); RECIST_ORR_CR_PR_vs_SD_PD(raw=SD)
+GSE169246	Chemo_only_NO_ICI__Paclitaxel	False	imaging_clinical	tumour	14	7	71613	6	7	0	1	6	3	4	0	RECIST_ORR_CR_PR_vs_SD_PD(raw=PD); RECIST_ORR_CR_PR_vs_SD_PD(raw=PR)
+GSE176021	ICI_neoadj__Nivolumab_NSCLC	True	pathological	tumour	15	15	372982	0	0	0	0	0	6	9	0	pathological_MPR_GEO
+GSE200996	ICI_neoadj__nivolumab	True	pathological	tumour	13	10	38079	3	10	0	0	3	1	5	4	pathological_3tier_Low_Med_High
+GSE200996	ICI_neoadj__nivolumab+ipilimumab	True	pathological	tumour	12	9	30360	3	9	0	0	3	3	3	3	pathological_3tier_Low_Med_High
+GSE206325	ICI_neoadj__AntiPD1_HCC	True	imaging_clinical	tumour	24	24	315480	0	0	0	0	0	7	17	0	author_R_NR_neoadjuvant_HCC
+GSE235863	ICI_mono_or_combo__AntiPD1_HCC	True	imaging_clinical	tumour	20	14	112075	7	11	0	0	5	7	7	0	RECIST_binary_GEO
+GSE236581	ICI_mono__AntiPD1_CRC_dMMR	True	imaging_clinical	tumour	57	22	230425	22	35	0	0	22	19	3	0	CR_PR_vs_SD_publisher_table_S1(raw=CR); CR_PR_vs_SD_publisher_table_S1(raw=PR)
+GSE241934	ICI_plus_chemo_neoadj__Sintilimab	True	pathological	tumour	19	19	123191	0	19	0	0	0	7	12	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Nivolumab	True	pathological	tumour	9	9	58018	0	9	0	0	0	5	4	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Pembrolizumab	True	pathological	tumour	5	5	42588	0	5	0	0	0	1	4	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Tislelizumab	True	pathological	tumour	7	7	38461	0	7	0	0	0	2	5	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Camrelizumab	True	pathological	tumour	3	3	18873	0	3	0	0	0	1	2	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Sintilimab(C2-C3)	True	pathological	tumour	1	1	7908	0	1	0	0	0	1	0	0	pathological_pCR_MPR_vs_nonMPR
+GSE241934	ICI_plus_chemo_neoadj__Sintilimab(C1)	True	pathological	tumour	1	1	7491	0	1	0	0	0	0	1	0	pathological_pCR_MPR_vs_nonMPR
+GSE246613	ICI_neoadj__Pembrolizumab_pre_or_PD1	True	pathological	tumour	69	35	287393	35	34	0	0	35	24	11	0	pathological_pCR_author_R_R1_R2_vs_NR
+GSE246613	ICI_plus_RT__Pembrolizumab_plus_RT	True	pathological	tumour	34	34	134652	0	34	0	0	34	23	11	0	pathological_pCR_author_R_R1_R2_vs_NR
+GSE256326	ICI_hyperprogression_cohort_ALL_PROGRESSED_NO_R_NR	False	special_hyperprogression_excluded_from_R_NR	tumour	9	9	16800	0	0	0	0	0	0	0	0	hyperprogression_all_progressed(raw=); hyperprogression_all_progressed(raw=hyperprogression)
+GSE266919	ICI_plus_chemo__NabPTX_AntiPDL1	True	imaging_clinical	tumour	21	12	107551	12	9	0	0	9	9	3	0	author_R_NR_mixed_SD_split_NOT_RECIST(eff=PD); author_R_NR_mixed_SD_split_NOT_RECIST(eff=PR)
+GSE266919	ICI_plus_chemo__PTX_AntiPDL1	True	imaging_clinical	tumour	3	3	4	2	1	0	0	0	0	3	0	author_R_NR_mixed_SD_split_NOT_RECIST(eff=SD)
+GSE266919	Chemo_only_NO_ICI__NabPTX	False	imaging_clinical	tumour	20	12	107495	12	8	0	0	8	7	5	0	author_R_NR_mixed_SD_split_NOT_RECIST(eff=PR); author_R_NR_mixed_SD_split_NOT_RECIST(eff=SD)
+GSE266919	Chemo_only_NO_ICI__PTX	False	imaging_clinical	tumour	5	5	11	2	3	0	0	0	3	2	0	author_R_NR_mixed_SD_split_NOT_RECIST(eff=PD); author_R_NR_mixed_SD_split_NOT_RECIST(eff=PR)
+GSE286827	ICI_combo_neoadj__Durvalumab_Tremelimumab	True	pathological	tumour	30	16	153823	15	15	0	0	14	3	13	0	pathologic_tumor_regression_ge50pct
+GSE286827	ICI_mono_neoadj__Durvalumab	True	pathological	tumour	27	13	132191	13	14	0	0	13	4	9	0	pathologic_tumor_regression_ge50pct
+GSE294109	ICI_combo_neoadj__Ipi_Nivo	True	pathological	tumour	6	6	59724	0	0	0	0	0	5	1	0	pathologic_response_post_neoadj(raw=pathCR); pathologic_response_post_neoadj(raw=pathPR)
+GSE294109	ICI_plus_TKI_neoadj__Axitinib_Pembrolizumab	True	pathological	tumour	4	4	25781	0	0	0	0	0	2	2	0	pathologic_response_post_neoadj(raw=pathCR); pathologic_response_post_neoadj(raw=pathPR)
+GSE294109	ICI_plus_TKI_neoadj__Lenvatinib_Pembrolizumab	True	pathological	tumour	2	2	4765	0	0	0	0	0	2	0	0	pathologic_response_post_neoadj(raw=pathPR)
+GSE294109	Untreated_NO_ICI	False	NA	tumour	2	2	27065	0	0	0	0	0	0	0	0	none
+GSE294109	TKI_only_NO_ICI__Cabozantinib	False	pathological	tumour	1	1	510	0	0	0	0	0	1	0	0	pathologic_response_post_neoadj(raw=pathPR)
+GSE294273	ICI_metastatic__Anti-PD-1	True	imaging_clinical	tumour_metastasis	4	4	29304	0	4	0	0	0	2	2	0	imaging_CMR_PR_vs_PD
+GSE294273	ICI_metastatic__Anti-CTLA-4 plus anti-PD-1	True	imaging_clinical	tumour_metastasis	3	3	15517	0	3	0	0	0	3	0	0	imaging_CMR_PR_vs_PD
+GSE294273	ICI_metastatic__Anti-CTLA-4 plus anti-PD-1 plus denosumab (clinical trial)	True	imaging_clinical	tumour_metastasis	1	1	1627	0	1	0	0	0	0	1	0	imaging_CMR_PR_vs_PD
+GSE294273	Untreated_NO_ICI__Metastatic	False	NA	tumour_metastasis	4	4	26202	4	0	0	0	0	0	0	0	none
+GSE305078	Pre_any_treatment_NO_RESPONSE_LABEL	False	NA	tumour	32	32	192791	32	0	0	0	0	0	0	0	none
+GSE315928	ICI_plus_chemo_sequential__5FU_Plat_plus_Pembro	True	imaging_clinical	tumour	94	33	62461	33	28	33	0	28	21	12	0	clinical_RECIST_PR_vs_SD_Fast

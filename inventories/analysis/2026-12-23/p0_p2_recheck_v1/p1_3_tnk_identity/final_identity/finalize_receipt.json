@@ -1,0 +1,12 @@
+{
+  "cells": 3079360,
+  "harmony_r15_overall_recall": 0.7549,
+  "harmony_r20_overall_recall": 0.7598,
+  "subsample2_overall_recall": 0.8438,
+  "flag_thresholds": {
+    "prolif": 0.5,
+    "isg": 1.0,
+    "stress": 3.7068
+  },
+  "seconds": 238.0
+}
