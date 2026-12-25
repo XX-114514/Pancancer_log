@@ -2190,3 +2190,7 @@ Stage1 structure and inherited labels independently accepted; native-marker supe
 
 
 2026-11-07 UTC关键组成扩展：[14张Visium实测结果和成像接续](inventories/analysis/2026-11-07/v4_breast_vascular_v1/keymodule_v1/README.md)。缺IGHD/XCL1不再阻断大类；原两条边优先、第三边探索，不改原CM。完整53张和Xenium身份/通讯继续。
+
+## ICI L4 执行审计后续（2026-12-25）
+
+- [ ] 按[实际代码审计](docs/reviews/ICI_L4_GEMINI_EXECUTION_REVIEW_20261225.md)修复最终准入、CoVarNet 稳定性、DIALOGUE null/检验族/失败分母；保留模型并恢复原始 CD8 主估计对象，完成版本化复核后再确认候选。
