@@ -1,0 +1,1046 @@
+{
+  "contract_version": "ici_atlas_v2_L4_niche_v1_frozen_20261225",
+  "created_utc_date": "2026-12-25",
+  "status": "FROZEN_BEFORE_FITTING_AND_CLINICAL_TESTS_G11_G17",
+  "release_binding": {
+    "release_name": "ici_atlas_v2_L4_v1",
+    "total_cells": 4757021,
+    "total_clusters": 234,
+    "main_analysis_clusters": 136,
+    "main_analysis_cells": 4299652,
+    "ab_only_cells": 4088193,
+    "nonQ_cells": 4506566,
+    "nodes_by_view": {
+      "identity_node": 37,
+      "state_node": 24,
+      "cluster_node": 136
+    },
+    "release_sha256": {
+      "ici_atlas_v2_L4_v1.tsv": "99d449d4a94167f2779df19255c66adbc77a5c9b7a1440e2614e8540d0def856",
+      "ici_atlas_v2_nodes.tsv": "014a5eef0fffc70a63caf375dafb39d09d6560cf385a48b73a2cde6dd199b1c8",
+      "cohort_admission_summary.tsv": "73b8fb7ff8d797eee54123ee0254f1978e517ce4245bfc4a3608953cd9d0b0a3",
+      "verify.py": "9d2716d6718a88699bb52a21ea9326fb801fcc05cd6e3821a9412117c6c40d47"
+    },
+    "patient_split_private_sha256": "53a23f487d14b29d1f3c57ea4f761219a1feba1ced1c2758b26bd56210f5d315",
+    "unit_eligibility_private_sha256": "34f847b882588c6e5e2d79019d7e9ba76c574ace79c1de9e5e30d0ab7a56afc3"
+  },
+  "author_code_and_env_binding": {
+    "covarnet_repo": "QiangShiPKU/CoVarNet",
+    "covarnet_commit": "e59b314941e73c8a6eb008ee537cfd461c7e10bd",
+    "covarnet_script_lf_sha256": "917c60c48af649fa41dc1d99f96f61e9a9d2988f082d910a8b906754d654894d",
+    "covarnet_script_lf_plus_nl_sha256": "a5674fe7bc12985baedabeb8780658dcdce99323b13a1d60942a8916f183fbe5",
+    "dialogue_repo": "livnatje/DIALOGUE",
+    "dialogue_commit": "9c146ccf28d7706aaa60d00947a9126b4e75fd69",
+    "dialogue_main_R_sha256": "7eb0c82eacfb261c44cce5d158d71c7c49051cfe8d40fd856ae5b4ccde059e7c",
+    "dialogue_archive_sha256": "35f70acc5672832236c351f7085835beab200aedf36b024652a238b349d63913",
+    "envs": {
+      "covarnet_r": "scrna_r (R 4.3.3, NMF 0.28, psych 2.6.3, igraph 2.2.0, dplyr 1.2.1, reshape2 1.4.4)",
+      "dialogue_r": "mofacell_dialogue_r (R 4.4.3, DIALOGUE 1.0, PMA 1.2.4, rhdf5 2.50.0, lme4 2.0.6, lmerTest 3.2.1)",
+      "python": "scanpy (Python 3.10.19, numpy 1.26.4, pandas 2.3.3, scipy 1.11.4, h5py 3.13.0, matplotlib 3.10.8)"
+    },
+    "dialogue_k_gt_5_exporter_fix": "Read DLG.full.output_*.rds directly (R$cca$ws, R$gene.pval, R$sig1, R$sig2) so k=7 is not truncated by DIALOGUE::sig2MCP default k=5."
+  },
+  "gene_space_and_expression_contract": {
+    "panel": "ICI gene_panel_v2 (16,788 genes), NOT Atlas31 16,048/16,616",
+    "normalization": "log1p(1e4 * raw_panel_UMI / total_counts_full_library) using verified full-library total_counts (>0 for 4,757,021/4,757,021 cells)",
+    "decontx_role": "QC/contamination score covariate only; raw UMI matrix never replaced",
+    "g33_mask_contract": "panel_v2_gene_masks.npz (16,788 x 24 shards / 16 sources); unmeasured != 0; unit signature requires >=80% measured genes AND >=5 measured genes per non-empty up/down side else NaN",
+    "tech_exclude_regex": "^(MT-|MTRNR2L|RP[SL]\\d|RPLP[012]$|RPSA$|MALAT1$|NEAT1$|HB[ABDEGMQZ]\\d?$|ERCC-|IG[HKL][VDJC]|TR[ABGD][VDJ])",
+    "excl_hsp_g35": [
+      "AHSA1",
+      "BAG3",
+      "CACYBP",
+      "CHORDC1",
+      "CRYAB",
+      "DNAJA1",
+      "DNAJB1",
+      "DNAJB4",
+      "DNAJB6",
+      "HSP90AA1",
+      "HSP90AB1",
+      "HSPA1A",
+      "HSPA1B",
+      "HSPA5",
+      "HSPA6",
+      "HSPA8",
+      "HSPB1",
+      "HSPD1",
+      "HSPE1",
+      "HSPH1",
+      "LMNA",
+      "SERPINH1",
+      "SQSTM1",
+      "STIP1",
+      "UBB",
+      "UBC",
+      "ZFAND2A"
+    ],
+    "excl_ieg_g35": [
+      "ATF3",
+      "BHLHE40",
+      "BTG1",
+      "BTG2",
+      "CREM",
+      "DUSP1",
+      "DUSP2",
+      "DUSP4",
+      "DUSP5",
+      "EGR1",
+      "EGR2",
+      "EGR3",
+      "EGR4",
+      "FOS",
+      "FOSB",
+      "FOSL1",
+      "FOSL2",
+      "GADD45A",
+      "GADD45B",
+      "GADD45G",
+      "GEM",
+      "IER2",
+      "IER3",
+      "IER5",
+      "IER5L",
+      "JUN",
+      "JUNB",
+      "JUND",
+      "KLF2",
+      "KLF4",
+      "KLF6",
+      "MCL1",
+      "NFKBIA",
+      "NR4A1",
+      "NR4A2",
+      "NR4A3",
+      "PER1",
+      "PPP1R15A",
+      "RASD1",
+      "RHOB",
+      "SIK1",
+      "SOCS3",
+      "TNFAIP3",
+      "ZFP36",
+      "ZFP36L1",
+      "ZFP36L2"
+    ],
+    "excl_cc_g35": [
+      "ANLN",
+      "ANP32E",
+      "ASPM",
+      "ATAD2",
+      "AURKA",
+      "AURKB",
+      "BIRC5",
+      "BLM",
+      "BRIP1",
+      "BUB1",
+      "BUB1B",
+      "CASP8AP2",
+      "CBX5",
+      "CCNA2",
+      "CCNB1",
+      "CCNB2",
+      "CCND1",
+      "CCND2",
+      "CCND3",
+      "CCNE1",
+      "CCNE2",
+      "CDC20",
+      "CDC25C",
+      "CDC45",
+      "CDC6",
+      "CDCA2",
+      "CDCA3",
+      "CDCA7",
+      "CDCA8",
+      "CDK1",
+      "CDK4",
+      "CDT1",
+      "CENPA",
+      "CENPE",
+      "CENPF",
+      "CENPU",
+      "CHAF1A",
+      "CHAF1B",
+      "CKAP2",
+      "CKAP2L",
+      "CKAP5",
+      "CKS1B",
+      "CKS2",
+      "CLSPN",
+      "CTCF",
+      "DHFR",
+      "DLGAP5",
+      "DSCC1",
+      "DTL",
+      "DUT",
+      "E2F1",
+      "E2F8",
+      "ECT2",
+      "ESCO2",
+      "EXO1",
+      "FAM64A",
+      "FANCI",
+      "FEN1",
+      "FOXM1",
+      "G2E3",
+      "GAS2L3",
+      "GINS2",
+      "GMNN",
+      "GTSE1",
+      "H2AFZ",
+      "H2AZ1",
+      "H4C3",
+      "HELLS",
+      "HIST1H4C",
+      "HJURP",
+      "HMGB1",
+      "HMGB2",
+      "HMMR",
+      "HN1",
+      "JPT1",
+      "KIF11",
+      "KIF14",
+      "KIF15",
+      "KIF20B",
+      "KIF22",
+      "KIF23",
+      "KIF2C",
+      "KIF4A",
+      "KPNA2",
+      "LBR",
+      "LMNB1",
+      "MAD2L1",
+      "MCM2",
+      "MCM3",
+      "MCM4",
+      "MCM5",
+      "MCM6",
+      "MCM7",
+      "MELK",
+      "MKI67",
+      "MLF1IP",
+      "MSH2",
+      "MYBL2",
+      "NASP",
+      "NCAPD2",
+      "NCAPG",
+      "NCAPH",
+      "NDC80",
+      "NEK2",
+      "NUF2",
+      "NUSAP1",
+      "ORC1",
+      "PBK",
+      "PCNA",
+      "PIMREG",
+      "PLK1",
+      "POLA1",
+      "POLD3",
+      "PRC1",
+      "PRIM1",
+      "PSRC1",
+      "PTTG1",
+      "RACGAP1",
+      "RAD51",
+      "RAD51AP1",
+      "RANGAP1",
+      "RFC2",
+      "RPA2",
+      "RRM1",
+      "RRM2",
+      "SHCBP1",
+      "SLBP",
+      "SMC4",
+      "SPC25",
+      "STMN1",
+      "TACC3",
+      "TIPIN",
+      "TK1",
+      "TMPO",
+      "TOP2A",
+      "TPX2",
+      "TTK",
+      "TUBA1B",
+      "TUBB",
+      "TUBB4B",
+      "TYMS",
+      "UBE2C",
+      "UBR7",
+      "UHRF1",
+      "UNG",
+      "USP1",
+      "WDR76",
+      "ZWINT"
+    ],
+    "ambient_high_contam_by_lineage": {
+      "epithelial_ambient": [
+        "AGR2",
+        "CEACAM6",
+        "CLDN4",
+        "ELF3",
+        "EPCAM",
+        "KRT14",
+        "KRT18",
+        "KRT19",
+        "KRT5",
+        "KRT7",
+        "KRT8",
+        "LCN2",
+        "MUC1",
+        "PIGR",
+        "S100P",
+        "SCGB1A1",
+        "SCGB3A1",
+        "SLPI",
+        "TACSTD2",
+        "TFF1",
+        "TFF3"
+      ],
+      "plasma_ig_ambient": [
+        "IGHA1",
+        "IGHA2",
+        "IGHG1",
+        "IGHG2",
+        "IGHG3",
+        "IGHG4",
+        "IGHM",
+        "IGKC",
+        "IGLC2",
+        "IGLC3",
+        "JCHAIN",
+        "MZB1"
+      ],
+      "stromal_ecm_ambient": [
+        "ACTA2",
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "COL6A1",
+        "COL6A2",
+        "COL6A3",
+        "DCN",
+        "LUM",
+        "POSTN",
+        "SPARC",
+        "TAGLN"
+      ],
+      "blood_rbc_ambient": [
+        "ALAS2",
+        "HBA1",
+        "HBA2",
+        "HBB",
+        "HBD"
+      ],
+      "myeloid_high_ambient": [
+        "FTH1",
+        "FTL",
+        "LYZ",
+        "S100A8",
+        "S100A9"
+      ],
+      "tnk_high_ambient": [
+        "CD3D",
+        "CD3E",
+        "CD3G",
+        "GNLY",
+        "NKG7",
+        "TRAC"
+      ]
+    }
+  },
+  "patient_split_contract": {
+    "seed": 20261225,
+    "stratification": "source only (100% blind to response, phase, cell counts, and expression)",
+    "patient_key": "(source, patient_key_clean)",
+    "backbone_major_sources": [
+      "GSE236581",
+      "GSE241934",
+      "GSE246613",
+      "GSE286827"
+    ],
+    "backbone_transfer_only": [
+      "GSE294109"
+    ],
+    "query_external_transfer_sources": [
+      "GSE123813",
+      "GSE169246",
+      "GSE176021",
+      "GSE200996",
+      "GSE206325",
+      "GSE235863",
+      "GSE266919",
+      "GSE294273",
+      "GSE315928"
+    ],
+    "non_ici_comparator_only": [
+      "GSE169246_Paclitaxel",
+      "GSE266919_NabPTX",
+      "GSE266919_PTX",
+      "GSE294109_Cabozantinib_Untreated",
+      "GSE294273_Untreated",
+      "GSE305078_BaselineNoResp",
+      "GSE256326_Hyperprogression"
+    ],
+    "fold_definition": "fold_id == 0 (~1/3) is primary held-out eval; fold_id in {1, 2} (~2/3) is primary dev; 3-fold OOF cross-fitting allowed ONLY as pre-registered extension when all 3 folds match 1-to-1 with cosine >= 0.90 (evaluated via ONE permutation on concatenated OOF vector, never averaging fold p-values)."
+  },
+  "covarnet_contract": {
+    "node_views": [
+      "ICI_L4_identity",
+      "ICI_L4_state",
+      "ICI_L4_cluster"
+    ],
+    "primary_admission": "AB_only (l4_main_analysis==1 & evidence_grade in {A,B}); sensitivity: L4_main (includes Grade C TNK_Prolif/TNK_Stress_HSP)",
+    "lineage_scopes": {
+      "immune_core_AB": {
+        "groups": [
+          "TNK",
+          "Myeloid",
+          "BPlasma"
+        ],
+        "min_parent_cells": 20,
+        "sens_min_parent": 50
+      },
+      "four_view_main_AB": {
+        "groups": [
+          "TNK",
+          "Myeloid",
+          "BPlasma",
+          "Stromal"
+        ],
+        "stromal_tier": "main",
+        "min_parent_cells": 20
+      },
+      "four_view_nonQ": {
+        "groups": [
+          "TNK",
+          "Myeloid",
+          "BPlasma",
+          "Stromal"
+        ],
+        "stromal_tier": "nonQ",
+        "min_parent_cells": 20
+      },
+      "six_view_nonQ": {
+        "groups": [
+          "TNK",
+          "Myeloid",
+          "BPlasma",
+          "Stromal",
+          "Endothelial",
+          "Epithelial"
+        ],
+        "nonQ_stromal_endo": true,
+        "min_parent_cells": 20
+      }
+    },
+    "feature_eligibility_dev": ">=10 distinct dev patients AND >=3 sources with >=3 dev patients each AND measurable parent with non-zero variance",
+    "algorithm": "author min-max on dev balanced draw, nsNMF theta=0.5, K=2..20, 30 starts/K, maxIter=2000, fast_connectivity stopconv=40, CCC local peak rule (K4..19 interior; explicit no_unique_rank if none)",
+    "source_balancing": "4 major backbone sources (>=10 dev pats), equal cap = min(dev eligible pats across 4 sources), 1 unit/patient/draw without replacement, 50 fixed draws (seed 20261225), 3 independent seeds, full LOSO refits from feature eligibility/scaling/rank/fit, pre-only dev refit sensitivity, author-zero historical diagnostic",
+    "projection": "Fixed L1-normalized W, fixed training min/max scaling (<0 clipped to 0, >1 preserved & logged), NNLS unnormalized H primary (col-sum=1 H sensitivity)",
+    "robustness_gates": {
+      "min_parent_groups": 2,
+      "effective_member_rule": "W_col_L1_norm >= 0.01 among top 15 members",
+      "seed_and_50draw_cosine_ge_0p90_frac": 0.8,
+      "loso_every_fold_cosine_ge": 0.8,
+      "min_loso_sources": 3,
+      "heldout_cross_group_perm": "1000+ within-source patient-block parent-group shuffles, module-family maxT < 0.05, >=2 sources direction-concordant",
+      "coverage_pc_confound_downgrade": "abs(rho) >= 0.40"
+    }
+  },
+  "dialogue_contract": {
+    "primary_view": {
+      "name": "3v_immune_core",
+      "views": [
+        "CD8_ab",
+        "CD4_total",
+        "Myeloid"
+      ],
+      "admission": "AB_only",
+      "min_cells": 20,
+      "sens_min_cells": 50,
+      "max_cells_per_unit_view": 200
+    },
+    "key_extensions": [
+      {
+        "name": "4v_main",
+        "views": [
+          "CD8_ab",
+          "CD4_total",
+          "Myeloid",
+          "Stromal_main"
+        ],
+        "min_cells": 20
+      },
+      {
+        "name": "4v_nonQ",
+        "views": [
+          "CD8_ab",
+          "CD4_total",
+          "Myeloid",
+          "Stromal_nonQ"
+        ],
+        "min_cells": 20
+      },
+      {
+        "name": "6v_nonQ",
+        "views": [
+          "CD8_ab",
+          "CD4_total",
+          "Myeloid",
+          "Stromal_nonQ",
+          "BPlasma_nonQ",
+          "Endo_nonQ"
+        ],
+        "min_cells": 20
+      },
+      {
+        "name": "pair_CD8_CD4",
+        "views": [
+          "CD8_ab",
+          "CD4_total"
+        ],
+        "min_cells": 20
+      },
+      {
+        "name": "pair_CD8_Myeloid",
+        "views": [
+          "CD8_ab",
+          "Myeloid"
+        ],
+        "min_cells": 20
+      },
+      {
+        "name": "pair_CD4_Myeloid",
+        "views": [
+          "CD4_total",
+          "Myeloid"
+        ],
+        "min_cells": 20
+      }
+    ],
+    "preprocessing": "dev-only HVG <= 2000 per view (det >= 1%), patient/unit-equal-weighted within-source centering for PCA (20 PCs primary; 30 PCs sensitivity); non-negative raw log1p(CP10K) tpm passed to DIALOGUE; covariates cellQ=log10(total_counts), geneQ=log10(n_genes), decontx_contam; HSP+IEG excluded in primary (retained in diagnostic); cell-cycle retained & annotated (removed in sensitivity); fixed high-ambient lineage-specific exclusion sensitivity (no blind top-200 other-type marker deletion!)",
+    "dialogue_params": {
+      "k": 5,
+      "k_sens": [
+        3,
+        7
+      ],
+      "n_genes": 200,
+      "abn_c": 20,
+      "pheno": null,
+      "full_version": true
+    },
+    "stability_and_heldout": {
+      "seeds": [
+        20261225,
+        20261226,
+        20261227
+      ],
+      "balanced_draws_primary_3v": 10,
+      "balanced_draws_4v": 5,
+      "loso_full_repreprocess": true,
+      "signed_weight_cosine_threshold": 0.8,
+      "heldout_primary_score": "mean(up) - mean(down) using frozen dev genes/directions/scales; weighted NNLS-coef score as concordance sensitivity; >=80% gene coverage & >=5 measured per non-empty side else NaN",
+      "heldout_perm_n": 2000,
+      "matched_gene_null_n": 1000,
+      "composition_adjustment": "report raw broad-view score, fixed-subcluster score, and training-fixed-subcluster-weight standardized score for CD4 and Myeloid",
+      "technical_classification": "mcp_classify.py + G-35 HSP/IEG/CC/ambient/mito/ribo fractions"
+    }
+  },
+  "legacy_candidates_contract": {
+    "programs": {
+      "H1_CD8_terminal_exhaustion": {
+        "family": "H1_primary",
+        "compartment": "CD8_ab",
+        "direction_note": "higher = more terminally exhausted CD8",
+        "genes": [
+          "PDCD1",
+          "CTLA4",
+          "LAG3",
+          "HAVCR2",
+          "TIGIT",
+          "TOX",
+          "ENTPD1",
+          "LAYN",
+          "RBPJ",
+          "BATF"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H1_CD8_pre_exhaustion_GZMK": {
+        "family": "H1_primary",
+        "compartment": "CD8_ab",
+        "direction_note": "higher = more GZMK+ pre-exhausted CD8 (distinct from progenitor-stem TCF7+)",
+        "genes": [
+          "GZMK",
+          "EOMES",
+          "CXCR3",
+          "CRTAM",
+          "CD28",
+          "SLAMF6"
+        ],
+        "n_genes": 6,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H1_CD4_Tph_CXCL13": {
+        "family": "H1_primary",
+        "compartment": "CD4_total",
+        "direction_note": "higher = more CXCL13+ Tph/Tfh-like CD4",
+        "genes": [
+          "CXCL13",
+          "TOX2",
+          "IL21",
+          "CD200",
+          "BTLA",
+          "POU2AF1",
+          "MAF"
+        ],
+        "n_genes": 7,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H1_ctrl_CD8_cytotoxic": {
+        "family": "H1_control",
+        "compartment": "CD8_ab",
+        "direction_note": "control effector cytotoxic CD8 program",
+        "genes": [
+          "GZMB",
+          "PRF1",
+          "GNLY",
+          "NKG7",
+          "KLRD1",
+          "FGFBP2",
+          "FCGR3A",
+          "KLRG1"
+        ],
+        "n_genes": 8,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H1_ctrl_CD8_naive_mem": {
+        "family": "H1_control",
+        "compartment": "CD8_ab",
+        "direction_note": "control naive/central-memory CD8 program",
+        "genes": [
+          "TCF7",
+          "LEF1",
+          "SELL",
+          "CCR7",
+          "IL7R",
+          "BACH2"
+        ],
+        "n_genes": 6,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H2_Mye_CXCL9_IFN": {
+        "family": "H2_exploratory",
+        "compartment": "Myeloid",
+        "direction_note": "higher = CXCL9/IFN chemokine myeloid program (9/9 in panel, 16/16 sources)",
+        "genes": [
+          "CXCL9",
+          "CXCL10",
+          "CXCL11",
+          "GBP1",
+          "GBP4",
+          "GBP5",
+          "STAT1",
+          "IDO1",
+          "WARS1"
+        ],
+        "n_genes": 9,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H2_Mye_cDC1_APC": {
+        "family": "H2_exploratory",
+        "compartment": "Myeloid",
+        "direction_note": "higher = cDC1 cross-presenting APC program (separate hypothesis from CXCL9/mregDC)",
+        "genes": [
+          "CLEC9A",
+          "XCR1",
+          "CADM1",
+          "BATF3",
+          "IRF8",
+          "WDFY4",
+          "HLA-DPA1",
+          "HLA-DPB1"
+        ],
+        "n_genes": 8,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 22
+      },
+      "H2_Mye_mregDC_LAMP3": {
+        "family": "H2_exploratory",
+        "compartment": "Myeloid",
+        "direction_note": "higher = LAMP3+ mregDC program (separate hypothesis; previously null in wave1)",
+        "genes": [
+          "LAMP3",
+          "CCR7",
+          "FSCN1",
+          "BIRC3",
+          "CCL19",
+          "CCL22",
+          "CD274",
+          "PDCD1LG2",
+          "IDO1",
+          "MARCKSL1"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H3_CD4_Treg": {
+        "family": "H3_exploratory",
+        "compartment": "CD4_total",
+        "direction_note": "higher = CD4 Treg program (retained legacy weak/null gene-null benchmark)",
+        "genes": [
+          "FOXP3",
+          "IL2RA",
+          "IKZF2",
+          "TNFRSF4",
+          "TNFRSF18",
+          "CCR8"
+        ],
+        "n_genes": 6,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H3_CD8_prolif": {
+        "family": "H3_exploratory",
+        "compartment": "CD8_ab",
+        "direction_note": "continuous proliferation program measured inside verified CD8_ab cells",
+        "genes": [
+          "MKI67",
+          "TOP2A",
+          "STMN1",
+          "TYMS",
+          "PCNA",
+          "UBE2C",
+          "BIRC5",
+          "NUSAP1"
+        ],
+        "n_genes": 8,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H3_CD4_prolif": {
+        "family": "H3_exploratory",
+        "compartment": "CD4_total",
+        "direction_note": "continuous proliferation program measured inside verified CD4 cells",
+        "genes": [
+          "MKI67",
+          "TOP2A",
+          "STMN1",
+          "TYMS",
+          "PCNA",
+          "UBE2C",
+          "BIRC5",
+          "NUSAP1"
+        ],
+        "n_genes": 8,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H4_Mye_SPP1_TREM2": {
+        "family": "H4_exploratory",
+        "compartment": "Myeloid",
+        "direction_note": "SPP1/TREM2 lipid-associated/matrix-remodeling macrophage program",
+        "genes": [
+          "SPP1",
+          "TREM2",
+          "APOE",
+          "GPNMB",
+          "FABP5",
+          "CD9",
+          "FN1",
+          "LPL",
+          "LGALS3"
+        ],
+        "n_genes": 9,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H4_Mye_C1Q_FOLR2": {
+        "family": "H4_exploratory",
+        "compartment": "Myeloid",
+        "direction_note": "C1Q/FOLR2 tissue-resident macrophage program (10/10 in panel, 16/16 sources)",
+        "genes": [
+          "C1QA",
+          "C1QB",
+          "C1QC",
+          "FOLR2",
+          "MRC1",
+          "CD163",
+          "SLC40A1",
+          "APOE",
+          "MS4A4A",
+          "VSIG4"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H4_Stromal_CAF_matrix": {
+        "family": "H4_exploratory",
+        "compartment": "Stromal",
+        "direction_note": "matrix/myofibroblast CAF program (evaluated under main and nonQ separately)",
+        "genes": [
+          "COL1A1",
+          "COL1A2",
+          "COL3A1",
+          "FN1",
+          "POSTN",
+          "FAP",
+          "ACTA2",
+          "MMP11",
+          "LRRC15",
+          "CTHRC1"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 22
+      },
+      "H4_Endo_angiogenic_tip": {
+        "family": "H4_exploratory",
+        "compartment": "Endothelial",
+        "direction_note": "angiogenic tip endothelial program (evaluated under main and nonQ separately)",
+        "genes": [
+          "ESM1",
+          "ANGPT2",
+          "APLN",
+          "KDR",
+          "FLT1",
+          "PGF",
+          "COL4A1",
+          "COL4A2",
+          "PXDN",
+          "INSR"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 22
+      },
+      "H5_shared_ISG": {
+        "family": "H5_exploratory",
+        "compartment": "MULTI_CD8_CD4_Myeloid",
+        "direction_note": "shared interferon-stimulated gene program (valid biology, not communication)",
+        "genes": [
+          "ISG15",
+          "IFIT1",
+          "IFIT2",
+          "IFIT3",
+          "IFI6",
+          "IFI44L",
+          "MX1",
+          "OAS1",
+          "STAT1",
+          "IRF7",
+          "RSAD2",
+          "XAF1"
+        ],
+        "n_genes": 12,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "H5_shared_prolif": {
+        "family": "H5_exploratory",
+        "compartment": "MULTI_CD8_CD4_Myeloid",
+        "direction_note": "shared cell-cycle/proliferation program across immune compartments",
+        "genes": [
+          "MKI67",
+          "TOP2A",
+          "STMN1",
+          "TYMS",
+          "PCNA",
+          "UBE2C",
+          "BIRC5",
+          "NUSAP1",
+          "CDK1",
+          "CCNB1"
+        ],
+        "n_genes": 10,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "C0_stress_HSP_IEG": {
+        "family": "C0_tech_control",
+        "compartment": "MULTI_ALL",
+        "direction_note": "dissociation/handling stress HSP+IEG technical reference",
+        "genes": [
+          "HSPA1A",
+          "HSPA1B",
+          "HSP90AA1",
+          "DNAJB1",
+          "HSPH1",
+          "BAG3",
+          "FOS",
+          "FOSB",
+          "JUN",
+          "JUNB",
+          "JUND",
+          "EGR1",
+          "ATF3",
+          "IER2",
+          "DUSP1",
+          "NFKBIA"
+        ],
+        "n_genes": 16,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "C0_blood_hb": {
+        "family": "C0_tech_control",
+        "compartment": "MULTI_ALL",
+        "direction_note": "hemoglobin blood contamination reference",
+        "genes": [
+          "HBA1",
+          "HBA2",
+          "HBB"
+        ],
+        "n_genes": 3,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 24
+      },
+      "C0_platelet": {
+        "family": "C0_tech_control",
+        "compartment": "MULTI_ALL",
+        "direction_note": "platelet reference (check shard coverage before use)",
+        "genes": [
+          "PPBP",
+          "PF4"
+        ],
+        "n_genes": 2,
+        "min_sources_measured_16": 16,
+        "min_shards_measured_24": 22
+      }
+    },
+    "H6_melanoma_dialogue_mcp2": {
+      "status": "deferred_awaiting_verified_supp_table_4",
+      "reason": "PMC9547813 NIHMS1789716-supplement-Supplementary_Tables.xlsx is gated by Google reCAPTCHA; per protocol, APOE single gene is NOT used as proxy and CAPTCHA is never bypassed.",
+      "overlap_with_GSE120575_GSE115978": []
+    },
+    "families_and_bh": {
+      "H1_structure": "primary legacy replication family (CD8 terminal_exhaustion <-> CD4_Tph_CXCL13 + controls)",
+      "CD8_paired_primary": "separate user first-round primary family (two-sided, 111 strict T/NK paired patients, 10,000 sign-flips + 1,000 matched gene nulls)",
+      "H2_H5_exploratory": "separate pre-registered exploratory family with BH correction"
+    }
+  },
+  "clinical_inference_contract": {
+    "endpoints_never_merged": [
+      "pathological",
+      "imaging_clinical"
+    ],
+    "gse246613_endpoint": "pathological (pCR)",
+    "gse266919_sensitivity": "report both with and without GSE266919 (non-RECIST SD split caveat)",
+    "paired_contrasts": [
+      "pre_to_earliest_on (I->II / Base->PD1 / pre->post)",
+      "pre_to_latest_post (I->IV / Base->RTPD1 / pre->post2)",
+      "pre_to_mean_post (legacy definition)"
+    ],
+    "permutations": 10000,
+    "matched_gene_nulls": 1000,
+    "confirmation_rule": "BOTH within-source patient permutation BH q < 0.05 AND matched gene-null BH q < 0.05 (exploratory q < 0.10); composition modules use composition/cell-type-pair null",
+    "min_patients_per_arm_per_source": 5,
+    "min_sources_for_pan_source_claim": 2,
+    "power_and_caps_from_p0_03": {
+      "balanced_caps": {
+        "p_3v_AB20": {
+          "per_src": {
+            "GSE236581": 15,
+            "GSE241934": 28,
+            "GSE246613": 23,
+            "GSE286827": 19
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 15,
+          "total_per_draw": 60
+        },
+        "p_3v_AB50": {
+          "per_src": {
+            "GSE236581": 14,
+            "GSE241934": 26,
+            "GSE246613": 22,
+            "GSE286827": 19
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 14,
+          "total_per_draw": 56
+        },
+        "p_4v_main20": {
+          "per_src": {
+            "GSE236581": 14,
+            "GSE241934": 20,
+            "GSE246613": 18,
+            "GSE286827": 18
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 14,
+          "total_per_draw": 56
+        },
+        "p_4v_nonQ20": {
+          "per_src": {
+            "GSE236581": 15,
+            "GSE241934": 25,
+            "GSE246613": 23,
+            "GSE286827": 18
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 15,
+          "total_per_draw": 60
+        },
+        "p_5v_nonQ20": {
+          "per_src": {
+            "GSE236581": 15,
+            "GSE241934": 25,
+            "GSE246613": 20,
+            "GSE286827": 18
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 15,
+          "total_per_draw": 60
+        },
+        "p_6v_main20": {
+          "per_src": {
+            "GSE236581": 11,
+            "GSE241934": 15,
+            "GSE246613": 15,
+            "GSE286827": 18
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 11,
+          "total_per_draw": 44
+        },
+        "p_6v_nonQ20": {
+          "per_src": {
+            "GSE236581": 12,
+            "GSE241934": 22,
+            "GSE246613": 20,
+            "GSE286827": 18
+          },
+          "n_src_ge10": 4,
+          "balanced_cap": 12,
+          "total_per_draw": 48
+        }
+      },
+      "resource_benchmark": {
+        "covarnet_37x60_K8_30starts_sec": 19.17,
+        "covarnet_123x60_K10_30starts_sec": 32.7,
+        "dialogue_3v_60samp_150cell_2000g_k5_sec": 323.93,
+        "py_10k_perm_plus_1k_genenull_sec": 0.105
+      }
+    },
+    "stopping_rules": [
+      "Source-dominant or resampling-unstable -> source-specific description only",
+      "No held-out cross-type coupling -> not a stable MCP",
+      "Shared stress/ambient only -> technical program",
+      "Insufficient clinical sample size (<5/arm or <2 sources) -> descriptive only, never relax thresholds or swap endpoints",
+      "No CM-MCP correspondence -> report honestly without forcing match",
+      "Legacy H1 axis holds while global discovery fails -> retain local fixed axis without claiming global modules"
+    ]
+  }
+}
