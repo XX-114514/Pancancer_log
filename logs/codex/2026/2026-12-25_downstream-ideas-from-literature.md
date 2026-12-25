@@ -1,0 +1,48 @@
+# 参考文献的下游分析构思，以及三个前提的核对
+
+- **用户要求：** 广泛读文献，想清楚本项目的下游分析可以怎么接着做；随后指定核对其中三个前提；最后要求把构思文档入库到 `docs/`。
+- **事件日期：** 2026-12-25。本文是规划与核对记录，**不是科学运行完成记录**。
+- **开工前状态：** 本地 clone 落后 `origin/main` 114–116 个提交，全程以 `origin/main` 为准（G-01）。另有两个会话的 worktree（`tmp-l3-downstream-plan`、`tmp-v14-downstream`）在跑，未触碰。
+- **读过的规则：** GUARDRAILS 主清单、`guardrails/modules.md`、`guardrails/stats.md`。
+
+## 检查过的文件
+
+`STATUS.md`、`TODO.md`、`ROADMAP.md`、`docs/PROJECT_OVERVIEW.md`、`docs/NEXT_PHASE_PLAN_20261207.md`、`docs/L4_DOWNSTREAM_PLAN_20261221.md`、`docs/ATLAS31_V14_DOWNSTREAM_PREREG_20261222.md`、`docs/ATLAS31_V14_PANPAIRS_20261223.md`、`docs/ATLAS31_V14_RENAME_PROPOSAL_20261224.md`、`docs/ICI_ATLAS_V2_TEX_FINDINGS_SUMMARY_20261213.md`、`runs/20261209_ici_atlas_v2_freeze_candidate_v2.md`、`runs/20261218_ici_atlas_v2_stage6_fine_annotation_v1.md`、`releases/atlas31_L4_v1.4/atlas31_nodes.tsv`、`inventories/analysis/2026-12-23/p0_p2_recheck_v1/ici_atlas_v2_L4_v1/`（节点表与 `cohort_admission_summary.tsv`）、`inventories/analysis/2026-12-18/stage6_fine_v1/t_nk_cluster_labels_r2.tsv` 与 `t_nk_sub_labels_r2.tsv`、`inventories/tme_v1/dataset_detail_by_source.tsv` 与 `source_decisions_v1.tsv`。
+
+## 文献检索
+
+通过 Consensus 与 PubMed 检索，重点读了摘要（未取全文）：Shi 2025 *Nature* 跨组织多细胞协同、Magen 2023 *Nat Med* mregDC–CXCL13 TH–祖细胞 CD8 三联体、Takei 2026 *Nat Commun* Th7R–Tpex、Shorer 2025 *Cell Genomics* T 细胞克隆 meta 分析、Pai 2023 *Cancer Cell*、Liu 2024 NPC TLS、Barkley 2022 / Gavish 2023 恶性细胞状态、Li 2026 *Cell Rep Med* 泛癌空间、Halter 2026 scECODA、Dimitrov 2022 LIANA、Bareche 2022 predictIO，以及 2026 年的两篇反卷积/生态型竞品（Gu、Yang）。
+
+## 关键发现（核对得到，非推测）
+
+1. **mregDC 节点在，但不在主分析视图**。ICI atlas v2 L4 的 `Myeloid_mregDC_LAMP3` 是 identity 节点但只有 7,878 细胞；Atlas31 L4 v1.4 的成熟 DC 只以 `DC_Maturation`（state，6,615）和 `DC_mregLike_CCL19` / `DC_mregLike_IL2RA`（cluster，4,922 / 1,693）出现，**identity 视图的 50 个节点里没有任何成熟 DC**。
+2. **已发布的 ICI 节点表无法表示 Tex / Tph**：identity 视图的 T 细胞只有 `TNK_CD4_conv`、`TNK_CD8_ab`、`TNK_CD4_Treg`。细标签在 2026-12-18 的 Stage-6 注释里：`CD4_Tph_CXCL13` 178,833（high）、`CD8_Tex` 265,385、`CD8_Tex_GZMK` 205,006，18 个 T/NK 节点全部通过 LOSO（r = 0.9643–0.9992）。同日另一会话独立得到同一结论。
+3. **`tme_v1` 没有癌旁类别**：`sampling_site` 只有 primary 3,550,842 / metastatic 691,945 / unspecified 472,896 / tumour_thrombus 5,248。癌旁在 ICI atlas v2：有 T/NK 细标签的 337 万细胞分为肿瘤 1,828,131、血 785,676、**癌旁正常 460,002**、**淋巴结 188,751**、未核实 105,457。
+4. **VDJ 从未盘点**。对 14 个 `ici_arm_admissible = True` 来源查 NCBI GEO（esummary 标题/摘要）：GSE123813、GSE206325、GSE235863、GSE315928、GSE176021、GSE241934、GSE286827 共 7 个明写 TCR；其余 7 个摘要未提，不等于没有。其中 GSE206325 的标题即「Intratumoral mregDC and Tfh-like niches enable local reinvigoration of CD8 T cells」，GSE286827 的标题涉及 4-1BB⁺ Treg 与祖细胞耗竭 T；两者是三联体假说的出处，只能作阳性对照并单独剔除，否则是循环论证。
+5. **并行会话（G-02）**：`tmp-ws1-audit-20261223` 与 `tmp-ws2-20261224` 活跃；WS2 的预登记「spatial separation of shared gradient vs local enrichment」与构思里的 TLS 条件化空间检验是同一件事，应并入而非另起。另有同日的 ICI L4 CoVarNet/DIALOGUE 方案，与通讯层建议相邻。
+
+## 修改过的文件
+
+- 新增 `docs/DOWNSTREAM_IDEAS_FROM_LITERATURE_20261225.md`：构思与核对结果。入库前按 G-30 把一处服务器主机名改为泛称，并加了指向同日并行方案的交叉引用。
+
+## 验证方式
+
+文中每个计数都来自上列已入库表格，可按路径复查；GEO 结论来自对 `eutils.ncbi.nlm.nih.gov` 的公开查询，可重跑。
+
+## 失败的尝试与未验证内容
+
+- **服务器连不上**：本机到分析服务器的 ssh 在 banner exchange 阶段超时，因此逐单元的 mregDC / Tph / Tex 计数、VDJ 文件实查、留言板都没做。
+- 46 万癌旁细胞的来源、患者、癌种分布，以及有无同患者肿瘤配对，未核实。
+- 7 个「摘要未提」来源是否确有 VDJ 文件，未核实。
+- 三篇 2026 年竞品只读了摘要。
+
+## 建议的下一步
+
+1. 先算 ICI atlas v2 里 mregDC ≥20 细胞的单元数——全库只有 7,878 个 mregDC，这是三联体方案的生死线。
+2. 逐样本查那 7 个来源的 GEO 补充文件，补齐 VDJ 清单。
+3. 耗竭梯度的连续剖面加浸润量对照；Stage-6 运行记录第 94 行已规定要锚在患者单元连续程序上。
+4. TLS / HEV 掩码作为建议提给 WS2。
+
+## 建议的 commit message
+
+`docs: record literature-based downstream ideas and the three premise checks`
