@@ -591,6 +591,19 @@ class JointVerdict(unittest.TestCase):
                 self.assertEqual(v[track]["pairs_pass_on_2plus_panels"], 0)
                 self.assertNotEqual(v[track]["verdict"], "spatially supported")
 
+    def test_different_pairs_on_one_panel_do_not_collapse_into_one_key(self):
+        """the pair key is read off the test string; reading it off the frame gave "||" for all"""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pairs = [("typeI", "Mono_Mac", "CD8T"), ("typeII", "Mono_Mac", "EC")]
+            for panel in ("TNBC_Xenium5K", "RCC_Xenium5K", "MEL_Xenium5K"):
+                self._panel(base, panel, pairs)
+            self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K", "MEL_Xenium5K"])
+            V = pd.read_csv(base / "combined" / "verdicts_main_radius.tsv", sep="\t")
+            a = V[V.track == "2A"]
+            self.assertEqual(a.pair.nunique(), 2, f"pairs collapsed: {sorted(set(a.pair))}")
+            self.assertNotIn("||", set(a.pair))
+
     def test_the_same_pair_on_two_panels_is_replicated(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
@@ -600,6 +613,17 @@ class JointVerdict(unittest.TestCase):
             v = self._run(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
             self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1)
             self.assertEqual(v["2A"]["verdict"], "spatially supported")
+
+    def test_a_panel_whose_step1_was_impossible_does_not_break_the_combine(self):
+        """PDAC writes an empty step1_verdict.tsv when Malignant is not measurable"""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            self._panel(base, "TNBC_Xenium5K", pair)
+            self._panel(base, "PDAC_CosMx1k", pair)
+            (base / "PDAC_CosMx1k" / "hypo" / "step1_verdict.tsv").write_text("\n")
+            v = self._run(base, ["TNBC_Xenium5K", "PDAC_CosMx1k"])
+            self.assertNotIn("PDAC_CosMx1k", v["2B"]["gradient_premise_panels"])
 
     def test_track_2b_needs_the_gradient_premise_on_the_same_panel(self):
         with tempfile.TemporaryDirectory() as td:
@@ -613,6 +637,41 @@ class JointVerdict(unittest.TestCase):
             self.assertEqual(v["2B"]["gradient_premise_panels"], [])
             self.assertEqual(v["2A"]["pairs_pass_on_2plus_panels"], 1,
                              "the 2B premise must not gate track 2A")
+
+
+class Step1MatchedGeneBaseline(unittest.TestCase):
+    """prereg 4.1 requires both sides to beat the matched random gene baseline; the first version
+    computed matched genes for the proximity statistic only (found 2026-12-26)."""
+
+    def test_gradient_controls_carry_genes_through_the_same_statistic(self):
+        rng = np.random.default_rng(5)
+        n = 1200
+        bins = np.repeat(np.arange(4), n // 4)
+        lin = np.ones(n, bool)
+        cpos = np.zeros((n, 5), bool)
+        for g in range(5):
+            cpos[:, g] = rng.random(n) < .2
+        cpos[:, 0] = rng.random(n) < (.05 + .2 * bins)      # one gene planted on the gradient
+        rows = L.gradient_controls(cpos, np.array([f"G{g}" for g in range(5)]),
+                                   [0, 1, 2, 3, 4], lin, bins, 50, rng)
+        self.assertEqual({d["gene"] for d in rows}, {f"G{g}" for g in range(5)})
+        by = {d["gene"]: d["rho"] for d in rows}
+        self.assertGreater(by["G0"], max(by[g] for g in ("G1", "G2", "G3", "G4")),
+                           "the planted gene must rank above the flat ones")
+
+    def test_a_side_without_a_baseline_does_not_satisfy_the_premise(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            pair = [("typeI", "Mono_Mac", "CD8T")]
+            for panel in ("TNBC_Xenium5K", "RCC_Xenium5K"):
+                self._writer(base, panel, pair)
+            v = self._run2(base, ["TNBC_Xenium5K", "RCC_Xenium5K"])
+            self.assertEqual(v["2B"]["gradient_premise_panels"], [],
+                             "a premise with no gene baseline must not read as established")
+
+    # reuse the JointVerdict fixture
+    _writer = JointVerdict._panel
+    _run2 = JointVerdict._run
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

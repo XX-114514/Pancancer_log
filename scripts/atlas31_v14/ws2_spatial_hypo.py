@@ -75,6 +75,7 @@ if epi_mask.any():
     GATES["epi_distance"] = ~near_epi
 
 step1_rows, step2_rows, ctrl_rows, nulls = [], [], [], {}
+s1_ctrl_rows, grad_ctrl_sel = [], {}
 for gname, gate_mask in GATES.items():
     for mk, fk in (("main", "main"), ("main", "aux"), ("aux", "main")):
         if MYE[mk] is None or FIB[fk] is None:
@@ -98,8 +99,15 @@ for gname, gate_mask in GATES.items():
                 bins = L.bin_index(dist)
                 mal = pred[i] == "Malignant"
                 local = L.local_hypoxia(d_xy, mal, hypo_core[i])
-                for side, flag, lin in (("myeloid", a_all[i], broad[i] == "Mono_Mac"),
-                                        ("fibroblast", b_all[i], pf)):
+                for side, flag, lin, g_flag, g_lin in (
+                        ("myeloid", a_all[i], broad[i] == "Mono_Mac", a_all, broad == "Mono_Mac"),
+                        ("fibroblast", b_all[i], pf, b_all, poolf)):
+                    if side not in grad_ctrl_sel:
+                        # matched on the GLOBAL lineage mask: cpos spans every cell, so a
+                        # block-local mask here raises on the very first block
+                        tgt = float(g_flag[g_lin].mean()) if g_lin.sum() else np.nan
+                        grad_ctrl_sel[side] = L.control_genes(cpos, cgenes, g_lin, tgt,
+                                                              n=L.N_CTRL)[0]
                     for gradname, gbins in (("vessel_distance", bins),
                                             ("independent_hypoxia", L.hypoxia_strata(local)[0])):
                         r1 = L.gradient_step1(flag, gbins, lin, L.NPERM_GRAD, rng)
@@ -109,6 +117,10 @@ for gname, gate_mask in GATES.items():
                                                block=str(sec), unit=unit, cells=r1["cells"],
                                                bins=r1["bins"], rho=r1["rho"], p_block=r1["p"],
                                                nperm=r1["nperm"]))
+                        for cd in L.gradient_controls(cpos[i], cgenes, grad_ctrl_sel[side], lin,
+                                                      gbins, L.NPERM_CTRL, rng):
+                            cd.update(side=side, gradient=gradname, block=str(sec), unit=unit)
+                            s1_ctrl_rows.append(cd)
 
             # ---- step 2: residual enrichment inside matched strata
             vm = (broad[i] == "EC") & vessel[i] if vessel is not None else np.zeros(len(i), bool)
@@ -175,11 +187,25 @@ for name, df in (("step1_gradient.tsv", S1), ("step2_sections.tsv", S2), ("marke
     df.round(5).to_csv(OUT / name, sep="\t", index=False)
 
 # step 1 verdict: both sides must rise along the same gradient
+SC = pd.DataFrame(s1_ctrl_rows)
+if len(SC):
+    SC.round(4).to_csv(OUT / "step1_controls.tsv", sep="\t", index=False)
 s1v = []
 if len(S1):
     for (side, grad), g in S1.groupby(["side", "gradient"]):
         per = g.groupby("unit").rho.median().dropna()
+        # prereg 4.1: the side must also beat the matched random gene baseline. Gene level is the
+        # main bar (95th percentile of each gene's own unit-median rho), as in P3.5 correction 9.
+        cq95 = np.nan
+        if len(SC):
+            cs = SC[(SC.side == side) & (SC.gradient == grad)]
+            if len(cs):
+                cq95 = float(np.percentile(cs.groupby("gene").rho.median().dropna(), 95))
         s1v.append(dict(side=side, gradient=grad, units=int(len(per)),
+                        control_genes=int(SC[(SC.side == side) & (SC.gradient == grad)]
+                                          .gene.nunique()) if len(SC) else 0,
+                        control_gene_q95=cq95,
+                        beats_control_gene=bool(per.median() > cq95) if np.isfinite(cq95) else None,
                         median_rho=float(per.median()), units_positive=int((per > 0).sum()),
                         frac_units_positive=float((per > 0).mean()),
                         blocks_p05=int((g.p_block < .05).sum()), blocks=int(len(g)),

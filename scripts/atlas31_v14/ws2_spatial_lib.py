@@ -325,6 +325,20 @@ def gradient_step1(flag, bins, lin_mask, nperm, rng):
                 p=perm_p(obs, null), nperm=nperm, null=null)
 
 
+
+def gradient_controls(cpos, cgenes, sel, lin_mask, bins, nperm, rng):
+    """Prereg 4.1 requires BOTH sides to beat the matched random gene baseline, not merely to rise.
+    The first version computed matched genes for the proximity statistic only, so the step 1
+    criterion as written could not be evaluated at all (found 2026-12-26). Here each matched gene
+    is carried through the SAME gradient statistic, within the same lineage."""
+    out = []
+    for gi in sel:
+        r = gradient_step1(cpos[:, gi], bins, lin_mask, nperm, rng)
+        if r is None:
+            continue
+        out.append(dict(gene=str(cgenes[gi]), cells=r["cells"], bins=r["bins"], rho=r["rho"]))
+    return out
+
 # Prereg revision R2: the stratification ladder. The full 4-way design can be numerically empty
 # (5 distance bins x 3 compartments x 3 density x 3 hypoxia = up to 135 strata, each needing
 # MIN_CELLS_STRATUM cells and MIN_CELLS_SECTION cells on both sides), which a synthetic smoke run

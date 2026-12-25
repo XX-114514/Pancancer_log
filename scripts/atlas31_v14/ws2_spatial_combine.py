@@ -63,14 +63,21 @@ for panel in PANELS:
     premise[panel] = False
     if not f.exists():
         continue
-    v = pd.read_csv(f, sep="\t")
-    if not len(v):
+    try:                      # a panel where step 1 was impossible writes an empty table
+        v = pd.read_csv(f, sep="\t")
+    except pd.errors.EmptyDataError:
+        continue
+    if not len(v) or "gradient" not in v.columns:
         continue
     for grad, g in v.groupby("gradient"):
         sides = {r.side: r for r in g.itertuples()}
         if len(sides) < 2:
             continue
+        # prereg 4.1 in full: both sides rise together AND both beat the matched random gene
+        # baseline. The baseline was missing from the first version, so the premise could not be
+        # evaluated as written (found 2026-12-26); a panel without it stays False, not True.
         if all(x.median_rho > 0 and x.frac_units_positive >= .6 and x.units >= 3
+               and bool(getattr(x, "beats_control_gene", False) is True)
                for x in sides.values()):
             premise[panel] = True
 print("2B gradient premise per panel:", premise, flush=True)
@@ -115,12 +122,15 @@ if len(T):
     # additionally requires its gradient premise (step 1) on the SAME panel: residual enrichment
     # inside a gradient is only interpretable where the gradient itself was established.
     main = main.copy()
-    def col(name):
-        return (main[name].astype(str) if name in main.columns
-                else pd.Series([""] * len(main), index=main.index))
-    main["pair"] = np.where(main.track == "2A",
-                            col("programme") + "|" + col("lineage_a") + "|" + col("lineage_b"),
-                            col("proxy"))
+    # the pair identity lives in the test key built by key() above: panel|track|<pair...>|radius.
+    # Reading it off the frame's own columns does not work - this frame is built from the verdict
+    # rows, which carry no programme/lineage column, so every 2A pair collapsed to one empty key
+    # (seen 2026-12-26, and it would have read three different pairs as one replicated pair).
+    def pair_of(test):
+        parts = str(test).split("|")
+        return "|".join(parts[2:-1]) if len(parts) > 3 else str(test)
+    main["pair"] = [pair_of(t) for t in main.test]
+    assert not (main.pair == "").any(), "empty pair key: the test key format changed"
     main["premise_ok"] = [True if r.track == "2A" else bool(premise.get(r.panel, False))
                           for r in main.itertuples()]
     main["pair_pass"] = main.panel_pass & main.premise_ok
