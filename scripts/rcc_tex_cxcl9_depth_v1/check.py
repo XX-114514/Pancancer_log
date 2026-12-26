@@ -18,13 +18,16 @@ for arm, t in r.iterrows():
     assert 0.001 <= t.perm_p <= 1 and 3 <= t.patients <= 9
 for col in ["sections", "CD8", "Mye", "patients"]:
     assert r.loc[["same", "section", "ring"], col].eq(r.loc["main", col]).all()
-    assert r.loc[["native", "d80", "main", "d200"], col].is_monotonic_decreasing
+    assert (r[col] <= r.loc["native", col]).all()
+# Selection and marker detection change in opposite directions across depths.
+from verify_eligibility import verify
+verify(r)
 for col in ["expected_Tex", "expected_CXCL9"]:
     assert r.loc["same", col] >= r.loc["main", col]
 t = r.loc["main"]
 loo = pd.read_csv("omit.tsv", sep="\t")
 assert len(loo) == t.patients and (loo.patients == len(loo) - 1).all()
-loo.agg(["min", "max"]).to_csv("loo_range.tsv", sep="\t")
+loo.agg(["min", "max"]).to_csv("loo_range.tsv", sep="\t", index_label="bound")
 print("All aggregate checks passed")
 print(
     "Primary support:",
