@@ -16,6 +16,7 @@
 - **G-51 服务器从外网拉数据低于约 100 KB/s 时，立刻改成「Mac 下载 + 回传」，不要原地重试**。本机的登录 shell 会导出 `http(s)_proxy=127.0.0.1:18000`（约 13–35 KB/s）；`unset` 四个小写变量不够，还要 `unset` 大写的 `HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy` 并给 curl 加 `--noproxy '*'`。即使完全绕开代理，NCBI FTP 之类的站点在服务器上仍可能卡住不动。检查方法：先下 10 MB 测速（`curl -r 0-10000000`），Mac 与服务器各测一次再决定路线。
   - 2026-12-26 实测：GEO 同一个 43 MB 文件，服务器约 13 KB/s 且 40 分钟后停在 16 MB 不动；Mac 约 725 KB/s，98 MB 五分钟下完（约 55 倍）。
   - 路线一（默认，百 MB 级）：Mac 用 `curl -C -` 下载并 `gzip -t` 逐个校验，再用 `rsync -e ssh --partial` 回传，失败就重跑（可断点续传）。macOS 自带的 rsync 不支持 `--append-verify`，别用。回传后逐个核对 md5。
+  - **回传这条链路是按连接限速的**：2026-12-26 实测单条 ssh 流约 31 KB/s，`split -b 8m` 切块后 `xargs -P 6` 并行跑，瞬时约 240 KB/s，114 MB 全程 2060 s（平均约 55 KB/s）。所以回传大文件要先切块再并行，不要单流硬传；单流 `cat > file` 还不能断点续传，中断就得从头来。切块脚本做法：每块传前先比对远端 `stat -c %s`，一致就跳过，最多重试 4 次；传完 `cat part_* > bundle` 再核 md5。
   - 路线二（GB 级，或回传也慢）：走 R2 中转，服务器端配置在 `${PANCANCER_ROOT}/migration_tools/wehi_migration/config.sh`，用法见本机（不在本仓库）的 drive_relay 脚本里的服务器侧片段。R2 凭据只由用户本人交互输入，不要复制到第三台机器，也不要写进对话。
   - 别把文件先下到 `$TMPDIR` 再在沙箱外 `scp`：沙箱内外的 `$TMPDIR` 不是同一个目录，文件会「找不到」。用会话的 scratchpad 目录。
   - 状态：现行。失效条件：服务器换到不经代理的出口网络。
