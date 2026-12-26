@@ -4,11 +4,23 @@
 
 本阶段只读、零效应，不产出任何迁移标签，不读任何三谱系关系。服务器运行目录尚未创建。已读规则卡：主清单、`gene-space`、`annotation`、`modules`、`stats`、`server`。
 
-## 1. 为什么 ICI 图谱缺 Tex / Tph 离散态（已核对）
+## 1. ICI 图谱的 Tex / Tph 离散态：本节原判断有误，已更正（2026-12-26 当日）
 
 ICI L4 v1 的 T/NK 身份层由 `74a`/`74b` **去状态**重建：1,534 个身份特征明确剔除耗竭、ISG、应激与周期基因，换来 `Harmony` 召回从 0.4630 升到 0.7598。代价是 32 个 TNK 簇的 `identity_node` 只到 `CD8_ab`、`CD4_conv`、`CD4_Treg`、`NK_CD56dim/bright`、`MAIT`，`state_node` 只有 `Prolif`、`Stress_HSP`。Stage-6 细标签层确有 `CD8_Tex`（265,385）、`CD8_Tex_GZMK`（205,006）、`CD4_Tph_CXCL13`（178,833），但全部标为 `gradient_or_embedding_sensitive`，按该层自身的告诫不得单独承载定量结论。髓系一侧不同：`Mac_CXCL9_IFN` 作为离散簇保留在 L4 主分析内（c25 21,039 + c26 2,839）。
 
-因此目前三谱系的两条 T 侧边只能用连续程序读，这不是遗漏，是上游为稳定性做的取舍。迁移要补的正是这一层。
+**更正（2026-12-26，发现于写 Stage 1 预测脚本时）**：本节初稿写的「ICI 图谱没有 Tex / Tph 离散态」**不成立**。上面关于簇级表的描述是对的（234 簇的 `identity_node` 只到 `CD8_ab`/`CD4_conv`/`CD4_Treg`，`state_node` 只有 `Prolif`/`Stress_HSP`），但 L4 v1 的**逐细胞**发布表另有一列 `tnk_state_node`，其中确有离散的 Tex 与 Tph：
+
+| `tnk_state_node` | 细胞 |
+|---|---:|
+| `CD8_Tex` + `CD8_Tex_reclaimed` | 185,177 + 63,460 = 248,637 |
+| `CD8_Tex_GZMK` | 174,565 |
+| `CD4_Tph_CXCL13` + `CD4_Tph_CXCL13_reclaimed` | 148,753 + 24,163 = 172,916 |
+
+这一列由 `74b_tnk_identity_cluster_and_validate.py` 生成，是两部分的混合：身份节点与旧 Stage-6 细标签一致时沿用该标签；不一致时按连续程序分数的**硬阈值**重新认领——`sc_tex ≥ 0.45`、`sc_tph ≥ 0.40`、`sc_naive ≥ 0.65 且 sc_cyto < 0.50`、`sc_cyto ≥ 0.90`、`sc_gzmk ≥ 0.35`，标签加 `_reclaimed` 后缀。按后缀统计，这样认领的约 53 万细胞，约占 T/NK 的 17%。
+
+两点需要记录：其一，`tnk_state_node`、`reclaimed` 这两个词在 2026-12-26 的检查里，于本仓库 `docs`、`runs`、`decisions`、`guardrails` 下**一次都没有出现过**，这些阈值没有预登记。其二，它与 2026-12-13 冻结的[连续评分规格](../docs/ICI_ATLAS_V2_TEX_CONTINUOUS_SPEC_20261213.md)第 34 行「不做阈值、不做二分、不取分位数：整条轴只用均值」直接冲突——而那份规格正是因为离散 `CD8_Tex` 跨嵌入召回只有 0.525、`CD8_Tex_GZMK` 只有 0.441 才写的。已写成 [G-50](../guardrails/annotation.md)。
+
+**这如何改变本运行的理由**：迁移不再是「补一个不存在的层」，而是「给一个现有的、部分依赖未预登记事后阈值的离散层，提供一个带 LOSO 拒识校准的跨图谱对照」。Stage 1 的验收门因此多了一项可做的比较：迁移标签与 `tnk_state_node` 的一致率，分 `_reclaimed` 与非 `_reclaimed` 两部分报告。原定五道门与 Stage 2 规则不变。
 
 ## 2. 共同基因空间
 
