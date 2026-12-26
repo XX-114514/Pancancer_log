@@ -75,6 +75,6 @@ atlas31_L4_v1.4  →  master_v14_private.pkl
 - `naming_v13.tsv` 记 CD8T 为 res 1.2 / 21 簇，而 `atlas31_l3_mainstream_20261220/CD8T/clusters_Harmony_res1.2.tsv` 只有 19 簇，差 2。`atlas31_l3_v1_1_20261220/merge_r1_into_main.py` 有一个 R1 合并步骤，可能解释这 2 个，但没有核实。不影响本轮结论。
 - 要独立判断四个 TexLike 是否真有结构，需要一个与 Harmony 无关的证据源（例如蛋白、空间或外部队列），本轮没有做。
 
-## 5 对 G-54 的修订
+## 5 对 G-57 的修订
 
-G-54 原文写「所用嵌入目前未查到」，现已查到，按本记录改写。
+G-57（本记录推送时编号为 G-54，因与 `GUARDRAILS.md` 的同号规则冲突，已于 2026-12-27 改号）原文写「所用嵌入目前未查到」，现已查到，按本记录改写。
