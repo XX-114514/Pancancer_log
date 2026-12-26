@@ -11,6 +11,7 @@ usage:
 """
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 import argparse
 import json
 import os
@@ -21,6 +22,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 import pandas as pd
+import scipy.sparse as sp
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import triad_spatial_lib as L  # noqa: E402
@@ -71,6 +73,239 @@ def read_gene_pos(h5path: Path, genes: list[str], keep_idx: np.ndarray, chunk: i
     return pos[keep_idx], found
 
 
+def _run_block(payload: dict) -> dict:
+    """Process one (unit, section) block independently with its own deterministic RNG."""
+    u_str = payload["u_str"]
+    s_str = payload["s_str"]
+    is_prim = payload["is_prim"]
+    xy = payload["xy"]
+    cpos_s = payload["cpos_s"]
+    cgenes = payload["cgenes"]
+    m_loc = payload["m_loc"]
+    p_loc = payload["p_loc"]
+    imm_loc = payload["imm_loc"]
+    pair_specs = payload["pair_specs"]
+    triad_specs = payload["triad_specs"]
+    lin_neg_specs = payload["lin_neg_specs"]
+    ctrl_sel_cache = payload["ctrl_sel_cache"]
+    nperm = payload["nperm"]
+    nperm_ctrl = payload["nperm_ctrl"]
+    rng = np.random.default_rng(payload["child_seed"])
+
+    sec_rows, ctrl_rows, linneg_rows, grid_rows = [], [], [], []
+    pnull_entries = []  # ((tname, sc_name, mode), u_str, e, nl_e)
+    gn_raw_entries = []
+    gn_part_entries = []
+
+    inc_cache: dict[tuple[str, str, str], tuple[sp.csr_matrix, np.ndarray]] = {}
+    tcache: dict[tuple[str, str], tuple[np.ndarray, tuple[np.ndarray, list[np.ndarray]]]] = {}
+
+    def get_inc(a_key: str, pb_key: str, sc_name: str, r_min: float, r_max: float) -> tuple[sp.csr_matrix, np.ndarray]:
+        ck = (a_key, pb_key, sc_name)
+        if ck not in inc_cache:
+            am = m_loc[a_key]
+            pm = p_loc[pb_key] & ~am
+            M_full = L.incidence(xy[am], xy[pm], r_max=r_max, r_min=r_min)
+            inc_cache[ck] = L._active_submatrix(M_full)
+        return inc_cache[ck]
+
+    def get_tcache(a_key: str, pb_key: str) -> tuple[np.ndarray, tuple[np.ndarray, list[np.ndarray]]]:
+        tk = (a_key, pb_key)
+        if tk not in tcache:
+            pm = p_loc[pb_key] & ~m_loc[a_key]
+            pt = L.tile_ids(xy[pm], size=L.TILE_SIZE)
+            tcache[tk] = (pt, L.build_tile_groups(pt))
+        return tcache[tk]
+
+    # 1. Pairwise tests
+    for tname, fam, a_key, b_key, pb_key, do_ctrl in pair_specs:
+        am = m_loc[a_key]
+        pm = p_loc[pb_key] & ~am
+        bm = m_loc[b_key] & pm
+        n_a, n_b, n_pool = int(am.sum()), int(bm.sum()), int(pm.sum())
+        if n_a < L.MIN_CELLS_SECTION or n_b < L.MIN_CELLS_SECTION or n_pool <= n_b:
+            continue
+        tc = get_tcache(a_key, pb_key)
+        for sc_name, r_min, r_max in SCALES:
+            act_cache = get_inc(a_key, pb_key, sc_name, r_min, r_max)
+            for mode in MODES:
+                res = L.prox_test(
+                    xy, am, bm, pm, r_max=r_max, r_min=r_min, nperm=nperm, rng=rng,
+                    mode=mode, active_cache=act_cache, tile_cache=tc if mode == "tile200" else None,
+                )
+                if res is None:
+                    continue
+                obs, nm, nl = res
+                e = L.log2e(obs, nm)
+                sec_rows.append(
+                    dict(
+                        test=tname, family=fam, scale=sc_name, mode=mode,
+                        unit=u_str, section=s_str, primary_eligible=is_prim,
+                        n_a=n_a, n_b=n_b, n_pool=n_pool,
+                        obs=obs, null_mean=nm, log2_enrich=e, p_section=L.perm_p(obs, nl),
+                    )
+                )
+                if is_prim and np.isfinite(e) and nm > 0:
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        nl_e = np.log2(np.maximum(nl, 1e-9) / nm)
+                    pnull_entries.append(((tname, sc_name, mode), u_str, e, nl_e))
+
+                if is_prim and do_ctrl:
+                    for gi_c in ctrl_sel_cache.get((b_key, pb_key), []):
+                        bc = cpos_s[:, gi_c] & pm
+                        n_bc = int(bc.sum())
+                        if n_bc < L.MIN_CELLS_SECTION or n_pool <= n_bc:
+                            continue
+                        rc = L.prox_test(
+                            xy, am, bc, pm, r_max=r_max, r_min=r_min, nperm=nperm_ctrl, rng=rng,
+                            mode=mode, active_cache=act_cache, tile_cache=tc if mode == "tile200" else None,
+                        )
+                        if rc is None:
+                            continue
+                        oc, nmc, _ = rc
+                        ctrl_rows.append(
+                            dict(
+                                test=tname, scale=sc_name, mode=mode,
+                                gene=str(cgenes[gi_c]), unit=u_str, section=s_str,
+                                log2_enrich=L.log2e(oc, nmc),
+                            )
+                        )
+
+    # 2. 3-way triad tests
+    for tname, fam, a_key, b1_key, p1_key, b2_key, p2_key, do_ctrl in triad_specs:
+        am = m_loc[a_key]
+        pm1 = p_loc[p1_key] & ~am
+        pm2 = p_loc[p2_key] & ~am
+        bm1 = m_loc[b1_key] & pm1
+        bm2 = m_loc[b2_key] & pm2
+        n_a, n_b1, n_b2 = int(am.sum()), int(bm1.sum()), int(bm2.sum())
+        if (
+            n_a < L.MIN_CELLS_SECTION
+            or n_b1 < L.MIN_CELLS_SECTION
+            or n_b2 < L.MIN_CELLS_SECTION
+            or int(pm1.sum()) <= n_b1
+            or int(pm2.sum()) <= n_b2
+        ):
+            continue
+        tc1 = get_tcache(a_key, p1_key)
+        tc2 = get_tcache(a_key, p2_key)
+        for sc_name, r_min, r_max in SCALES:
+            act1 = get_inc(a_key, p1_key, sc_name, r_min, r_max)
+            act2 = get_inc(a_key, p2_key, sc_name, r_min, r_max)
+            for mode in MODES:
+                res = L.triad_test(
+                    xy, am, bm1, pm1, bm2, pm2,
+                    r_max=r_max, r_min=r_min, nperm=nperm, rng=rng, mode=mode,
+                    active1_cache=act1, active2_cache=act2,
+                    tile1_cache=tc1 if mode == "tile200" else None,
+                    tile2_cache=tc2 if mode == "tile200" else None,
+                )
+                if res is None:
+                    continue
+                obs, nm, nl = res
+                e = L.log2e(obs, nm)
+                sec_rows.append(
+                    dict(
+                        test=tname, family=fam, scale=sc_name, mode=mode,
+                        unit=u_str, section=s_str, primary_eligible=is_prim,
+                        n_a=n_a, n_b=min(n_b1, n_b2), n_pool=min(int(pm1.sum()), int(pm2.sum())),
+                        obs=obs, null_mean=nm, log2_enrich=e, p_section=L.perm_p(obs, nl),
+                    )
+                )
+                if is_prim and np.isfinite(e) and nm > 0:
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        nl_e = np.log2(np.maximum(nl, 1e-9) / nm)
+                    pnull_entries.append(((tname, sc_name, mode), u_str, e, nl_e))
+
+                if is_prim and do_ctrl:
+                    sel1 = ctrl_sel_cache.get((b1_key, p1_key), np.zeros(0, dtype=int))
+                    sel2 = ctrl_sel_cache.get((b2_key, p2_key), np.zeros(0, dtype=int))
+                    n_pair = min(len(sel1), len(sel2))
+                    for ci in range(n_pair):
+                        g1, g2 = int(sel1[ci]), int(sel2[ci])
+                        bc1 = cpos_s[:, g1] & pm1
+                        bc2 = cpos_s[:, g2] & pm2
+                        if (
+                            int(bc1.sum()) < L.MIN_CELLS_SECTION
+                            or int(bc2.sum()) < L.MIN_CELLS_SECTION
+                            or int(pm1.sum()) <= int(bc1.sum())
+                            or int(pm2.sum()) <= int(bc2.sum())
+                        ):
+                            continue
+                        rc = L.triad_test(
+                            xy, am, bc1, pm1, bc2, pm2,
+                            r_max=r_max, r_min=r_min, nperm=nperm_ctrl, rng=rng, mode=mode,
+                            active1_cache=act1, active2_cache=act2,
+                            tile1_cache=tc1 if mode == "tile200" else None,
+                            tile2_cache=tc2 if mode == "tile200" else None,
+                        )
+                        if rc is None:
+                            continue
+                        oc, nmc, _ = rc
+                        ctrl_rows.append(
+                            dict(
+                                test=tname, scale=sc_name, mode=mode,
+                                gene=f"{cgenes[g1]}__{cgenes[g2]}", unit=u_str, section=s_str,
+                                log2_enrich=L.log2e(oc, nmc),
+                            )
+                        )
+
+    # 3. Lineage negative controls (r30, section mode)
+    for lname, a_key, neg_key, bg_pool_key in lin_neg_specs:
+        am = m_loc[a_key]
+        nm_mask = m_loc[neg_key]
+        pm = (nm_mask | p_loc[bg_pool_key]) & ~am
+        res = L.prox_test(xy, am, nm_mask, pm, r_max=30.0, r_min=0.0, nperm=nperm_ctrl, rng=rng, mode="section")
+        if res is None:
+            continue
+        obs, nm, nl = res
+        linneg_rows.append(
+            dict(
+                test=lname, unit=u_str, section=s_str, primary_eligible=is_prim,
+                log2_enrich=L.log2e(obs, nm), p_section=L.perm_p(obs, nl),
+            )
+        )
+
+    # 4. 200 um grid-level regional correlation + partial correlation
+    GRID_PAIRS = [
+        ("G_E1_CD4_CXCL13__CD8_Tex", "CD4T", "CD4_CXCL13", "CD8T", "CD8_Tex"),
+        ("G_E2_CD8_Tex__Mye_CXCL9", "CD8T", "CD8_Tex", "Myeloid", "Mye_CXCL9"),
+        ("G_E3_CD4_CXCL13__Mye_CXCL9", "CD4T", "CD4_CXCL13", "Myeloid", "Mye_CXCL9"),
+        ("G_CTRL_Treg__CD8_Tex", "CD4T", "CD4_FOXP3_no13", "CD8T", "CD8_Tex"),
+        ("G_CTRL_CD4_CXCL13__Mye_TypeI_ISG", "CD4T", "CD4_CXCL13", "Myeloid", "Mye_TypeI_ISG"),
+    ]
+    for gname, pa_k, fa_k, pb_k, fb_k in GRID_PAIRS:
+        gr = L.grid_regional_test(
+            xy, p_loc[pa_k], m_loc[fa_k], p_loc[pb_k], m_loc[fb_k],
+            p_loc["Myeloid"], m_loc["Mye_TypeI_ISG"], imm_loc,
+            nperm=nperm, rng=rng, size=L.TILE_SIZE,
+        )
+        if gr is None:
+            continue
+        grid_rows.append(
+            dict(
+                test=gname, unit=u_str, section=s_str, primary_eligible=is_prim,
+                grids=gr["grids"], rho_raw=gr["rho_raw"], p_raw=gr["p_raw"],
+                rho_partial_isg_imm=gr["rho_partial_isg_imm"], p_partial=gr["p_partial"],
+            )
+        )
+        if is_prim:
+            gn_raw_entries.append((gname, u_str, gr["rho_raw"], gr["null_raw"]))
+            if np.isfinite(gr["rho_partial_isg_imm"]):
+                gn_part_entries.append((gname, u_str, gr["rho_partial_isg_imm"], gr["null_partial"]))
+
+    return dict(
+        block=f"{u_str}|{s_str}",
+        sec_rows=sec_rows,
+        ctrl_rows=ctrl_rows,
+        linneg_rows=linneg_rows,
+        grid_rows=grid_rows,
+        pnull_entries=pnull_entries,
+        gn_raw_entries=gn_raw_entries,
+        gn_part_entries=gn_part_entries,
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--panel", required=True)
@@ -81,6 +316,7 @@ def main() -> int:
     ap.add_argument("--nperm", type=int, default=1000)
     ap.add_argument("--nperm-ctrl", type=int, default=200)
     ap.add_argument("--n-ctrl", type=int, default=30)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=20261226)
     args = ap.parse_args()
 
@@ -235,211 +471,60 @@ def main() -> int:
                 ctrl_sel_cache[(bk, pk)] = sel
                 say(f"G-43 matched {len(sel)} genes for {bk} in {pk} (target_frac={t_frac:.4f})")
 
-    rng = np.random.default_rng(args.seed)
     sec_rows, ctrl_rows, linneg_rows, grid_rows = [], [], [], []
-    # pooled_nulls[(test, scale, mode)] = {unit: [(obs_log2, null_log2_arr), ...]}
     pooled_nulls: dict[tuple[str, str, str], dict[str, list[tuple[float, np.ndarray]]]] = {}
     grid_nulls_raw: dict[str, dict[str, list[tuple[float, np.ndarray]]]] = {}
     grid_nulls_part: dict[str, dict[str, list[tuple[float, np.ndarray]]]] = {}
 
-    # Group cells by (unit, section) to preserve exact per-section coordinates and unit keys
-    sec_groups = m.groupby([ucol, scol], sort=True).indices
-    say(f"processing {len(sec_groups)} (unit, section) blocks...")
-
-    for blk_i, ((u_val, s_val), idx) in enumerate(sec_groups.items()):
+    sec_groups = list(m.groupby([ucol, scol], sort=True).indices.items())
+    child_seeds = np.random.SeedSequence(args.seed).spawn(len(sec_groups))
+    payloads = []
+    for ((u_val, s_val), idx), cseed in zip(sec_groups, child_seeds):
         u_str, s_str = str(u_val), str(s_val)
-        is_prim = u_str not in excl_units
-        xy = xy_all[idx]
-        cpos_s = cpos[idx]
-        m_loc = {k: v[idx] for k, v in M_DEF.items()}
-        p_loc = {k: v[idx] for k, v in P_DEF.items()}
-        imm_loc = immune_all[idx]
-
-        # Cache active-column incidence matrices per (a_key, pool_key, scale_name) inside this section
-        inc_cache: dict[tuple[str, str, str], tuple[sp.csr_matrix, np.ndarray]] = {}
-
-        def get_inc(a_key: str, pb_key: str, sc_name: str, r_min: float, r_max: float) -> tuple[sp.csr_matrix, np.ndarray]:
-            ck = (a_key, pb_key, sc_name)
-            if ck not in inc_cache:
-                am = m_loc[a_key]
-                pm = p_loc[pb_key] & ~am
-                M_full = L.incidence(xy[am], xy[pm], r_max=r_max, r_min=r_min)
-                inc_cache[ck] = L._active_submatrix(M_full)
-            return inc_cache[ck]
-
-        # 1. Pairwise tests
-        for tname, fam, a_key, b_key, pb_key, do_ctrl in PAIR_SPECS:
-            am = m_loc[a_key]
-            pm = p_loc[pb_key] & ~am
-            bm = m_loc[b_key] & pm
-            n_a, n_b, n_pool = int(am.sum()), int(bm.sum()), int(pm.sum())
-            if n_a < L.MIN_CELLS_SECTION or n_b < L.MIN_CELLS_SECTION or n_pool <= n_b:
-                continue
-            for sc_name, r_min, r_max in SCALES:
-                act_cache = get_inc(a_key, pb_key, sc_name, r_min, r_max)
-                for mode in MODES:
-                    res = L.prox_test(
-                        xy, am, bm, pm, r_max=r_max, r_min=r_min, nperm=args.nperm, rng=rng, mode=mode, active_cache=act_cache
-                    )
-                    if res is None:
-                        continue
-                    obs, nm, nl = res
-                    e = L.log2e(obs, nm)
-                    sec_rows.append(
-                        dict(
-                            test=tname, family=fam, scale=sc_name, mode=mode,
-                            unit=u_str, section=s_str, primary_eligible=is_prim,
-                            n_a=n_a, n_b=n_b, n_pool=n_pool,
-                            obs=obs, null_mean=nm, log2_enrich=e, p_section=L.perm_p(obs, nl),
-                        )
-                    )
-                    if is_prim and np.isfinite(e) and nm > 0:
-                        with np.errstate(divide="ignore", invalid="ignore"):
-                            nl_e = np.log2(np.maximum(nl, 1e-9) / nm)
-                        pooled_nulls.setdefault((tname, sc_name, mode), {}).setdefault(u_str, []).append((e, nl_e))
-
-                    # G-43 matched random marker controls (primary units only, EVERY scale and BOTH modes!)
-                    if is_prim and do_ctrl:
-                        for gi_c in ctrl_sel_cache.get((b_key, pb_key), []):
-                            bc = cpos_s[:, gi_c] & pm
-                            if int(bc.sum()) < L.MIN_CELLS_SECTION or n_pool <= int(bc.sum()):
-                                continue
-                            rc = L.prox_test(
-                                xy, am, bc, pm, r_max=r_max, r_min=r_min,
-                                nperm=args.nperm_ctrl, rng=rng, mode=mode, active_cache=act_cache,
-                            )
-                            if rc is None:
-                                continue
-                            oc, nmc, _ = rc
-                            ctrl_rows.append(
-                                dict(
-                                    test=tname, scale=sc_name, mode=mode,
-                                    gene=str(cgenes[gi_c]), unit=u_str, section=s_str,
-                                    log2_enrich=L.log2e(oc, nmc),
-                                )
-                            )
-
-        # 2. 3-way triad tests
-        for tname, fam, a_key, b1_key, p1_key, b2_key, p2_key, do_ctrl in TRIAD_SPECS:
-            am = m_loc[a_key]
-            pm1 = p_loc[p1_key] & ~am
-            pm2 = p_loc[p2_key] & ~am
-            bm1 = m_loc[b1_key] & pm1
-            bm2 = m_loc[b2_key] & pm2
-            n_a, n_b1, n_b2 = int(am.sum()), int(bm1.sum()), int(bm2.sum())
-            if (
-                n_a < L.MIN_CELLS_SECTION
-                or n_b1 < L.MIN_CELLS_SECTION
-                or n_b2 < L.MIN_CELLS_SECTION
-                or int(pm1.sum()) <= n_b1
-                or int(pm2.sum()) <= n_b2
-            ):
-                continue
-            for sc_name, r_min, r_max in SCALES:
-                act1 = get_inc(a_key, p1_key, sc_name, r_min, r_max)
-                act2 = get_inc(a_key, p2_key, sc_name, r_min, r_max)
-                for mode in MODES:
-                    res = L.triad_test(
-                        xy, am, bm1, pm1, bm2, pm2,
-                        r_max=r_max, r_min=r_min, nperm=args.nperm, rng=rng, mode=mode,
-                        active1_cache=act1, active2_cache=act2,
-                    )
-                    if res is None:
-                        continue
-                    obs, nm, nl = res
-                    e = L.log2e(obs, nm)
-                    sec_rows.append(
-                        dict(
-                            test=tname, family=fam, scale=sc_name, mode=mode,
-                            unit=u_str, section=s_str, primary_eligible=is_prim,
-                            n_a=n_a, n_b=min(n_b1, n_b2), n_pool=min(int(pm1.sum()), int(pm2.sum())),
-                            obs=obs, null_mean=nm, log2_enrich=e, p_section=L.perm_p(obs, nl),
-                        )
-                    )
-                    if is_prim and np.isfinite(e) and nm > 0:
-                        with np.errstate(divide="ignore", invalid="ignore"):
-                            nl_e = np.log2(np.maximum(nl, 1e-9) / nm)
-                        pooled_nulls.setdefault((tname, sc_name, mode), {}).setdefault(u_str, []).append((e, nl_e))
-
-                    if is_prim and do_ctrl:
-                        sel1 = ctrl_sel_cache.get((b1_key, p1_key), np.zeros(0, dtype=int))
-                        sel2 = ctrl_sel_cache.get((b2_key, p2_key), np.zeros(0, dtype=int))
-                        n_pair = min(len(sel1), len(sel2))
-                        for ci in range(n_pair):
-                            g1, g2 = int(sel1[ci]), int(sel2[ci])
-                            bc1 = cpos_s[:, g1] & pm1
-                            bc2 = cpos_s[:, g2] & pm2
-                            if (
-                                int(bc1.sum()) < L.MIN_CELLS_SECTION
-                                or int(bc2.sum()) < L.MIN_CELLS_SECTION
-                                or int(pm1.sum()) <= int(bc1.sum())
-                                or int(pm2.sum()) <= int(bc2.sum())
-                            ):
-                                continue
-                            rc = L.triad_test(
-                                xy, am, bc1, pm1, bc2, pm2,
-                                r_max=r_max, r_min=r_min, nperm=args.nperm_ctrl, rng=rng, mode=mode,
-                                active1_cache=act1, active2_cache=act2,
-                            )
-                            if rc is None:
-                                continue
-                            oc, nmc, _ = rc
-                            ctrl_rows.append(
-                                dict(
-                                    test=tname, scale=sc_name, mode=mode,
-                                    gene=f"{cgenes[g1]}__{cgenes[g2]}", unit=u_str, section=s_str,
-                                    log2_enrich=L.log2e(oc, nmc),
-                                )
-                            )
-
-        # 3. Lineage negative controls (r30, section mode)
-        for lname, a_key, neg_key, bg_pool_key in LIN_NEG_SPECS:
-            am = m_loc[a_key]
-            nm_mask = m_loc[neg_key]
-            pm = (nm_mask | p_loc[bg_pool_key]) & ~am
-            res = L.prox_test(xy, am, nm_mask, pm, r_max=30.0, r_min=0.0, nperm=args.nperm_ctrl, rng=rng, mode="section")
-            if res is None:
-                continue
-            obs, nm, nl = res
-            linneg_rows.append(
-                dict(
-                    test=lname, unit=u_str, section=s_str, primary_eligible=is_prim,
-                    log2_enrich=L.log2e(obs, nm), p_section=L.perm_p(obs, nl),
-                )
+        payloads.append(
+            dict(
+                u_str=u_str,
+                s_str=s_str,
+                is_prim=(u_str not in excl_units),
+                xy=xy_all[idx],
+                cpos_s=cpos[idx],
+                cgenes=cgenes,
+                m_loc={k: v[idx] for k, v in M_DEF.items()},
+                p_loc={k: v[idx] for k, v in P_DEF.items()},
+                imm_loc=immune_all[idx],
+                pair_specs=PAIR_SPECS,
+                triad_specs=TRIAD_SPECS,
+                lin_neg_specs=LIN_NEG_SPECS,
+                ctrl_sel_cache=ctrl_sel_cache,
+                nperm=args.nperm,
+                nperm_ctrl=args.nperm_ctrl,
+                child_seed=cseed,
             )
+        )
 
-        # 4. 200 um grid-level regional correlation + partial correlation controlling for Type-I ISG & immune density
-        GRID_PAIRS = [
-            ("G_E1_CD4_CXCL13__CD8_Tex", "CD4T", "CD4_CXCL13", "CD8T", "CD8_Tex"),
-            ("G_E2_CD8_Tex__Mye_CXCL9", "CD8T", "CD8_Tex", "Myeloid", "Mye_CXCL9"),
-            ("G_E3_CD4_CXCL13__Mye_CXCL9", "CD4T", "CD4_CXCL13", "Myeloid", "Mye_CXCL9"),
-            ("G_CTRL_Treg__CD8_Tex", "CD4T", "CD4_FOXP3_no13", "CD8T", "CD8_Tex"),
-            ("G_CTRL_CD4_CXCL13__Mye_TypeI_ISG", "CD4T", "CD4_CXCL13", "Myeloid", "Mye_TypeI_ISG"),
-        ]
-        for gname, pa_k, fa_k, pb_k, fb_k in GRID_PAIRS:
-            gr = L.grid_regional_test(
-                xy, p_loc[pa_k], m_loc[fa_k], p_loc[pb_k], m_loc[fb_k],
-                p_loc["Myeloid"], m_loc["Mye_TypeI_ISG"], imm_loc,
-                nperm=args.nperm, rng=rng, size=L.TILE_SIZE,
-            )
-            if gr is None:
-                continue
-            grid_rows.append(
-                dict(
-                    test=gname, unit=u_str, section=s_str, primary_eligible=is_prim,
-                    grids=gr["grids"], rho_raw=gr["rho_raw"], p_raw=gr["p_raw"],
-                    rho_partial_isg_imm=gr["rho_partial_isg_imm"], p_partial=gr["p_partial"],
-                )
-            )
-            if is_prim:
-                grid_nulls_raw.setdefault(gname, {}).setdefault(u_str, []).append((gr["rho_raw"], gr["null_raw"]))
-                if np.isfinite(gr["rho_partial_isg_imm"]):
-                    grid_nulls_part.setdefault(gname, {}).setdefault(u_str, []).append(
-                        (gr["rho_partial_isg_imm"], gr["null_partial"])
-                    )
+    n_workers = max(1, min(args.workers, len(payloads)))
+    say(f"processing {len(payloads)} (unit, section) blocks with workers={n_workers}...")
+    if n_workers == 1:
+        results = [_run_block(pl) for pl in payloads]
+    else:
+        results = []
+        with ProcessPoolExecutor(max_workers=n_workers) as ex:
+            for done_i, res in enumerate(ex.map(_run_block, payloads), 1):
+                results.append(res)
+                if done_i % 5 == 0 or done_i == len(payloads):
+                    say(f"done {done_i}/{len(payloads)} blocks ({res['block']})")
 
-        if (blk_i + 1) % 10 == 0 or blk_i + 1 == len(sec_groups):
-            say(f"done {blk_i + 1}/{len(sec_groups)} blocks")
+    for res in results:
+        sec_rows.extend(res["sec_rows"])
+        ctrl_rows.extend(res["ctrl_rows"])
+        linneg_rows.extend(res["linneg_rows"])
+        grid_rows.extend(res["grid_rows"])
+        for key, u_str, e, nl_e in res["pnull_entries"]:
+            pooled_nulls.setdefault(key, {}).setdefault(u_str, []).append((e, nl_e))
+        for gname, u_str, o, nl in res["gn_raw_entries"]:
+            grid_nulls_raw.setdefault(gname, {}).setdefault(u_str, []).append((o, nl))
+        for gname, u_str, o, nl in res["gn_part_entries"]:
+            grid_nulls_part.setdefault(gname, {}).setdefault(u_str, []).append((o, nl))
 
     # Save section-level PRIVATE tables (kept on server only, never pushed to public repo)
     sec_df = pd.DataFrame(sec_rows)

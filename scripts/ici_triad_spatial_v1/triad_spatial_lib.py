@@ -116,11 +116,10 @@ def make_perm_matrix_section_active(
     nperm: int,
     rng: np.random.Generator,
 ) -> np.ndarray:
-    """Exact binary (len(active_cols) x nperm) permutation matrix restricted to active columns.
+    """Exact vectorized binary (len(active_cols) x nperm) permutation matrix on active columns.
 
     Sampling k of n_pool uniformly without replacement induces an exact Hypergeometric(m_act, n_pool-m_act, k)
     count h_i in active_cols, followed by a uniform size-h_i subset of active_cols per permutation i.
-    Columns outside active_cols multiply all-zero columns of M and contribute identically zero.
     """
     m_act = len(active_cols)
     P = np.zeros((m_act, nperm), dtype=np.int8)
@@ -130,18 +129,36 @@ def make_perm_matrix_section_active(
         P[:] = 1
         return P
     n_inact = n_pool - m_act
+    if m_act == 1:
+        P[0, :] = (rng.random(nperm) < (k / n_pool)).astype(np.int8)
+        return P
     if n_inact == 0:
         counts = np.full(nperm, k, dtype=np.int64)
     else:
         counts = rng.hypergeometric(m_act, n_inact, k, size=nperm)
-    for i, h in enumerate(counts):
-        if h <= 0:
-            continue
-        if h >= m_act:
-            P[:, i] = 1
-        else:
-            P[rng.choice(m_act, int(h), replace=False), i] = 1
+    cmax = int(counts.max())
+    if cmax == 0:
+        return P
+    if int(counts.min()) == m_act:
+        P[:] = 1
+        return P
+    order = np.argsort(rng.random((m_act, nperm)), axis=0)
+    mask = np.arange(m_act)[:, None] < counts[None, :]
+    r_i, c_i = np.nonzero(mask)
+    P[order[r_i, c_i], c_i] = 1
     return P
+
+
+def build_tile_groups(pool_tiles: np.ndarray) -> tuple[np.ndarray, list[np.ndarray]]:
+    """Pre-group pool indices by tile_id once per (pool, section)."""
+    if len(pool_tiles) == 0:
+        return np.zeros(0, dtype=np.int64), []
+    order = np.argsort(pool_tiles, kind="mergesort")
+    sorted_t = pool_tiles[order]
+    splits = np.flatnonzero(np.diff(sorted_t)) + 1
+    groups = np.split(order, splits)
+    tids = np.array([int(pool_tiles[g[0]]) for g in groups], dtype=np.int64)
+    return tids, groups
 
 
 def make_perm_matrix_tile_active(
@@ -150,26 +167,25 @@ def make_perm_matrix_tile_active(
     active_cols: np.ndarray,
     nperm: int,
     rng: np.random.Generator,
+    tile_groups_cache: tuple[np.ndarray, list[np.ndarray]] | None = None,
 ) -> np.ndarray:
-    """Exact binary (len(active_cols) x nperm) within-tile permutation matrix on active columns only."""
+    """Exact vectorized binary (len(active_cols) x nperm) within-tile permutation matrix on active columns."""
     m_act = len(active_cols)
     P = np.zeros((m_act, nperm), dtype=np.int8)
     if m_act == 0:
         return P
-    # Map global pool index -> local active column index (-1 if inactive)
     n_pool = len(pool_tiles)
     act_loc = np.full(n_pool, -1, dtype=np.int32)
     act_loc[active_cols] = np.arange(m_act, dtype=np.int32)
     active_tile_set = set(np.unique(pool_tiles[active_cols]).tolist())
 
-    order = np.argsort(pool_tiles, kind="mergesort")
-    sorted_t = pool_tiles[order]
-    splits = np.flatnonzero(np.diff(sorted_t)) + 1
-    groups = np.split(order, splits)
+    if tile_groups_cache is None:
+        tids, groups = build_tile_groups(pool_tiles)
+    else:
+        tids, groups = tile_groups_cache
     pos_bool = np.asarray(in_pool_pos, dtype=bool)
-    for g in groups:
-        t_id = int(pool_tiles[g[0]])
-        if t_id not in active_tile_set:
+    for t_id, g in zip(tids, groups):
+        if int(t_id) not in active_tile_set:
             continue
         n_g = len(g)
         k_g = int(pos_bool[g].sum())
@@ -181,21 +197,23 @@ def make_perm_matrix_tile_active(
             P[act_in_g, :] = 1
             continue
         m_ag = len(act_in_g)
+        if m_ag == 1:
+            P[act_in_g[0], :] = (rng.random(nperm) < (k_g / n_g)).astype(np.int8)
+            continue
         n_inact_g = n_g - m_ag
         if n_inact_g == 0:
-            u = rng.random((m_ag, nperm))
-            top_idx = np.argpartition(u, k_g - 1, axis=0)[:k_g, :]
-            col_idx = np.broadcast_to(np.arange(nperm)[None, :], (k_g, nperm))
-            P[act_in_g[top_idx], col_idx] = 1
+            counts = np.full(nperm, k_g, dtype=np.int64)
         else:
             counts = rng.hypergeometric(m_ag, n_inact_g, k_g, size=nperm)
-            for i, h in enumerate(counts):
-                if h <= 0:
-                    continue
-                if h >= m_ag:
-                    P[act_in_g, i] = 1
-                else:
-                    P[act_in_g[rng.choice(m_ag, int(h), replace=False)], i] = 1
+        if int(counts.max()) == 0:
+            continue
+        if int(counts.min()) == m_ag:
+            P[act_in_g, :] = 1
+            continue
+        order = np.argsort(rng.random((m_ag, nperm)), axis=0)
+        mask = np.arange(m_ag)[:, None] < counts[None, :]
+        r_i, c_i = np.nonzero(mask)
+        P[act_in_g[order[r_i, c_i]], c_i] = 1
     return P
 
 
@@ -233,6 +251,7 @@ def prox_test(
     min_cells: int = MIN_CELLS_SECTION,
     M_cache: sp.csr_matrix | None = None,
     active_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
+    tile_cache: tuple[np.ndarray, tuple[np.ndarray, list[np.ndarray]]] | None = None,
 ) -> tuple[float, float, np.ndarray] | None:
     """Pairwise proximity test: fraction of A cells with >=1 B cell in (r_min, r_max].
 
@@ -259,8 +278,12 @@ def prox_test(
     if mode == "section":
         P = make_perm_matrix_section_active(len(pool), k, active, nperm, rng)
     elif mode == "tile200":
-        pt = tile_ids(xy[pool], size=tile_size)
-        P = make_perm_matrix_tile_active(pt, v, active, nperm, rng)
+        if tile_cache is not None:
+            pt, tg = tile_cache
+        else:
+            pt = tile_ids(xy[pool], size=tile_size)
+            tg = build_tile_groups(pt)
+        P = make_perm_matrix_tile_active(pt, v, active, nperm, rng, tile_groups_cache=tg)
     else:
         raise ValueError(f"Unknown mode: {mode}")
     null = np.asarray((M_act @ P > 0).mean(axis=0), dtype=np.float64).ravel()
@@ -285,6 +308,8 @@ def triad_test(
     M2_cache: sp.csr_matrix | None = None,
     active1_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
     active2_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
+    tile1_cache: tuple[np.ndarray, tuple[np.ndarray, list[np.ndarray]]] | None = None,
+    tile2_cache: tuple[np.ndarray, tuple[np.ndarray, list[np.ndarray]]] | None = None,
 ) -> tuple[float, float, np.ndarray] | None:
     """3-way triad test: fraction of A cells with >=1 B1 AND >=1 B2 within (r_min, r_max]."""
     a_mask = np.asarray(a_mask, dtype=bool)
@@ -317,8 +342,18 @@ def triad_test(
         P1 = make_perm_matrix_section_active(len(pool1), k1, act1, nperm, rng)
         P2 = make_perm_matrix_section_active(len(pool2), k2, act2, nperm, rng)
     elif mode == "tile200":
-        P1 = make_perm_matrix_tile_active(tile_ids(xy[pool1], size=tile_size), v1, act1, nperm, rng)
-        P2 = make_perm_matrix_tile_active(tile_ids(xy[pool2], size=tile_size), v2, act2, nperm, rng)
+        if tile1_cache is not None:
+            pt1, tg1 = tile1_cache
+        else:
+            pt1 = tile_ids(xy[pool1], size=tile_size)
+            tg1 = build_tile_groups(pt1)
+        if tile2_cache is not None:
+            pt2, tg2 = tile2_cache
+        else:
+            pt2 = tile_ids(xy[pool2], size=tile_size)
+            tg2 = build_tile_groups(pt2)
+        P1 = make_perm_matrix_tile_active(pt1, v1, act1, nperm, rng, tile_groups_cache=tg1)
+        P2 = make_perm_matrix_tile_active(pt2, v2, act2, nperm, rng, tile_groups_cache=tg2)
     else:
         raise ValueError(f"Unknown mode: {mode}")
     null = np.asarray(((M1_act @ P1 > 0) & (M2_act @ P2 > 0)).mean(axis=0), dtype=np.float64).ravel()
