@@ -1,4 +1,10 @@
 
+## 多来源克隆关联检验：两个家族均无可用结论 · 2026-12-27
+
+[原预登记](docs/ICI_ATLAS_V2_CLONAL_MULTISOURCE_PREREG_20261226.md)与[修订 A1](docs/ICI_ATLAS_V2_CLONAL_MULTISOURCE_PREREG_20261226_AMENDMENT_A1.md)这条线已收尾，见[收尾记录](runs/20261227_ici_clonal_multisource_closeout_v1.md)。**影像学家族判 D 不可评价**（组织校正后 24 R / 7 NR，NR < 8，且一个来源的 NR 只剩 2 人）；**病理学家族判 C**，方向与文献相反（来源内秩正态差 −0.202，置换 p 0.418，Holm 0.835，AUC 0.417 [0.263, 0.580]，两个来源单独跑方向均负）。A1 §A2 的三项标本级检查均不显著（CD8 数 0.251、CD8 比例 0.984、总细胞数 0.966），**未触发 X，但不解除「标本即终点标本」的结构性混杂**。A5 的九条敏感性分支全部执行，无一把方向翻正。
+
+走到这一步有三个互相独立的原因：Shorer 2025 的输入队列吃掉了 4 个最好的来源（含基线 R 最多的 GSE246613）；「治疗后」样本里混着血液与癌旁，按 `tissue_use` 校正后影像家族直接过不了门（G-52）；剩下的病理家族，测克隆的切除标本就是评 pCR 的那一份（G-50）。**不是分析做坏了，是这批数据回答不了这个问题。** 统计由另一会话执行，撞车经过与分工见[口径核对](runs/20261226_ici_clonal_multisource_tcr_acceptance_v1.md) §5b 与 G-54。
+
 ## ICI Atlas v2 L4 v1 多细胞生态状态与临床复核（P0–P4 + P4b）· 2026-12-26
 
 按[冻结执行方案](docs/ICI_ATLAS_V2_L4_NICHE_EXECUTION_PREREG_20261225.md)完成全流程重跑与[审计复核](docs/reviews/ICI_L4_GEMINI_EXECUTION_REVIEW_20261225.md)，完整证据与 4 组图件见[运行记录](runs/20261225_ici_atlas_v2_L4_niche_v1.md)及[交付目录](inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/)：
