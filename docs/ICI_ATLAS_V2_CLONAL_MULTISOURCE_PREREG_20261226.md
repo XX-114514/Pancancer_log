@@ -1,5 +1,7 @@
 # 多来源克隆层关联检验：预登记（2026-12-26）
 
+> **已被修订 A1 取代主分析部分（2026-12-26 同日）：** 基线设计在 §9 的独立性核对下不成立，主分析改用治疗后样本与 5 个与 Shorer 不重叠的来源。见 [修订 A1](ICI_ATLAS_V2_CLONAL_MULTISOURCE_PREREG_20261226_AMENDMENT_A1.md)。本文件一字不改地保留，记录改动之前的规则（G-11）。
+
 > **状态：提交即冻结。** 本文件提交之前没有跑过任何多来源的克隆读数，也没有算过任何效应量。
 > 读过的卡片：主清单、`guardrails/stats.md`、`guardrails/annotation.md`、`guardrails/server.md`。
 > G-02：核过 `Project_v5/runs/` 与本仓库，没有并行会话在做多来源克隆分析。2026-12-25 起的 L4 生态位会话做的是 CoVarNet / DIALOGUE，读数不同，不重叠。
