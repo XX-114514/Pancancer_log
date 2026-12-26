@@ -1,0 +1,4 @@
+test	platform	panels_pass_partial	panels_pass_partial_list	panels_pass_raw	panels_pass_raw_list	verdict
+G_E1_CD4_CXCL13__CD8_Tex	Xenium_Prime_5K_only	1	TNBC_Xenium5K	1	MEL_Xenium5K	Grid_Level_2_single_panel
+G_E2_CD8_Tex__Mye_CXCL9	Xenium_Prime_5K_only	0		0		Grid_Level_0_not_separable
+G_E3_CD4_CXCL13__Mye_CXCL9	Xenium_Prime_5K_only	3	MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K	3	MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K	Grid_Level_1_pending_section3

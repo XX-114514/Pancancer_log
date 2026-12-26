@@ -1,0 +1,38 @@
+{
+  "panels": [
+    "MEL_Xenium5K",
+    "TNBC_Xenium5K",
+    "RCC_Xenium5K"
+  ],
+  "platform_cap": "single_platform_Xenium_Prime_5K",
+  "note": "Level 1 cannot be finalised without prereg section 3 (autocorrelation-preserving null).",
+  "verdicts": [
+    {
+      "test": "G_E1_CD4_CXCL13__CD8_Tex",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_pass_partial": 1,
+      "panels_pass_partial_list": "TNBC_Xenium5K",
+      "panels_pass_raw": 1,
+      "panels_pass_raw_list": "MEL_Xenium5K",
+      "verdict": "Grid_Level_2_single_panel"
+    },
+    {
+      "test": "G_E2_CD8_Tex__Mye_CXCL9",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_pass_partial": 0,
+      "panels_pass_partial_list": "",
+      "panels_pass_raw": 0,
+      "panels_pass_raw_list": "",
+      "verdict": "Grid_Level_0_not_separable"
+    },
+    {
+      "test": "G_E3_CD4_CXCL13__Mye_CXCL9",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_pass_partial": 3,
+      "panels_pass_partial_list": "MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K",
+      "panels_pass_raw": 3,
+      "panels_pass_raw_list": "MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K",
+      "verdict": "Grid_Level_1_pending_section3"
+    }
+  ]
+}
