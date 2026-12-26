@@ -1,0 +1,58 @@
+{
+  "panels": [
+    "MEL_Xenium5K",
+    "TNBC_Xenium5K",
+    "RCC_Xenium5K"
+  ],
+  "platform_cap": "single_platform_Xenium_Prime_5K",
+  "verdicts": [
+    {
+      "test": "E1_CD4_CXCL13__CD8_Tex",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_tested": 3,
+      "pass_r30_section": 0,
+      "pass_r30_tile200": 0,
+      "pass_ring15_50_section": 0,
+      "pass_ring15_50_tile200": 0,
+      "pass_r15_section": 0,
+      "pass_r15_tile200": 0,
+      "verdict": "Level_D_not_supported"
+    },
+    {
+      "test": "E2_CD8_Tex__Mye_CXCL9",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_tested": 3,
+      "pass_r30_section": 1,
+      "pass_r30_tile200": 1,
+      "pass_ring15_50_section": 1,
+      "pass_ring15_50_tile200": 0,
+      "pass_r15_section": 3,
+      "pass_r15_tile200": 1,
+      "verdict": "Level_C_single_panel_partial"
+    },
+    {
+      "test": "E3_CD4_CXCL13__Mye_CXCL9",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_tested": 3,
+      "pass_r30_section": 1,
+      "pass_r30_tile200": 0,
+      "pass_ring15_50_section": 0,
+      "pass_ring15_50_tile200": 0,
+      "pass_r15_section": 3,
+      "pass_r15_tile200": 1,
+      "verdict": "Level_C_single_panel_partial"
+    },
+    {
+      "test": "T3_Triad_CD4_anchor",
+      "platform": "Xenium_Prime_5K_only",
+      "panels_tested": 3,
+      "pass_r30_section": 1,
+      "pass_r30_tile200": 0,
+      "pass_ring15_50_section": 0,
+      "pass_ring15_50_tile200": 0,
+      "pass_r15_section": 2,
+      "pass_r15_tile200": 1,
+      "verdict": "Level_C_single_panel_partial"
+    }
+  ]
+}

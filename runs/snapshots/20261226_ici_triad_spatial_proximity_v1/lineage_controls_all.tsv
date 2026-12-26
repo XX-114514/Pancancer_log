@@ -1,0 +1,13 @@
+panel	test	units	median_log2_enrich	frac_units_positive
+MEL_Xenium5K	LINNEG_CD4_CXCL13__B_naive	10	-0.02584	0.4
+MEL_Xenium5K	LINNEG_CD4_CXCL13__Str_Pericyte	12	-0.71398	0.08333
+MEL_Xenium5K	LINNEG_CD8_Tex__B_naive	10	-0.67202	0.3
+MEL_Xenium5K	LINNEG_CD8_Tex__Str_Pericyte	12	-0.90656	0.0
+TNBC_Xenium5K	LINNEG_CD4_CXCL13__B_naive	30	-0.27063	0.23333
+TNBC_Xenium5K	LINNEG_CD4_CXCL13__Str_Pericyte	34	-0.82111	0.0
+TNBC_Xenium5K	LINNEG_CD8_Tex__B_naive	20	-0.59362	0.15
+TNBC_Xenium5K	LINNEG_CD8_Tex__Str_Pericyte	24	-0.71369	0.0
+RCC_Xenium5K	LINNEG_CD4_CXCL13__B_naive	5	-0.91073	0.4
+RCC_Xenium5K	LINNEG_CD4_CXCL13__Str_Pericyte	7	-0.37047	0.0
+RCC_Xenium5K	LINNEG_CD8_Tex__B_naive	8	-0.06286	0.5
+RCC_Xenium5K	LINNEG_CD8_Tex__Str_Pericyte	9	-0.20087	0.0

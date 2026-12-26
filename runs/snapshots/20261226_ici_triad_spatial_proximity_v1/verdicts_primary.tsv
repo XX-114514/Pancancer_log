@@ -1,0 +1,5 @@
+test	platform	panels_tested	pass_r30_section	pass_r30_tile200	pass_ring15_50_section	pass_ring15_50_tile200	pass_r15_section	pass_r15_tile200	verdict
+E1_CD4_CXCL13__CD8_Tex	Xenium_Prime_5K_only	3	0	0	0	0	0	0	Level_D_not_supported
+E2_CD8_Tex__Mye_CXCL9	Xenium_Prime_5K_only	3	1	1	1	0	3	1	Level_C_single_panel_partial
+E3_CD4_CXCL13__Mye_CXCL9	Xenium_Prime_5K_only	3	1	0	0	0	3	1	Level_C_single_panel_partial
+T3_Triad_CD4_anchor	Xenium_Prime_5K_only	3	1	0	0	0	2	1	Level_C_single_panel_partial
