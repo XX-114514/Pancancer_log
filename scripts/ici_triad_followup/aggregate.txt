@@ -1,0 +1,42 @@
+Gene overlaps: Tex&Tph=[], Cx9&ISG=['STAT1'], Cx9&Tex=[], Cx9&Tph=[]
+Non-overlapping gene counts: Tex=10, Tph=7, Mye_CXCL9=8 (['CXCL10', 'CXCL11', 'CXCL9', 'GBP1', 'GBP4', 'GBP5', 'IDO1', 'WARS1'])
+Same-specimen 3-lineage paired intersection: 100 patients across 7 sources (>=5 pairs/src)
+all [('GSE123813', 6), ('GSE200996', 6), ('GSE235863', 5), ('GSE236581', 20), ('GSE246613', 29), ('GSE266919', 8), ('GSE286827', 26)]
+0 1 third False r,p (0.5154, 5e-05) minLOO 0.4916 df>=6 (0.5005, 5e-05)
+src,df,r [('GSE123813', 2, 0.973), ('GSE200996', 2, 0.656), ('GSE235863', 1, 1.0), ('GSE236581', 16, 0.513), ('GSE246613', 25, 0.414), ('GSE266919', 4, 0.793), ('GSE286827', 22, 0.707)]
+0 2 third False r,p (0.4652, 5e-05) minLOO 0.364 df>=6 (0.505, 5e-05)
+src,df,r [('GSE123813', 2, 0.172), ('GSE200996', 2, -0.597), ('GSE235863', 1, 1.0), ('GSE236581', 16, 0.493), ('GSE246613', 25, 0.453), ('GSE266919', 4, 0.542), ('GSE286827', 22, 0.676)]
+1 2 third False r,p (0.5667, 5e-05) minLOO 0.5149 df>=6 (0.5897, 5e-05)
+src,df,r [('GSE123813', 2, -0.06), ('GSE200996', 2, 0.214), ('GSE235863', 1, 1.0), ('GSE236581', 16, 0.355), ('GSE246613', 25, 0.649), ('GSE266919', 4, 0.839), ('GSE286827', 22, 0.825)]
+conditional [('GSE123813', 6), ('GSE200996', 6), ('GSE235863', 5), ('GSE236581', 20), ('GSE246613', 29), ('GSE266919', 8), ('GSE286827', 26)]
+0 1 third True r,p (0.3383, 0.00215) minLOO 0.3044 df>=6 (0.2923, 0.018099)
+0 2 third True r,p (0.1626, 0.159142) minLOO 0.0967 df>=6 (0.2557, 0.023499)
+1 2 third True r,p (0.4735, 0.00015) minLOO 0.3994 df>=6 (0.4525, 0.0003)
+single_post [('GSE123813', 6), ('GSE200996', 6), ('GSE235863', 5), ('GSE236581', 10), ('GSE246613', 8), ('GSE266919', 8), ('GSE286827', 25)]
+0 1 third False r,p (0.61, 5e-05) minLOO 0.5772 df>=6 (0.696, 5e-05)
+src,df,r [('GSE123813', 2, 0.973), ('GSE200996', 2, 0.656), ('GSE235863', 1, 1.0), ('GSE236581', 6, 0.79), ('GSE246613', 4, 0.659), ('GSE266919', 4, 0.793), ('GSE286827', 21, 0.712)]
+0 2 third False r,p (0.5323, 0.0002) minLOO 0.375 df>=6 (0.6564, 0.0003)
+src,df,r [('GSE123813', 2, 0.172), ('GSE200996', 2, -0.597), ('GSE235863', 1, 1.0), ('GSE236581', 6, 0.588), ('GSE246613', 4, 0.574), ('GSE266919', 4, 0.542), ('GSE286827', 21, 0.676)]
+1 2 third False r,p (0.635, 5e-05) minLOO 0.5677 df>=6 (0.686, 0.00015)
+src,df,r [('GSE123813', 2, -0.06), ('GSE200996', 2, 0.214), ('GSE235863', 1, 1.0), ('GSE236581', 6, 0.456), ('GSE246613', 4, 0.969), ('GSE266919', 4, 0.839), ('GSE286827', 21, 0.829)]
+response categories {('imaging_clinical', 'NR'): 49, ('imaging_clinical', 'R'): 90, ('pathological', 'NR'): 109, ('pathological', 'R'): 107, ('pathological', 'ordinal_only'): 9}
+baseline imaging_clinical descriptive 0
+baseline pathological GSE246613 R NR diff 21 8 0.6782
+baseline pathological GSE286827 R NR diff 7 20 0.3789
+baseline pathological equal source, p 0.5285419543762506 0.08044597770111495
+change imaging_clinical descriptive 0
+change pathological GSE246613 R NR diff 21 8 0.253
+change pathological GSE286827 R NR diff 7 19 -0.6907
+change pathological equal source, p -0.21884718566543207 0.4750262486875656
+paired pathology baseline GSE246613 0.6782 [-0.03077936  1.28594082]
+paired pathology baseline GSE286827 0.3492 [-0.38764103  1.1339341 ]
+baseline mean 0.5137 [0.00972499 1.01787786]
+baseline first minus second 0.329 [-0.72289597  1.29466826]
+paired pathology change GSE246613 0.253 [-0.33537702  0.93913837]
+paired pathology change GSE286827 -0.6907 [-1.26327797  0.0159569 ]
+change mean -0.2188 [-0.63934433  0.27174478]
+change first minus second 0.9437 [0.06061551 1.84102498]
+paired pathology post_given_pre GSE246613 0.6598 [0.07517118 1.30814411]
+paired pathology post_given_pre GSE286827 -0.61 [-1.21642512  0.09813792]
+post_given_pre mean 0.0249 [-0.38874381  0.52660975]
+post_given_pre first minus second 1.2699 [0.3726316  2.21416053]
