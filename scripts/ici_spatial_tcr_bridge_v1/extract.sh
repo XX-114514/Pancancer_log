@@ -12,3 +12,4 @@ echo "$RUN_ROOT/20261207_ici_atlas_v2_P2_download/objects/GSE315928.zarr" >zpath
 zcat "$l4"|awk -F'\t' 'NR==1||/GSE315928|GSE246613|GSE123813/'|gzip >other.gz
 zcat "$l4"|awk -F'\t' 'NR==1||($2~/^GSE(235863|236581|241934|286827)$/ && $13=="CD8_ab")'|cut -f1-7,13,33,36,37|gzip >check.gz
 zcat "$l4"|awk -F'\t' 'BEGIN{OFS="\t"} $2~/^GSE(235863|236581|241934|286827)$/ && $4=="tumour"{k=$2 OFS $5 OFS $6 OFS $7 OFS $33 OFS $36 OFS $37;n[k]++;a[k]+=($13=="CD8_ab");b[k]+=($13=="CD4_conv"||$13=="CD4_Treg");c[k]+=($12=="Myeloid")} END{for(k in n)print k,n[k],a[k],b[k],c[k]}' >totals
+zcat "$l4" |awk -F'\t' 'BEGIN{OFS="\t"} NR==1||($4=="tumour" && $13=="CD8_ab" && $2~/GSE(123813|235863|236581|246613|286827)/){print $1,$26,$27}'|gzip >scores.gz
