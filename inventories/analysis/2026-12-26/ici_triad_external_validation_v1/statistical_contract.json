@@ -1,0 +1,1 @@
+{"alpha":0.05,"sequence":["H1","H2","H3"],"permutations":20000,"bootstrap":10000,"gene_draws":1000,"direction":"positive with two-sided patient test","adjust":"Holm per family, require all","strata":["source","arm"],"reproduction_abs_tolerance":0.000051,"source_min":5,"df_min":2}

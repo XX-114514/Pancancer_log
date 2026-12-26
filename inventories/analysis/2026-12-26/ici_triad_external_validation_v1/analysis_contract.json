@@ -1,0 +1,1 @@
+{"version":1,"seed":20261226,"min_cells":20,"min_genes":3,"coverage":0.8,"aliases":{"WARS":"WARS1"},"A":"original","B":"remove STAT1 from Mye and ISG","P2":"legacy ISG retained","aggregation":"mean cell log1p(10000 UMI/full deposited total), mean genes, post mean minus pre","sources":["GSE314906","GSE232240"],"grade":"I-B provisional, no I-A"}
