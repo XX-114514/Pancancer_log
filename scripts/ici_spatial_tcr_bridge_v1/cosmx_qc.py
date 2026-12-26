@@ -9,7 +9,10 @@ m=m.merge(x,validate='1:1')
 assert len(m)==846469
 unit=['Donor','Sample','Slide','MMR status']
 m['px']=np.sqrt(m['Area.um2']/m.Area).groupby(m.Slide).transform('median')
+m["verified"]=m.px.notna()
+m["px"]=m.px.fillna(0.12028)
 m=m[m.Sample_type=='T'].copy()
+print(m.groupby("verified").agg(n=("Donor","nunique"),slides=("Slide","nunique"),cells=("Donor","size"),cxcl13=("CXCL13","count")))
 assert m.Donor.nunique()==15 and m[unit].notna().all().all()
 tex='LAG3 PDCD1 HAVCR2 TIGIT ENTPD1 TOX'.split()
 isg='IFIT1 IFIT2 IFIT3 MX1 RSAD2 OAS1'.split()
