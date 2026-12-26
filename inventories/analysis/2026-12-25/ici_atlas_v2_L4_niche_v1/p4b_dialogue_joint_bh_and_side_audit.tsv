@@ -1,0 +1,36 @@
+design	mcp	eval_bb_mean_r	p_perm	p_gnull	p_joint_max	small_sides_1to4	n_small_sides	pass_stability	q_joint_bh
+3v_immune_core	MCP1	0.7884	0.0005	0.001	0.001		0	False	0.00167
+3v_immune_core	MCP2	0.7187	0.0005	0.00799	0.00799	CD4_total:-3,Myeloid:-3	2	False	0.00799
+3v_immune_core	MCP3	0.6609	0.0005	0.001	0.001		0	False	0.00167
+3v_immune_core	MCP4	0.625	0.0005	0.002	0.002		0	False	0.0025
+3v_immune_core	MCP5	0.629	0.0005	0.001	0.001	Myeloid:-3	1	False	0.00167
+4v_main	MCP1	0.582	0.0005	0.001	0.001		0	False	0.00167
+4v_main	MCP2	0.499	0.0005	0.002	0.002		0	False	0.002
+4v_main	MCP3	0.6024	0.0005	0.001	0.001		0	False	0.00167
+4v_main	MCP4	0.5428	0.0005	0.001	0.001		0	False	0.00167
+4v_main	MCP5	0.5116	0.0005	0.002	0.002		0	False	0.002
+4v_nonQ	MCP1	0.6353	0.0005	0.001	0.001		0	False	0.00167
+4v_nonQ	MCP2	-0.0517	0.64318	0.72727	0.72727	CD8_ab:+1,Myeloid:+1,Myeloid:-1	3	False	0.72727
+4v_nonQ	MCP3	0.6049	0.0005	0.001	0.001		0	False	0.00167
+4v_nonQ	MCP4	0.4217	0.0005	0.005	0.005		0	False	0.00625
+4v_nonQ	MCP5	0.5729	0.0005	0.001	0.001	Myeloid:+4	1	False	0.00167
+6v_nonQ	MCP1	0.564	0.0005	0.001	0.001		0	False	0.00167
+6v_nonQ	MCP2	0.5088	0.0005	0.001	0.001	CD4_total:-4,Myeloid:+3	2	False	0.00167
+6v_nonQ	MCP3	0.5984	0.0005	0.00699	0.00699	Stromal_nonQ:-1,BPlasma_nonQ:-1,Endo_nonQ:-4	3	False	0.00699
+6v_nonQ	MCP4	0.5222	0.0005	0.001	0.001	Stromal_nonQ:+1,Endo_nonQ:+3	2	False	0.00167
+6v_nonQ	MCP5	0.2567	0.0005	0.004	0.004		0	False	0.005
+pair_CD8_CD4	MCP1	0.8864	0.0005	0.01399	0.01399		0	False	0.01399
+pair_CD8_CD4	MCP2	0.9434	0.0005	0.001	0.001		0	False	0.00167
+pair_CD8_CD4	MCP3	0.8574	0.0005	0.001	0.001		0	False	0.00167
+pair_CD8_CD4	MCP4	0.8035	0.0005	0.003	0.003		0	False	0.00375
+pair_CD8_CD4	MCP5	0.9045	0.0005	0.001	0.001		0	False	0.00167
+pair_CD8_Myeloid	MCP1	0.8341	0.0005	0.001	0.001		0	False	0.005
+pair_CD8_Myeloid	MCP2	0.1971	0.11094	0.22078	0.22078	Myeloid:+1	1	False	0.27598
+pair_CD8_Myeloid	MCP3	0.4692	0.002	0.00699	0.00699		0	False	0.01747
+pair_CD8_Myeloid	MCP4	0.062	0.34783	0.60839	0.60839		0	False	0.60839
+pair_CD8_Myeloid	MCP5	0.5361	0.0005	0.01598	0.01598		0	False	0.02663
+pair_CD4_Myeloid	MCP1	0.7676	0.0005	0.001	0.001		0	False	0.005
+pair_CD4_Myeloid	MCP2	0.1738	0.14093	0.32468	0.32468		0	False	0.32468
+pair_CD4_Myeloid	MCP3	0.5373	0.001	0.01399	0.01399		0	False	0.0283
+pair_CD4_Myeloid	MCP4	0.496	0.0005	0.01698	0.01698		0	False	0.0283
+pair_CD4_Myeloid	MCP5	0.1604	0.16642	0.27772	0.27772		0	False	0.32468

@@ -26,3 +26,14 @@
   - [p0_03_benchmark_and_caps.json](../../../inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/p0_03_benchmark_and_caps.json)
   - [source_timepoint_arm_site_audit.tsv](../../../inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/source_timepoint_arm_site_audit.tsv)
 - **未验证 / 下一步**：立即进入共享缓存构建、P1 旧候选复核、P2a CoVarNet 与 P2b DIALOGUE 正式运行，后续阶段持续更新本日志。
+
+## 3. 阶段节点：共享缓存、P1–P4 完整执行与 P4b 审计复核（2026-12-26 完成）
+- **运行记录与完整交付物**：[runs/20261225_ici_atlas_v2_L4_niche_v1.md](../../../runs/20261225_ici_atlas_v2_L4_niche_v1.md)、[inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/](../../../inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/)（含 6 项完整交付物与 4 组已视觉核验 PNG 图件）。
+- **核心已核验结论**：
+  1. **共享缓存**：`unit_compartment_expr_private.h5`（607 肿瘤单元 × 23 区室 × 16,788 基因）对照原始 `counts_panel` 抽检 30 对 `max_abs_err = 7.34e-6` 通过。
+  2. **P1 旧候选与 P4b 原始尺度 CD8 主分析**：H1（`CD8_Tex ↔ CD4_Tph_CXCL13` `r = 0.6682`, `14/14` 源, `q_gnull = 0.010`）、H2 CXCL9 支（`r = 0.554–0.592`, `12/12` 源, `q_gnull <= 0.008`；`cDC1`/`mregDC` 均阴性）、H5 共享 ISG/T 增殖稳健复现；动态三边配对差值全部过双零分布（`r = 0.575–0.628`）。严格 CD8 配对主分析在原始尺度（`111` 对/9 源 `+0.0177`, `p = 0.319`; `109` 对/8 源 `+0.0152`, `p = 0.436`）与秩正态尺度（`+0.079`, `p = 0.509`）均全线阴性。
+  3. **P2a CoVarNet（14 设计 / 92 主模块）**：`0/92` 通过全部 5 项门槛（仅 `state_4v_nonQ_mainC20__K12__CM02` 与 `state_4v_nonQ_AB20__K04__CM02` 过发现稳定性，均败于保留集 maxT `p = 0.784/0.968`）；P4b 重算全空间并集补零余弦（`max diff = 0.0282`），门控结论零变化。
+  4. **P2b DIALOGUE（75/75 拟合成功 / 35 MCP）**：定位并修复 `DIALOGUE::make.cell.type` 自动剥离细胞名下划线导致的导出遗漏，直接从 `75/75` `DLG.output_dlg_fit.rds` 完整重导出（`4,632/4,632` 逐基因一致核验）。`30/35` MCP 留出跨谱系协同强正（`3v r = 0.625–0.788`，外推至 9 个未见 query 来源 `0.480–0.709`），但 `35/35` 均败于抽样/留源向量稳定性（`loso_min_cos = 0.001–0.214`，主导 `MCP1` 在去 `GSE286827` 时崩塌至 `0.04–0.14`，`MCP4` 与 `C0_stress` 相关 `+0.568`）。
+  5. **P3 汇合与 P4 临床**：`CM × DIALOGUE` 留出汇合 `0/3,190` 过 BH `q < 0.05`；全临床表 `1,166` 行中 `0` 确证阳性（仅 7 条旧候选配对探索性趋势 `q_perm < 0.05` 且 `q_gnull = 0.073–0.091`：`CD4_Tph` 升、`mregDC`/`ISG_CD4` 降；分终点基线应答、变化×应答及超出 CD8 条件关联全部阴性）。
+  6. **P4b 事后探索三谱系去 ISG 检验**：同一标本三谱系交集（`100` 配对/7 源）剔除 `STAT1` 并回归三谱系 `ΔISG` 后，`ΔTex–ΔTph–ΔMye_CXCL9` 三条边全部维持显著（`r = 0.465–0.567`，`p = 0.0001`），作为事后探索转入下一阶段独立队列与空间验证设计。
+- **未验证 / 后续动作**：H6 等待用户手工下载 PMC9547813 `Supplementary Table 4` 后接入；P5 仅将 Tier 1A/1B（`Tex–Tph–Mye_CXCL9`）推进至独立空间/蛋白验证（遵循 `G-25` 不在主服务器落盘空间数据）。

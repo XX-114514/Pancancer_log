@@ -1,9 +1,12 @@
 
-## 2026-12-25 ICI Atlas v2 L4 v1 多细胞生态状态重跑规划
+## 2026-12-25 ICI Atlas v2 L4 v1 多细胞生态状态重跑规划（2026-12-26 P0–P4 + P4b 完成）
 
 - [x] 原始论文/作者代码、旧 ICI 试点与最新发布条件调研；[完整方案草稿](docs/ICI_ATLAS_V2_L4_COVARNET_DIALOGUE_RESEARCH_PLAN_20261225.md)已写出，未运行新拟合。
-- [ ] 先核私有单位表与用户严格计数、main/nonQ 视图、患者拆分、完整候选基因表及运行资源，提交执行配置后按方案推进 CoVarNet / DIALOGUE。
-- [ ] 将新组成/表达结果与旧固定候选分轨评价，再按终点开展基线、配对及变化×应答分析；新模块采用保留患者，功效不足保留描述结果。
+- [x] 核对私有单位表、main/nonQ 视图、盲法患者 3 折拆分、完整候选基因表、合成校准与 MDE 基准，冻结提交[执行预登记](docs/ICI_ATLAS_V2_L4_NICHE_EXECUTION_PREREG_20261225.md)（`c01f0319`）。
+- [x] 完成 P1 旧候选、P2a CoVarNet（14 设计/92 主模块）、P2b DIALOGUE（75/75 拟合/35 MCP）、P3 留出验证与汇合、P4 分终点临床与 4 组图件，以及 P4b 审计复核（原始尺度 CD8 配对、并集补零余弦、同标本去 ISG 三谱系探索）。见[运行记录](runs/20261225_ici_atlas_v2_L4_niche_v1.md)与[验证清单](inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1/next_validation_shortlist.md)。
+- [ ] **H6 补完**：由用户直接下载 PMC9547813 官方 `Supplementary Table 4`（受 Google reCAPTCHA 门控，不绕过），核验带符号签名后投影至本图谱。
+- [ ] **P5 独立组织/空间验证与外部新队列验证**：仅推进 Tier 1A/1B（`CD8_Tex ↔ CD4_Tph_CXCL13 ↔ Mye_CXCL9_IFN`）至独立未筛查配对队列及正交蛋白/空间切片（固定 15–30 µm vs 100–200 µm 尺度、控 `ISG` 场与 `G-43` 随机标志；按 `G-25` 严禁在主服务器下载或运行空间作业）。
+- [ ] 如需进一步做方法学复算（v1.1），按[修订建议](docs/ICI_L4_NEXT_RUN_20261225.md)新建目录，全程留存输入 H5、固定来源 LOSO 种子并对组成标准化分支独立生成同口径基因零分布。
 
 ## Atlas31 L4 v1.4 正式注释 · 2026-12-22
 

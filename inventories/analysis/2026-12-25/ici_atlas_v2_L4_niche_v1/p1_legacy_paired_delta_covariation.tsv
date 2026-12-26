@@ -1,0 +1,7 @@
+x	y	paired_patients	sources	r_delta_pooled	p_perm	p_gene_null	q_perm	q_gene_null
+H1_CD8_terminal_exhaustion	H1_CD4_Tph_CXCL13	134	8	0.6282	0.0001	0.01099	0.0001	0.01319
+H1_CD8_terminal_exhaustion	H2_Mye_CXCL9_IFN	100	7	0.5749	0.0001	0.002	0.0001	0.003
+H1_CD4_Tph_CXCL13	H2_Mye_CXCL9_IFN	101	7	0.6212	0.0001	0.001	0.0001	0.002
+H1_CD8_terminal_exhaustion	H3_CD4_Treg	134	8	0.598	0.0001	0.07592	0.0001	0.07592
+H5_ISG_CD8	H5_ISG_Myeloid	100	7	0.7836	0.0001	0.001	0.0001	0.002
+H5_ISG_CD8	H5_ISG_CD4	134	8	0.9039	0.0001	0.001	0.0001	0.002

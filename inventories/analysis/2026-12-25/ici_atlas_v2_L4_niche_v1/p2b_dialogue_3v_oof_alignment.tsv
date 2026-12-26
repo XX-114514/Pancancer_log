@@ -1,0 +1,6 @@
+design	fold0_mcp	fold1_mcp	fold2_mcp	cos_f0_f1	cos_f0_f2	sign_f1	sign_f2	pass_ge_0p90
+3v_immune_core	MCP1	MCP1	MCP1	0.6375	0.5509	-1	-1	False
+3v_immune_core	MCP2	MCP5	MCP5	0.2652	0.1398	1	1	False
+3v_immune_core	MCP3	MCP2	MCP2	0.1902	0.2649	-1	1	False
+3v_immune_core	MCP4	MCP4	MCP3	0.147	0.0662	-1	-1	False
+3v_immune_core	MCP5	MCP3	MCP4	0.1481	0.1093	-1	1	False

@@ -1,0 +1,62 @@
+{
+  "covarnet_identity_4v_nonQ": {
+    "status": "rank_mismatch_across_folds_[12, 15, 19]"
+  },
+  "dialogue_3v_immune_core": [
+    {
+      "design": "3v_immune_core",
+      "fold0_mcp": "MCP1",
+      "fold1_mcp": "MCP1",
+      "fold2_mcp": "MCP1",
+      "cos_f0_f1": 0.6375,
+      "cos_f0_f2": 0.5509,
+      "sign_f1": -1,
+      "sign_f2": -1,
+      "pass_ge_0p90": false
+    },
+    {
+      "design": "3v_immune_core",
+      "fold0_mcp": "MCP2",
+      "fold1_mcp": "MCP5",
+      "fold2_mcp": "MCP5",
+      "cos_f0_f1": 0.2652,
+      "cos_f0_f2": 0.1398,
+      "sign_f1": 1,
+      "sign_f2": 1,
+      "pass_ge_0p90": false
+    },
+    {
+      "design": "3v_immune_core",
+      "fold0_mcp": "MCP3",
+      "fold1_mcp": "MCP2",
+      "fold2_mcp": "MCP2",
+      "cos_f0_f1": 0.1902,
+      "cos_f0_f2": 0.2649,
+      "sign_f1": -1,
+      "sign_f2": 1,
+      "pass_ge_0p90": false
+    },
+    {
+      "design": "3v_immune_core",
+      "fold0_mcp": "MCP4",
+      "fold1_mcp": "MCP4",
+      "fold2_mcp": "MCP3",
+      "cos_f0_f1": 0.147,
+      "cos_f0_f2": 0.0662,
+      "sign_f1": -1,
+      "sign_f2": -1,
+      "pass_ge_0p90": false
+    },
+    {
+      "design": "3v_immune_core",
+      "fold0_mcp": "MCP5",
+      "fold1_mcp": "MCP3",
+      "fold2_mcp": "MCP4",
+      "cos_f0_f1": 0.1481,
+      "cos_f0_f2": 0.1093,
+      "sign_f1": -1,
+      "sign_f2": 1,
+      "pass_ge_0p90": false
+    }
+  ]
+}
