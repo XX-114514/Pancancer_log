@@ -94,11 +94,12 @@ def main() -> int:
 
         # Evaluate the 4 pre-registered criteria (§4.1) on every row of the primary family
         def eval_row(r):
-            c1 = bool(r.units >= 3)
-            c2 = bool(np.isfinite(r.median_log2_enrich) and r.median_log2_enrich > 0 and r.frac_units_positive >= 0.60)
-            p_use = r.maxT_p_panel if np.isfinite(r.maxT_p_panel) else r.pooled_p_unadj
+            c1 = bool(r["units"] >= 3)
+            c2 = bool(np.isfinite(r["median_log2_enrich"]) and r["median_log2_enrich"] > 0 and r["frac_units_positive"] >= 0.60)
+            p_use = r["maxT_p_panel"] if np.isfinite(r["maxT_p_panel"]) else r["pooled_p_unadj"]
             c3 = bool(np.isfinite(p_use) and p_use < 0.05)
-            c4 = bool(pd.notna(r.beats_ctrl_gene) and (r.beats_ctrl_gene == True or str(r.beats_ctrl_gene).lower() == "true"))
+            bcg = r["beats_ctrl_gene"]
+            c4 = bool(pd.notna(bcg) and (bcg == True or str(bcg).lower() == "true"))
             return pd.Series(
                 dict(c1_units=c1, c2_dir=c2, c3_maxT=c3, c4_g43_gene=c4, pass_all4=(c1 and c2 and c3 and c4))
             )
@@ -110,13 +111,13 @@ def main() -> int:
     verdicts = []
     if len(T):
         for tname in PRIMARY_TESTS:
-            sub = T[T.test == tname]
-            n_sec30 = int(sub[(sub.scale == "r30") & (sub.mode == "section") & (sub.pass_all4)].panel.nunique())
-            n_t200_30 = int(sub[(sub.scale == "r30") & (sub.mode == "tile200") & (sub.pass_all4)].panel.nunique())
-            n_ring_sec = int(sub[(sub.scale == "ring15_50") & (sub.mode == "section") & (sub.pass_all4)].panel.nunique())
-            n_ring_t200 = int(sub[(sub.scale == "ring15_50") & (sub.mode == "tile200") & (sub.pass_all4)].panel.nunique())
-            n_r15_sec = int(sub[(sub.scale == "r15") & (sub.mode == "section") & (sub.pass_all4)].panel.nunique())
-            n_r15_t200 = int(sub[(sub.scale == "r15") & (sub.mode == "tile200") & (sub.pass_all4)].panel.nunique())
+            sub = T[T["test"] == tname]
+            n_sec30 = int(sub[(sub["scale"] == "r30") & (sub["mode"] == "section") & (sub["pass_all4"])]["panel"].nunique())
+            n_t200_30 = int(sub[(sub["scale"] == "r30") & (sub["mode"] == "tile200") & (sub["pass_all4"])]["panel"].nunique())
+            n_ring_sec = int(sub[(sub["scale"] == "ring15_50") & (sub["mode"] == "section") & (sub["pass_all4"])]["panel"].nunique())
+            n_ring_t200 = int(sub[(sub["scale"] == "ring15_50") & (sub["mode"] == "tile200") & (sub["pass_all4"])]["panel"].nunique())
+            n_r15_sec = int(sub[(sub["scale"] == "r15") & (sub["mode"] == "section") & (sub["pass_all4"])]["panel"].nunique())
+            n_r15_t200 = int(sub[(sub["scale"] == "r15") & (sub["mode"] == "tile200") & (sub["pass_all4"])]["panel"].nunique())
             if n_sec30 >= 2 and n_t200_30 >= 2 and n_ring_sec >= 2:
                 level = "Level_A_single_platform_local_contact_niche"
             elif n_sec30 >= 2:

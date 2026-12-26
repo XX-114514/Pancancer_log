@@ -477,7 +477,7 @@ def main() -> int:
         for (tname, fam, sc_name, mode), g in prim_df.groupby(["test", "family", "scale", "mode"], sort=True):
             per_u = g.groupby("unit").log2_enrich.median().dropna()
             sub_c = (
-                ctrl_df[(ctrl_df.test == tname) & (ctrl_df.scale == sc_name) & (ctrl_df.mode == mode)]
+                ctrl_df[(ctrl_df["test"] == tname) & (ctrl_df["scale"] == sc_name) & (ctrl_df["mode"] == mode)]
                 if len(ctrl_df)
                 else pd.DataFrame()
             )
