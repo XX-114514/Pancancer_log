@@ -255,15 +255,16 @@ def main() -> int:
         p_loc = {k: v[idx] for k, v in P_DEF.items()}
         imm_loc = immune_all[idx]
 
-        # Cache incidence matrices per (a_key, pool_key, scale_name) inside this section
-        inc_cache: dict[tuple[str, str, str], sp.csr_matrix] = {}
+        # Cache active-column incidence matrices per (a_key, pool_key, scale_name) inside this section
+        inc_cache: dict[tuple[str, str, str], tuple[sp.csr_matrix, np.ndarray]] = {}
 
-        def get_inc(a_key: str, pb_key: str, sc_name: str, r_min: float, r_max: float) -> sp.csr_matrix:
+        def get_inc(a_key: str, pb_key: str, sc_name: str, r_min: float, r_max: float) -> tuple[sp.csr_matrix, np.ndarray]:
             ck = (a_key, pb_key, sc_name)
             if ck not in inc_cache:
                 am = m_loc[a_key]
                 pm = p_loc[pb_key] & ~am
-                inc_cache[ck] = L.incidence(xy[am], xy[pm], r_max=r_max, r_min=r_min)
+                M_full = L.incidence(xy[am], xy[pm], r_max=r_max, r_min=r_min)
+                inc_cache[ck] = L._active_submatrix(M_full)
             return inc_cache[ck]
 
         # 1. Pairwise tests
@@ -275,10 +276,10 @@ def main() -> int:
             if n_a < L.MIN_CELLS_SECTION or n_b < L.MIN_CELLS_SECTION or n_pool <= n_b:
                 continue
             for sc_name, r_min, r_max in SCALES:
-                M_mat = get_inc(a_key, pb_key, sc_name, r_min, r_max)
+                act_cache = get_inc(a_key, pb_key, sc_name, r_min, r_max)
                 for mode in MODES:
                     res = L.prox_test(
-                        xy, am, bm, pm, r_max=r_max, r_min=r_min, nperm=args.nperm, rng=rng, mode=mode, M_cache=M_mat
+                        xy, am, bm, pm, r_max=r_max, r_min=r_min, nperm=args.nperm, rng=rng, mode=mode, active_cache=act_cache
                     )
                     if res is None:
                         continue
@@ -305,7 +306,7 @@ def main() -> int:
                                 continue
                             rc = L.prox_test(
                                 xy, am, bc, pm, r_max=r_max, r_min=r_min,
-                                nperm=args.nperm_ctrl, rng=rng, mode=mode, M_cache=M_mat,
+                                nperm=args.nperm_ctrl, rng=rng, mode=mode, active_cache=act_cache,
                             )
                             if rc is None:
                                 continue
@@ -335,13 +336,13 @@ def main() -> int:
             ):
                 continue
             for sc_name, r_min, r_max in SCALES:
-                M1 = get_inc(a_key, p1_key, sc_name, r_min, r_max)
-                M2 = get_inc(a_key, p2_key, sc_name, r_min, r_max)
+                act1 = get_inc(a_key, p1_key, sc_name, r_min, r_max)
+                act2 = get_inc(a_key, p2_key, sc_name, r_min, r_max)
                 for mode in MODES:
                     res = L.triad_test(
                         xy, am, bm1, pm1, bm2, pm2,
                         r_max=r_max, r_min=r_min, nperm=args.nperm, rng=rng, mode=mode,
-                        M1_cache=M1, M2_cache=M2,
+                        active1_cache=act1, active2_cache=act2,
                     )
                     if res is None:
                         continue
@@ -378,7 +379,7 @@ def main() -> int:
                             rc = L.triad_test(
                                 xy, am, bc1, pm1, bc2, pm2,
                                 r_max=r_max, r_min=r_min, nperm=args.nperm_ctrl, rng=rng, mode=mode,
-                                M1_cache=M1, M2_cache=M2,
+                                active1_cache=act1, active2_cache=act2,
                             )
                             if rc is None:
                                 continue

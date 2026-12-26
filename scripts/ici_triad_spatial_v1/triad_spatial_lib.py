@@ -109,6 +109,96 @@ def make_perm_matrix_tile(
     return P
 
 
+def make_perm_matrix_section_active(
+    n_pool: int,
+    k: int,
+    active_cols: np.ndarray,
+    nperm: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Exact binary (len(active_cols) x nperm) permutation matrix restricted to active columns.
+
+    Sampling k of n_pool uniformly without replacement induces an exact Hypergeometric(m_act, n_pool-m_act, k)
+    count h_i in active_cols, followed by a uniform size-h_i subset of active_cols per permutation i.
+    Columns outside active_cols multiply all-zero columns of M and contribute identically zero.
+    """
+    m_act = len(active_cols)
+    P = np.zeros((m_act, nperm), dtype=np.int8)
+    if m_act == 0 or k <= 0:
+        return P
+    if k >= n_pool:
+        P[:] = 1
+        return P
+    n_inact = n_pool - m_act
+    if n_inact == 0:
+        counts = np.full(nperm, k, dtype=np.int64)
+    else:
+        counts = rng.hypergeometric(m_act, n_inact, k, size=nperm)
+    for i, h in enumerate(counts):
+        if h <= 0:
+            continue
+        if h >= m_act:
+            P[:, i] = 1
+        else:
+            P[rng.choice(m_act, int(h), replace=False), i] = 1
+    return P
+
+
+def make_perm_matrix_tile_active(
+    pool_tiles: np.ndarray,
+    in_pool_pos: np.ndarray,
+    active_cols: np.ndarray,
+    nperm: int,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Exact binary (len(active_cols) x nperm) within-tile permutation matrix on active columns only."""
+    m_act = len(active_cols)
+    P = np.zeros((m_act, nperm), dtype=np.int8)
+    if m_act == 0:
+        return P
+    # Map global pool index -> local active column index (-1 if inactive)
+    n_pool = len(pool_tiles)
+    act_loc = np.full(n_pool, -1, dtype=np.int32)
+    act_loc[active_cols] = np.arange(m_act, dtype=np.int32)
+    active_tile_set = set(np.unique(pool_tiles[active_cols]).tolist())
+
+    order = np.argsort(pool_tiles, kind="mergesort")
+    sorted_t = pool_tiles[order]
+    splits = np.flatnonzero(np.diff(sorted_t)) + 1
+    groups = np.split(order, splits)
+    pos_bool = np.asarray(in_pool_pos, dtype=bool)
+    for g in groups:
+        t_id = int(pool_tiles[g[0]])
+        if t_id not in active_tile_set:
+            continue
+        n_g = len(g)
+        k_g = int(pos_bool[g].sum())
+        if k_g == 0:
+            continue
+        loc_g = act_loc[g]
+        act_in_g = loc_g[loc_g >= 0]
+        if k_g == n_g:
+            P[act_in_g, :] = 1
+            continue
+        m_ag = len(act_in_g)
+        n_inact_g = n_g - m_ag
+        if n_inact_g == 0:
+            u = rng.random((m_ag, nperm))
+            top_idx = np.argpartition(u, k_g - 1, axis=0)[:k_g, :]
+            col_idx = np.broadcast_to(np.arange(nperm)[None, :], (k_g, nperm))
+            P[act_in_g[top_idx], col_idx] = 1
+        else:
+            counts = rng.hypergeometric(m_ag, n_inact_g, k_g, size=nperm)
+            for i, h in enumerate(counts):
+                if h <= 0:
+                    continue
+                if h >= m_ag:
+                    P[act_in_g, i] = 1
+                else:
+                    P[act_in_g[rng.choice(m_ag, int(h), replace=False)], i] = 1
+    return P
+
+
 def log2e(obs: float, nullmean: float) -> float:
     return float(np.log2(obs / nullmean)) if (obs > 0.0 and nullmean > 0.0) else np.nan
 
@@ -119,6 +209,14 @@ def perm_p(obs: float, null: np.ndarray) -> float:
     if len(null) == 0 or not np.isfinite(obs):
         return np.nan
     return float((1 + np.sum(null >= obs)) / (len(null) + 1))
+
+
+def _active_submatrix(M: sp.csr_matrix) -> tuple[sp.csr_matrix, np.ndarray]:
+    col_nnz = np.bincount(M.indices, minlength=M.shape[1])
+    active = np.flatnonzero(col_nnz > 0)
+    if len(active) == M.shape[1]:
+        return M, active
+    return M[:, active].tocsr(), active
 
 
 def prox_test(
@@ -134,6 +232,7 @@ def prox_test(
     tile_size: float = TILE_SIZE,
     min_cells: int = MIN_CELLS_SECTION,
     M_cache: sp.csr_matrix | None = None,
+    active_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
 ) -> tuple[float, float, np.ndarray] | None:
     """Pairwise proximity test: fraction of A cells with >=1 B cell in (r_min, r_max].
 
@@ -148,17 +247,23 @@ def prox_test(
     k = int(b_mask.sum())
     if n_a < min_cells or k < min_cells or len(pool) <= k:
         return None
-    M = M_cache if M_cache is not None else incidence(xy[a_mask], xy[pool], r_max=r_max, r_min=r_min)
+    if active_cache is not None:
+        M_act, active = active_cache
+    else:
+        M = M_cache if M_cache is not None else incidence(xy[a_mask], xy[pool], r_max=r_max, r_min=r_min)
+        M_act, active = _active_submatrix(M)
     v = b_mask[pool].astype(np.int8)
-    obs = float((M @ v > 0).mean())
+    if len(active) == 0:
+        return 0.0, 0.0, np.zeros(nperm, dtype=np.float64)
+    obs = float((M_act @ v[active] > 0).mean())
     if mode == "section":
-        P = make_perm_matrix_section(len(pool), k, nperm, rng)
+        P = make_perm_matrix_section_active(len(pool), k, active, nperm, rng)
     elif mode == "tile200":
         pt = tile_ids(xy[pool], size=tile_size)
-        P = make_perm_matrix_tile(pt, v, nperm, rng)
+        P = make_perm_matrix_tile_active(pt, v, active, nperm, rng)
     else:
         raise ValueError(f"Unknown mode: {mode}")
-    null = np.asarray((M @ P > 0).mean(axis=0), dtype=np.float64).ravel()
+    null = np.asarray((M_act @ P > 0).mean(axis=0), dtype=np.float64).ravel()
     return obs, float(null.mean()), null
 
 
@@ -178,6 +283,8 @@ def triad_test(
     min_cells: int = MIN_CELLS_SECTION,
     M1_cache: sp.csr_matrix | None = None,
     M2_cache: sp.csr_matrix | None = None,
+    active1_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
+    active2_cache: tuple[sp.csr_matrix, np.ndarray] | None = None,
 ) -> tuple[float, float, np.ndarray] | None:
     """3-way triad test: fraction of A cells with >=1 B1 AND >=1 B2 within (r_min, r_max]."""
     a_mask = np.asarray(a_mask, dtype=bool)
@@ -191,20 +298,30 @@ def triad_test(
     k1, k2 = int(b1_mask.sum()), int(b2_mask.sum())
     if n_a < min_cells or k1 < min_cells or k2 < min_cells or len(pool1) <= k1 or len(pool2) <= k2:
         return None
-    M1 = M1_cache if M1_cache is not None else incidence(xy[a_mask], xy[pool1], r_max=r_max, r_min=r_min)
-    M2 = M2_cache if M2_cache is not None else incidence(xy[a_mask], xy[pool2], r_max=r_max, r_min=r_min)
+    if active1_cache is not None:
+        M1_act, act1 = active1_cache
+    else:
+        M1 = M1_cache if M1_cache is not None else incidence(xy[a_mask], xy[pool1], r_max=r_max, r_min=r_min)
+        M1_act, act1 = _active_submatrix(M1)
+    if active2_cache is not None:
+        M2_act, act2 = active2_cache
+    else:
+        M2 = M2_cache if M2_cache is not None else incidence(xy[a_mask], xy[pool2], r_max=r_max, r_min=r_min)
+        M2_act, act2 = _active_submatrix(M2)
     v1 = b1_mask[pool1].astype(np.int8)
     v2 = b2_mask[pool2].astype(np.int8)
-    obs = float(((M1 @ v1 > 0) & (M2 @ v2 > 0)).mean())
+    if len(act1) == 0 or len(act2) == 0:
+        return 0.0, 0.0, np.zeros(nperm, dtype=np.float64)
+    obs = float(((M1_act @ v1[act1] > 0) & (M2_act @ v2[act2] > 0)).mean())
     if mode == "section":
-        P1 = make_perm_matrix_section(len(pool1), k1, nperm, rng)
-        P2 = make_perm_matrix_section(len(pool2), k2, nperm, rng)
+        P1 = make_perm_matrix_section_active(len(pool1), k1, act1, nperm, rng)
+        P2 = make_perm_matrix_section_active(len(pool2), k2, act2, nperm, rng)
     elif mode == "tile200":
-        P1 = make_perm_matrix_tile(tile_ids(xy[pool1], size=tile_size), v1, nperm, rng)
-        P2 = make_perm_matrix_tile(tile_ids(xy[pool2], size=tile_size), v2, nperm, rng)
+        P1 = make_perm_matrix_tile_active(tile_ids(xy[pool1], size=tile_size), v1, act1, nperm, rng)
+        P2 = make_perm_matrix_tile_active(tile_ids(xy[pool2], size=tile_size), v2, act2, nperm, rng)
     else:
         raise ValueError(f"Unknown mode: {mode}")
-    null = np.asarray(((M1 @ P1 > 0) & (M2 @ P2 > 0)).mean(axis=0), dtype=np.float64).ravel()
+    null = np.asarray(((M1_act @ P1 > 0) & (M2_act @ P2 > 0)).mean(axis=0), dtype=np.float64).ravel()
     return obs, float(null.mean()), null
 
 

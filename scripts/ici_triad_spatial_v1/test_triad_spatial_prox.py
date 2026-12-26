@@ -201,6 +201,30 @@ class TestTriadSpatialPrimitives(unittest.TestCase):
             self.assertEqual(V["E3_CD4_CXCL13__Mye_CXCL9"], "Level_C_single_panel_partial")
             self.assertEqual(V["T3_Triad_CD4_anchor"], "Level_D_not_supported")
 
+    def test_9_active_column_hypergeometric_matches_full_pool_null(self):
+        """Active-column exact hypergeometric sampler matches brute-force full-pool permutation null."""
+        rng1 = np.random.default_rng(909)
+        rng2 = np.random.default_rng(910)
+        n = 4000
+        xy = rng1.uniform(0.0, 2000.0, size=(n, 2))
+        # A cells clustered in [0, 400]^2 so only ~4% of pool is active!
+        a = (xy[:, 0] < 400) & (xy[:, 1] < 400) & (rng1.random(n) < 0.5)
+        pool = ~a
+        b = pool & (rng1.random(n) < 0.15)
+        idx_p = np.flatnonzero(pool)
+        M = L.incidence(xy[a], xy[idx_p], r_max=30.0)
+        v = b[idx_p].astype(np.int8)
+        for mode in ("section", "tile200"):
+            obs_opt, nm_opt, nl_opt = L.prox_test(xy, a, b, pool, r_max=30.0, nperm=2000, rng=rng1, mode=mode)
+            if mode == "section":
+                P_full = L.make_perm_matrix_section(len(idx_p), int(v.sum()), 2000, rng2)
+            else:
+                P_full = L.make_perm_matrix_tile(L.tile_ids(xy[idx_p]), v, 2000, rng2)
+            nl_full = np.asarray((M @ P_full > 0).mean(axis=0)).ravel()
+            self.assertAlmostEqual(obs_opt, float((M @ v > 0).mean()), places=12)
+            self.assertAlmostEqual(nm_opt, float(nl_full.mean()), delta=0.015)
+            self.assertAlmostEqual(float(nl_opt.std()), float(nl_full.std()), delta=0.015)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
