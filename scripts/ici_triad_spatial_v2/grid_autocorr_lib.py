@@ -74,21 +74,18 @@ def lattice(gi: np.ndarray, gj: np.ndarray) -> tuple:
 
 
 def toroidal_shifts(shape: tuple, nperm: int, rng: np.random.Generator) -> list:
-    """Uniform draw over the non-zero shifts of the lattice.
+    """Exactly nperm shifts drawn uniformly from the non-zero shifts of the lattice.
 
-    When the lattice has at most nperm non-zero shifts, every one of them is used exactly
-    once (an exact test over the shift set); otherwise nperm of them are drawn without
-    replacement. Which of the two happened is recorded in the result.
+    The rules say "(di, dj) drawn uniformly from all non-zero shifts, nperm = 1,000", so
+    the count is fixed at nperm and small lattices draw with replacement. Fixing the count
+    also keeps every section's null the same length, which the unit-level pooling needs.
     """
     I, J = shape
     total = I * J - 1
     if total <= 0:
         return []
-    all_sh = [(di, dj) for di in range(I) for dj in range(J) if not (di == 0 and dj == 0)]
-    if total <= nperm:
-        return all_sh
-    pick = rng.choice(total, size=nperm, replace=False)
-    return [all_sh[k] for k in pick]
+    k = rng.integers(1, I * J, size=nperm)
+    return [(int(x // J), int(x % J)) for x in k]
 
 
 def _field(rows, cols, shape, vals):
@@ -154,14 +151,11 @@ def autocorr_null(
     out = []
     if scheme == "T":
         shifts = toroidal_shifts(shape, nperm, rng)
-        note = (
-            "exhaustive_shift_set"
-            if (shape[0] * shape[1] - 1) <= nperm
-            else "sampled_without_replacement"
-        )
+        note = "uniform_shift_draws"
         for di, dj in shifts:
             av, bv = shifted_pairs(rows, cols, shape, a_vals, b_field, di, dj)
             if len(av) < MIN_OVERLAP:
+                out.append(np.nan)
                 continue
             out.append(spearman_fast(av, bv) if ranked else _corr(av, bv))
     elif scheme == "B":
@@ -174,13 +168,14 @@ def autocorr_null(
                 continue
             ok, b_at = got
             if int(ok.sum()) < MIN_OVERLAP:
+                out.append(np.nan)
                 continue
             av, bv = a_vals[ok], b_at[ok]
             out.append(spearman_fast(av, bv) if ranked else _corr(av, bv))
     else:
         raise ValueError(scheme)
     arr = np.asarray(out, dtype=np.float64)
-    return arr, len(arr), note
+    return arr, int(np.isfinite(arr).sum()), note
 
 
 def morans_i(rows, cols, vals: np.ndarray) -> float:
@@ -251,3 +246,18 @@ def n_eff_clifford(rows, cols, a_vals: np.ndarray, b_vals: np.ndarray, max_lag: 
     if tr <= 0:
         return np.nan
     return float(1.0 + (n ** 2) / tr)
+
+
+def pool_obs_null_nan(by_unit: dict) -> tuple:
+    """Unit-level pooling that tolerates NaN draws.
+
+    Same scheme as grid_g43_lib.pool_obs_null -- median over a unit's sections, then median
+    over units -- but nan-aware, because a shift that leaves too few overlapping tiles
+    contributes no usable value for that section while the null still has to stay the same
+    length across sections.
+    """
+    u_obs = np.array([np.median([o for o, _ in v]) for v in by_unit.values()], dtype=np.float64)
+    u_null = np.vstack(
+        [np.nanmedian(np.vstack([nl for _, nl in v]), axis=0) for v in by_unit.values()]
+    )
+    return float(np.median(u_obs)), np.nanmedian(u_null, axis=0)

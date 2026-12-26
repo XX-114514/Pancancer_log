@@ -269,7 +269,7 @@ def main() -> int:
             for scheme in ("T", "B"):
                 bu = nulls.get((name, kind, scheme))
                 if bu and len(bu) >= 2:
-                    o, nl = L.pool_obs_null(bu)
+                    o, nl = A.pool_obs_null_nan(bu)
                     rec[f"pooled_p_{kind}_{scheme}"] = L.perm_p(o, nl)
                 else:
                     rec[f"pooled_p_{kind}_{scheme}"] = np.nan
@@ -286,7 +286,7 @@ def main() -> int:
                     bu = nulls.get((name, kind, scheme))
                     if not bu or len(bu) < 2:
                         continue
-                    o, n_ = L.pool_obs_null(bu)
+                    o, n_ = A.pool_obs_null_nan(bu)
                     labs.append(name)
                     obs.append(o)
                     nl.append(n_)

@@ -80,8 +80,8 @@ class TestAutocorrNulls(unittest.TestCase):
             null, k, note = A.autocorr_null(
                 rows, cols, shape, a, b, "T", 1000, np.random.default_rng(s), True
             )
-            self.assertEqual(note, "exhaustive_shift_set")
-            self.assertGreater(k, 100)
+            self.assertEqual(note, "uniform_shift_draws")
+            self.assertEqual(k, 1000)
             if L.perm_p(obs, null) < 0.05:
                 hits += 1
         self.assertLess(hits / reps, 0.20)
@@ -177,6 +177,36 @@ class TestAutocorrNulls(unittest.TestCase):
             a = rng.integers(0, 5, size=60).astype(float) / 4
             b = rng.integers(0, 5, size=60).astype(float) / 4
             self.assertAlmostEqual(A.spearman_fast(a, b), L.spearman(a, b), places=12)
+
+
+    def test_10_null_length_is_fixed_across_lattices(self):
+        """Regression: the first real run died pooling sections whose nulls had different
+        lengths, because the shift set was exhausted on small lattices and sampled on large
+        ones. Every section must now return exactly nperm draws, usable or not, so the
+        unit-level pooling can stack them."""
+        lens = []
+        for side in (6, 9, 23):
+            rows, cols, shape = full_lattice(side, side)
+            a = smooth_field(*shape, np.random.default_rng(1)).ravel()
+            b = smooth_field(*shape, np.random.default_rng(2)).ravel()
+            for scheme in ("T", "B"):
+                null, k, _ = A.autocorr_null(
+                    rows, cols, shape, a, b, scheme, 250, np.random.default_rng(0), True
+                )
+                if k:
+                    lens.append(len(null))
+        self.assertTrue(lens)
+        self.assertEqual(set(lens), {250})
+
+    def test_11_pooling_tolerates_nan_draws(self):
+        bu = {
+            "U1": [(0.2, np.array([0.0, np.nan, 1.0])), (0.4, np.array([0.0, 0.0, 1.0]))],
+            "U2": [(0.6, np.array([1.0, 1.0, np.nan]))],
+        }
+        obs, null = A.pool_obs_null_nan(bu)
+        self.assertAlmostEqual(obs, 0.45, places=12)
+        self.assertEqual(len(null), 3)
+        self.assertTrue(np.isfinite(null).all())
 
 
 if __name__ == "__main__":
