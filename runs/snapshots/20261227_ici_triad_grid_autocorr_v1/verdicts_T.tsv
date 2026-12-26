@@ -1,0 +1,4 @@
+test	platform	null	panels_pass	panels	verdict
+G_E1_CD4_CXCL13__CD8_Tex	Xenium_Prime_5K_only	scheme_T_toroidal	0		Grid_Level_0_not_separable
+G_E2_CD8_Tex__Mye_CXCL9	Xenium_Prime_5K_only	scheme_T_toroidal	0		Grid_Level_0_not_separable
+G_E3_CD4_CXCL13__Mye_CXCL9	Xenium_Prime_5K_only	scheme_T_toroidal	3	MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K	Grid_Level_1_region_co_organization

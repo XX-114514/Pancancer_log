@@ -1,0 +1,13 @@
+{
+  "panel": "MEL_Xenium5K",
+  "cells": 1037739,
+  "unit_col": "patient_key",
+  "section_col": "section_key",
+  "excluded_units": [],
+  "nperm": 1000,
+  "n_ctrl": 30,
+  "seed": 20261227,
+  "section_rows": 100,
+  "control_rows": 3000,
+  "seconds": 64
+}
