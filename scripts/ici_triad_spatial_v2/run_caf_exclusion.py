@@ -108,6 +108,19 @@ def main() -> int:
     say("CD4_CXCL13 keep", int(f_cd4.sum()), "drop-version", int(f_cd4_drop.sum()))
 
     rng = np.random.default_rng(args.seed)
+
+    # The matched control genes are picked ONCE per (version, grid test), from the
+    # panel-wide CD4_CXCL13 rate, and then used in every section -- the same
+    # construction as the §2 baseline.  Picking them per section instead would give
+    # each gene only a handful of sections to take a median over, which inflates the
+    # 95th percentile and makes the baseline incomparable to §2's.
+    ctrl_pick = {}
+    for ver, fa in (("keep", f_cd4), ("drop", f_cd4_drop)):
+        tgt = float(fa[pool_cd4].mean())
+        sel, _ = pick_matched_controls(cpos[pool_cd4], cgenes, tgt, EXCLUDE_CTRL, args.n_ctrl)
+        ctrl_pick[ver] = sel
+        say("control genes", ver, len(sel), "target rate", round(tgt, 5))
+
     cell_rows, grid_rows, ctrl_rows = [], [], []
     by_unit = {}
 
@@ -183,11 +196,9 @@ def main() -> int:
 
                 # matched-gene baseline, recomputed on this version's cell set
                 pa_s = pa[sub]
-                tgt = float(fa_g[sub][pa_s].mean()) if pa_s.sum() else 0.0
                 cp_pool = cpos[sub][pa_s]
-                pick, _ = pick_matched_controls(cp_pool, cgenes, tgt, EXCLUDE_CTRL, args.n_ctrl)
                 pa_idx = np.flatnonzero(pa_s)
-                for ci in pick:
+                for ci in ctrl_pick[ver]:
                     cflag = np.zeros(len(sub), dtype=bool)
                     cflag[pa_idx] = cp_pool[:, ci]
                     cav = rates(fr["idx_a"], cflag)

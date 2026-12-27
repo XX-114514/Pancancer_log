@@ -1,0 +1,3 @@
+test	panels_pass_keep	panels_pass_drop	verdict	primary_version
+G_E1	0	0	CAF_spillover_does_not_change_verdict	drop
+G_E3	2	2	CAF_spillover_does_not_change_verdict	drop
