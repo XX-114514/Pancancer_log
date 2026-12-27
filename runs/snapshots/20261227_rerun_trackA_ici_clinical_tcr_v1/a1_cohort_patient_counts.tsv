@@ -1,0 +1,14 @@
+arm_group	endpoint_family	source	n_units	n_patients	pre_R	pre_NR	post_R	post_NR	paired_R	paired_NR
+true_ici	imaging_clinical	GSE123813	28	14	7	7	7	7	7	7
+true_ici	imaging_clinical	GSE169246	7	4	0	4	0	3	0	3
+true_ici	imaging_clinical	GSE235863	18	13	4	3	6	5	4	1
+true_ici	imaging_clinical	GSE236581	57	22	19	3	19	3	19	3
+true_ici	imaging_clinical	GSE266919	24	15	9	5	8	2	8	1
+true_ici	imaging_clinical	GSE294273	8	8	0	0	5	3	0	0
+true_ici	imaging_clinical	GSE315928	61	33	21	12	20	8	20	8
+true_ici	pathological	GSE200996	16	12	1	3	4	8	1	3
+true_ici	pathological	GSE241934	45	45	0	0	17	28	0	0
+true_ici	pathological	GSE246613	103	35	24	11	24	11	24	11
+true_ici	pathological	GSE286827	57	29	7	21	7	21	7	20
+non_ici_chemo_comparator	imaging_clinical	GSE169246	13	7	3	3	3	4	3	3
+non_ici_chemo_comparator	imaging_clinical	GSE266919	25	17	8	6	6	5	4	4
