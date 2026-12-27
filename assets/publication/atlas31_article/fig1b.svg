@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="176.4pt" viewBox="0 0 518.4 176.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 176.4
+L 518.4 176.4
+L 518.4 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12.96 74.088
+L 178.758739 74.088
+L 178.758739 56.448
+L 12.96 56.448
+z
+" clip-path="url(#p2b706caa05)" style="fill: #3c5488; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 178.758739 74.088
+L 238.464 74.088
+L 238.464 56.448
+L 178.758739 56.448
+z
+" clip-path="url(#p2b706caa05)" style="fill: #ce503d; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 272.16 74.088
+L 420.711584 74.088
+L 420.711584 56.448
+L 272.16 56.448
+z
+" clip-path="url(#pe9938d4b23)" style="fill: #ce503d; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 420.711584 74.088
+L 456.206027 74.088
+L 456.206027 56.448
+L 420.711584 56.448
+z
+" clip-path="url(#pe9938d4b23)" style="fill: #e8a344; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 456.206027 74.088
+L 464.691266 74.088
+L 464.691266 56.448
+L 456.206027 56.448
+z
+" clip-path="url(#pe9938d4b23)" style="fill: #008d80; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 464.691266 74.088
+L 497.664 74.088
+L 497.664 56.448
+L 464.691266 56.448
+z
+" clip-path="url(#pe9938d4b23)" style="fill: #717b89; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="12.96" y="19.404" transform="rotate(-0 12.96 19.404)">Reference composition</text>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="12.96" y="44.1" transform="rotate(-0 12.96 44.1)">3,230,655 cells</text>
+  </g>
+  <g id="text_3">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #3c5488" x="12.96" y="95.256" transform="rotate(-0 12.96 95.256)">■</text>
+  </g>
+  <g id="text_4">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="25.92" y="95.256" transform="rotate(-0 25.92 95.256)">L4 microenvironment</text>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="189.216" y="95.256" transform="rotate(-0 189.216 95.256)">2,375,295</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="236.3904" y="95.256" transform="rotate(-0 236.3904 95.256)">73.5%</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #ce503d" x="12.96" y="116.2476" transform="rotate(-0 12.96 116.2476)">■</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="25.92" y="116.2476" transform="rotate(-0 25.92 116.2476)">Malignant</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="189.216" y="116.2476" transform="rotate(-0 189.216 116.2476)">855,360</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="236.3904" y="116.2476" transform="rotate(-0 236.3904 116.2476)">26.5%</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="272.16" y="19.404" transform="rotate(-0 272.16 19.404)">Tissue route · Annotation 1</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="272.16" y="44.1" transform="rotate(-0 272.16 44.1)">1,298,452 cells</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #ce503d" x="272.16" y="95.256" transform="rotate(-0 272.16 95.256)">■</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="285.12" y="95.256" transform="rotate(-0 285.12 95.256)">Malignant</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="448.416" y="95.256" transform="rotate(-0 448.416 95.256)">855,360</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="495.5904" y="95.256" transform="rotate(-0 495.5904 95.256)">65.9%</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #e8a344" x="272.16" y="116.2476" transform="rotate(-0 272.16 116.2476)">■</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="285.12" y="116.2476" transform="rotate(-0 285.12 116.2476)">Uncertain</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="448.416" y="116.2476" transform="rotate(-0 448.416 116.2476)">204,377</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="495.5904" y="116.2476" transform="rotate(-0 495.5904 116.2476)">15.7%</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #008d80" x="272.16" y="137.2392" transform="rotate(-0 272.16 137.2392)">■</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="285.12" y="137.2392" transform="rotate(-0 285.12 137.2392)">Non-malignant</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="448.416" y="137.2392" transform="rotate(-0 448.416 137.2392)">48,858</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="495.5904" y="137.2392" transform="rotate(-0 495.5904 137.2392)">3.8%</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'Liberation Sans'; text-anchor: start; fill: #717b89" x="272.16" y="158.2308" transform="rotate(-0 272.16 158.2308)">■</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: start; fill: #22252b" x="285.12" y="158.2308" transform="rotate(-0 285.12 158.2308)">Unmatched</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="448.416" y="158.2308" transform="rotate(-0 448.416 158.2308)">189,857</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 8px; font-family: 'Liberation Sans'; text-anchor: end; fill: #22252b" x="495.5904" y="158.2308" transform="rotate(-0 495.5904 158.2308)">14.6%</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2b706caa05">
+   <rect x="12.96" y="56.448" width="225.504" height="17.64"/>
+  </clipPath>
+  <clipPath id="pe9938d4b23">
+   <rect x="272.16" y="56.448" width="225.504" height="17.64"/>
+  </clipPath>
+ </defs>
+</svg>

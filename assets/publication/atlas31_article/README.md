@@ -2,13 +2,14 @@
 
 [English](../../../README.md) · [中文](../../../README.zh-CN.md) · [Article](../../../MANUSCRIPT.md)
 
-Figure 1 preserves the released 2,291 × 2,137 pixel composite, including the 500,000-cell UMAP. The ten legend counts refer to the 136 eligible clusters. Individual cell coordinates and marker expression matrices are unavailable here. Quantitative panels 2, 3, 4B, 5 and 6 are rendered at 2,592 pixels wide and also supplied as SVG with editable text.
+Figure 1A preserves the released 2,291 × 2,137 pixel composite, including the 500,000-cell UMAP. The ten legend counts refer to the 136 eligible clusters. Individual cell coordinates and marker expression matrices are unavailable here. Quantitative panels 2, 3, 4B, 5 and 6 are rendered at 2,592 pixels wide and also supplied as SVG with editable text.
 
 **Vector panels** · [02](fig2.svg) · [03](fig3.svg) · [04](fig4.svg) · [05](fig5.svg) · [06](fig6.svg)
 
 | Figure | Question | Source |
 |---|---|---|
-| [01 · Reference](fig1.png) | Where do the ten lineages lie in the embedding? | [Released composite](../20261227_progress/P1_atlas31_v14_overview.png) and [release annotations](../../../releases/atlas31_L4_v1.4/atlas31_L4_v1.4.tsv) |
+| [01A · Reference](fig1.png) | Where do the ten lineages lie in the embedding? | [Released composite](../20261227_progress/P1_atlas31_v14_overview.png) and [release annotations](../../../releases/atlas31_L4_v1.4/atlas31_L4_v1.4.tsv) |
+| [01B · Counts](fig1b.png) · [SVG](fig1b.svg) | How many malignant cells enter the reference? | [Tissue crosswalk](../../../runs/20261219_atlas31_l2_fine_v1.md) and [L4 annotation](../../../releases/atlas31_L4_v1.4/atlas31_L4_v1.4.tsv). The [later CNV totals](../../../runs/20261220_cnv_recall_v1.md) cover a different population. |
 | [02 · Programmes](fig2.png) | Which correlations survived multiplicity adjustment? | [104 tests](../../../runs/snapshots/20261227_rerun_trackC_atlas31_liana_bulk_v1/c1_malignant_state_coupling_all13.tsv), [marker selection](../../../runs/snapshots/20261227_rerun_trackC_atlas31_liana_bulk_v1/c3_atlas31_13cm_bulk_signatures.tsv) and [original quality audit](../../../runs/20261223_atlas31_v14_cluster13.md) |
 | [03 · TCGA](fig3.png) | How consistent are the hazard ratios across cancer types? | [Stratified estimates](../../../runs/snapshots/20261227_rerun_trackC_atlas31_liana_bulk_v1/c3_tcga_pancancer_survival_all13.tsv) and [per-cancer estimates](../../../runs/snapshots/20261227_rerun_trackC_atlas31_liana_bulk_v1/c3_tcga_per_cancer_cox_all13.tsv) |
 | [04A · Histology](fig4a.png) | How do the four fields differ? | [Yan et al. and licence](#histology) |
@@ -19,6 +20,8 @@ Figure 1 preserves the released 2,291 × 2,137 pixel composite, including the 50
 The [TNBC table](../../../runs/snapshots/20261227_rerun_trackB_xenium_cn_v1/TNBC_Xenium5K/tnbc_pcr_vs_rd_cn_association.tsv) reports five specifications on the same 44 chemotherapy patients. The article displays the k10_raw comparison.
 
 ## Visual methods
+
+Figure 1B combines counts for separate routes. Figure 2 uses [mixed parenchymal expression](../../../scripts/atlas31_v14/confound_extract.py). No malignant-only embedding or effect estimate was derived from these totals.
 
 - The reference composite combines overview, marker dot plot and lineage-specific embeddings. Compare Fig. 1 of [Yan et al.](https://doi.org/10.1038/s41586-026-10469-9), [Qi et al.](https://doi.org/10.1038/s41467-022-29366-6) and [Yang et al.](https://doi.org/10.1186/s12943-026-02741-3).
 - The [Yan et al. ecotype code](https://github.com/navinlabcode/tnbc-chemo/blob/e1fb5a8e58a48eeb2b6f7bb8653eb8ae60e20cc6/analysis/scripts/ecotype/ecotype_1_define.R) uses ComplexHeatmap and average linkage. Figure 2 implements average linkage in SciPy on the eight signed correlation coefficients. The reordered rows are shared by the annotation strip and lineage dot plot. No new modules were inferred.
@@ -39,7 +42,7 @@ The first field is labelled P59 in panel g and P56 in the published caption. We 
 
 ## Reproduction
 
-From the repository root with Python, NumPy, SciPy and Matplotlib, run the following commands. The first rebuilds the archived aggregate inputs for figures 4 and 6. The second copies the released first figure and draws the remaining five from the tables. The third extracts 4A with curl, sha256sum and ImageMagick 6, checking the publisher file before cropping without resampling. Install Liberation Sans for matching text metrics.
+From the repository root with Python, NumPy, SciPy and Matplotlib, run the following commands. The first rebuilds the archived aggregate inputs for figures 4 and 6. The second copies the released first figure and draws the composition panel and remaining five from the tables. The third extracts 4A with curl, sha256sum and ImageMagick 6, checking the publisher file before cropping without resampling. Install Liberation Sans for matching text metrics.
 
 ```bash
 python scripts/audit_atlas31_abc.py

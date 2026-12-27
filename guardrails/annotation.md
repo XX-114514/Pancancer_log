@@ -34,3 +34,7 @@
   - 状态：现行。失效条件：无。
 - **G-37 DC 的簇名只描述表达程序，不能换算成亚型数量**。`DC_3` 是 CD1C 相关程序，cDC2-like 与 DC3-like 并列为候选；不能据此报告两者的细胞数，也不能把六个 DC 簇整体归为 cDC2。旧版 `cDC2_CD1C` 名称消失，可由簇边界变化和迁移门槛解释，不代表这群细胞没了。审计建议的 `cDC2_*` 命名**没有采用**：v1.4 改用中性的程序名（如 `DC_Stress_BAG3`、`DC_CD1Cprog_FCN1`），`identity` 列记为 `Unresolved`；分辨率也暂不切换。以 ADR-0009 为准。→ `releases/atlas31_L4_v1.4/README.md`、ADR-0009
   - 状态：待验证。失效条件：DC 专项验证完成，并发布新版注释。
+
+## Atlas31 细胞总数与实质细胞表达
+
+- [Tissue 分区](../runs/20261219_atlas31_l2_fine_v1.md)与 L4 微环境分开计数。使用 Annotation 1 时仅加 Tissue 内匹配的恶性细胞。切换至 [CNV 重判](../runs/20261220_cnv_recall_v1.md)需先核对同版本分区交集。程序表的 Mal_ 前缀不能证明输入为纯恶性细胞，应核对[提取条件](../scripts/atlas31_v14/confound_extract.py)。

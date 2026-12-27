@@ -68,6 +68,35 @@ def legend(f,colors,labels,x,y,n):
              ncol=n,handlelength=1,handletextpad=.4,columnspacing=1,borderaxespad=0)
 # Original published composite. No digitisation or reconstruction of cell coordinates.
 shutil.copyfile('assets/publication/20261227_progress/P1_atlas31_v14_overview.png',out/'fig1.png')
+# Disjoint Atlas31 routes. The Annotation 1 calls below are specific to Tissue.
+l4=read('releases/atlas31_L4_v1.4/atlas31_L4_v1.4.tsv')
+total=sum(int(r['cells']) for r in l4)
+eligible=sum(int(r['cells']) for r in l4 if r['l4_main_analysis']=='1')
+record=Path('runs/20261219_atlas31_l2_fine_v1.md').read_text()
+tissue=[855360,204377,48858,189857]
+assert all(f'{v:,}' in record for v in tissue)
+assert sum(tissue)==1298452 and (total,eligible)==(2375295,2333627)
+combined=total+tissue[0]
+f=canvas(2.45)
+for i,(title,names,values,colors) in enumerate([
+    ('Reference composition',['L4 microenvironment','Malignant'],[total,tissue[0]],[blue,red]),
+    ('Tissue route · Annotation 1',['Malignant','Uncertain','Non-malignant','Unmatched'],tissue,[red,amber,teal,grey])]):
+    x=.025+.50*i
+    f.text(x,.89,title,weight='bold',fontsize=10)
+    f.text(x,.75,f'{sum(values):,} cells',fontsize=13)
+    ax=f.add_axes([x,.58,.435,.10])
+    left=0
+    for j,(name,n,c) in enumerate(zip(names,values,colors)):
+        ax.barh(0,n,left=left,color=c,edgecolor='white',height=1)
+        left+=n
+        y=.46-.119*j
+        f.text(x,y,'■',color=c,fontsize=10)
+        f.text(x+.025,y,name)
+        f.text(x+.34,y,f'{n:,}',ha='right')
+        f.text(x+.431,y,f'{n/sum(values):.1%}',ha='right')
+    ax.set(xlim=(0,left),ylim=(-.5,.5))
+    ax.axis('off')
+save(f,'1b')
 
 # 2. Aligned programme and signature matrices. Clustering controls visual order only.
 d=track('C','c1_malignant*')
@@ -80,7 +109,7 @@ z=mat('partial_rho_adj')
 q=mat('q_bh_all')
 assert (q<.05).sum()==48
 f=canvas(5.05)
-panel(f,'a',.008,.96,'Malignant programmes')
+panel(f,'a',.008,.96,'Parenchymal programmes')
 panel(f,'b',.58,.96,'Signature genes by lineage')
 tree=f.add_axes([.012,.31,.077,.588])
 order=dendrogram(linkage(z,method='average',optimal_ordering=True),orientation='left',
