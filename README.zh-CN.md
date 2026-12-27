@@ -8,7 +8,28 @@
 
 > **工作稿说明。** 作者名单沿用上一版稿件。整合版的作者署名、单位、经费、伦理、披露事项、完整参考文献及最终方法尚需确认。前瞻性成像部分属于研究计划。
 
-[图谱](#fig1) · [两种视角](#fig2) · [免疫尺度](#fig3) · [血管尺度](#fig5) · [讨论](#discussion) · [结论](#conclusion) · [方法](#methods) · [扩展数据](#extended) · [补图](#supplement)
+[最新进展](#progress) · [图谱](#fig1) · [两种视角](#fig2) · [免疫尺度](#fig3) · [血管尺度](#fig5) · [讨论](#discussion) · [结论](#conclusion) · [方法](#methods) · [扩展数据](#extended) · [补图](#supplement)
+
+<a name="progress"></a>
+
+## 最新进展 · 2026 年 12 月 27 日
+
+以下结果晚于下方论文稿，使用更新的细胞标签；论文图尚未按新标签重算。
+
+- **注释。** 现行参考注释覆盖 2,375,295 个细胞、159 个簇。配套的免疫治疗图谱包含 400 名患者的 4,757,021 个细胞。
+- **跨癌种。** 增殖 CD4⁺ 与 CD8⁺ T 细胞在 14/14 个癌种代码中同步升高，缺氧髓系与基质细胞在 12/12 个中同步升高。
+- **免疫治疗中。** 耗竭 CD8⁺ T 细胞与 CXCL9⁺ 髓系细胞的变化同步，并在 42 名外部患者中得到重复（r = 0.61）。加上 CXCL13⁺ CD4⁺ T 细胞的完整三方结构没有重复出来。
+- **组织中。** 在 TNBC 和黑色素瘤中，CXCL13⁺ CD4⁺ T 细胞与 CXCL9⁺ 髓系细胞共享 200 µm 区域，肾癌未定。耗竭 CD8⁺ 与 CXCL13⁺ CD4⁺ T 细胞在患者间共变，但新检验不支持两者有直接的空间关联。
+- **不支持。** 免疫治疗图谱中没有稳定的无监督模块，克隆扩增也与病理应答无关联证据。
+
+[![Atlas31 L4 v1.4 总览](assets/publication/20261227_progress/P1_atlas31_v14_overview.png)](assets/publication/20261227_progress/P1_atlas31_v14_overview.png)
+
+<table>
+<tr><td width="50%"><a href="assets/publication/20261227_progress/P2_pancancer_state_pairs.png"><img src="assets/publication/20261227_progress/P2_pancancer_state_pairs.png" alt="十个状态对的跨癌种相关"></a></td><td width="50%"><a href="assets/publication/20261227_progress/P3_ici_paired_change.png"><img src="assets/publication/20261227_progress/P3_ici_paired_change.png" alt="免疫治疗中的配对变化"></a></td></tr>
+<tr><td width="50%"><a href="assets/publication/20261227_progress/P4_spatial_triad_200um.png"><img src="assets/publication/20261227_progress/P4_spatial_triad_200um.png" alt="200 µm 区域共组织"></a></td><td width="50%"><a href="assets/publication/20261227_progress/P5_interferon_neighbourhoods.png"><img src="assets/publication/20261227_progress/P5_interferon_neighbourhoods.png" alt="30 µm 干扰素邻域"></a></td></tr>
+</table>
+
+[完整进展页](docs/homepage/PROGRESS_20261227.md) · [数据与图清单](docs/homepage/DATA_AND_FIGURES_20261227.md) · [实时状态](STATUS.md)
 
 <a name="abstract"></a>
 

@@ -8,7 +8,28 @@
 
 > **Working draft.** The author line follows the earlier manuscript. Authorship, affiliations, funding, ethics, disclosures, full references and final methods require confirmation for the integrated version. Prospective imaging is a study proposal.
 
-[Atlas](#fig1) · [Two views](#fig2) · [Immune scale](#fig3) · [Vascular scale](#fig5) · [Discussion](#discussion) · [Conclusion](#conclusion) · [Methods](#methods) · [Extended data](#extended) · [Supplement](#supplement)
+[Latest progress](#progress) · [Atlas](#fig1) · [Two views](#fig2) · [Immune scale](#fig3) · [Vascular scale](#fig5) · [Discussion](#discussion) · [Conclusion](#conclusion) · [Methods](#methods) · [Extended data](#extended) · [Supplement](#supplement)
+
+<a name="progress"></a>
+
+## Latest progress · 27 December 2026
+
+These results postdate the paper below and use newer cell labels. The paper's figures have not been refitted.
+
+- **Annotation.** The reference annotation now covers 2,375,295 cells in 159 clusters. A companion immunotherapy atlas holds 4,757,021 cells from 400 patients.
+- **Across cancers.** Proliferating CD4⁺ and CD8⁺ T cells rise together in 14 of 14 cancer codes, and hypoxic myeloid and stromal cells in 12 of 12.
+- **During immunotherapy.** Changes in exhausted CD8⁺ T cells track changes in CXCL9⁺ myeloid cells, and this pair replicated in 42 external patients (r = 0.61). The wider three-way structure with CXCL13⁺ CD4⁺ T cells did not.
+- **In tissue.** CXCL13⁺ CD4⁺ T cells share 200 µm regions with CXCL9⁺ myeloid cells in TNBC and melanoma; kidney is undecided. Exhausted CD8⁺ and CXCL13⁺ CD4⁺ T cells co-vary across patients, but the new tests do not support a direct spatial link.
+- **Not supported.** No unsupervised module held in the immunotherapy atlas, and clonal expansion did not track pathological response.
+
+[![Atlas31 L4 v1.4 overview](assets/publication/20261227_progress/P1_atlas31_v14_overview.png)](assets/publication/20261227_progress/P1_atlas31_v14_overview.png)
+
+<table>
+<tr><td width="50%"><a href="assets/publication/20261227_progress/P2_pancancer_state_pairs.png"><img src="assets/publication/20261227_progress/P2_pancancer_state_pairs.png" alt="Ten state pairs across cancers"></a></td><td width="50%"><a href="assets/publication/20261227_progress/P3_ici_paired_change.png"><img src="assets/publication/20261227_progress/P3_ici_paired_change.png" alt="Paired change during immunotherapy"></a></td></tr>
+<tr><td width="50%"><a href="assets/publication/20261227_progress/P4_spatial_triad_200um.png"><img src="assets/publication/20261227_progress/P4_spatial_triad_200um.png" alt="Regional co-organisation at 200 µm"></a></td><td width="50%"><a href="assets/publication/20261227_progress/P5_interferon_neighbourhoods.png"><img src="assets/publication/20261227_progress/P5_interferon_neighbourhoods.png" alt="Interferon neighbourhoods at 30 µm"></a></td></tr>
+</table>
+
+[Full progress page](docs/homepage/PROGRESS_20261227.en.md) · [Data and figures](docs/homepage/DATA_AND_FIGURES_20261227.md) · [Live status](STATUS.md)
 
 <a name="abstract"></a>
 
