@@ -1,23 +1,31 @@
 <a name="top"></a>
 <a name="progress"></a>
 
-# Atlas31 | 泛癌髓系与 CD8 T 细胞的干扰素相关状态
+# Atlas31｜泛癌髓系、血管与炎症特征
 
-[English](README.md) · [英文论文草稿](MANUSCRIPT.md) · [文献定位与验证方案](VALIDATION.zh-CN.md) · [注释发布](releases/atlas31_L4_v1.4/README.md)
+[English](README.md) · [英文研究稿](MANUSCRIPT.md) · [中文核查与验证计划](VALIDATION.zh-CN.md) · [注释发布](releases/atlas31_L4_v1.4/README.md)
 
-**哪些在患者间共同升高的细胞状态，也在组织中彼此靠近？** 我们从 Atlas31 的谱系内状态比例出发，用独立的空间测量检验局部富集，再用免疫治疗队列追踪相关程序的变化。
+## 研究进展 · 2026 年 12 月 27 日
 
-| 证据 | 主要发现 |
+**哪些微环境特征与患者预后相关，哪些能在组织中定位？** 我们从 Atlas31 L4 v1.4 的 237 万个细胞出发，对照 653 万个 Xenium 细胞、TCGA 和免疫治疗队列。三类发现来自对全部 13 个簇级模块的事后探索，患者可同时具有多种特征。
+
+| 研究问题 | 目前证据 |
 |---|---|
-| Atlas31 L4 v1.4 | 2,375,295 个细胞、159 个簇，136 个簇进入主分析候选集。566 个患者键中，IFIT1 型 CD8 与髓系 IFIT1 的共变强于与髓系 CXCL9 的共变（癌种等权平均 ρ 为 0.542 和 0.218）。 |
-| 空间检验 | 三个 Xenium 队列中，30 µm 内的 18 项检验有 16 项通过。9 组比较中 II 型偏向程序的局部富集均更高，黑色素瘤以区域计。跨平台验证尚缺。 |
-| ICI 延伸 | 16 队列、400 名患者。另两个来源中，42 名患者的耗竭 CD8 与 CXCL9 髓系程序变化相关（r = 0.608），联合调整后区间跨零。尚不能据此选择治疗。 |
+| 哪些特征与较差预后相关？ | 髓系–基质 CM08 和内皮–髓系 CM04 与恶性细胞缺氧、部分上皮间质转化程序正相关。TCGA 总生存分析纳入 8,518 人，每升高一个标准差的 HR 分别为 **1.169 和 1.105**。两项评分在 OS、PFI、DSS 的癌种分层分析中均达到置换 q = 0.013。 |
+| 哪些特征能在组织中定位？ | 血管 CM06、CM07 与部分周血管或内皮邻域组成相似。四个免疫检查点抑制剂（ICI）队列中，应答者 CM06 评分较低（g = −0.307，模型 q = 0.082）。13 项应答比较均未通过 5% FDR。 |
+| 炎症程序如何随治疗变化？ | 5 个来源、71 人中，肿瘤 CD8 扩增克隆所占细胞比例的变化与 CXCL9 髓系程序的变化相关（**ρ = 0.474，置换 q = 0.0105**）。另三个 ICI 总生存队列中，CM03 的合并 HR 为 0.835，估计受尿路上皮癌队列影响较大。 |
 
-![30 微米内的跨谱系富集](assets/publication/20261227_progress/P5_interferon_neighbourhoods.png)
+![13 个模块与恶性程序、TCGA 预后及 ICI 结局的比较](assets/publication/atlas31_abc/overview.png)
 
-两个分析使用的细胞定义和分母不同，尚不能断言空间尺度导致排序逆转。
+星号标示置换多重校正 q < 0.05。右图显示描述性模型估计，HR 以减 1 后的数值展示。各面板色标范围不同。
 
-[完整进展与图表](docs/homepage/PROGRESS_20261227.md) · [数据清单](docs/homepage/DATA_AND_FIGURES_20261227.md) · [运行状态](STATUS.md)
+**证据边界**　CM03、CM06、CM07 受技术覆盖度影响，CM04、CM08 对随机种子敏感。五者都未通过[早期全部质量检查](runs/20261223_atlas31_v14_cluster13.md)。44 例 TNBC 是[新辅助化疗队列](https://doi.org/10.1038/s41586-026-10469-9)。现有结果不足以确定 ICI 耐药机制或选择用药。
+
+[克隆与治疗变化](runs/20261227_rerun_trackA_ici_clinical_tcr_v1.md) · [空间邻域](runs/20261227_rerun_trackB_xenium_cn_v1.md) · [临床投影](runs/20261227_rerun_trackC_atlas31_liana_bulk_v1.md) · [逐队列剔除](assets/publication/atlas31_abc/influence.png) · [复算代码](scripts/audit_atlas31_abc.py)
+
+## 前期工作
+
+[干扰素专题稿](IFN_20261227.md) · [早期进展及图表](docs/homepage/PROGRESS_20261227.md) · [数据目录](docs/homepage/DATA_AND_FIGURES_20261227.md) · [运行记录](STATUS.md)
 
 ### 旧稿存档
 
