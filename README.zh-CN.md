@@ -12,9 +12,11 @@
 
 **同一组微环境特征，能否同时解释组织结构和患者结局？** 我们从泛癌单细胞图谱的 13 个候选模块出发，分别考察恶性细胞状态、切片中的细胞邻域，以及患者的随访和治疗记录。
 
-髓系与基质相关评分在三个预后终点上都与较差结局相关。血管模块在组织中有清晰的组成对应。治疗期间，CD8 克隆扩增比例的变化与 CXCL9 髓系程序同步。**这三项观察分别来自预后、空间和纵向测量，尚不足以指导免疫治疗选择。**
-
 <a name="fig1"></a>
+
+[![Atlas31 谱系与细胞状态图谱](assets/publication/atlas31_article/fig1.png)](assets/publication/atlas31_article/fig1.png)
+
+**图 1｜Atlas31 谱系与细胞状态图谱**　**a**，50 万个抽样细胞的 UMAP，按谱系着色，灰色为主分析排除的簇，图例中的谱系计数对应入选的 136 个簇。**b**，谱系标记基因点图。点面积表示表达该基因的细胞占比，颜色表示平均表达量与该基因最高均值之比。**c**，十个谱系分别降维的结果。沿用发布版原图。
 
 ## 1　从 237 万个细胞建立共同参照
 
@@ -22,15 +24,7 @@
 
 我们在不同数据中保留各自的测量单位。单细胞图谱记录样本内的状态组成，空间数据记录局部邻域，整块组织表达数据用多基因评分近似相关特征。
 
-[![Atlas31 L4 v1.4 的十个谱系](assets/publication/atlas31_article/fig1.png)](assets/publication/atlas31_article/fig1.png)
-
-**图 1｜Atlas31 L4 v1.4 的十个谱系**　条形长度为筛选前的细胞数，最右列为相同版本的簇数。具体分析还需满足相应的细胞数和临床信息要求。
-
-<details><summary>查看 50 万个抽样细胞的 UMAP 与标记基因</summary>
-
-![Atlas31 参考注释](assets/publication/20261227_progress/P1_atlas31_v14_overview.png)
-
-</details>
+髓系与基质相关评分在三个预后终点上都与较差结局相关。血管模块在组织中有清晰的组成对应。治疗期间，CD8 克隆扩增比例的变化与 CXCL9 髓系程序同步。**这三项观察分别来自预后、空间和纵向测量，尚不足以指导免疫治疗选择。**
 
 <a name="fig2"></a>
 
@@ -38,9 +32,9 @@
 
 在最多 53 个来源、860 个采样单元中，13 个模块与 8 个恶性程序组成 104 项比较，其中 48 项达到置换 q < 0.05。CM03 与恶性干扰素程序的相关较强（ρ = 0.413），CM04 和 CM08 与缺氧及部分上皮间质转化（pEMT）正相关，CM06 和 CM07 与 IFN 和 MHC 程序呈较弱负相关。
 
-[![13 个候选模块与 8 种恶性细胞程序](assets/publication/atlas31_article/fig2.png)](assets/publication/atlas31_article/fig2.png)
+[![恶性细胞程序与表达签名的谱系组成](assets/publication/atlas31_article/fig2.png)](assets/publication/atlas31_article/fig2.png)
 
-**图 2｜13 个候选模块与 8 种恶性细胞程序**　蓝色代表负相关，橙色代表正相关。星号标示 104 项检验统一校正后置换 q < 0.05。左列分别标注通过、覆盖度问题和稳定性问题。
+**图 2｜恶性细胞程序与表达签名的谱系组成**　**a**，13 个模块与 8 个恶性程序的偏秩相关，圆点标示 104 项比较中置换 BH q < 0.05 的结果。基于欧氏距离的平均连接聚类仅用于排列行，色条标示原质量检查结果。**b**，每项 30 基因签名中各谱系贡献的基因数。 [SVG](assets/publication/atlas31_article/fig2.svg)
 
 **为什么保留没有通过筛选的模块？** 为了让读者看到完整的事后探索范围。只有 CM01、CM05、CM09、CM10 通过[原始质量检查](runs/20261223_atlas31_v14_cluster13.md)。CM03、06、07 与技术覆盖度相关，原分析按技术伪影处理。CM04、08 对随机种子敏感。下文的表达评分可以单独评价，原始模块能否稳定重建仍待验证。
 
@@ -50,9 +44,9 @@
 
 在 TCGA 的 9,164 名有评分患者中，只有 **CM08（SPP1/TREM2 巨噬细胞与成纤维细胞）** 和 **CM04（SELE 内皮与髓系细胞）** 在三个终点各自校正后均达到置换 q = 0.013。总生存分析中，评分每升高一个标准差，风险比分别为 1.169 和 1.105。
 
-[![TCGA 中两项评分的预后关联](assets/publication/atlas31_article/fig3.png)](assets/publication/atlas31_article/fig3.png)
+[![TCGA 进展与生存结局](assets/publication/atlas31_article/fig3.png)](assets/publication/atlas31_article/fig3.png)
 
-**图 3｜TCGA 中两项评分的预后关联**　圆点为评分每升高一个标准差的癌种分层风险比，横线为描述性 95% 区间。右侧每个彩色短线代表一个 HR > 1 的癌种，颜色不代表该癌种单独显著。
+**图 3｜TCGA 进展与生存结局**　**a**，按癌种分层、未调整协变量的 log₂ HR，星号表示各终点内置换 q < 0.05。**b**，年龄与泛免疫评分调整前后的风险比。**c**，按 CM08 效应排序的 27 个癌种总生存风险比及描述性 95% 区间，横轴为对数刻度。 [SVG](assets/publication/atlas31_article/fig3.svg)
 
 三个终点分别为总生存（OS）、无进展间期（PFI）和疾病特异性生存（DSS），患者存在重叠。CM08 在 27 个癌种中有 20 个 OS 风险比大于 1，癌种间异质性较大（I² = 75%）。分期、肿瘤纯度和通用基质评分能否解释这些关联，是下一步临床验证的重点。
 
@@ -64,9 +58,9 @@
 
 炎症邻域的情况不同。三个癌种都可见 CXCL9 髓系与 T 细胞相关邻域，但与 CM03 的相似度仅为 0.218–0.345，最高匹配分别落在三个不同的模块上。
 
-[![空间细胞邻域与参考模块的组成相似度](assets/publication/atlas31_article/fig4.png)](assets/publication/atlas31_article/fig4.png)
+[![三个癌种的空间细胞邻域](assets/publication/atlas31_article/fig4.png)](assets/publication/atlas31_article/fig4.png)
 
-**图 4｜空间细胞邻域与参考模块的组成相似度**　每行是一个癌种内的邻域。去除上皮维度后计算余弦，颜色越深表示组成越接近。图中展开 6 个候选，最右列给出全部 13 个模块中的最高匹配。
+**图 4｜三个癌种的空间细胞邻域**　**a**，全部 28 个邻域的标准化程序均值，色标截于 ±2。**b**，与 13 个模块的组成余弦相似度，圆点标示每行最高值。**c**，各组织区室的细胞占比。邻域编号仅在同一癌种内有效。**d、e**，TNBC 化疗应答组间的邻域比例中位数，以及调整后的 pCR 减 RD 差值。 [SVG](assets/publication/atlas31_article/fig4.svg)
 
 ### 化疗队列中的两种邻域
 
@@ -85,9 +79,9 @@
 
 配套的免疫治疗图谱包含 16 个队列、400 名患者。具备连续肿瘤取样和相应评分的 5 个来源、71 名患者中，属于扩增克隆的 CD8 细胞比例变化与 CXCL9 髓系程序变化呈正相关（**ρ = 0.474，置换 q = 0.0105**）。这里把出现至少两次的克隆计为扩增克隆。
 
-[![肿瘤 CD8 克隆扩增与免疫程序的配对变化](assets/publication/atlas31_article/fig5.png)](assets/publication/atlas31_article/fig5.png)
+[![克隆动态与免疫程序](assets/publication/atlas31_article/fig5.png)](assets/publication/atlas31_article/fig5.png)
 
-**图 5｜肿瘤 CD8 克隆扩增与免疫程序的配对变化**　图中展示 21 项比较中涉及扩增比例变化的 7 项，实心点代表全家族 BH q < 0.05。CXCL9 髓系程序有 71 名患者可评价，其他六项各有 103 人。
+**图 5｜克隆动态与免疫程序**　**a**，三种 TCR 指标与七种程序变化的相关性，星号表示 21 项比较中 BH q < 0.05。**b**，扩增比例变化、有效患者数及 q 值。**c、d**，影像终点（41–76 对）和病理终点（59–62 对）下应答者（R）与无应答者（NR）的配对变化均值。**e**，混合模型的时间与应答交互系数，两个终点各自的九项比较均未通过 5% FDR。 [SVG](assets/publication/atlas31_article/fig5.svg)
 
 这一分析考察患者内两项变化是否同步。[独立的严格检验](runs/20261227_ici_clonal_multisource_closeout_v1.md)未支持克隆扩增与病理应答的关联，影像终点因有效人数不足而无法评价。
 
@@ -97,9 +91,9 @@
 
 在 5 个外部免疫检查点抑制剂（ICI）队列中，4 个提供生存记录，4 个提供应答记录。CM03 在 3 个总生存队列中的合并 HR 为 0.835。CM06 在应答者中的评分偏低（Hedges g = −0.307），13 个应答比较均未达到模型 q < 0.05。
 
-[![单个队列对 ICI 合并效应的影响](assets/publication/atlas31_article/fig6.png)](assets/publication/atlas31_article/fig6.png)
+[![外部 ICI 队列及敏感性分析](assets/publication/atlas31_article/fig6.png)](assets/publication/atlas31_article/fig6.png)
 
-**图 6｜单个队列对 ICI 合并效应的影响**　实心点为四队列合并估计，空心点为逐一去掉指定队列后的估计，横线为描述性 95% 区间。两图纳入的四个队列并不完全相同。
+**图 6｜外部 ICI 队列及敏感性分析**　**a、b**，13 项评分的合并生存 HR 及应答效应量。**c、d**，CM03 与 CM06 的逐队列效应，方块随样本量增大，菱形为合并估计。**e、f**，每行去掉标注的队列。去掉 Jung2019 后仅余 OS。横线为描述性 95% 区间，g 为负表示应答者评分较低。 [SVG](assets/publication/atlas31_article/fig6.svg)
 
 IMvigor210 在 CM03 生存与 CM06 应答模型中的权重分别为 72.8% 和 66.3%。去掉该来源后，混合生存终点 HR 为 0.864（0.649–1.151），应答 g 为 −0.206（−0.588 至 0.176）。方向保留，区间均跨越无效值。[全部 130 项估计](assets/publication/atlas31_abc/sensitivity.tsv)
 
