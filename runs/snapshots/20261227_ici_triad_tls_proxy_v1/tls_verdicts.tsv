@@ -1,0 +1,4 @@
+test	mode	panels_pass	panels	verdict_4_4
+G_E1_CD4_CXCL13__CD8_Tex	exclude_b45	0		TLS_proxy_driven_or_absent
+G_E2_CD8_Tex__Mye_CXCL9	exclude_b45	0		TLS_proxy_driven_or_absent
+G_E3_CD4_CXCL13__Mye_CXCL9	exclude_b45	3	MEL_Xenium5K,TNBC_Xenium5K,RCC_Xenium5K	TLS_proxy_independent

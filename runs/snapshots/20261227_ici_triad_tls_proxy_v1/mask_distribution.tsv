@@ -1,0 +1,4 @@
+panel	sections	grids_median	b_per_tile_median	b_per_tile_max	n_b20_median	frac_b20_median	sections_with_b20_ge5	n_b45_median	frac_b45_median	sections_with_b45_ge5	n_b100_median	frac_b100_median	sections_with_b100_ge5	n_q75_median	frac_q75_median	sections_with_q75_ge5
+MEL_Xenium5K	12	77	5.75	427	6	0.1298	7	2	0.0471	5	1	0.0173	3	19	0.25	12
+TNBC_Xenium5K	39	39	12.0	758	9	0.2593	25	4	0.0758	16	0	0.0	10	10	0.25	29
+RCC_Xenium5K	34	50	0.0	297	0	0.0	8	0	0.0	4	0	0.0	0	12	0.25	24
