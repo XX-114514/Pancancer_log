@@ -250,6 +250,14 @@ def main() -> int:
                 if r is not None:
                     res_rows.append(dict(base, mode=f"stratify_{grp}", **{
                         k: v for k, v in r.items() if not k.startswith("null_")}))
+                    # Section 4.2 item 1 asks for a permutation p in each stratum, so the
+                    # nulls are kept for pooling as well, not only the per-section p.
+                    for kind in ("raw", "partial"):
+                        nl = r.get(f"null_{kind}")
+                        o = r.get(f"rho_{kind}")
+                        if nl is not None and np.isfinite(o):
+                            nulls.setdefault((name, kind, f"stratify_{grp}"), {}).setdefault(
+                                u_str, []).append((o, nl))
 
             # 4.2 item 3: B fraction as a third covariate, all tiles kept.
             r = scored(T.add_covariate(fr, frac), m_loc[fa_k], m_loc[fb_k], args.nperm, rng)
