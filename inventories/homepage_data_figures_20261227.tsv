@@ -1,0 +1,30 @@
+kind	name	status	scale	location	record	note
+data	Atlas31 L4 v1.4 annotation	current	2,375,295 cells; 159 clusters; 136 clusters / 2,333,627 cells in the main analysis	releases/atlas31_L4_v1.4	releases/atlas31_L4_v1.4/README.md	Join on group + cluster; display l4_name; pan-cancer analyses use l4_main_analysis = 1
+data	ICI Atlas v2 L4 v1 annotation	current	4,757,021 cells; 873 sample units; 400 patients; 16 cohorts	inventories/analysis/2026-12-23/p0_p2_recheck_v1/ici_atlas_v2_L4_v1	runs/20261223_ici_atlas_v2_p0_p2_recheck_L4_v1.md	Immunotherapy atlas; 136 of 234 clusters admitted (4,299,652 cells)
+data	integration_v2 harmonised atlas	current for the paper	4,720,931 cells; 1,258 sampling units; 1,014 patients; 28 cancer labels	assets/publication/preprint-v4	README.md	Basis of the 14 December paper; labels differ from Atlas31
+data	Source registry of the paper	current for the paper	72 sources	assets/publication/preprint-v4/Table_S2_source_registry.tsv	README.md	
+table	Pan-cancer state pairs	current	10 pairs; 11-15 cancer codes each	runs/snapshots/20261223_panpairs	runs/20261223_atlas31_panpairs.md	Pairs were preselected; abundance only
+table	Pan-cancer pair audit (WS1)	current	Interferon and hypoxia pairs	runs/snapshots/20261223_ws1_audit	runs/20261223_atlas31_ws1_audit.md	Type I interferon dominates the myeloid-CD8 pair
+table	Atlas31 v1.4 modules and communication	current	CoVarNet, MOFAcell, ligand-receptor	runs/snapshots/20261222_v14	runs/20261222_atlas31_v14_downstream.md	Cluster-level module CM05 and MOFAcell Factor5 are confounded by sample handling
+table	Interferon and hypoxia proximity (WS2)	current	3 Xenium 5K cohorts, 30 um	runs/snapshots/20261224_ws2_spatial	runs/20261224_atlas31_ws2_spatial.md	Single platform
+table	ICI niche discovery and paired change	current	400 patients; 100-134 pairs per edge	inventories/analysis/2026-12-25/ici_atlas_v2_L4_niche_v1	runs/20261225_ici_atlas_v2_L4_niche_v1.md	Interferon-adjusted estimates are post hoc
+table	External paired validation	current	42 patients; 2 cohorts	inventories/analysis/2026-12-26/ici_triad_external_validation_v1	runs/20261226_ici_triad_external_validation_v1.md	Overall verdict: three-edge structure not replicated
+table	Spatial and TCR bridge	current	71 TCR pairs; CRC CosMx	inventories/analysis/2026-12-26/ici_spatial_tcr_bridge_v1	runs/20261226_ici_spatial_tcr_bridge_v1.md	TCR signal depends on source; CRC tests not significant
+table	Triad proximity, 30 um	current	3 Xenium 5K cohorts	runs/snapshots/20261226_ici_triad_spatial_proximity_v1	runs/20261226_ici_triad_spatial_proximity_v1.md	Use the 30 um results only; its 200 um claim is superseded
+table	Triad co-organisation, 200 um	current	3 Xenium 5K cohorts	runs/snapshots/20261227_ici_triad_grid_autocorr_v1	runs/20261227_ici_triad_grid_autocorr_v1.md	Autocorrelation-preserving null; replaces the free-reshuffle p values
+table	Triad matched-gene baseline, 200 um	current	3 Xenium 5K cohorts	runs/snapshots/20261227_ici_triad_grid_g43_baseline_v1	runs/20261227_ici_triad_grid_g43_baseline_v1.md	Second test required for a 200 um claim
+table	B-cell aggregate and fibroblast checks	current	3 Xenium 5K cohorts	runs/snapshots/20261227_ici_triad_tls_proxy_v1	runs/20261227_ici_triad_tls_proxy_v1.md	The aggregate mask is weak; does not rule out tertiary lymphoid structures
+table	Kidney Tex-CXCL9 proximity, depth-matched	current	9 patients, 30 um	runs/snapshots/20261227_rcc_tex_cxcl9_depth_v1	runs/20261227_rcc_tex_cxcl9_depth_v1.md	Partner preference over LAMP3 cells not shown
+figure	P1 Atlas31 v1.4 overview	current, homepage	UMAP of 500,000 sampled cells and marker dot plot	assets/publication/20261227_progress/P1_atlas31_v14_overview.png	releases/atlas31_L4_v1.4/README.md	Ten per-lineage panels exist outside the repository
+figure	P2 Pan-cancer state pairs	current, homepage	10 pairs x 15 cancer codes	assets/publication/20261227_progress/P2_pancancer_state_pairs.png	runs/20261223_atlas31_panpairs.md	Replaces the 23 December heatmap, whose neutral colour was not at zero
+figure	P3 Paired change during treatment	current, homepage	Discovery and external cohorts	assets/publication/20261227_progress/P3_ici_paired_change.png	runs/20261226_ici_triad_external_validation_v1.md	
+figure	P4 Co-organisation at 200 um	current, homepage	3 pairs plus one comparison	assets/publication/20261227_progress/P4_spatial_triad_200um.png	runs/20261227_ici_triad_grid_autocorr_v1.md	
+figure	P5 Interferon neighbourhoods at 30 um	current, homepage	18 tests	assets/publication/20261227_progress/P5_interferon_neighbourhoods.png	runs/20261224_atlas31_ws2_spatial.md	
+figure	Six main figures of the paper	current for the paper	Fig1-Fig6, English and Chinese PDF	assets/publication/six-figures	assets/publication/six-figures/README.md	Unchanged by this update
+figure	Extended and supplementary figures of the paper	current for the paper	Extended Data 1-8, FigS4-S18	assets/publication/atlas-web-20261214	README.md	Linked from the paper sections
+figure	23 December pan-cancer heatmap	superseded	One heatmap, Chinese labels	runs/snapshots/20261223_panpairs/panpairs.png	runs/20261223_atlas31_panpairs.md	Keep for the record; use P2
+figure	Atlas31 L3 figures	superseded	11 PNG	assets/publication/20261220_atlas31_l3	runs/20261220_atlas31_l3_umap_and_covarnet_stage1.md	Earlier annotation level; use v1.4
+figure	UMAP integration figures	historical	8 PNG	assets/publication/20261214_umap_integration	assets/publication/20261214_umap_integration	
+figure	Homepage figures of 5 November	historical	10 PNG	assets/publication/20261105_current_work	docs/homepage/07_current_work.md	
+figure	Homepage figures of 2 November	historical	13 PNG	assets/publication/20261102	docs/homepage/01_datasets.en.md	
+figure	Homepage figures of 26 October	historical	5 PNG	assets/publication/20261026	README_20261026_CM02.en.md	
