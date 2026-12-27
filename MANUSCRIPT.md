@@ -52,13 +52,29 @@ Across 9,164 scored TCGA patients, endpoint eligibility differed. CM08 and CM04 
 
 CM06 (tip endothelial cells and pericytes) correlated inversely with malignant TNF, MHC and interferon programmes (ρ = −0.190, −0.108 and −0.090). CM07 (venous endothelium) shared weaker inverse MHC and interferon associations (−0.093 and −0.080). Its TNF association was inconclusive (−0.034, q = 0.451). CM07 also correlated inversely with hypoxia (−0.241).
 
-In 6,531,369 quality-filtered Xenium cells, CM06 matched a melanoma pericyte–tip endothelial neighbourhood (cosine 0.824). In TNBC the perivascular CN03 matched CM06 and CM07 almost equally (0.664 and 0.648). CM07 matched endothelial–fibroblast neighbourhoods in melanoma and renal cell carcinoma (RCC, 0.917 and 0.874). [Full comparisons for selected neighbourhoods](assets/publication/atlas31_abc/spatial.tsv)
+[![TNBC histology, Xenium niches and cell states in four fields](assets/publication/atlas31_article/fig4a.png)](assets/publication/atlas31_article/fig4a.png)
+
+**Figure 4A. Pretreatment TNBC histology and Xenium maps from Yan et al.** **g**, Each haematoxylin and eosin (H&E) field sits above its corresponding niche map. Black boxes locate W1–W4. **h,i**, Read down from morphology to niche assignment and then cell identity. **j,k**, Read left to right in the same order. Bars beside the maps count cells by state in the highlighted niche. Scale bars, 100 μm. [Source notes](assets/publication/atlas31_article/README.md#histology)
+
+> Adapted from Yan Y et al., *Nature* (2026), [Fig. 5g–k](https://doi.org/10.1038/s41586-026-10469-9), © The Author(s) 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Panels cropped and rearranged with original labels and scale bars retained.
+
+**Two dense immune fields have different cellular compositions.** Both W1 and W2 contain many closely packed, dark nuclei. In W1 (N2, 360 cells), the cell map resolves interferon-associated T cells and macrophages. In W2 (N9, 403 cells), B cells dominate a lymphoid aggregate. The molecular labels come from Xenium. Nuclear density alone cannot distinguish these immune contexts.
+
+**Two tumour fields share an EMT programme.** In W3 (N4, 68 cells), M10 tumour cells occur alongside angiogenesis-associated macrophages. In W4 (N8, 45 cells), the M10 population appears with cancer-associated fibroblasts. The windows illustrate how neighbouring cells can differ around a shared malignant state. Counts refer to selected examples and cannot estimate prevalence or response.
+
+**From selected fields to the full cohort.** Yan et al. defined ten niches (N1–N10). We independently clustered ten-neighbour compositions within each cancer, yielding eight TNBC, twelve melanoma and eight renal neighbourhoods (CN). The TNBC samples come from the same study. We lack the coordinate transforms needed to place our CN labels on these sections. The fields illustrate morphology, and all estimates below use cohort tables. No one-to-one N–CN mapping or independent histological validation is assumed.
+
+In 6,531,369 quality-filtered Xenium cells, CM06 matched a melanoma pericyte–tip endothelial neighbourhood (cosine 0.824). CM07 matched endothelial–fibroblast neighbourhoods in melanoma and renal cell carcinoma (RCC, 0.917 and 0.874). [Full comparisons for selected neighbourhoods](assets/publication/atlas31_abc/spatial.tsv)
 
 [![Spatial neighbourhoods in three cancers](assets/publication/atlas31_article/fig4.png)](assets/publication/atlas31_article/fig4.png)
 
-**Figure 4. Spatial neighbourhoods in three cancers**　**a**, Mean standardised programme scores for all 28 neighbourhoods, with colour capped at ±2. **b**, Compositional cosine similarity to all 13 modules. A dot marks the highest value per row. **c**, Cell fractions by compartment. Row numbers are local to each cancer. **d,e**, Median neighbourhood fractions by chemotherapy response in TNBC and adjusted pCR minus RD differences. [SVG](assets/publication/atlas31_article/fig4.svg)
+**Figure 4B. Spatial neighbourhoods in three cancers**　**a**, Mean standardised programme scores for all 28 neighbourhoods, with colour capped at ±2. **b**, Compositional cosine similarity to all 13 modules. A dot marks the highest value per row. **c**, Cell fractions by compartment. Row numbers are local to each cancer. **d,e**, Median neighbourhood fractions by chemotherapy response in TNBC and adjusted pCR minus RD differences. [SVG](assets/publication/atlas31_article/fig4.svg)
 
-In four ICI cohorts (107 responders, 337 non-responders), CM06 had the largest negative response contrast (g = −0.307, model q = 0.082). CM07 showed a smaller contrast (−0.234, q = 0.123). None of the 13 response contrasts met model q < 0.05. Estimated I² was zero for both scores, with only four cohorts available. CM06 survival estimates varied across cohorts (pooled HR = 1.158, I² = 65%). These data do not establish a vascular mechanism of ICI resistance.
+**Reading across a row of Fig. 4B.** TNBC CN03 has similar cosines for CM06 and CM07 (0.664 and 0.648). Selecting the maximum conceals this near tie. CN03 and inflammatory CN08 both concentrate in the stromal/margin compartment (71.5% and 73.5% of their cells). Only 10.2% of CN08 cells lie in B-cell aggregates. Thus location alone cannot distinguish the two neighbourhoods. [Pooled cell counts](runs/snapshots/20261227_rerun_trackB_xenium_cn_v1/TNBC_Xenium5K/cn_centroids_k10.tsv) weight larger samples more heavily. Panels d and e return to the patient as the unit of comparison.
+
+### Pretreatment TNBC tissue addresses chemotherapy response
+
+The 44 TNBC specimens were collected before neoadjuvant chemotherapy [13]. In the 25 patients with pathological complete response (pCR), inflammatory CN08 had a median fraction of 5.95%, compared with 3.37% in 19 patients with residual disease (RD). Perivascular CN03 showed the reverse ordering (13.84% versus 15.55%). Permutation P values after adjustment for depth and malignant fraction were 0.0390 and 0.0362. Both BH q values were 0.156. Across five specifications of CN08, including a compositional transform, q ranged from 0.156 to 0.328. Repeated specifications reuse the same patients. This analysis revisits a published chemotherapy cohort and cannot validate an ICI association.
 
 ### Inflammatory transcription, tissue composition and clonal change provide complementary evidence
 
@@ -72,11 +88,9 @@ Using an independent measurement, the [ICI atlas analysis](runs/20261227_rerun_t
 
 Immune hubs, tertiary lymphoid structures and helper-cell niches have been described in other tissues [4,5,7]. Spatial clustering identified CXCL9 myeloid neighbourhoods enriched for CXCL13 CD4 or exhausted CD8 features, mostly outside B-cell aggregates. Their closest reference module differed by tumour type. In TNBC, melanoma and RCC the CM03 cosines were only 0.308, 0.345 and 0.218. The [200 µm autocorrelation analysis](runs/20261227_ici_triad_grid_autocorr_v1.md) and [external paired study](runs/20261226_ici_triad_external_validation_v1.md) supported individual associations without confirming a unified three-cell structure. These measurements provide context for CM03 but cannot validate its cellular identity.
 
-### Pretreatment TNBC tissue addresses chemotherapy response
-
-The 44 TNBC specimens were collected before neoadjuvant chemotherapy [13]. In the 25 patients with pathological complete response (pCR), inflammatory CN08 had a median fraction of 5.95%, compared with 3.37% in 19 patients with residual disease (RD). Perivascular CN03 showed the reverse ordering (13.84% versus 15.55%). Permutation P values after adjustment for depth and malignant fraction were 0.0390 and 0.0362. Both BH q values were 0.156. Across five specifications of CN08, including a compositional transform, q ranged from 0.156 to 0.328. Repeated specifications reuse the same patients. This analysis revisits a published chemotherapy cohort and cannot validate an ICI association.
-
 ### The ICI survival estimate depends on cohort composition
+
+In four ICI cohorts (107 responders, 337 non-responders), CM06 had the largest negative response contrast (g = −0.307, model q = 0.082). CM07 showed a smaller contrast (−0.234, q = 0.123). None of the 13 response contrasts met model q < 0.05. Estimated I² was zero for both scores, with only four cohorts available. CM06 survival estimates varied across cohorts (pooled HR = 1.158, I² = 65%). These data do not establish a vascular mechanism of ICI resistance.
 
 CM03 was the only score with model q < 0.05 in the mixed survival analysis (487 patients, 321 events, three OS cohorts and one progression-free survival cohort). The combined HR was 0.838 (model q = 0.024). Restriction to OS yielded HR = 0.835 (460 patients, 300 events, model q = 0.028). IMvigor210 contributed 73% of the full survival weight and 66% of the CM06 response weight. Excluding it yielded CM03 HR = 0.864 (model interval 0.649–1.151) and CM06 g = −0.206 (−0.588 to 0.176). Excluding Rose2021 also weakened CM03 evidence (model q = 0.201).
 
