@@ -1,6 +1,6 @@
 # Inflammatory, vascular and stromal signatures in human tumours across tissue and clinical cohorts
 
-**Exploratory research article** · [中文证据核查](VALIDATION.zh-CN.md) · [All 13 signatures](assets/publication/atlas31_abc/overview.png) · [Analysis protocol](docs/EXPLORATORY_FULL_RERUN_ABC_PROTOCOL_20261227.md)
+**Exploratory research article** · [中文证据核查](VALIDATION.zh-CN.md) · [All 13 signatures](assets/publication/atlas31_abc/overview.png) · [Analysis protocol](docs/EXPLORATORY_FULL_RERUN_ABC_PROTOCOL_20261227.md) · [Figure sources](assets/publication/atlas31_article/README.md)
 
 ## Abstract
 
@@ -16,13 +16,19 @@ Existing examples make these alternatives clinically important. Macrophage polar
 
 ### Thirteen reference modules provide a common comparison set
 
-[Atlas31 L4 v1.4](releases/atlas31_L4_v1.4/README.md) contains 2,375,295 cells in 159 clusters. The main annotation filter retained 136 clusters and 2,333,627 cells. We used the 13 cluster-level modules throughout. The [original audit](runs/20261223_atlas31_v14_cluster13.md) retained CM01, CM05, CM09 and CM10 under all four criteria. CM03, CM06 and CM07 were classified as coverage artefacts by the original absolute correlation threshold of 0.4. CM04 and CM08 were sensitive to initialisation. We retained these candidates in an explicitly exploratory screen. A bulk association can arise even when the original module is unstable.
+[Atlas31 L4 v1.4](releases/atlas31_L4_v1.4/README.md) contains 2,375,295 cells in 159 clusters. The main annotation filter retained 136 clusters and 2,333,627 cells.
+
+[![Lineages in Atlas31 L4 v1.4](assets/publication/atlas31_article/fig1.png)](assets/publication/atlas31_article/fig1.png)
+
+**Figure 1. Lineages in Atlas31 L4 v1.4**　Bars count all cells before filtering. Cluster counts refer to the same release. The number of eligible cells decreases with each pair-specific requirement.
+
+We used the 13 cluster-level modules throughout. The [original audit](runs/20261223_atlas31_v14_cluster13.md) retained CM01, CM05, CM09 and CM10 under all four criteria. CM03, CM06 and CM07 were classified as coverage artefacts by the original absolute correlation threshold of 0.4. CM04 and CM08 were sensitive to initialisation. We retained these candidates in an explicitly exploratory screen. A bulk association can arise even when the original module is unstable.
 
 Across up to 860 sampling units from 53 sources, 48 of 104 partial correlations passed within-source permutation testing with Benjamini–Hochberg (BH) q < 0.05. We organised the results after inspection into three themes. They are neither mutually exclusive patient classes nor an inferred optimum of three clusters.
 
-![All 13 reference modules and outcome estimates](assets/publication/atlas31_abc/overview.png)
+[![Malignant programmes across 13 candidates](assets/publication/atlas31_article/fig2.png)](assets/publication/atlas31_article/fig2.png)
 
-**Figure 1. From reference activity to clinical associations.** A, partial rank correlations for eight malignant programmes. B, cancer-stratified hazard ratios (HR) per standard deviation of each bulk score before covariate adjustment. C, descriptive ICI estimates centred at the null (HR minus one and responder minus non-responder Hedges g). Asterisks refer only to permutation families in A and B. Colour scales differ. [Underlying tables](runs/snapshots/20261227_rerun_trackC_atlas31_liana_bulk_v1/)
+**Figure 2. Malignant programmes across 13 candidates**　Each entry is a partial rank correlation. Blue indicates inverse associations and orange indicates positive associations. Stars mark permutation q < 0.05 across 104 tests. The left column records the original quality assessment.
 
 ### Myeloid and stromal signatures track adverse outcomes across TCGA endpoints
 
@@ -38,11 +44,19 @@ Across 9,164 scored TCGA patients, endpoint eligibility differed. CM08 and CM04 
 
 **Table 1. TCGA outcomes.** Each displayed HR had permutation q = 0.013 within its endpoint. The six estimates reached the same permutation floor. Age and pan-immune adjusted HRs were 1.290, 1.238 and 1.348 for CM08 and 1.168, 1.124 and 1.196 for CM04. These adjusted estimates are descriptive. The same patients contribute to multiple endpoints. Stage, tumour purity and the independent contributions of the two scores remain unresolved.
 
+[![TCGA survival and progression](assets/publication/atlas31_article/fig3.png)](assets/publication/atlas31_article/fig3.png)
+
+**Figure 3. TCGA survival and progression**　Dots show cancer-stratified hazard ratios per standard deviation before age and immune adjustment. Lines show descriptive 95% intervals. Each coloured tick on the right represents one cancer type with HR > 1, regardless of its individual significance.
+
 ### Vascular signatures have clear spatial counterparts and uncertain response associations
 
 CM06 (tip endothelial cells and pericytes) correlated inversely with malignant TNF, MHC and interferon programmes (ρ = −0.190, −0.108 and −0.090). CM07 (venous endothelium) shared weaker inverse MHC and interferon associations (−0.093 and −0.080). Its TNF association was inconclusive (−0.034, q = 0.451). CM07 also correlated inversely with hypoxia (−0.241).
 
 In 6,531,369 quality-filtered Xenium cells, CM06 matched a melanoma pericyte–tip endothelial neighbourhood (cosine 0.824). In TNBC the perivascular CN03 matched CM06 and CM07 almost equally (0.664 and 0.648). CM07 matched endothelial–fibroblast neighbourhoods in melanoma and renal cell carcinoma (RCC, 0.917 and 0.874). [Full comparisons for selected neighbourhoods](assets/publication/atlas31_abc/spatial.tsv)
+
+[![Tissue neighbourhoods and reference modules](assets/publication/atlas31_article/fig4.png)](assets/publication/atlas31_article/fig4.png)
+
+**Figure 4. Tissue neighbourhoods and reference modules**　The eight selected neighbourhoods are compared by cosine similarity after excluding epithelial dimensions. Darker cells indicate more similar composition. The final column identifies the highest match among all 13 modules.
 
 In four ICI cohorts (107 responders, 337 non-responders), CM06 had the largest negative response contrast (g = −0.307, model q = 0.082). CM07 showed a smaller contrast (−0.234, q = 0.123). None of the 13 response contrasts met model q < 0.05. Estimated I² was zero for both scores, with only four cohorts available. CM06 survival estimates varied across cohorts (pooled HR = 1.158, I² = 65%). These data do not establish a vascular mechanism of ICI resistance.
 
@@ -51,6 +65,10 @@ In four ICI cohorts (107 responders, 337 non-responders), CM06 had the largest n
 CM03, a multilineage interferon-stimulated gene (ISG) module containing plasmacytoid dendritic cell features, correlated with malignant interferon (ρ = 0.413, 46/52 sources in the same direction) and MHC programmes (ρ = 0.236). Its 30-gene score draws on eight lineages, with only two genes assigned to dendritic cells. We cannot infer plasmacytoid dendritic cell abundance from this score.
 
 Using an independent measurement, the [ICI atlas analysis](runs/20261227_rerun_trackA_ici_clinical_tcr_v1.md) associated changes in the fraction of tumour CD8 cells belonging to expanded clones with changes in a CXCL9 myeloid programme (71 patients, five sources, ρ = 0.474, permutation q = 0.0105). The GZMK-associated minus terminal exhaustion interaction had concordant signs for imaging and pathological outcomes but q = 0.220 and 0.080, respectively. A [stricter clonal analysis](runs/20261227_ici_clonal_multisource_closeout_v1.md) could not evaluate the imaging endpoint and did not support the pathological association. Coordinated change therefore remains distinct from clinical response.
+
+[![Changes in tumour CD8 clonal expansion](assets/publication/atlas31_article/fig5.png)](assets/publication/atlas31_article/fig5.png)
+
+**Figure 5. Changes in tumour CD8 clonal expansion**　The seven comparisons shown belong to a family of 21 tests. The source-centred correlation for the CXCL9 myeloid programme uses 71 patients. The other six estimates use 103 each.
 
 Immune hubs, tertiary lymphoid structures and helper-cell niches have been described in other tissues [4,5,7]. Spatial clustering identified CXCL9 myeloid neighbourhoods enriched for CXCL13 CD4 or exhausted CD8 features, mostly outside B-cell aggregates. Their closest reference module differed by tumour type. In TNBC, melanoma and RCC the CM03 cosines were only 0.308, 0.345 and 0.218. The [200 µm autocorrelation analysis](runs/20261227_ici_triad_grid_autocorr_v1.md) and [external paired study](runs/20261226_ici_triad_external_validation_v1.md) supported individual associations without confirming a unified three-cell structure. These measurements provide context for CM03 but cannot validate its cellular identity.
 
@@ -62,9 +80,11 @@ The 44 TNBC specimens were collected before neoadjuvant chemotherapy [13]. In th
 
 CM03 was the only score with model q < 0.05 in the mixed survival analysis (487 patients, 321 events, three OS cohorts and one progression-free survival cohort). The combined HR was 0.838 (model q = 0.024). Restriction to OS yielded HR = 0.835 (460 patients, 300 events, model q = 0.028). IMvigor210 contributed 73% of the full survival weight and 66% of the CM06 response weight. Excluding it yielded CM03 HR = 0.864 (model interval 0.649–1.151) and CM06 g = −0.206 (−0.588 to 0.176). Excluding Rose2021 also weakened CM03 evidence (model q = 0.201).
 
-![Influence of individual ICI cohorts](assets/publication/atlas31_abc/influence.png)
+[![Influence of individual ICI cohorts](assets/publication/atlas31_article/fig6.png)](assets/publication/atlas31_article/fig6.png)
 
-**Figure 2. Cohort sensitivity.** Points and normal-reference intervals summarise random-effects models. Each row removes one source from the corresponding four-cohort analysis. All model probabilities are descriptive. [All 130 estimates](assets/publication/atlas31_abc/sensitivity.tsv)
+**Figure 6. Influence of individual ICI cohorts**　Filled points show the complete analysis. Open points omit the indicated cohort. Lines are descriptive 95% intervals. The two panels use different endpoints and different sets of four cohorts.
+
+[All 130 estimates](assets/publication/atlas31_abc/sensitivity.tsv)
 
 ## Discussion
 
