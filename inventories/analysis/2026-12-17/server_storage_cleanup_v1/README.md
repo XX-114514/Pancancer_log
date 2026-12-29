@@ -281,3 +281,62 @@
 | 其余 | 小目录 | 约 80 | 未逐个核对 | 最后处理 |
 
 批次 1 释放：/data4 约 200 GB，/data1 约 134 GB。按 2.6 MB/s 约需 36 小时，期间本机要保持开机联网。R2 桶中 9.5 GB 里有 8.8 GB 是 2026-12-17 的 GEO 中转文件；如果确认不再需要并清掉，周转空间变大，预计能明显加快。
+
+### 批次 1 执行结果（2026-12-27 21:01 至 12-29 18:54，AEDT，用户指示“归档并删除”）
+
+25 项全部归档、核对，并删除了服务器副本，没有问题项。共 296,684 个文件，331.9 GB，压缩成 3,331 块、278.3 GB，在 Drive 的 `PanCancer_archive/pre_nov_batch1/` 下，目录层级与原来一致。每项另有 `files.tsv.gz`（逐文件大小、时间、权限、md5）、`parts.tsv` 和 `DONE`。
+
+**每一项删除前的条件**：打包时和独立重读的 md5 一致；Drive 上每一块的 md5 与服务器清单一致；源目录的大小、时间、权限与清单一致；没有进程在用。删除后原位置留 `<目录名>.ARCHIVED_TO_DRIVE.txt`，写明 Drive 位置和恢复方法；`annotation_rebuild` 的零散内容（含它的 `.git`）合成一项，说明文件是 `_rest.ARCHIVED_TO_DRIVE.txt`。
+
+| 目录 | 文件数 | GB | 块数 |
+|---|---:|---:|---:|
+| `Project_v5/runs/20261026_full_archive_projection_v1` | 2528 | 5.42 | 65 |
+| `Project_v5/runs/20261027_TME_full_native_evidence_v1` | 192 | 1.53 | 18 |
+| `Project_v5/runs/20261028_TME_all_lineage_hierarchy_v1` | 1739 | 2.05 | 23 |
+| `Project_v5/runs/20261029_CM02_original9_UMAP_compare_v1` | 294 | 9.25 | 60 |
+| `Project_v5/runs/20261029_TME_standard_HVG_PCA_Harmony_v1` | 160 | 1.14 | 13 |
+| `Project_v5/runs/20261029_TME_standard_Harmony_graph_UMAP_v2` | 25 | 1.81 | 17 |
+| `Project_v5/runs/20261030_CM02_original9_identity_resolution_v1` | 112 | 2.62 | 7 |
+| `Project_v5/runs/20261030_CM02_original9_scvi_graph_writable_v1` | 80 | 1.41 | 14 |
+| `Project_v5/runs/20261030_TME_native_UCell_newscope_full_v2` | 145 | 1.91 | 15 |
+| `Project_v5/runs/20261030_TME_raw_PCA_graph_UMAP_v1` | 25 | 1.76 | 16 |
+| `Project_v5/runs/20261030_TME_scVI_graph_UMAP_v3` | 25 | 1.71 | 16 |
+| `Project_v5/runs/20261012_public_preprocessed_zarr_v2` | 48683 | 41.67 | 488 |
+| `Project_v3/runs/20260818_pancancer_5M_merge_prep` | 82360 | 108.17 | 1023 |
+| `Project_v3/annotation_rebuild/_rest` | 26872 | 19.68 | 209 |
+| `Project_v3/annotation_rebuild/20260923_core_anndata_zarr_v1` | 119547 | 81.51 | 870 |
+| `Project_v3/annotation_rebuild/20260922_fullgene_v2` | 247 | 21.24 | 234 |
+| `Project_v3/annotation_rebuild/20260925_l1_lineage_rebuild_design_v1` | 1018 | 5.27 | 62 |
+| `Project_v3/annotation_rebuild/20261005_identity_closure_v1` | 8284 | 5.49 | 47 |
+| `Project_v3/annotation_rebuild/20261010_uniform_expression_annotation_v1` | 711 | 4.81 | 57 |
+| `Project_v3/annotation_rebuild/20261007_p3_native_input_preflight_v1` | 111 | 3.67 | 3 |
+| `Project_v3/annotation_rebuild/20261010_expression_annotation_downstream_v1` | 2849 | 3.16 | 29 |
+| `Project_v3/annotation_rebuild/20261007_p3_native_source_bridge_gap_extension_v1` | 44 | 2.03 | 2 |
+| `Project_v3/annotation_rebuild/20261009_GSE299623_fresh_target_reconstruction_v4` | 106 | 1.70 | 20 |
+| `Project_v3/annotation_rebuild/20260922_identity_expression_v1` | 462 | 1.49 | 16 |
+| `Project_v3/annotation_rebuild/20260923_annotation_master_v1` | 65 | 1.41 | 7 |
+
+**完成后的独立核对（12-29）**：
+
+- 重新列出 Drive 上全部 3,331 块，与服务器清单逐块比对 md5，全部一致；25 项的三个清单文件都在。
+- 整目录恢复 1 项（`20260923_annotation_master_v1`）：74 个条目（文件和目录）全部与清单一致。其余 24 项没有做整目录恢复。
+
+**存储现状（12-29 19:00）**：
+
+| | 归档前（12-27） | 现在 |
+|---|---:|---:|
+| /data4 组配额已用（共 2048 GB） | 1560 GB | **1397 GB** |
+| /data1 整盘剩余 | 162 GB | **295 GB** |
+| Drive 剩余（共 5 TB） | 4.56 TB | 4.28 TB |
+
+配额少降的部分有两个来源：同组另一位成员在 12-27 之后新写入约 20 GB；`20260923_core_anndata_zarr_v1` 内有约 15 GB 是硬链接，归档时按完整文件保存，删除时只释放一份。
+
+**已知影响**：
+
+- `20261030_CM02_original9_scvi_direct_v1` 和 `20261030_CM02_original9_scvi_reload_recovery_v1` 的 `common` 链接指向已归档的 `20261029_CM02_original9_UMAP_compare_v1`，现在是断链；需要时先从 Drive 恢复。
+- `annotation_rebuild` 只保留 `20261105_v7_literature_guided_reannotation_v1` 和 `20261105_v7_panel_repair_v1`。
+- 引用扫描发现不了运行时拼接的路径。如果有脚本报这些目录不存在，先看原位置的说明文件。
+
+**过程中的问题**：5M 目录的逐文件清单有 16.6 MB，ssh 单流只有约 16–50 KB/s，取清单超时后反复重试；改为压缩传输加 md5 核对后通过，数据没有重传。其余延误来自本机合盖睡眠，醒来后自动续传。
+
+**还没有处理**：批次 2（相关的挂起作业是否作废，待用户确认）、批次 3（只备份）、约 80 GB 小目录；R2 中 8.8 GB 旧中转文件是否清理；试点目录 `20261024_full_source_local_native_marker_evidence_v1`（2.1 GB）已在 Drive，服务器副本仍保留。

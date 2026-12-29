@@ -20,3 +20,5 @@
   - 路线二（GB 级，或回传也慢）：走 R2 中转，服务器端配置在 `${PANCANCER_ROOT}/migration_tools/wehi_migration/config.sh`，用法见本机（不在本仓库）的 drive_relay 脚本里的服务器侧片段。R2 凭据只由用户本人交互输入，不要复制到第三台机器，也不要写进对话。
   - 别把文件先下到 `$TMPDIR` 再在沙箱外 `scp`：沙箱内外的 `$TMPDIR` 不是同一个目录，文件会「找不到」。用会话的 scratchpad 目录。
   - 状态：现行。失效条件：服务器换到不经代理的出口网络。
+- **G-61 目录或文件“不见了”时，先看原位置有没有 `<名字>.ARCHIVED_TO_DRIVE.txt`（或上级目录里的 `_rest.ARCHIVED_TO_DRIVE.txt`），不要直接重建或重新下载**。11 月前的旧数据正在分批归档到用户的 Google Drive，核对后删除服务器副本；说明文件写明 Drive 位置和恢复方法，逐文件 md5 清单在 `${PANCANCER_ROOT}/drive_archive_state/<job>/files.tsv`，这个目录不要删。原因：2026-12-29 批次 1 归档了 25 个目录（332 GB），包括 `annotation_rebuild` 的大部分和 5M 合并准备。检查方法：`ls <原路径>*ARCHIVED_TO_DRIVE.txt`。→ `inventories/analysis/2026-12-17/server_storage_cleanup_v1/README.md`
+  - 状态：现行。失效条件：归档目录全部恢复，或确认不再需要。
