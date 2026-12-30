@@ -4,7 +4,11 @@ R=Path(sys.argv[1])
 u=pd.read_table('tissue_private.tsv',dtype=str,keep_default_na=False).set_index('unit')
 print(u.groupby('patient').source.nunique().max(),u.patient_id_rule.value_counts(),u.site.value_counts(),u.detail.value_counts().head(8))
 print('multiple primary untreated specimens per source/patient/cancer', (u[(u.site=='primary_organ_site')&(u.treatment=='untreated_or_pretreatment')].groupby(['source','patient','oncotree']).size()>1).sum())
-print(pd.read_table('coverage.tsv').query("view=='core' and floor==5").to_string(index=False))
+s=pd.read_table("coverage.tsv")
+print(s[(s.view=="core")&(s.floor==5)].to_string(index=False))
+flag=u.detail.str.contains("癌旁|瘤旁|正常|非肿瘤|邻近|相邻|非癌|旁癌|非瘤|uninvolved|nonmalignant|healthy",case=False)
+print("additional review",flag.sum(),u.detail[flag].value_counts().head(20))
+print("Chinese or English tumour", (u.detail.str.contains("肿瘤|癌|tumou?r|carcinoma",case=False)&~flag).sum())
 I=R/'atlas31_identity_20261220/v1'
 B=R/'atlas31_v14_downstream_20261222/comm'
 ref={r[1]:int(r[0].split(':')[-1]) for r in csv.reader(gzip.open(I/'ref.tsv.gz','rt'),delimiter='\t')}
