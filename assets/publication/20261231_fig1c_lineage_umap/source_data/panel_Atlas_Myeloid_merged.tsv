@@ -1,0 +1,39 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	05_Myeloid	Dendritic cells	cDC1	DC_cDC1_CLEC9A	DC_7	DC_01_cDC1_CLEC9A	1	CLEC9A	True	0.829	0.033	5133	594	630	64	yes	DC	#8FB3FF	5133
+Atlas	05_Myeloid	Dendritic cells	cDC1Like	DC_cDC1Like_MKI67	DC_11	DC_02_cDC1Like_MKI67	2	MKI67	False	0.66	0.018	571	245	72	60	yes	DC	#905179	571
+Atlas	05_Myeloid	Dendritic cells	CD1Cprog	DC_CD1Cprog_FCN1	DC_3	DC_03_CD1Cprog_FCN1	3	FCN1	False	0.455	0.084	3814	540	206	63	yes	DC	#83D299	3814
+Atlas	05_Myeloid	Dendritic cells	Inflammatory	DC_Inflammatory_EREG	DC_1	DC_04_Inflammatory_EREG	4	EREG	False	0.483	0.103	6408	528	748	64	yes	DC	#7B51B0	6408
+Atlas	05_Myeloid	Dendritic cells	C1Qhigh	DC_C1Qhigh_C1QC	DC_2	DC_05_C1Qhigh_C1QC	5	C1QC	False	0.7	0.21	7030	610	451	63	yes	DC	#E9B886	7030
+Atlas	05_Myeloid	Dendritic cells	ISG	DC_ISG_CXCL10	DC_5	DC_06_ISG_CXCL10	6	CXCL10	False	0.49	0.061	3413	512	237	63	yes	DC	#A34A45	3413
+Atlas	05_Myeloid	Dendritic cells	Stress	DC_Stress_BAG3	DC_0	DC_07_Stress_BAG3	7	BAG3	False	0.396	0.188	3704	472	259	64	yes	DC	#0498B8	3704
+Atlas	05_Myeloid	Dendritic cells	LCLike	DC_LCLike_CD207	DC_6	DC_08_LCLike_CD207	8	CD207	False	0.878	0.106	2423	232	123	51	yes	DC	#DBB7CD	2423
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_CCL19	DC_8	DC_09_mregLike_CCL19	9	CCL19	True	0.62	0.022	4922	545	542	62	yes	DC	#3A7056	4922
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_IL2RA	DC_12	DC_10_mregLike_IL2RA	10	IL2RA	False	0.349	0.039	1693	350	150	63	yes	DC	#7B7428	1693
+Atlas	05_Myeloid	Dendritic cells	ASDCLike	DC_ASDCLike_SIGLEC6	DC_10	DC_11_ASDCLike_SIGLEC6	11	SIGLEC6	False	0.339	0.018	1041	322	52	60	yes	DC	#CD7532	1041
+Atlas	05_Myeloid	Dendritic cells	pDC	DC_pDC_LILRA4	DC_9	DC_12_pDC_LILRA4	12	LILRA4	True	0.875	0.04	11277	513	627	62	yes	DC	#F4699B	11277
+Atlas	05_Myeloid	Monocytes	Classical	MonoMac_ClassicalMono_FCN1	MonoMac_8	Mo_01_Classical_FCN1	15	FCN1	False	0.87	0.209	47337	831	3314	66	yes	MonoMac	#928C6C	47337
+Atlas	05_Myeloid	Monocytes	Nonclassical	MonoMac_NonclassicalMono_CDKN1C	MonoMac_9	Mo_02_Nonclassical_FCGR3A	16	FCGR3A	True	0.884	0.711	15449	667	884	63	WEAK	MonoMac	#24D2FB	15449
+Atlas	05_Myeloid	Monocytes	MonoLike	MonoMac_MonoLike_THBS1	MonoMac_0	Mo_03_MonoLike_THBS1	17	THBS1	False	0.539	0.201	26022	683	1907	64	yes	MonoMac	#3A82C7	26022
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_FOLR2	MonoMac_10	Mph_01_ResidentLike_FOLR2	19	FOLR2	False	0.842	0.32	25138	666	907	64	yes	MonoMac	#F2B0B1	25138
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_CCL13	MonoMac_14	Mph_02_ResidentLike_CCL13	20	CCL13	False	0.309	0.071	14053	509	256	63	yes	MonoMac	#95CAD1	14053
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_LPL	MonoMac_4	Mph_03_LAMLike_LPL	21	LPL	False	0.383	0.147	26406	716	1631	65	yes	MonoMac	#B82F68	26406
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_CHIT1	MonoMac_15	Mph_04_LAMLike_CHIT1	22	CHIT1	False	0.208	0.036	26622	720	1527	65	yes	MonoMac	#FEB15A	26622
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_SPP1	MonoMac_12	Mph_05_SPP1	23	SPP1	False	0.848	0.517	26430	667	2210	65	yes	MonoMac	#07717A	26430
+Atlas	05_Myeloid	Macrophages	SPP1Like	MonoMac_SPP1MacLike_HILPDA	MonoMac_3	Mph_06_SPP1Like_HILPDA	24	HILPDA	False	0.329	0.063	21660	542	1658	65	yes	MonoMac	#888104	21660
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL9	MonoMac_1	Mph_07_CXCL9	25	CXCL9	False	0.746	0.099	11341	590	508	64	yes	MonoMac	#A36306	11341
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_IFIT1	MonoMac_11	Mph_08_IFIT1	26	IFIT1	False	0.781	0.129	17103	621	618	65	yes	MonoMac	#905558	17103
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL5	MonoMac_2	Mph_09_CXCL5	27	CXCL5	False	0.453	0.051	14186	530	813	64	yes	MonoMac	#C5BBEB	14186
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CD1C	MonoMac_6	Mph_10_CD1C	28	CD1C	False	0.26	0.037	8042	556	408	63	yes	MonoMac	#518D2B	8042
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CX3CR1	MonoMac_18	Mph_11_CX3CR1	29	CX3CR1	False	0.495	0.132	28185	569	1102	65	yes	MonoMac	#B0402A	28185
+Atlas	05_Myeloid	Macrophages	MicrogliaLike	MonoMac_MicrogliaLike_CX3CR1	MonoMac_17	Mph_12_MicrogliaLike_CX3CR1	30	CX3CR1	False	0.501	0.132	27722	685	723	65	yes	MonoMac	#7ED579	27722
+Atlas	05_Myeloid	Macrophages	AlveolarLike	MonoMac_AlveolarMacLike_CES1	MonoMac_16	Mph_13_AlveolarLike_CES1	31	CES1	False	0.508	0.055	13568	308	3033	60	yes	MonoMac	#C0C776	13568
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_GINS2	MonoMac_21	Mph_14_Cycling_GINS2	32	GINS2	False	0.568	0.018	15327	676	949	64	yes	MonoMac	#237441	15327
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_PCLAF	MonoMac_20	Mph_15_Cycling_PCLAF	33	PCLAF	False	0.364	0.075	4292	507	920	62	yes	MonoMac	#FCA6DC	4292
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_CDC20	MonoMac_19	Mph_16_Cycling_CDC20	34	CDC20	False	0.736	0.02	10828	652	793	65	yes	MonoMac	#715D87	10828
+Atlas	05_Myeloid	Other mono/mac	IEG	MonoMac_IEG_NR4A3	MonoMac_5	MoMac_01_IEG_NR4A3	40	NR4A3	False	0.782	0.365	30228	646	2011	64	yes	MonoMac	#B374C4	30228
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_CLEC5A	MonoMac_7	MoMac_02_CLEC5A	41	CLEC5A	False	0.685	0.276	9586	545	701	64	yes	MonoMac	#F76B78	9586
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_SERPINB2	MonoMac_13	MoMac_03_SERPINB2	42	SERPINB2	False	0.16	0.034	14614	595	1858	65	yes	MonoMac	#4DD6C0	14614
+Atlas	05_Myeloid	Neutrophils	unspecified	Gran_Neutrophil_S100A12	Gran_4	Neu_01_FCGR3B	45	FCGR3B	True	0.877	0.241	17106	242	3410	48	yes	Gran	#A3CAB5	17106
+Atlas	05_Myeloid	Neutrophils	NeutrophilLike	Gran_NeutrophilLike_PI3	Gran_5	Neu_02_NeutrophilLike_PI3	46	PI3	False	0.27	0.036	24626	352	6357	61	yes	Gran	#BE7C4C	24626
+Atlas	05_Myeloid	Mast cells	unspecified	Gran_Mast_CTSG;Gran_Mast_FBLN2	Gran_0;Gran_1	Mast_01_TPSAB1	47	TPSAB1	True	0.985	0.026	32384	604	3654	61	yes	Gran	#3D60C1	32384
+Atlas	05_Myeloid	Mast cells	Cycling	Gran_Mast_MKI67	Gran_2	Mast_02_Cycling_MKI67	48	MKI67	False	0.308	0.004	1021	232	147	55	yes	Gran	#C06080	1021

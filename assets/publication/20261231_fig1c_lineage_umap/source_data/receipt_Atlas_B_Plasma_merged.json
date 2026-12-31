@@ -1,0 +1,21 @@
+{
+ "panel": "B_Plasma_merged",
+ "cohort": "Atlas",
+ "lineage": "03_B_Plasma",
+ "embedding": "coords/atlas_B_Plasma.tsv.gz",
+ "embedding_sha256": "02c1adc64dc0e8860d2e17bc16775e829e3158eeeef89fc4ba0a64d498f542f6",
+ "stored_cells": 303366,
+ "cells_plotted": 303366,
+ "cells_in_release": 303366,
+ "states": 16,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 2111,
+ "point_size_pt2": 0.177,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

@@ -1,0 +1,21 @@
+{
+ "panel": "Myeloid_merged",
+ "cohort": "Atlas",
+ "lineage": "05_Myeloid",
+ "embedding": "coords/atlas_Myeloid.tsv.gz",
+ "embedding_sha256": "594bd30b3d78ee8172bc73b7be6ef52f5944d5c3334413e74b76cd1061e140b2",
+ "stored_cells": 560705,
+ "cells_plotted": 560705,
+ "cells_in_release": 560705,
+ "states": 38,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 571,
+ "point_size_pt2": 0.221,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

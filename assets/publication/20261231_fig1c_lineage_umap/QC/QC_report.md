@@ -2,6 +2,7 @@
 
 ## Scope
 - Atlas: the 10 stored group UMAPs, one figure each, filed under the five lineages (user decision, 2026-12-31). They are separate embeddings, so distances between groups (e.g. CD4 T vs CD8 T) cannot be read.
+- Atlas merged versions (`*_merged_*`): one newly fitted UMAP each for T & NK, Myeloid, and B & Plasma, holding all admitted cells of the lineage. Endothelial and mesenchymal cells are one group each, so they need no merged version.
 - ICI: the 5 stored lineage UMAPs, plus a second T & NK version (`T_NK_matched_*`) for comparison. Its UMAP was newly fitted in the latent in which the released T/NK labels were called.
 - The 15 stored UMAPs were not refitted, rotated, rescaled or edited. No reclustering. Released labels are only grouped for display.
 
@@ -28,6 +29,9 @@ Full paths and SHA256 of each coordinate file are in `source_data/receipt_*.json
 | Atlas MonoMac | 22 | 149,806 | 434,139 | 0.56 (0.06) |
 | Atlas DC | 12 | 51,429 | 51,429 | 0.85 (0.12) |
 | Atlas Gran | 4 | 75,137 | 75,137 | 0.98 (0.35) |
+| Atlas B & Plasma, merged | 16 | 303,366 | 303,366 | 0.68 (0.09) |
+| Atlas T & NK, merged | 46 | 1,165,370 | 1,165,370 | 0.45 (0.03) |
+| Atlas Myeloid, merged | 38 | 560,705 | 560,705 | 0.58 (0.04) |
 | ICI Endothelial | 6 | 25,589 | 25,589 | 0.74 (0.27) |
 | ICI Mesenchymal | 7 | 47,427 | 47,427 | 0.78 (0.24) |
 | ICI B & Plasma | 9 | 211,625 | 390,524 | 0.80 (0.27) |
@@ -55,7 +59,7 @@ Full paths and SHA256 of each coordinate file are in `source_data/receipt_*.json
 - ICI T/NK clusters are grouped by the phenotype written in the release rationale. `CD8T_27_Minor_CD8A` pools four tiny clusters (264 cells).
 
 ## Checks on the written files
-All 16 panels pass 12 checks read from the SVG, PDF and PNG files (`source_data/output_checks.tsv`): legend names and numbers, colours present in the legend, every number on the UMAP, unique numbers and colours, every state plotted, no overlapping or clipped numbers, title-free version, all files present, TrueType PDF text, 600 dpi. Shared states have the same name, number and colour in both cohorts.
+All 19 panels pass 12 checks read from the SVG, PDF and PNG files (`source_data/output_checks.tsv`): legend names and numbers, colours present in the legend, every number on the UMAP, unique numbers and colours, every state plotted, no overlapping or clipped numbers, title-free version, all files present, TrueType PDF text, 600 dpi. Shared states have the same name, number and colour in both cohorts.
 
 ## Drawing
 - Square window with equal units on both axes; random draw order, seed 20261231. States with fewer than 500 plotted cells are drawn last so they stay visible. Point size depends on cell number (0.12-1.2 pt²), alpha 0.85.
@@ -70,5 +74,10 @@ All 16 panels pass 12 checks read from the SVG, PDF and PNG files (`source_data/
 - Side-by-side view: `ICI/04_T_NK/T_NK_comparison.png` (raster only; the numbers in its headings are the same-state neighbour shares).
 - The two versions use different cell subsamples, so the comparison is between maps, not between identical cells.
 
-## Not used here
-Merged-lineage fits for Atlas T/NK, Myeloid and B & Plasma are finished but have not been drawn or reviewed.
+## Atlas merged lineages
+- Input: compartment-level Harmony, 35 dims. No subsampling: every admitted cell is fitted and plotted.
+- UMAP: Euclidean, k 30, min_dist 0.3, spread 1, spectral init, seed 20261231, umap-learn 0.6.0. One seed was run. Method: `scripts/01_fit_umap.py`.
+- The labels were called inside each group, not in this compartment-level space. Fine states therefore mix more than on the group maps (T & NK 0.45, against 0.55-0.85 on the three group maps). Use the group maps to show fine states and the merged maps to show how the groups relate.
+- Share of the 15 nearest neighbours from the same group: B 1.00, Plasma 1.00; CD4T 0.92, CD8T 0.92, NKILC 0.91; DC 0.95, Gran 1.00, MonoMac 0.99.
+- Numbers and colours are those of the group maps. Colours were chosen mainly to differ within a group map, so some pairs are close on the merged maps (smallest CIELAB distance 12 for T & NK: 9 and 33; 15 for Myeloid: 11 and 25; 17 for B & Plasma: 13 and 21). Read states by number.
+- Panels with more than 24 states use a 78 mm map instead of 58 mm and a three-column legend.

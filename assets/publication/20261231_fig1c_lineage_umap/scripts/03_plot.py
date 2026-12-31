@@ -1,5 +1,5 @@
 """usage: 03_plot.py ROOT adj | 03_plot.py ROOT plot PANEL | 03_plot.py ROOT list
-Stored lineage UMAP coordinates are plotted as they are: no refit, rotation, rescaling or moving of cells."""
+UMAP coordinates are plotted as they are stored or fitted (01_fit_umap.py, for *_matched and *_merged): no rotation, rescaling or moving of cells."""
 import os, sys, json, hashlib
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -14,11 +14,13 @@ A = R/'atlas31_v14_figdata_20261223/out'; MM, SEED, DPI = 1/25.4, 20261231, 600
 PAN = {k: ('Atlas', *v) for k, v in dict(EC=('01_Endothelial', 'Endothelial cells'), FibMural=('02_Mesenchymal', 'Mesenchymal cells'), B=('03_B_Plasma', 'B cells'), Plasma=('03_B_Plasma', 'Plasma cells'), CD4T=('04_T_NK', 'CD4$^+$ T cells'),
        CD8T=('04_T_NK', 'CD8$^+$ T cells'), NKILC=('04_T_NK', 'NK & ILC cells'), MonoMac=('05_Myeloid', 'Monocytes & macrophages'), DC=('05_Myeloid', 'Dendritic cells'), Gran=('05_Myeloid', 'Neutrophils & mast cells')).items()}
 PAN |= {k: ('ICI', *v) for k, v in dict(ICI_Endothelial=('01_Endothelial', 'Endothelial cells'), ICI_Mesenchymal=('02_Mesenchymal', 'Mesenchymal cells'), ICI_B_Plasma=('03_B_Plasma', 'B & Plasma cells'), ICI_T_NK=('04_T_NK', 'T & NK cells'), ICI_Myeloid=('05_Myeloid', 'Myeloid cells'), ICI_T_NK_matched=('04_T_NK', 'T & NK cells')).items()}
+PAN |= {f'{k}_merged': ('Atlas', *v) for k, v in dict(B_Plasma=('03_B_Plasma', 'B & Plasma cells'), T_NK=('04_T_NK', 'T & NK cells'), Myeloid=('05_Myeloid', 'Myeloid cells')).items()}     # one map per lineage, from 01_fit_umap.py
 HEAD = {'Endothelial cells': '#F3C9A5', 'Fibroblasts': '#BBD477', 'Mural cells': '#8FC1B5', 'Other stromal cells': '#D3D3CB', 'B cells': '#CFE8C6', 'Plasma cells': '#E5B8C6', 'CD4+ T cells': '#7CC4AC', 'Treg cells': '#C98F6B', 'CD8+ T cells': '#EE9A66',
         'MAIT cells': '#A9B8DD', 'Other T cells': '#D3D3CB', 'NK & ILC cells': '#EBD77F', 'Dendritic cells': '#7FA8CF', 'Monocytes': '#C39AD3', 'Macrophages': '#F2C9DD', 'Other mono/mac': '#D3D3CB', 'Other myeloid': '#D3D3CB', 'Neutrophils': '#DF8A80', 'Mast cells': '#A9C8D8'}
 def load(p):
-    T = pd.read_csv(W/'source_data/cell_state_mapping.tsv', sep='\t', keep_default_na=False); T = T[(T.panel == p.replace('_matched', '')) & (T.display_name != ('Mast_01_TPSAB1' if p.startswith('ICI') else ''))].sort_values('display_number')
-    if not p.startswith('ICI'): d = pd.read_csv(A/f'umap_{p}.tsv.gz', sep='\t', usecols=['cell_id', 'umap1', 'umap2', 'cluster_key']); src = A/f'umap_{p}.tsv.gz'
+    T = pd.read_csv(W/'source_data/cell_state_mapping.tsv', sep='\t', keep_default_na=False); T = T[((T.cohort == 'Atlas') & (T.major_lineage == PAN[p][1]) if p.endswith('_merged') else T.panel == p.replace('_matched', '')) & (T.display_name != ('Mast_01_TPSAB1' if p.startswith('ICI') else ''))].sort_values('display_number')
+    if p.endswith('_merged'): src = W/f'coords/atlas_{p[:-7]}.tsv.gz'; d = pd.read_csv(src, sep='\t')
+    elif not p.startswith('ICI'): d = pd.read_csv(A/f'umap_{p}.tsv.gz', sep='\t', usecols=['cell_id', 'umap1', 'umap2', 'cluster_key']); src = A/f'umap_{p}.tsv.gz'
     elif p.endswith('_matched'):     # 01_fit_umap.py: same released labels, UMAP of the latent in which they were called
         src = W/'coords/ici_T_NK.tsv.gz'; d = pd.read_csv(src, sep='\t')
     else:
@@ -40,7 +42,7 @@ import logging; logging.getLogger('matplotlib.font_manager').setLevel(logging.ER
 p = sys.argv[3]; co, lin, title = PAN[p]; T, d, n0, src = load(p); tag = p.replace('ICI_', ''); O = W/'Figure1C'/co/lin; O.mkdir(parents=True, exist_ok=True)
 col = dict(zip(T.display_number, T.hex_color)); xy = d[['umap1', 'umap2']].values; num = d.n.values; cnt = pd.Series(num).value_counts(); INK = '#1F1F1F'
 lo, hi = xy.min(0), xy.max(0); mid, half = (lo+hi)/2, (hi-lo).max()/2*1.04; L0 = mid-half     # square window, equal units on both axes
-AXW = 58.; ps = float(np.clip(.27*(150000/len(d))**.6, .12, 1.2)); perm = np.random.default_rng(SEED).permutation(len(d)); rare = np.isin(num[perm], cnt.index[cnt < 500]); order = np.r_[perm[~rare], perm[rare]]
+AXW = 58. if len(T) <= 24 else 78.; ps = float(np.clip(.27*(150000/len(d))**.6, .12, 1.2))*(AXW/58)**2; perm = np.random.default_rng(SEED).permutation(len(d)); rare = np.isin(num[perm], cnt.index[cnt < 500]); order = np.r_[perm[~rare], perm[rare]]
 # number positions: densest point of each state, then the nearest free dense point; leader line only if the state has no free spot
 B = 240; ed = [np.linspace(L0[k], L0[k]+2*half, B+1) for k in (0, 1)]; Hs = {n: gaussian_filter(np.histogram2d(*xy[num == n].T, bins=ed)[0], 4.5) for n in cnt.index}; tot = sum(Hs.values()); mmb = AXW/B; pos, line = {}, {}
 def box(q, n): w = 1.25*len(str(n))+.4; return (q[0]-w/2, q[0]+w/2, q[1]-1.0, q[1]+1.0)
@@ -74,7 +76,7 @@ def split(nc):
             if y+need > lim and C[-1]: C.append([]); y = 0
             y += ht(e, not C[-1]); C[-1].append(e)
         if len(C) <= nc: return C
-NC = 1 if len(T) <= 6 else 2; C = split(NC); LH = max(sum(ht(e, k == 0) for k, e in enumerate(c)) for c in C); LW = len(C)*CW+(len(C)-1)*GAP
+NC = 1 if len(T) <= 6 else 2 if len(T) <= 24 else 3; C = split(NC); LH = max(sum(ht(e, k == 0) for k, e in enumerate(c)) for c in C); LW = len(C)*CW+(len(C)-1)*GAP
 def legend(fig, x, y):
     F = fig.get_size_inches()/MM; ax = fig.add_axes([x/F[0], y/F[1], LW/F[0], LH/F[1]]); ax.set_xlim(0, LW); ax.set_ylim(0, LH); ax.axis('off')
     for j, c in enumerate(C):

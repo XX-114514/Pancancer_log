@@ -1,5 +1,6 @@
 panel	names	legend_numbers	colors	umap_numbers	unique	every_state_has_cells	label_overlap	inside	notitle	files	pdf_truetype	png_600dpi
 Atlas_B	True	True	True	True	True	True	True	True	True	True	True	True
+Atlas_B_Plasma_merged	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_CD4T	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_CD8T	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_DC	True	True	True	True	True	True	True	True	True	True	True	True
@@ -7,8 +8,10 @@ Atlas_EC	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_FibMural	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_Gran	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_MonoMac	True	True	True	True	True	True	True	True	True	True	True	True
+Atlas_Myeloid_merged	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_NKILC	True	True	True	True	True	True	True	True	True	True	True	True
 Atlas_Plasma	True	True	True	True	True	True	True	True	True	True	True	True
+Atlas_T_NK_merged	True	True	True	True	True	True	True	True	True	True	True	True
 ICI_B_Plasma	True	True	True	True	True	True	True	True	True	True	True	True
 ICI_Endothelial	True	True	True	True	True	True	True	True	True	True	True	True
 ICI_Mesenchymal	True	True	True	True	True	True	True	True	True	True	True	True

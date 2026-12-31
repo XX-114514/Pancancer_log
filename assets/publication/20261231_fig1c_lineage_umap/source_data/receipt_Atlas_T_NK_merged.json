@@ -1,0 +1,21 @@
+{
+ "panel": "T_NK_merged",
+ "cohort": "Atlas",
+ "lineage": "04_T_NK",
+ "embedding": "coords/atlas_T_NK.tsv.gz",
+ "embedding_sha256": "2eb2ea31fcc3c3063dd2dbabe1c02b88f21bf54c06675d9fc79105e06f4d4d65",
+ "stored_cells": 1165370,
+ "cells_plotted": 1165370,
+ "cells_in_release": 1165370,
+ "states": 46,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 2559,
+ "point_size_pt2": 0.217,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}
