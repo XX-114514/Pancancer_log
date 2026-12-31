@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_Mesenchymal",
+ "cohort": "ICI",
+ "lineage": "02_Mesenchymal",
+ "embedding": "${PANCANCER_DATA1_ROOT}/20261217_ici_atlas_v2_upstream_remediation_v1/stage6_fine/v4_stromal/clusters/umap_subsample_private.tsv.gz",
+ "embedding_sha256": "cbf75dc603eaa14568d5ffad0ee93029aba441b37e4ca1d328108c6ac163f153",
+ "stored_cells": 131480,
+ "cells_plotted": 47427,
+ "cells_in_release": 47427,
+ "states": 7,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1497,
+ "point_size_pt2": 0.539,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

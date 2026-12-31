@@ -1,0 +1,21 @@
+{
+ "panel": "EC",
+ "cohort": "Atlas",
+ "lineage": "01_Endothelial",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_EC.tsv.gz",
+ "embedding_sha256": "3ba8cdb8510285aa16b7a9337e7850acfda2c7082a8c3037da5c218f0e6f7053",
+ "stored_cells": 108133,
+ "cells_plotted": 104075,
+ "cells_in_release": 104075,
+ "states": 13,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1237,
+ "point_size_pt2": 0.336,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

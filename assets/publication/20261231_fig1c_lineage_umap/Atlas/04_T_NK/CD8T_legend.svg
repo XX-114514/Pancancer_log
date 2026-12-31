@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="244.848189pt" height="129.826772pt" viewBox="0 0 244.848189 129.826772" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 129.826772 
+L 244.848189 129.826772 
+L 244.848189 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.834646 14.740157 
+L 116.754803 14.740157 
+L 116.754803 2.834646 
+L 2.834646 2.834646 
+z
+" style="fill: #ee9a66"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.795276 28.346457 
+C 9.11085 28.346457 10.372719 27.823773 11.302971 26.893522 
+C 12.233222 25.96327 12.755906 24.701401 12.755906 23.385827 
+C 12.755906 22.070252 12.233222 20.808383 11.302971 19.878132 
+C 10.372719 18.94788 9.11085 18.425197 7.795276 18.425197 
+C 6.479701 18.425197 5.217832 18.94788 4.287581 19.878132 
+C 3.357329 20.808383 2.834646 22.070252 2.834646 23.385827 
+C 2.834646 24.701401 3.357329 25.96327 4.287581 26.893522 
+C 5.217832 27.823773 6.479701 28.346457 7.795276 28.346457 
+z
+" style="fill: #f2b1aa"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 7.795276 40.535433 
+C 9.11085 40.535433 10.372719 40.01275 11.302971 39.082498 
+C 12.233222 38.152247 12.755906 36.890378 12.755906 35.574803 
+C 12.755906 34.259229 12.233222 32.99736 11.302971 32.067108 
+C 10.372719 31.136856 9.11085 30.614173 7.795276 30.614173 
+C 6.479701 30.614173 5.217832 31.136856 4.287581 32.067108 
+C 3.357329 32.99736 2.834646 34.259229 2.834646 35.574803 
+C 2.834646 36.890378 3.357329 38.152247 4.287581 39.082498 
+C 5.217832 40.01275 6.479701 40.535433 7.795276 40.535433 
+z
+" style="fill: #c5b9f7"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 7.795276 52.724409 
+C 9.11085 52.724409 10.372719 52.201726 11.302971 51.271475 
+C 12.233222 50.341223 12.755906 49.079354 12.755906 47.76378 
+C 12.755906 46.448205 12.233222 45.186336 11.302971 44.256084 
+C 10.372719 43.325833 9.11085 42.80315 7.795276 42.80315 
+C 6.479701 42.80315 5.217832 43.325833 4.287581 44.256084 
+C 3.357329 45.186336 2.834646 46.448205 2.834646 47.76378 
+C 2.834646 49.079354 3.357329 50.341223 4.287581 51.271475 
+C 5.217832 52.201726 6.479701 52.724409 7.795276 52.724409 
+z
+" style="fill: #b0402a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.795276 64.913386 
+C 9.11085 64.913386 10.372719 64.390703 11.302971 63.460451 
+C 12.233222 62.530199 12.755906 61.26833 12.755906 59.952756 
+C 12.755906 58.637181 12.233222 57.375312 11.302971 56.445061 
+C 10.372719 55.514809 9.11085 54.992126 7.795276 54.992126 
+C 6.479701 54.992126 5.217832 55.514809 4.287581 56.445061 
+C 3.357329 57.375312 2.834646 58.637181 2.834646 59.952756 
+C 2.834646 61.26833 3.357329 62.530199 4.287581 63.460451 
+C 5.217832 64.390703 6.479701 64.913386 7.795276 64.913386 
+z
+" style="fill: #f0b854"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 7.795276 77.102362 
+C 9.11085 77.102362 10.372719 76.579679 11.302971 75.649427 
+C 12.233222 74.719176 12.755906 73.457307 12.755906 72.141732 
+C 12.755906 70.826158 12.233222 69.564289 11.302971 68.634037 
+C 10.372719 67.703786 9.11085 67.181102 7.795276 67.181102 
+C 6.479701 67.181102 5.217832 67.703786 4.287581 68.634037 
+C 3.357329 69.564289 2.834646 70.826158 2.834646 72.141732 
+C 2.834646 73.457307 3.357329 74.719176 4.287581 75.649427 
+C 5.217832 76.579679 6.479701 77.102362 7.795276 77.102362 
+z
+" style="fill: #387237"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 7.795276 89.291339 
+C 9.11085 89.291339 10.372719 88.768655 11.302971 87.838404 
+C 12.233222 86.908152 12.755906 85.646283 12.755906 84.330709 
+C 12.755906 83.015134 12.233222 81.753265 11.302971 80.823014 
+C 10.372719 79.892762 9.11085 79.370079 7.795276 79.370079 
+C 6.479701 79.370079 5.217832 79.892762 4.287581 80.823014 
+C 3.357329 81.753265 2.834646 83.015134 2.834646 84.330709 
+C 2.834646 85.646283 3.357329 86.908152 4.287581 87.838404 
+C 5.217832 88.768655 6.479701 89.291339 7.795276 89.291339 
+z
+" style="fill: #2587b5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 7.795276 101.480315 
+C 9.11085 101.480315 10.372719 100.957632 11.302971 100.02738 
+C 12.233222 99.097128 12.755906 97.835259 12.755906 96.519685 
+C 12.755906 95.204111 12.233222 93.942242 11.302971 93.01199 
+C 10.372719 92.081738 9.11085 91.559055 7.795276 91.559055 
+C 6.479701 91.559055 5.217832 92.081738 4.287581 93.01199 
+C 3.357329 93.942242 2.834646 95.204111 2.834646 96.519685 
+C 2.834646 97.835259 3.357329 99.097128 4.287581 100.02738 
+C 5.217832 100.957632 6.479701 101.480315 7.795276 101.480315 
+z
+" style="fill: #79b651"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 7.795276 113.669291 
+C 9.11085 113.669291 10.372719 113.146608 11.302971 112.216356 
+C 12.233222 111.286105 12.755906 110.024236 12.755906 108.708661 
+C 12.755906 107.393087 12.233222 106.131218 11.302971 105.200966 
+C 10.372719 104.270715 9.11085 103.748031 7.795276 103.748031 
+C 6.479701 103.748031 5.217832 104.270715 4.287581 105.200966 
+C 3.357329 106.131218 2.834646 107.393087 2.834646 108.708661 
+C 2.834646 110.024236 3.357329 111.286105 4.287581 112.216356 
+C 5.217832 113.146608 6.479701 113.669291 7.795276 113.669291 
+z
+" style="fill: #4dd6c0"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 7.795276 125.858268 
+C 9.11085 125.858268 10.372719 125.335584 11.302971 124.405333 
+C 12.233222 123.475081 12.755906 122.213212 12.755906 120.897638 
+C 12.755906 119.582063 12.233222 118.320194 11.302971 117.389943 
+C 10.372719 116.459691 9.11085 115.937008 7.795276 115.937008 
+C 6.479701 115.937008 5.217832 116.459691 4.287581 117.389943 
+C 3.357329 118.320194 2.834646 119.582063 2.834646 120.897638 
+C 2.834646 122.213212 3.357329 123.475081 4.287581 124.405333 
+C 5.217832 125.335584 6.479701 125.858268 7.795276 125.858268 
+z
+" style="fill: #fc9b6f"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 133.054016 13.889764 
+C 134.36959 13.889764 135.631459 13.367081 136.561711 12.436829 
+C 137.491962 11.506577 138.014646 10.244708 138.014646 8.929134 
+C 138.014646 7.613559 137.491962 6.35169 136.561711 5.421439 
+C 135.631459 4.491187 134.36959 3.968504 133.054016 3.968504 
+C 131.738441 3.968504 130.476572 4.491187 129.546321 5.421439 
+C 128.616069 6.35169 128.093386 7.613559 128.093386 8.929134 
+C 128.093386 10.244708 128.616069 11.506577 129.546321 12.436829 
+C 130.476572 13.367081 131.738441 13.889764 133.054016 13.889764 
+z
+" style="fill: #966acc"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 133.054016 26.07874 
+C 134.36959 26.07874 135.631459 25.556057 136.561711 24.625805 
+C 137.491962 23.695554 138.014646 22.433685 138.014646 21.11811 
+C 138.014646 19.802536 137.491962 18.540667 136.561711 17.610415 
+C 135.631459 16.680164 134.36959 16.15748 133.054016 16.15748 
+C 131.738441 16.15748 130.476572 16.680164 129.546321 17.610415 
+C 128.616069 18.540667 128.093386 19.802536 128.093386 21.11811 
+C 128.093386 22.433685 128.616069 23.695554 129.546321 24.625805 
+C 130.476572 25.556057 131.738441 26.07874 133.054016 26.07874 
+z
+" style="fill: #a1aa89"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 133.054016 38.267717 
+C 134.36959 38.267717 135.631459 37.745033 136.561711 36.814782 
+C 137.491962 35.88453 138.014646 34.622661 138.014646 33.307087 
+C 138.014646 31.991512 137.491962 30.729643 136.561711 29.799392 
+C 135.631459 28.86914 134.36959 28.346457 133.054016 28.346457 
+C 131.738441 28.346457 130.476572 28.86914 129.546321 29.799392 
+C 128.616069 30.729643 128.093386 31.991512 128.093386 33.307087 
+C 128.093386 34.622661 128.616069 35.88453 129.546321 36.814782 
+C 130.476572 37.745033 131.738441 38.267717 133.054016 38.267717 
+z
+" style="fill: #865d30"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 133.054016 50.456693 
+C 134.36959 50.456693 135.631459 49.93401 136.561711 49.003758 
+C 137.491962 48.073506 138.014646 46.811637 138.014646 45.496063 
+C 138.014646 44.180489 137.491962 42.91862 136.561711 41.988368 
+C 135.631459 41.058116 134.36959 40.535433 133.054016 40.535433 
+C 131.738441 40.535433 130.476572 41.058116 129.546321 41.988368 
+C 128.616069 42.91862 128.093386 44.180489 128.093386 45.496063 
+C 128.093386 46.811637 128.616069 48.073506 129.546321 49.003758 
+C 130.476572 49.93401 131.738441 50.456693 133.054016 50.456693 
+z
+" style="fill: #7a7413"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 133.054016 62.645669 
+C 134.36959 62.645669 135.631459 62.122986 136.561711 61.192734 
+C 137.491962 60.262483 138.014646 59.000614 138.014646 57.685039 
+C 138.014646 56.369465 137.491962 55.107596 136.561711 54.177344 
+C 135.631459 53.247093 134.36959 52.724409 133.054016 52.724409 
+C 131.738441 52.724409 130.476572 53.247093 129.546321 54.177344 
+C 128.616069 55.107596 128.093386 56.369465 128.093386 57.685039 
+C 128.093386 59.000614 128.616069 60.262483 129.546321 61.192734 
+C 130.476572 62.122986 131.738441 62.645669 133.054016 62.645669 
+z
+" style="fill: #a14283"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 133.054016 74.834646 
+C 134.36959 74.834646 135.631459 74.311962 136.561711 73.381711 
+C 137.491962 72.451459 138.014646 71.18959 138.014646 69.874016 
+C 138.014646 68.558441 137.491962 67.296572 136.561711 66.366321 
+C 135.631459 65.436069 134.36959 64.913386 133.054016 64.913386 
+C 131.738441 64.913386 130.476572 65.436069 129.546321 66.366321 
+C 128.616069 67.296572 128.093386 68.558441 128.093386 69.874016 
+C 128.093386 71.18959 128.616069 72.451459 129.546321 73.381711 
+C 130.476572 74.311962 131.738441 74.834646 133.054016 74.834646 
+z
+" style="fill: #3b8b85"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 133.054016 87.023622 
+C 134.36959 87.023622 135.631459 86.500939 136.561711 85.570687 
+C 137.491962 84.640436 138.014646 83.378567 138.014646 82.062992 
+C 138.014646 80.747418 137.491962 79.485549 136.561711 78.555297 
+C 135.631459 77.625045 134.36959 77.102362 133.054016 77.102362 
+C 131.738441 77.102362 130.476572 77.625045 129.546321 78.555297 
+C 128.616069 79.485549 128.093386 80.747418 128.093386 82.062992 
+C 128.093386 83.378567 128.616069 84.640436 129.546321 85.570687 
+C 130.476572 86.500939 131.738441 87.023622 133.054016 87.023622 
+z
+" style="fill: #e8729a"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 133.054016 99.212598 
+C 134.36959 99.212598 135.631459 98.689915 136.561711 97.759664 
+C 137.491962 96.829412 138.014646 95.567543 138.014646 94.251969 
+C 138.014646 92.936394 137.491962 91.674525 136.561711 90.744273 
+C 135.631459 89.814022 134.36959 89.291339 133.054016 89.291339 
+C 131.738441 89.291339 130.476572 89.814022 129.546321 90.744273 
+C 128.616069 91.674525 128.093386 92.936394 128.093386 94.251969 
+C 128.093386 95.567543 128.616069 96.829412 129.546321 97.759664 
+C 130.476572 98.689915 131.738441 99.212598 133.054016 99.212598 
+z
+" style="fill: #715d87"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 133.054016 111.401575 
+C 134.36959 111.401575 135.631459 110.878892 136.561711 109.94864 
+C 137.491962 109.018388 138.014646 107.756519 138.014646 106.440945 
+C 138.014646 105.12537 137.491962 103.863501 136.561711 102.93325 
+C 135.631459 102.002998 134.36959 101.480315 133.054016 101.480315 
+C 131.738441 101.480315 130.476572 102.002998 129.546321 102.93325 
+C 128.616069 103.863501 128.093386 105.12537 128.093386 106.440945 
+C 128.093386 107.756519 128.616069 109.018388 129.546321 109.94864 
+C 130.476572 110.878892 131.738441 111.401575 133.054016 111.401575 
+z
+" style="fill: #98c8da"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 133.054016 123.590551 
+C 134.36959 123.590551 135.631459 123.067868 136.561711 122.137616 
+C 137.491962 121.207365 138.014646 119.945496 138.014646 118.629921 
+C 138.014646 117.314347 137.491962 116.052478 136.561711 115.122226 
+C 135.631459 114.191975 134.36959 113.669291 133.054016 113.669291 
+C 131.738441 113.669291 130.476572 114.191975 129.546321 115.122226 
+C 128.616069 116.052478 128.093386 117.314347 128.093386 118.629921 
+C 128.093386 119.945496 128.616069 121.207365 129.546321 122.137616 
+C 130.476572 123.067868 131.738441 123.590551 133.054016 123.590551 
+z
+" style="fill: #1d66b7"/>
+   </g>
+   <g id="text_1">
+    <!-- CD8$^+$ T cells -->
+    <g style="fill: #1f1f1f" transform="translate(39.319724 11.323808)">
+     <text>
+      <tspan x="0" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">C</tspan>
+      <tspan x="5.055176" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">D</tspan>
+      <tspan x="10.110352" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">8</tspan>
+      <tspan x="18.747598" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f"> </tspan>
+      <tspan x="20.692422" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">T</tspan>
+      <tspan x="24.968301" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f"> </tspan>
+      <tspan x="26.913125" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">c</tspan>
+      <tspan x="30.413125" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">e</tspan>
+      <tspan x="34.306191" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">l</tspan>
+      <tspan x="35.861367" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">l</tspan>
+      <tspan x="37.416543" y="-0.575" style="font-size: 7px; font-family: 'Liberation Sans'; fill: #1f1f1f">s</tspan>
+      <tspan x="14.88457" y="-3.167188" style="font-size: 4.9px; font-family: 'Liberation Sans'; fill: #1f1f1f">+</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="25.378717" transform="rotate(-0 7.795276 25.378717)">22</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="25.922233" transform="rotate(-0 16.15748 25.922233)">CD8T_01_TnTcm_CCR7</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="37.567694" transform="rotate(-0 7.795276 37.567694)">23</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="38.111209" transform="rotate(-0 16.15748 38.111209)">CD8T_02_TemLike_IL7R</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="49.75667" transform="rotate(-0 7.795276 49.75667)">24</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="50.300186" transform="rotate(-0 16.15748 50.300186)">CD8T_03_MemoryLike_CXCR5</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="61.945647" transform="rotate(-0 7.795276 61.945647)">25</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="62.489162" transform="rotate(-0 16.15748 62.489162)">CD8T_04_TemLike_GZMK</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="74.134623" transform="rotate(-0 7.795276 74.134623)">26</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="74.678139" transform="rotate(-0 16.15748 74.678139)">CD8T_05_TemLike_CXCR5</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="86.323599" transform="rotate(-0 7.795276 86.323599)">27</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="86.867115" transform="rotate(-0 16.15748 86.867115)">CD8T_06_TemLike_PTGDR</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="98.512576" transform="rotate(-0 7.795276 98.512576)">28</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="99.056091" transform="rotate(-0 16.15748 99.056091)">CD8T_07_TemraLike_CX3CR1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="110.701552" transform="rotate(-0 7.795276 110.701552)">29</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="111.245068" transform="rotate(-0 16.15748 111.245068)">CD8T_08_TrmLike_ZNF683</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="122.890528" transform="rotate(-0 7.795276 122.890528)">30</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="123.434044" transform="rotate(-0 16.15748 123.434044)">CD8T_09_TexLike_XCL1</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="133.054016" y="10.922024" transform="rotate(-0 133.054016 10.922024)">31</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="11.46554" transform="rotate(-0 141.41622 11.46554)">CD8T_10_TexLike_HAVCR2</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="133.054016" y="23.111001" transform="rotate(-0 133.054016 23.111001)">32</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="23.654516" transform="rotate(-0 141.41622 23.654516)">CD8T_11_TexLike_LAYN</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="133.054016" y="35.299977" transform="rotate(-0 133.054016 35.299977)">33</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="35.843493" transform="rotate(-0 141.41622 35.843493)">CD8T_12_TexLike_ENTPD1</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="133.054016" y="47.488954" transform="rotate(-0 133.054016 47.488954)">34</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="48.032469" transform="rotate(-0 141.41622 48.032469)">CD8T_13_CD84</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="133.054016" y="59.67793" transform="rotate(-0 133.054016 59.67793)">35</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="60.221446" transform="rotate(-0 141.41622 60.221446)">CD8T_14_MAITLike_SLC4A10</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="133.054016" y="71.866906" transform="rotate(-0 133.054016 71.866906)">36</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="72.410422" transform="rotate(-0 141.41622 72.410422)">CD8T_15_IEG_EGR3</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="133.054016" y="84.055883" transform="rotate(-0 133.054016 84.055883)">37</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="84.599398" transform="rotate(-0 141.41622 84.599398)">CD8T_16_Stress_BAG3</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="133.054016" y="96.244859" transform="rotate(-0 133.054016 96.244859)">38</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="96.788375" transform="rotate(-0 141.41622 96.788375)">CD8T_17_ISG_IFIT1</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="133.054016" y="108.433836" transform="rotate(-0 133.054016 108.433836)">39</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="108.977351" transform="rotate(-0 141.41622 108.977351)">CD8T_18_Cycling_MCM2</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="133.054016" y="120.622812" transform="rotate(-0 133.054016 120.622812)">40</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="141.41622" y="121.166328" transform="rotate(-0 141.41622 121.166328)">CD8T_19_Cycling_TOP2A</text>
+   </g>
+  </g>
+ </g>
+</svg>

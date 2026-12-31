@@ -1,0 +1,12 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	03_B_Plasma	B cells	Naive	B_Naive_IGHD	B_0	B_01_Naive_IGHD	1	IGHD	False	0.706	0.178	23869	467	513	60	yes	B	#C93E64	18265
+Atlas	03_B_Plasma	B cells	Naive	B_Naive_TCL1A	B_2	B_02_Naive_TCL1A	2	TCL1A	False	0.555	0.193	25030	502	2833	61	yes	B	#23C1F5	19118
+Atlas	03_B_Plasma	B cells	Memory	B_Memory_HOPX;B_Memory_COCH	B_7;B_8	B_04_Memory_COCH	4	COCH	False	0.116	0.032	48903	598	2693	63	yes	B	#928C6C	37504
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_IFIT3	B_1	B_05_MemoryLike_IFIT3	5	IFIT3	False	0.6	0.049	8422	337	233	56	yes	B	#38D6CD	6505
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_TNFSF9	B_4	B_06_MemoryLike_TNFSF9	6	TNFSF9	False	0.314	0.076	32956	515	1384	62	yes	B	#885DBE	25241
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_HSPA1A	B_6	B_07_MemoryLike_HSPA1A	7	HSPA1A	False	0.858	0.301	10905	389	538	61	yes	B	#7ED579	8308
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_CCL22	B_10	B_08_MemoryLike_CCL22	8	CCL22	False	0.079	0.005	3496	355	112	60	yes	B	#0569AB	2650
+Atlas	03_B_Plasma	B cells	Atypical	B_Atypical_FCRL4	B_9	B_10_Atypical_FCRL4	10	FCRL4	False	0.332	0.008	7591	473	247	64	yes	B	#FCA6DC	5760
+Atlas	03_B_Plasma	B cells	GC	B_GC_RGS13	B_12	B_13_GC_RGS13	13	RGS13	True	0.699	0.038	6351	267	365	57	yes	B	#07717A	4798
+Atlas	03_B_Plasma	B cells	GCLike	B_GCLike_MKI67	B_13	B_14_GCLike_MKI67	14	MKI67	True	0.607	0.006	6353	303	346	59	yes	B	#407220	4892
+Atlas	03_B_Plasma	B cells	Unresolved	B_Unresolved_ABCA1	B_3	B_15_Unresolved	15	NA	False	NA	NA	15972	459	4942	61	no_gene	B	#A9481B	12257

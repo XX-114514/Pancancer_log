@@ -52,3 +52,6 @@ inventories/analysis/2026-11-20/WEHI_R4_external_LIHC/** -text
 inventories/analysis/2026-11-20/WEHI_R4_spatialGE_bridge/** -text
 
 inventories/analysis/2026-11-20/WEHI_R4_breast_image_scope/** -text
+
+# Preserve Matplotlib SVG path formatting in the Figure 1C lineage UMAPs.
+assets/publication/20261231_fig1c_lineage_umap/**/*.svg whitespace=-blank-at-eol

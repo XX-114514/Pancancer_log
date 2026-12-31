@@ -1,0 +1,190 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color
+Atlas	01_Endothelial	Endothelial cells	Arterial	EC_Arterial_GJA5	EC_9	EC_01_Arterial_GJA5	1	GJA5	True	0.561	0.064	9010	572	291	64	yes	EC	#A9481B
+ICI	01_Endothelial	Endothelial cells	Arterial	Endothelial_EC_arterial_c23;Endothelial_EC_arterial_c32	Endothelial_23;Endothelial_32	EC_01_Arterial_GJA5	1	GJA5	True	0.54	0.014	5987	213	0	10	yes	ICI_Endothelial	#A9481B
+Atlas	01_Endothelial	Endothelial cells	ArterialLike	EC_ArterialLike_GJA4	EC_7	EC_02_ArterialLike_GJA4	2	GJA4	False	0.584	0.162	8278	534	217	60	yes	EC	#AA3887
+Atlas	01_Endothelial	Endothelial cells	Capillary	EC_Capillary_CD300LG	EC_5	EC_03_Capillary_CD300LG	3	CD300LG	False	0.272	0.033	6606	401	174	61	yes	EC	#6D672C
+Atlas	01_Endothelial	Endothelial cells	CapillaryLike	EC_CapillaryLike_BTNL9	EC_6	EC_04_CapillaryLike_BTNL9	4	BTNL9	False	0.413	0.235	12473	567	1411	62	yes	EC	#297FE1
+ICI	01_Endothelial	Endothelial cells	CapVenous	Endothelial_EC_capven_COL15A1_c1;Endothelial_EC_capven_COL15A1_c14;Endothelial_EC_capven_COL15A1_c20	Endothelial_1;Endothelial_14;Endothelial_20	EC_05_CapVenous_COL15A1	5	COL15A1	False	0.724	0.606	5512	218	0	11	WEAK	ICI_Endothelial	#05A3DE
+Atlas	01_Endothelial	Endothelial cells	Venous	EC_Venous_ACKR1	EC_2	EC_06_Venous_ACKR1	6	ACKR1	False	0.911	0.27	16928	591	561	65	yes	EC	#AA808C
+Atlas	01_Endothelial	Endothelial cells	Venous	EC_Venous_IL6	EC_3	EC_07_Venous_IL6	7	IL6	False	0.378	0.074	10725	432	230	62	yes	EC	#BDC957
+Atlas	01_Endothelial	Endothelial cells	VenousLike	EC_VenousLike_SELE	EC_0	EC_08_VenousLike_SELE	8	SELE	False	0.701	0.192	9968	524	348	62	yes	EC	#24D2FB
+ICI	01_Endothelial	Endothelial cells	Venous	Endothelial_EC_venous_c11;Endothelial_EC_venous_c12;Endothelial_EC_venous_c13;Endothelial_EC_venous_c15;Endothelial_EC_venous_c21;Endothelial_EC_venous_c24;Endothelial_EC_venous_c6;Endothelial_EC_venous_c7	Endothelial_11;Endothelial_12;Endothelial_13;Endothelial_15;Endothelial_21;Endothelial_24;Endothelial_6;Endothelial_7	EC_09_Venous_SELP	9	SELP	False	0.634	0.174	10178	215	0	11	yes	ICI_Endothelial	#928C6C
+Atlas	01_Endothelial	Endothelial cells	TipLike	EC_TipLike_PGF	EC_10	EC_10_TipLike_PGF	10	PGF	True	0.711	0.12	7036	500	269	61	yes	EC	#EBA9FD
+ICI	01_Endothelial	Endothelial cells	TipLike	Endothelial_EC_tip_c2	Endothelial_2	EC_10_TipLike_PGF	10	PGF	True	0.585	0.14	2069	174	0	11	yes	ICI_Endothelial	#EBA9FD
+Atlas	01_Endothelial	Endothelial cells	TipLike	EC_TipLike_FOLH1	EC_4	EC_11_TipLike_FOLH1	11	FOLH1	False	0.392	0.089	14543	595	487	64	yes	EC	#199D7D
+Atlas	01_Endothelial	Endothelial cells	LSECLike	EC_LSECLike_FCGR2B	EC_14	EC_12_LSECLike_FCGR2B	12	FCGR2B	False	0.453	0.004	1237	72	67	27	yes	EC	#2D6C8D
+Atlas	01_Endothelial	Endothelial cells	Lymphatic	EC_Lymphatic_CCL21	EC_8	EC_13_Lymphatic_CCL21	13	CCL21	False	0.937	0.015	3109	315	170	62	yes	EC	#FEB15A
+Atlas	01_Endothelial	Endothelial cells	ISG	EC_ISG_CXCL10	EC_1	EC_14_ISG_CXCL10	14	CXCL10	False	0.356	0.022	2029	338	82	59	yes	EC	#C2C493
+ICI	01_Endothelial	Endothelial cells	ISG	Endothelial_EC_ISG_c31	Endothelial_31	EC_15_ISG_IFIT1	15	IFIT1	False	0.356	0.165	1187	141	0	10	yes	ICI_Endothelial	#3FD99A
+Atlas	01_Endothelial	Endothelial cells	Cycling	EC_Cycling_MKI67	EC_11	EC_16_Cycling_MKI67	16	MKI67	True	0.576	0.007	2133	373	168	59	yes	EC	#F76989
+ICI	01_Endothelial	Endothelial cells	Cycling	Endothelial_EC_prolif_c9	Endothelial_9	EC_16_Cycling_MKI67	16	MKI67	True	0.495	0.01	656	129	0	10	yes	ICI_Endothelial	#F76989
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_POSTN	FibMural_0	Fb_01_MatrixCAF_POSTN	1	POSTN	False	0.855	0.389	13466	386	293	59	yes	FibMural	#B0402A
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_COL11A1	FibMural_1	Fb_02_MatrixCAF_COL11A1	2	COL11A1	False	0.914	0.19	8528	330	201	57	yes	FibMural	#2D6C8D
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_COMP	FibMural_3	Fb_03_MatrixCAF_COMP	3	COMP	False	0.371	0.083	12372	523	604	63	yes	FibMural	#9E4096
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAFLike	Fib_MatrixCAFLike_CA9	FibMural_8	Fb_04_MatrixCAFLike_CA9	4	CA9	False	0.494	0.008	6015	242	735	54	yes	FibMural	#BA2F58
+ICI	02_Mesenchymal	Fibroblasts	MatrixCAF	Stromal_CAF_matrix_c11;Stromal_CAF_matrix_c12;Stromal_CAF_matrix_c16;Stromal_CAF_matrix_c28;Stromal_CAF_matrix_c7;Stromal_CAF_matrix_c8	Stromal_11;Stromal_12;Stromal_16;Stromal_28;Stromal_7;Stromal_8	Fb_05_MatrixCAF_CTHRC1	5	CTHRC1	False	0.809	0.403	18086	191	0	11	yes	ICI_Mesenchymal	#928C6C
+Atlas	02_Mesenchymal	Fibroblasts	iCAFLike	Fib_iCAFLike_MMP1	FibMural_2	Fb_06_iCAFLike_MMP1	6	MMP1	False	0.456	0.067	14742	396	1880	58	yes	FibMural	#297FE1
+Atlas	02_Mesenchymal	Fibroblasts	iCAFLike	Fib_iCAFLike_IL11	FibMural_16	Fb_07_iCAFLike_IL11	7	IL11	False	0.399	0.042	7686	192	1888	48	yes	FibMural	#B5C6A7
+ICI	02_Mesenchymal	Fibroblasts	InflamCAF	Stromal_CAF_inflam_c4	Stromal_4	Fb_08_InflamCAF_CXCL8	8	CXCL8	False	0.553	0.12	3178	124	0	7	yes	ICI_Mesenchymal	#966ACC
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_PI16	FibMural_10	Fb_09_AdventitialLike_PI16	9	PI16	False	0.605	0.023	12774	354	430	58	yes	FibMural	#24D2FB
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_ADH1B	FibMural_11	Fb_10_AdventitialLike_ADH1B	10	ADH1B	False	0.282	0.075	9924	418	260	65	yes	FibMural	#65693C
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_CCL19	FibMural_19	Fb_11_AdventitialLike_CCL19	11	CCL19	False	0.166	0.04	12059	361	815	59	yes	FibMural	#95D16B
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_PI16_c2;Stromal_Fib_PI16_c46	Stromal_2;Stromal_46	Fb_12_PI16	12	PI16	False	0.287	0.024	6406	165	0	11	yes	ICI_Mesenchymal	#15AFFE
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_APOD_c10	Stromal_10	Fb_13_APOD	13	APOD	False	0.823	0.341	1937	131	0	7	yes	ICI_Mesenchymal	#F58957
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_CCL19_c25	Stromal_25	Fb_14_CCL19	14	CCL19	False	0.637	0.072	5535	160	0	11	yes	ICI_Mesenchymal	#3FD99A
+Atlas	02_Mesenchymal	Fibroblasts	WNT4Like	Fib_WNT4Like_HSD17B2	FibMural_20	Fb_15_WNT4Like_HSD17B2	15	HSD17B2	False	0.62	0.006	5604	251	399	41	yes	FibMural	#F8847B
+Atlas	02_Mesenchymal	Fibroblasts	ISG	Fib_ISG_CXCL10	FibMural_9	Fb_16_ISG_CXCL10	16	CXCL10	False	0.372	0.033	7437	380	173	61	yes	FibMural	#36730E
+ICI	02_Mesenchymal	Fibroblasts	Cycling	Stromal_Fib_prolif_c32	Stromal_32	Fb_17_Cycling_MKI67	17	MKI67	False	0.564	0.009	1497	130	0	11	yes	ICI_Mesenchymal	#20D5DA
+Atlas	02_Mesenchymal	Mural cells	Pericyte	Mural_Pericyte_HIGD1B	FibMural_12	Mu_01_Pericyte_HIGD1B	18	HIGD1B	False	0.745	0.125	20147	593	1010	63	yes	FibMural	#199D7D
+Atlas	02_Mesenchymal	Mural cells	PericyteLike	Mural_PericyteLike_RGS5	FibMural_4	Mu_02_PericyteLike_RGS5	19	RGS5	False	0.801	0.311	22563	590	2639	63	yes	FibMural	#AA808C
+Atlas	02_Mesenchymal	Mural cells	PericyteLike	Mural_PericyteLike_ANGPT2	FibMural_14	Mu_03_PericyteLike_ANGPT2	20	ANGPT2	False	0.662	0.202	7942	436	651	61	yes	FibMural	#D6B2FD
+ICI	02_Mesenchymal	Mural cells	Pericyte	Stromal_Pericyte_c38	Stromal_38	Mu_04_Pericyte_COX4I2	21	COX4I2	False	0.684	0.031	10788	202	0	11	yes	ICI_Mesenchymal	#E55B8E
+Atlas	02_Mesenchymal	Mural cells	SMC	Mural_SMC_MYH11	FibMural_5	Mu_05_SMC_MYH11	22	MYH11	False	0.914	0.143	15863	543	585	62	yes	FibMural	#A58918
+Atlas	02_Mesenchymal	Mural cells	SMC	Mural_SMC_ACTG2	FibMural_6	Mu_06_SMC_ACTG2	23	ACTG2	False	0.833	0.104	1827	261	104	60	yes	FibMural	#4C7A71
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_GINS2	FibMural_13	Str_01_Cycling_GINS2	24	GINS2	False	0.576	0.043	1138	261	103	56	yes	FibMural	#8B5B22
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_CLSPN	FibMural_21	Str_02_Cycling_CLSPN	25	CLSPN	False	0.793	0.034	7106	268	247	59	yes	FibMural	#FAB17E
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_CDC20	FibMural_18	Str_03_Cycling_CDC20	26	CDC20	False	0.825	0.025	6989	328	396	60	yes	FibMural	#F281B7
+Atlas	02_Mesenchymal	Other stromal cells	unspecified	FibMural_Unresolved_CCL21	FibMural_15	Str_04_CCL21	27	CCL21	False	0.282	0.017	5929	376	230	60	yes	FibMural	#7BA9E3
+Atlas	03_B_Plasma	B cells	Naive	B_Naive_IGHD	B_0	B_01_Naive_IGHD	1	IGHD	False	0.706	0.178	23869	467	513	60	yes	B	#C93E64
+Atlas	03_B_Plasma	B cells	Naive	B_Naive_TCL1A	B_2	B_02_Naive_TCL1A	2	TCL1A	False	0.555	0.193	25030	502	2833	61	yes	B	#23C1F5
+ICI	03_B_Plasma	B cells	Naive	BPlasma_B_naive_c16;BPlasma_B_naive_c17;BPlasma_B_naive_c2;BPlasma_B_naive_c20;BPlasma_B_naive_c24;BPlasma_B_naive_c27;BPlasma_B_naive_c4;BPlasma_B_naive_c5;BPlasma_B_naive_c6;BPlasma_B_naive_c7	BPlasma_16;BPlasma_17;BPlasma_2;BPlasma_20;BPlasma_24;BPlasma_27;BPlasma_4;BPlasma_5;BPlasma_6;BPlasma_7	B_03_Naive_FCER2	3	FCER2	False	0.553	0.157	120101	306	0	16	yes	ICI_B_Plasma	#02BD80
+Atlas	03_B_Plasma	B cells	Memory	B_Memory_HOPX;B_Memory_COCH	B_7;B_8	B_04_Memory_COCH	4	COCH	False	0.116	0.032	48903	598	2693	63	yes	B	#928C6C
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_IFIT3	B_1	B_05_MemoryLike_IFIT3	5	IFIT3	False	0.6	0.049	8422	337	233	56	yes	B	#38D6CD
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_TNFSF9	B_4	B_06_MemoryLike_TNFSF9	6	TNFSF9	False	0.314	0.076	32956	515	1384	62	yes	B	#885DBE
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_HSPA1A	B_6	B_07_MemoryLike_HSPA1A	7	HSPA1A	False	0.858	0.301	10905	389	538	61	yes	B	#7ED579
+Atlas	03_B_Plasma	B cells	MemoryLike	B_MemoryLike_CCL22	B_10	B_08_MemoryLike_CCL22	8	CCL22	False	0.079	0.005	3496	355	112	60	yes	B	#0569AB
+ICI	03_B_Plasma	B cells	Memory	BPlasma_B_mem_c1;BPlasma_B_mem_c10;BPlasma_B_mem_c15;BPlasma_B_mem_c18;BPlasma_B_mem_c21;BPlasma_B_mem_c22;BPlasma_B_mem_c23;BPlasma_B_mem_c26;BPlasma_B_mem_c3;BPlasma_B_mem_c32;BPlasma_B_mem_c33;BPlasma_B_mem_c34;BPlasma_B_mem_c40;BPlasma_B_mem_c9	BPlasma_1;BPlasma_10;BPlasma_15;BPlasma_18;BPlasma_21;BPlasma_22;BPlasma_23;BPlasma_26;BPlasma_3;BPlasma_32;BPlasma_33;BPlasma_34;BPlasma_40;BPlasma_9	B_09_Memory_TNFRSF13B	9	TNFRSF13B	False	0.471	0.189	149928	325	0	16	yes	ICI_B_Plasma	#AA808C
+Atlas	03_B_Plasma	B cells	Atypical	B_Atypical_FCRL4	B_9	B_10_Atypical_FCRL4	10	FCRL4	False	0.332	0.008	7591	473	247	64	yes	B	#FCA6DC
+ICI	03_B_Plasma	B cells	Atypical	BPlasma_B_atypical_c19	BPlasma_19	B_11_Atypical_ITGAX	11	ITGAX	False	0.255	0.017	7936	228	0	15	yes	ICI_B_Plasma	#F58957
+ICI	03_B_Plasma	B cells	ISG	BPlasma_B_ISG_c28	BPlasma_28	B_12_ISG_IFIT1	12	IFIT1	False	0.192	0.027	6812	245	0	16	yes	ICI_B_Plasma	#5AD0E8
+Atlas	03_B_Plasma	B cells	GC	B_GC_RGS13	B_12	B_13_GC_RGS13	13	RGS13	True	0.699	0.038	6351	267	365	57	yes	B	#07717A
+ICI	03_B_Plasma	B cells	GC	BPlasma_B_GC_c38	BPlasma_38	B_13_GC_RGS13	13	RGS13	True	0.829	0.029	7662	154	0	14	yes	ICI_B_Plasma	#07717A
+Atlas	03_B_Plasma	B cells	GCLike	B_GCLike_MKI67	B_13	B_14_GCLike_MKI67	14	MKI67	True	0.607	0.006	6353	303	346	59	yes	B	#407220
+ICI	03_B_Plasma	B cells	GCLike	BPlasma_B_prolif_c37	BPlasma_37	B_14_GCLike_MKI67	14	MKI67	True	0.741	0.016	6917	191	0	16	yes	ICI_B_Plasma	#407220
+Atlas	03_B_Plasma	B cells	Unresolved	B_Unresolved_ABCA1	B_3	B_15_Unresolved	15	NA	False	NA	NA	15972	459	4942	61	no_gene	B	#A9481B
+Atlas	03_B_Plasma	Plasma cells	unspecified	Plasma_Unresolved_IFIT1	Plasma_3	Plasma_01_IFIT1	16	IFIT1	False	0.09	0.031	16318	517	3986	65	yes	Plasma	#CFC452
+Atlas	03_B_Plasma	Plasma cells	Stress	Plasma_Stress_BAG3	Plasma_4	Plasma_02_Stress_BAG3	17	BAG3	False	0.314	0.082	25449	456	10081	62	yes	Plasma	#F490E9
+ICI	03_B_Plasma	Plasma cells	IgG	BPlasma_Plasma_IgG_c35;BPlasma_Plasma_IgG_c39;BPlasma_Plasma_IgG_c8	BPlasma_35;BPlasma_39;BPlasma_8	Plasma_03_IgG_IGHG1	18	IGHG1	False	0.632	0.259	34655	316	0	15	yes	ICI_B_Plasma	#297FE1
+ICI	03_B_Plasma	Plasma cells	Other	BPlasma_Plasma_other_c11;BPlasma_Plasma_other_c14	BPlasma_11;BPlasma_14	Plasma_04_Other_PRDM1	19	PRDM1	False	0.68	0.095	53072	313	0	16	yes	ICI_B_Plasma	#A58918
+Atlas	03_B_Plasma	Plasma cells	Cycling	Plasma_Cycling_MKI67	Plasma_5	Plasma_05_Cycling_MKI67	20	MKI67	True	0.564	0.01	2111	292	475	62	yes	Plasma	#B23278
+ICI	03_B_Plasma	Plasma cells	Cycling	BPlasma_Plasmablast_c36	BPlasma_36	Plasma_05_Cycling_MKI67	20	MKI67	True	0.73	0.022	3441	207	0	15	yes	ICI_B_Plasma	#B23278
+Atlas	03_B_Plasma	Plasma cells	IEG	Plasma_IEG_NR4A1	Plasma_1	Plasma_06_IEG	21	NA	False	NA	NA	39153	512	10325	63	no_gene	Plasma	#609496
+Atlas	03_B_Plasma	Plasma cells	Unresolved	Plasma_Unresolved_NA	Plasma_0	Plasma_07_Unresolved	22	NA	False	NA	NA	30487	466	8856	66	no_gene	Plasma	#CF7069
+Atlas	04_T_NK	CD4+ T cells	TnTcm	CD4T_TnTcm_TCF7	CD4T_4	CD4T_01_TnTcm_TCF7	1	TCF7	False	0.515	0.229	37942	694	2187	64	yes	CD4T	#977C03
+Atlas	04_T_NK	CD4+ T cells	TnTcm	CD4T_TnTcm_AREG	CD4T_6	CD4T_02_TnTcm_AREG	2	AREG	False	0.464	0.16	35045	618	1760	63	yes	CD4T	#B82F68
+Atlas	04_T_NK	CD4+ T cells	MemoryLike	CD4T_MemoryLike_S1PR1	CD4T_5	CD4T_03_MemoryLike_S1PR1	3	S1PR1	False	0.29	0.107	25997	714	1167	64	yes	CD4T	#905558
+Atlas	04_T_NK	CD4+ T cells	MemoryLike	CD4T_MemoryLike_GZMK	CD4T_0	CD4T_04_MemoryLike_GZMK	4	GZMK	False	0.172	0.11	70036	785	4006	65	yes	CD4T	#8E84BF
+Atlas	04_T_NK	CD4+ T cells	Th17	CD4T_Th17_IL17A	CD4T_2	CD4T_05_Th17_IL17A	5	IL17A	False	0.071	0.009	34222	717	2024	64	yes	CD4T	#D4BEA0
+Atlas	04_T_NK	CD4+ T cells	MAITLike	CD4T_MAITLike_SLC4A10	CD4T_12	CD4T_06_MAITLike_SLC4A10	6	SLC4A10	False	0.249	0.008	8455	630	642	64	yes	CD4T	#587D0B
+Atlas	04_T_NK	CD4+ T cells	TfhTphLike	CD4T_TfhTphLike_CXCL13	CD4T_3	CD4T_07_TfhTphLike_CXCL13	7	CXCL13	False	0.518	0.064	33665	701	1836	64	yes	CD4T	#23C1F5
+Atlas	04_T_NK	CD4+ T cells	TfhTphLike	CD4T_TfhTphLike_IFNG	CD4T_9	CD4T_08_TfhTphLike_IFNG	8	IFNG	False	0.405	0.068	23103	664	965	63	yes	CD4T	#FDA9C2
+Atlas	04_T_NK	CD4+ T cells	CytotoxicLike	CD4T_CytotoxicLike_CX3CR1	CD4T_15	CD4T_09_CytotoxicLike_CX3CR1	9	CX3CR1	False	0.293	0.006	6956	580	266	62	yes	CD4T	#76642C
+Atlas	04_T_NK	CD4+ T cells	CD8Like	CD4T_CD8Like_CD8B	CD4T_8	CD4T_10_CD8Like_CD8B	10	CD8B	False	0.741	0.025	10411	613	646	64	yes	CD4T	#26A9AC
+Atlas	04_T_NK	CD4+ T cells	Stress	CD4T_Stress_HSPA1A	CD4T_1	CD4T_11_Stress_HSPA1A	11	HSPA1A	False	0.817	0.459	31301	608	2245	63	yes	CD4T	#A9CE5F
+Atlas	04_T_NK	CD4+ T cells	ISG	CD4T_ISG_IFIT1	CD4T_13	CD4T_12_ISG_IFIT1	12	IFIT1	False	0.524	0.034	15826	570	822	62	yes	CD4T	#63D789
+Atlas	04_T_NK	CD4+ T cells	Cycling	CD4T_Cycling_MKI67	CD4T_18	CD4T_13_Cycling_MKI67	13	MKI67	False	0.637	0.01	15263	743	842	65	yes	CD4T	#1F6D8A
+ICI	04_T_NK	CD4+ T cells	Naive	TNK_CD4_conv_c3;TNK_CD4_conv_c5	TNK_3;TNK_5	CD4T_14_Naive_CCR7	14	CCR7	False	0.66	0.181	267104	387	0	16	yes	ICI_T_NK	#CFC452
+ICI	04_T_NK	CD4+ T cells	HelperMemory	TNK_CD4_conv_c0;TNK_CD4_conv_c1;TNK_CD4_conv_c26	TNK_0;TNK_1;TNK_26	CD4T_15_HelperMemory_CD40LG	15	CD40LG	False	0.29	0.091	489424	384	0	16	yes	ICI_T_NK	#AA808C
+ICI	04_T_NK	CD4+ T cells	TfhTph	TNK_CD4_conv_c2	TNK_2	CD4T_16_TfhTph_CXCL13	16	CXCL13	False	0.476	0.088	170788	385	0	16	yes	ICI_T_NK	#B93348
+Atlas	04_T_NK	Treg cells	unspecified	CD4T_Treg_FOXP3	CD4T_7	Treg_01_FOXP3	17	FOXP3	False	0.375	0.164	49134	777	4406	64	yes	CD4T	#4F8B60
+Atlas	04_T_NK	Treg cells	unspecified	CD4T_Treg_RTKN2	CD4T_11	Treg_02_RTKN2	18	RTKN2	False	0.414	0.114	27952	674	2193	64	yes	CD4T	#D775CD
+Atlas	04_T_NK	Treg cells	unspecified	CD4T_Treg_TNFRSF9	CD4T_10	Treg_03_TNFRSF9	19	TNFRSF9	False	0.518	0.077	49199	759	1330	65	yes	CD4T	#E47B61
+Atlas	04_T_NK	Treg cells	ISG	CD4T_TregLike_IFIT1	CD4T_17	Treg_04_ISG_IFIT1	20	IFIT1	False	0.518	0.04	10780	506	337	62	yes	CD4T	#3D60C1
+ICI	04_T_NK	Treg cells	unspecified	TNK_CD4_Treg_c25	TNK_25	Treg_05_IL2RA	21	IL2RA	False	0.425	0.033	249893	388	0	16	yes	ICI_T_NK	#06D5E7
+Atlas	04_T_NK	CD8+ T cells	TnTcm	CD8T_TnTcm_CCR7	CD8T_6	CD8T_01_TnTcm_CCR7	22	CCR7	False	0.471	0.079	22332	687	1483	64	yes	CD8T	#F2B1AA
+Atlas	04_T_NK	CD8+ T cells	TemLike	CD8T_TemLike_IL7R	CD8T_2	CD8T_02_TemLike_IL7R	23	IL7R	False	0.804	0.289	31569	557	1434	63	yes	CD8T	#C5B9F7
+Atlas	04_T_NK	CD8+ T cells	MemoryLike	CD8T_MemoryLike_CXCR5	CD8T_4	CD8T_03_MemoryLike_CXCR5	24	CXCR5	False	0.06	0.012	29198	544	1874	61	yes	CD8T	#B0402A
+Atlas	04_T_NK	CD8+ T cells	TemLike	CD8T_TemLike_GZMK	CD8T_5	CD8T_04_TemLike_GZMK	25	GZMK	False	0.764	0.506	37096	696	3185	64	yes	CD8T	#F0B854
+Atlas	04_T_NK	CD8+ T cells	TemLike	CD8T_TemLike_CXCR5	CD8T_13	CD8T_05_TemLike_CXCR5	26	CXCR5	False	0.051	0.012	32632	664	865	62	yes	CD8T	#387237
+Atlas	04_T_NK	CD8+ T cells	TemLike	CD8T_TemLike_PTGDR	CD8T_11	CD8T_06_TemLike_PTGDR	27	PTGDR	False	0.092	0.053	43118	728	2260	64	yes	CD8T	#2587B5
+Atlas	04_T_NK	CD8+ T cells	TemraLike	CD8T_TemraLike_CX3CR1	CD8T_16	CD8T_07_TemraLike_CX3CR1	28	CX3CR1	False	0.261	0.006	42635	742	2552	64	yes	CD8T	#79B651
+Atlas	04_T_NK	CD8+ T cells	TrmLike	CD8T_TrmLike_ZNF683	CD8T_12	CD8T_08_TrmLike_ZNF683	29	ZNF683	False	0.534	0.14	37870	730	1432	65	yes	CD8T	#4DD6C0
+Atlas	04_T_NK	CD8+ T cells	TexLike	CD8T_TexLike_XCL1	CD8T_17	CD8T_09_TexLike_XCL1	30	XCL1	False	0.516	0.141	12945	632	607	64	yes	CD8T	#FC9B6F
+Atlas	04_T_NK	CD8+ T cells	TexLike	CD8T_TexLike_HAVCR2	CD8T_9	CD8T_10_TexLike_HAVCR2	31	HAVCR2	False	0.586	0.168	35798	586	1125	63	yes	CD8T	#966ACC
+Atlas	04_T_NK	CD8+ T cells	TexLike	CD8T_TexLike_LAYN	CD8T_8	CD8T_11_TexLike_LAYN	32	LAYN	False	0.32	0.047	31965	533	1203	61	yes	CD8T	#A1AA89
+Atlas	04_T_NK	CD8+ T cells	TexLike	CD8T_TexLike_ENTPD1	CD8T_10	CD8T_12_TexLike_ENTPD1	33	ENTPD1	False	0.175	0.117	39880	665	3549	63	yes	CD8T	#865D30
+Atlas	04_T_NK	CD8+ T cells	unspecified	CD8T_Unresolved_CD84	CD8T_3	CD8T_13_CD84	34	CD84	False	0.349	0.195	20613	569	1966	61	yes	CD8T	#7A7413
+Atlas	04_T_NK	CD8+ T cells	MAITLike	CD8T_MAITLike_SLC4A10	CD8T_7	CD8T_14_MAITLike_SLC4A10	35	SLC4A10	False	0.345	0.002	12786	627	647	63	yes	CD8T	#A14283
+Atlas	04_T_NK	CD8+ T cells	IEG	CD8T_IEG_EGR3	CD8T_1	CD8T_15_IEG_EGR3	36	EGR3	False	0.108	0.023	13550	559	1470	63	yes	CD8T	#3B8B85
+Atlas	04_T_NK	CD8+ T cells	Stress	CD8T_Stress_BAG3	CD8T_0	CD8T_16_Stress_BAG3	37	BAG3	False	0.466	0.091	47542	556	2088	63	yes	CD8T	#E8729A
+Atlas	04_T_NK	CD8+ T cells	ISG	CD8T_ISG_IFIT1	CD8T_15	CD8T_17_ISG_IFIT1	38	IFIT1	False	0.532	0.029	31053	641	1656	63	yes	CD8T	#715D87
+Atlas	04_T_NK	CD8+ T cells	Cycling	CD8T_Cycling_MCM2	CD8T_19	CD8T_18_Cycling_MCM2	39	MCM2	False	0.399	0.016	18358	732	986	64	yes	CD8T	#98C8DA
+Atlas	04_T_NK	CD8+ T cells	Cycling	CD8T_Cycling_TOP2A	CD8T_20	CD8T_19_Cycling_TOP2A	40	TOP2A	False	0.795	0.025	17698	710	1089	66	yes	CD8T	#1D66B7
+ICI	04_T_NK	CD8+ T cells	Naive	TNK_CD8_ab_c18	TNK_18	CD8T_20_Naive_CD8B	41	CD8B	False	0.898	0.283	78075	372	0	16	yes	ICI_T_NK	#157621
+ICI	04_T_NK	CD8+ T cells	Tem	TNK_CD8_ab_c11;TNK_CD8_ab_c12;TNK_CD8_ab_c15;TNK_CD8_ab_c22	TNK_11;TNK_12;TNK_15;TNK_22	CD8T_21_Tem_GZMK	42	GZMK	False	0.848	0.289	354865	389	0	16	yes	ICI_T_NK	#02BD80
+ICI	04_T_NK	CD8+ T cells	Temra	TNK_CD8_ab_c27	TNK_27	CD8T_22_Temra_FGFBP2	43	FGFBP2	False	0.611	0.1	138839	382	0	16	yes	ICI_T_NK	#A3CAB5
+ICI	04_T_NK	CD8+ T cells	Trm	TNK_CD8_ab_c17	TNK_17	CD8T_23_Trm_ZNF683	44	ZNF683	False	0.29	0.076	210312	385	0	16	yes	ICI_T_NK	#9E4096
+ICI	04_T_NK	CD8+ T cells	TrmTex	TNK_CD8_ab_c10	TNK_10	CD8T_24_TrmTex_ITGAE	45	ITGAE	False	0.485	0.224	1993	266	0	16	yes	ICI_T_NK	#466890
+ICI	04_T_NK	CD8+ T cells	Activated	TNK_CD8_ab_c28	TNK_28	CD8T_25_Activated_PRF1	46	PRF1	False	0.574	0.393	143588	384	0	16	yes	ICI_T_NK	#F1B578
+ICI	04_T_NK	CD8+ T cells	CytotoxicTex	TNK_CD8_ab_c9	TNK_9	CD8T_26_CytotoxicTex_LAG3	47	LAG3	False	0.58	0.201	247323	389	0	16	yes	ICI_T_NK	#297FE1
+ICI	04_T_NK	CD8+ T cells	Minor	TNK_CD8_ab_c8;TNK_CD8_ab_c24;TNK_CD8_ab_c31;TNK_CD8_ab_c33	TNK_8;TNK_24;TNK_31;TNK_33	CD8T_27_Minor_CD8A	48	CD8A	False	0.754	0.382	264	137	0	16	yes	ICI_T_NK	#EE6BAC
+ICI	04_T_NK	MAIT cells	unspecified	TNK_MAIT_c29	TNK_29	MAIT_01_SLC4A10	49	SLC4A10	False	0.282	0.008	175612	384	0	16	yes	ICI_T_NK	#626B1F
+ICI	04_T_NK	Other T cells	Stress	TNK_Stress_HSP_c4;TNK_Stress_HSP_c6	TNK_4;TNK_6	T_01_Stress_HSPA1A	50	HSPA1A	False	0.703	0.408	87295	379	0	16	yes	ICI_T_NK	#99C6F0
+ICI	04_T_NK	Other T cells	Cycling	TNK_Prolif_c7	TNK_7	T_02_Cycling_MKI67	51	MKI67	False	0.624	0.014	77014	386	0	16	yes	ICI_T_NK	#FBA4F0
+ICI	04_T_NK	Other T cells	Unresolved	TNK_Unresolved_c21;TNK_Unresolved_c32	TNK_21;TNK_32	T_03_Unresolved	52	NA	False	NA	NA	393	122	0	15	no_gene	ICI_T_NK	#81A269
+Atlas	04_T_NK	NK & ILC cells	CD16	NKILC_CD16NK_FGFBP2;NKILC_CD16NK_CX3CR1	NKILC_7;NKILC_11	NK_01_CD16_FGFBP2	53	FGFBP2	False	0.759	0.215	33374	718	3820	63	yes	NKILC	#E0B3D9
+Atlas	04_T_NK	NK & ILC cells	CD16Like	NKILC_CD16NKLike_FCGR3A	NKILC_8	NK_02_CD16Like_FCGR3A	54	FCGR3A	False	0.805	0.325	19229	564	968	62	yes	NKILC	#EB8F4B
+Atlas	04_T_NK	NK & ILC cells	CD56brightLike	NKILC_CD56brightLike_SELL	NKILC_5	NK_03_CD56brightLike_SELL	55	SELL	False	0.584	0.111	6405	629	464	63	yes	NKILC	#845393
+ICI	04_T_NK	NK & ILC cells	CD56dim	TNK_NK_CD56dim_c13	TNK_13	NK_04_CD56dim_FCGR3A	56	FCGR3A	False	0.797	0.062	217105	384	0	16	yes	ICI_T_NK	#9F5008
+ICI	04_T_NK	NK & ILC cells	CD56bright	TNK_NK_CD56bright_c19	TNK_19	NK_05_CD56bright_XCL1	57	XCL1	False	0.606	0.114	159192	382	0	16	yes	ICI_T_NK	#3A6E6F
+Atlas	04_T_NK	NK & ILC cells	ILC3Like	NKILC_ILC3Like_KIT	NKILC_10	ILC_01_ILC3Like_KIT	58	KIT	False	0.419	0.01	4662	592	446	64	yes	NKILC	#86C280
+Atlas	04_T_NK	NK & ILC cells	unspecified	NKILC_Unresolved_ZNF683	NKILC_0	NKILC_01_ZNF683	59	ZNF683	False	0.41	0.114	16578	649	511	64	yes	NKILC	#15AFFE
+Atlas	04_T_NK	NK & ILC cells	unspecified	NKILC_Unresolved_GZMK	NKILC_1	NKILC_02_GZMK	60	GZMK	False	0.337	0.204	16593	675	1981	64	yes	NKILC	#666849
+Atlas	04_T_NK	NK & ILC cells	unspecified	NKILC_Unresolved_CD160	NKILC_2	NKILC_03_CD160	61	CD160	False	0.637	0.196	2559	323	49	60	yes	NKILC	#93A02F
+Atlas	04_T_NK	NK & ILC cells	unspecified	NKILC_Unresolved_CRTAM	NKILC_3	NKILC_04_CRTAM	62	CRTAM	False	0.298	0.114	14192	606	530	63	yes	NKILC	#F76B78
+Atlas	04_T_NK	NK & ILC cells	ISG	NKILC_ISG_IFIT1	NKILC_4	NKILC_05_ISG_IFIT1	63	IFIT1	False	0.497	0.017	4105	407	215	61	yes	NKILC	#6791A6
+Atlas	04_T_NK	NK & ILC cells	Cycling	NKILC_Cycling_MKI67	NKILC_6	NKILC_06_Cycling_MKI67	64	MKI67	False	0.486	0.01	3748	559	172	63	yes	NKILC	#D7BF82
+Atlas	05_Myeloid	Dendritic cells	cDC1	DC_cDC1_CLEC9A	DC_7	DC_01_cDC1_CLEC9A	1	CLEC9A	True	0.829	0.033	5133	594	630	64	yes	DC	#8FB3FF
+ICI	05_Myeloid	Dendritic cells	cDC1	Myeloid_cDC1_c42	Myeloid_42	DC_01_cDC1_CLEC9A	1	CLEC9A	True	0.9	0.01	9726	308	0	15	yes	ICI_Myeloid	#8FB3FF
+Atlas	05_Myeloid	Dendritic cells	cDC1Like	DC_cDC1Like_MKI67	DC_11	DC_02_cDC1Like_MKI67	2	MKI67	False	0.66	0.018	571	245	72	60	yes	DC	#905179
+Atlas	05_Myeloid	Dendritic cells	CD1Cprog	DC_CD1Cprog_FCN1	DC_3	DC_03_CD1Cprog_FCN1	3	FCN1	False	0.455	0.084	3814	540	206	63	yes	DC	#83D299
+Atlas	05_Myeloid	Dendritic cells	Inflammatory	DC_Inflammatory_EREG	DC_1	DC_04_Inflammatory_EREG	4	EREG	False	0.483	0.103	6408	528	748	64	yes	DC	#7B51B0
+Atlas	05_Myeloid	Dendritic cells	C1Qhigh	DC_C1Qhigh_C1QC	DC_2	DC_05_C1Qhigh_C1QC	5	C1QC	False	0.7	0.21	7030	610	451	63	yes	DC	#E9B886
+Atlas	05_Myeloid	Dendritic cells	ISG	DC_ISG_CXCL10	DC_5	DC_06_ISG_CXCL10	6	CXCL10	False	0.49	0.061	3413	512	237	63	yes	DC	#A34A45
+Atlas	05_Myeloid	Dendritic cells	Stress	DC_Stress_BAG3	DC_0	DC_07_Stress_BAG3	7	BAG3	False	0.396	0.188	3704	472	259	64	yes	DC	#0498B8
+Atlas	05_Myeloid	Dendritic cells	LCLike	DC_LCLike_CD207	DC_6	DC_08_LCLike_CD207	8	CD207	False	0.878	0.106	2423	232	123	51	yes	DC	#DBB7CD
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_CCL19	DC_8	DC_09_mregLike_CCL19	9	CCL19	True	0.62	0.022	4922	545	542	62	yes	DC	#3A7056
+ICI	05_Myeloid	Dendritic cells	mregLike	Myeloid_mregDC_LAMP3_c41	Myeloid_41	DC_09_mregLike_CCL19	9	CCL19	True	0.691	0.018	7878	289	0	14	yes	ICI_Myeloid	#3A7056
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_IL2RA	DC_12	DC_10_mregLike_IL2RA	10	IL2RA	False	0.349	0.039	1693	350	150	63	yes	DC	#7B7428
+Atlas	05_Myeloid	Dendritic cells	ASDCLike	DC_ASDCLike_SIGLEC6	DC_10	DC_11_ASDCLike_SIGLEC6	11	SIGLEC6	False	0.339	0.018	1041	322	52	60	yes	DC	#CD7532
+Atlas	05_Myeloid	Dendritic cells	pDC	DC_pDC_LILRA4	DC_9	DC_12_pDC_LILRA4	12	LILRA4	True	0.875	0.04	11277	513	627	62	yes	DC	#F4699B
+ICI	05_Myeloid	Dendritic cells	pDC	Myeloid_pDC_c44	Myeloid_44	DC_12_pDC_LILRA4	12	LILRA4	True	0.917	0.019	13917	270	0	16	yes	ICI_Myeloid	#F4699B
+ICI	05_Myeloid	Dendritic cells	CD1Cprog	Myeloid_DC_CD1Cprog_CLEC10A_c39	Myeloid_39	DC_13_CD1Cprog_CLEC10A	13	CLEC10A	False	0.79	0.169	34820	326	0	15	yes	ICI_Myeloid	#516F14
+ICI	05_Myeloid	Dendritic cells	CD1Cprog	Myeloid_DC_CD1Cprog_LAMP3_c2	Myeloid_2	DC_14_CD1Cprog_LAMP3	14	LAMP3	False	0.341	0.065	4548	249	0	16	yes	ICI_Myeloid	#974890
+Atlas	05_Myeloid	Monocytes	Classical	MonoMac_ClassicalMono_FCN1	MonoMac_8	Mo_01_Classical_FCN1	15	FCN1	False	0.87	0.209	47337	831	3314	66	yes	MonoMac	#928C6C
+Atlas	05_Myeloid	Monocytes	Nonclassical	MonoMac_NonclassicalMono_CDKN1C	MonoMac_9	Mo_02_Nonclassical_FCGR3A	16	FCGR3A	True	0.884	0.711	15449	667	884	63	WEAK	MonoMac	#24D2FB
+ICI	05_Myeloid	Monocytes	Nonclassical	Myeloid_Mono_CD16_c17	Myeloid_17	Mo_02_Nonclassical_FCGR3A	16	FCGR3A	True	0.943	0.48	38649	311	0	15	yes	ICI_Myeloid	#24D2FB
+Atlas	05_Myeloid	Monocytes	MonoLike	MonoMac_MonoLike_THBS1	MonoMac_0	Mo_03_MonoLike_THBS1	17	THBS1	False	0.539	0.201	26022	683	1907	64	yes	MonoMac	#3A82C7
+ICI	05_Myeloid	Monocytes	CD14	Myeloid_Mono_CD14_c0;Myeloid_Mono_CD14_c10;Myeloid_Mono_CD14_c13;Myeloid_Mono_CD14_c14;Myeloid_Mono_CD14_c15;Myeloid_Mono_CD14_c16;Myeloid_Mono_CD14_c19;Myeloid_Mono_CD14_c20;Myeloid_Mono_CD14_c30;Myeloid_Mono_CD14_c43;Myeloid_Mono_CD14_c45	Myeloid_0;Myeloid_10;Myeloid_13;Myeloid_14;Myeloid_15;Myeloid_16;Myeloid_19;Myeloid_20;Myeloid_30;Myeloid_43;Myeloid_45	Mo_04_CD14_VCAN	18	VCAN	False	0.708	0.21	151118	337	0	15	yes	ICI_Myeloid	#AA808C
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_FOLR2	MonoMac_10	Mph_01_ResidentLike_FOLR2	19	FOLR2	False	0.842	0.32	25138	666	907	64	yes	MonoMac	#F2B0B1
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_CCL13	MonoMac_14	Mph_02_ResidentLike_CCL13	20	CCL13	False	0.309	0.071	14053	509	256	63	yes	MonoMac	#95CAD1
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_LPL	MonoMac_4	Mph_03_LAMLike_LPL	21	LPL	False	0.383	0.147	26406	716	1631	65	yes	MonoMac	#B82F68
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_CHIT1	MonoMac_15	Mph_04_LAMLike_CHIT1	22	CHIT1	False	0.208	0.036	26622	720	1527	65	yes	MonoMac	#FEB15A
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_SPP1	MonoMac_12	Mph_05_SPP1	23	SPP1	False	0.848	0.517	26430	667	2210	65	yes	MonoMac	#07717A
+Atlas	05_Myeloid	Macrophages	SPP1Like	MonoMac_SPP1MacLike_HILPDA	MonoMac_3	Mph_06_SPP1Like_HILPDA	24	HILPDA	False	0.329	0.063	21660	542	1658	65	yes	MonoMac	#888104
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL9	MonoMac_1	Mph_07_CXCL9	25	CXCL9	False	0.746	0.099	11341	590	508	64	yes	MonoMac	#A36306
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_IFIT1	MonoMac_11	Mph_08_IFIT1	26	IFIT1	False	0.781	0.129	17103	621	618	65	yes	MonoMac	#905558
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL5	MonoMac_2	Mph_09_CXCL5	27	CXCL5	False	0.453	0.051	14186	530	813	64	yes	MonoMac	#C5BBEB
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CD1C	MonoMac_6	Mph_10_CD1C	28	CD1C	False	0.26	0.037	8042	556	408	63	yes	MonoMac	#518D2B
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CX3CR1	MonoMac_18	Mph_11_CX3CR1	29	CX3CR1	False	0.495	0.132	28185	569	1102	65	yes	MonoMac	#B0402A
+Atlas	05_Myeloid	Macrophages	MicrogliaLike	MonoMac_MicrogliaLike_CX3CR1	MonoMac_17	Mph_12_MicrogliaLike_CX3CR1	30	CX3CR1	False	0.501	0.132	27722	685	723	65	yes	MonoMac	#7ED579
+Atlas	05_Myeloid	Macrophages	AlveolarLike	MonoMac_AlveolarMacLike_CES1	MonoMac_16	Mph_13_AlveolarLike_CES1	31	CES1	False	0.508	0.055	13568	308	3033	60	yes	MonoMac	#C0C776
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_GINS2	MonoMac_21	Mph_14_Cycling_GINS2	32	GINS2	False	0.568	0.018	15327	676	949	64	yes	MonoMac	#237441
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_PCLAF	MonoMac_20	Mph_15_Cycling_PCLAF	33	PCLAF	False	0.364	0.075	4292	507	920	62	yes	MonoMac	#FCA6DC
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_CDC20	MonoMac_19	Mph_16_Cycling_CDC20	34	CDC20	False	0.736	0.02	10828	652	793	65	yes	MonoMac	#715D87
+ICI	05_Myeloid	Macrophages	C1Q	Myeloid_Mac_C1Q_FOLR2_c18;Myeloid_Mac_C1Q_FOLR2_c27;Myeloid_Mac_C1Q_FOLR2_c35	Myeloid_18;Myeloid_27;Myeloid_35	Mph_17_C1Q_FOLR2	35	FOLR2	False	0.65	0.161	43083	327	0	15	yes	ICI_Myeloid	#E0BE51
+ICI	05_Myeloid	Macrophages	SPP1	Myeloid_Mac_SPP1_TREM2_c1;Myeloid_Mac_SPP1_TREM2_c12;Myeloid_Mac_SPP1_TREM2_c23;Myeloid_Mac_SPP1_TREM2_c29;Myeloid_Mac_SPP1_TREM2_c34;Myeloid_Mac_SPP1_TREM2_c37;Myeloid_Mac_SPP1_TREM2_c46;Myeloid_Mac_SPP1_TREM2_c5;Myeloid_Mac_SPP1_TREM2_c8	Myeloid_1;Myeloid_12;Myeloid_23;Myeloid_29;Myeloid_34;Myeloid_37;Myeloid_46;Myeloid_5;Myeloid_8	Mph_18_SPP1_TREM2	36	TREM2	False	0.629	0.226	82388	332	0	15	yes	ICI_Myeloid	#02BD80
+ICI	05_Myeloid	Macrophages	IFN	Myeloid_Mac_CXCL9_IFN_c25;Myeloid_Mac_CXCL9_IFN_c26	Myeloid_25;Myeloid_26	Mph_19_IFN_CXCL9	37	CXCL9	False	0.514	0.121	23878	312	0	15	yes	ICI_Myeloid	#E397F8
+ICI	05_Myeloid	Macrophages	Inflam	Myeloid_Mac_IL1B_inflam_c21;Myeloid_Mac_IL1B_inflam_c22;Myeloid_Mac_IL1B_inflam_c3;Myeloid_Mac_IL1B_inflam_c6;Myeloid_Mac_IL1B_inflam_c7	Myeloid_21;Myeloid_22;Myeloid_3;Myeloid_6;Myeloid_7	Mph_20_Inflam_IL1B	38	IL1B	False	0.683	0.487	22010	317	0	15	yes	ICI_Myeloid	#FE8265
+ICI	05_Myeloid	Macrophages	unspecified	Myeloid_Mac_MARCO_c36	Myeloid_36	Mph_21_MARCO	39	MARCO	False	0.702	0.155	2586	216	0	14	yes	ICI_Myeloid	#A9CE5F
+Atlas	05_Myeloid	Other mono/mac	IEG	MonoMac_IEG_NR4A3	MonoMac_5	MoMac_01_IEG_NR4A3	40	NR4A3	False	0.782	0.365	30228	646	2011	64	yes	MonoMac	#B374C4
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_CLEC5A	MonoMac_7	MoMac_02_CLEC5A	41	CLEC5A	False	0.685	0.276	9586	545	701	64	yes	MonoMac	#F76B78
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_SERPINB2	MonoMac_13	MoMac_03_SERPINB2	42	SERPINB2	False	0.16	0.034	14614	595	1858	65	yes	MonoMac	#4DD6C0
+ICI	05_Myeloid	Other myeloid	ISG	Myeloid_Mye_ISG_c24	Myeloid_24	Mye_01_ISG_IFIT1	43	IFIT1	False	0.529	0.135	16572	287	0	15	yes	ICI_Myeloid	#855F05
+ICI	05_Myeloid	Other myeloid	Cycling	Myeloid_Mye_prolif_c4	Myeloid_4	Mye_02_Cycling_MKI67	44	MKI67	False	0.634	0.013	13154	293	0	16	yes	ICI_Myeloid	#2D6C8D
+Atlas	05_Myeloid	Neutrophils	unspecified	Gran_Neutrophil_S100A12	Gran_4	Neu_01_FCGR3B	45	FCGR3B	True	0.877	0.241	17106	242	3410	48	yes	Gran	#A3CAB5
+ICI	05_Myeloid	Neutrophils	unspecified	Myeloid_Neutrophil_c48	Myeloid_48	Neu_01_FCGR3B	45	FCGR3B	True	0.773	0.064	2203	122	0	14	yes	ICI_Myeloid	#A3CAB5
+Atlas	05_Myeloid	Neutrophils	NeutrophilLike	Gran_NeutrophilLike_PI3	Gran_5	Neu_02_NeutrophilLike_PI3	46	PI3	False	0.27	0.036	24626	352	6357	61	yes	Gran	#BE7C4C
+Atlas	05_Myeloid	Mast cells	unspecified	Gran_Mast_CTSG;Gran_Mast_FBLN2	Gran_0;Gran_1	Mast_01_TPSAB1	47	TPSAB1	True	0.985	0.026	32384	604	3654	61	yes	Gran	#3D60C1
+ICI	05_Myeloid	Mast cells	unspecified	Mast_TPSAB1	Mast_0	Mast_01_TPSAB1	47	TPSAB1	True	NA	NA	19508	285	0	16	not_in_panel	ICI_Myeloid	#3D60C1
+Atlas	05_Myeloid	Mast cells	Cycling	Gran_Mast_MKI67	Gran_2	Mast_02_Cycling_MKI67	48	MKI67	False	0.308	0.004	1021	232	147	55	yes	Gran	#C06080

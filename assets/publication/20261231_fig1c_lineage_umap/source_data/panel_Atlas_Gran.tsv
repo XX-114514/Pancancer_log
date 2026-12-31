@@ -1,0 +1,5 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	05_Myeloid	Neutrophils	unspecified	Gran_Neutrophil_S100A12	Gran_4	Neu_01_FCGR3B	45	FCGR3B	True	0.877	0.241	17106	242	3410	48	yes	Gran	#A3CAB5	17106
+Atlas	05_Myeloid	Neutrophils	NeutrophilLike	Gran_NeutrophilLike_PI3	Gran_5	Neu_02_NeutrophilLike_PI3	46	PI3	False	0.27	0.036	24626	352	6357	61	yes	Gran	#BE7C4C	24626
+Atlas	05_Myeloid	Mast cells	unspecified	Gran_Mast_CTSG;Gran_Mast_FBLN2	Gran_0;Gran_1	Mast_01_TPSAB1	47	TPSAB1	True	0.985	0.026	32384	604	3654	61	yes	Gran	#3D60C1	32384
+Atlas	05_Myeloid	Mast cells	Cycling	Gran_Mast_MKI67	Gran_2	Mast_02_Cycling_MKI67	48	MKI67	False	0.308	0.004	1021	232	147	55	yes	Gran	#C06080	1021

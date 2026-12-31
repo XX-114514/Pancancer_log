@@ -1,0 +1,14 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	01_Endothelial	Endothelial cells	Arterial	EC_Arterial_GJA5	EC_9	EC_01_Arterial_GJA5	1	GJA5	True	0.561	0.064	9010	572	291	64	yes	EC	#A9481B	9010
+Atlas	01_Endothelial	Endothelial cells	ArterialLike	EC_ArterialLike_GJA4	EC_7	EC_02_ArterialLike_GJA4	2	GJA4	False	0.584	0.162	8278	534	217	60	yes	EC	#AA3887	8278
+Atlas	01_Endothelial	Endothelial cells	Capillary	EC_Capillary_CD300LG	EC_5	EC_03_Capillary_CD300LG	3	CD300LG	False	0.272	0.033	6606	401	174	61	yes	EC	#6D672C	6606
+Atlas	01_Endothelial	Endothelial cells	CapillaryLike	EC_CapillaryLike_BTNL9	EC_6	EC_04_CapillaryLike_BTNL9	4	BTNL9	False	0.413	0.235	12473	567	1411	62	yes	EC	#297FE1	12473
+Atlas	01_Endothelial	Endothelial cells	Venous	EC_Venous_ACKR1	EC_2	EC_06_Venous_ACKR1	6	ACKR1	False	0.911	0.27	16928	591	561	65	yes	EC	#AA808C	16928
+Atlas	01_Endothelial	Endothelial cells	Venous	EC_Venous_IL6	EC_3	EC_07_Venous_IL6	7	IL6	False	0.378	0.074	10725	432	230	62	yes	EC	#BDC957	10725
+Atlas	01_Endothelial	Endothelial cells	VenousLike	EC_VenousLike_SELE	EC_0	EC_08_VenousLike_SELE	8	SELE	False	0.701	0.192	9968	524	348	62	yes	EC	#24D2FB	9968
+Atlas	01_Endothelial	Endothelial cells	TipLike	EC_TipLike_PGF	EC_10	EC_10_TipLike_PGF	10	PGF	True	0.711	0.12	7036	500	269	61	yes	EC	#EBA9FD	7036
+Atlas	01_Endothelial	Endothelial cells	TipLike	EC_TipLike_FOLH1	EC_4	EC_11_TipLike_FOLH1	11	FOLH1	False	0.392	0.089	14543	595	487	64	yes	EC	#199D7D	14543
+Atlas	01_Endothelial	Endothelial cells	LSECLike	EC_LSECLike_FCGR2B	EC_14	EC_12_LSECLike_FCGR2B	12	FCGR2B	False	0.453	0.004	1237	72	67	27	yes	EC	#2D6C8D	1237
+Atlas	01_Endothelial	Endothelial cells	Lymphatic	EC_Lymphatic_CCL21	EC_8	EC_13_Lymphatic_CCL21	13	CCL21	False	0.937	0.015	3109	315	170	62	yes	EC	#FEB15A	3109
+Atlas	01_Endothelial	Endothelial cells	ISG	EC_ISG_CXCL10	EC_1	EC_14_ISG_CXCL10	14	CXCL10	False	0.356	0.022	2029	338	82	59	yes	EC	#C2C493	2029
+Atlas	01_Endothelial	Endothelial cells	Cycling	EC_Cycling_MKI67	EC_11	EC_16_Cycling_MKI67	16	MKI67	True	0.576	0.007	2133	373	168	59	yes	EC	#F76989	2133

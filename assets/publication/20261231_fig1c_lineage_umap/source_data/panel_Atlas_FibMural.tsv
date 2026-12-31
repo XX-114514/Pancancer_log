@@ -1,0 +1,21 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_POSTN	FibMural_0	Fb_01_MatrixCAF_POSTN	1	POSTN	False	0.855	0.389	13466	386	293	59	yes	FibMural	#B0402A	9987
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_COL11A1	FibMural_1	Fb_02_MatrixCAF_COL11A1	2	COL11A1	False	0.914	0.19	8528	330	201	57	yes	FibMural	#2D6C8D	6269
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAF	Fib_MatrixCAF_COMP	FibMural_3	Fb_03_MatrixCAF_COMP	3	COMP	False	0.371	0.083	12372	523	604	63	yes	FibMural	#9E4096	9083
+Atlas	02_Mesenchymal	Fibroblasts	MatrixCAFLike	Fib_MatrixCAFLike_CA9	FibMural_8	Fb_04_MatrixCAFLike_CA9	4	CA9	False	0.494	0.008	6015	242	735	54	yes	FibMural	#BA2F58	4453
+Atlas	02_Mesenchymal	Fibroblasts	iCAFLike	Fib_iCAFLike_MMP1	FibMural_2	Fb_06_iCAFLike_MMP1	6	MMP1	False	0.456	0.067	14742	396	1880	58	yes	FibMural	#297FE1	10825
+Atlas	02_Mesenchymal	Fibroblasts	iCAFLike	Fib_iCAFLike_IL11	FibMural_16	Fb_07_iCAFLike_IL11	7	IL11	False	0.399	0.042	7686	192	1888	48	yes	FibMural	#B5C6A7	5633
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_PI16	FibMural_10	Fb_09_AdventitialLike_PI16	9	PI16	False	0.605	0.023	12774	354	430	58	yes	FibMural	#24D2FB	9539
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_ADH1B	FibMural_11	Fb_10_AdventitialLike_ADH1B	10	ADH1B	False	0.282	0.075	9924	418	260	65	yes	FibMural	#65693C	7427
+Atlas	02_Mesenchymal	Fibroblasts	AdventitialLike	Fib_AdventitialLike_CCL19	FibMural_19	Fb_11_AdventitialLike_CCL19	11	CCL19	False	0.166	0.04	12059	361	815	59	yes	FibMural	#95D16B	8981
+Atlas	02_Mesenchymal	Fibroblasts	WNT4Like	Fib_WNT4Like_HSD17B2	FibMural_20	Fb_15_WNT4Like_HSD17B2	15	HSD17B2	False	0.62	0.006	5604	251	399	41	yes	FibMural	#F8847B	4113
+Atlas	02_Mesenchymal	Fibroblasts	ISG	Fib_ISG_CXCL10	FibMural_9	Fb_16_ISG_CXCL10	16	CXCL10	False	0.372	0.033	7437	380	173	61	yes	FibMural	#36730E	5449
+Atlas	02_Mesenchymal	Mural cells	Pericyte	Mural_Pericyte_HIGD1B	FibMural_12	Mu_01_Pericyte_HIGD1B	18	HIGD1B	False	0.745	0.125	20147	593	1010	63	yes	FibMural	#199D7D	14829
+Atlas	02_Mesenchymal	Mural cells	PericyteLike	Mural_PericyteLike_RGS5	FibMural_4	Mu_02_PericyteLike_RGS5	19	RGS5	False	0.801	0.311	22563	590	2639	63	yes	FibMural	#AA808C	16617
+Atlas	02_Mesenchymal	Mural cells	PericyteLike	Mural_PericyteLike_ANGPT2	FibMural_14	Mu_03_PericyteLike_ANGPT2	20	ANGPT2	False	0.662	0.202	7942	436	651	61	yes	FibMural	#D6B2FD	5849
+Atlas	02_Mesenchymal	Mural cells	SMC	Mural_SMC_MYH11	FibMural_5	Mu_05_SMC_MYH11	22	MYH11	False	0.914	0.143	15863	543	585	62	yes	FibMural	#A58918	11617
+Atlas	02_Mesenchymal	Mural cells	SMC	Mural_SMC_ACTG2	FibMural_6	Mu_06_SMC_ACTG2	23	ACTG2	False	0.833	0.104	1827	261	104	60	yes	FibMural	#4C7A71	1366
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_GINS2	FibMural_13	Str_01_Cycling_GINS2	24	GINS2	False	0.576	0.043	1138	261	103	56	yes	FibMural	#8B5B22	834
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_CLSPN	FibMural_21	Str_02_Cycling_CLSPN	25	CLSPN	False	0.793	0.034	7106	268	247	59	yes	FibMural	#FAB17E	5225
+Atlas	02_Mesenchymal	Other stromal cells	Cycling	FibMural_Cycling_CDC20	FibMural_18	Str_03_Cycling_CDC20	26	CDC20	False	0.825	0.025	6989	328	396	60	yes	FibMural	#F281B7	5090
+Atlas	02_Mesenchymal	Other stromal cells	unspecified	FibMural_Unresolved_CCL21	FibMural_15	Str_04_CCL21	27	CCL21	False	0.282	0.017	5929	376	230	60	yes	FibMural	#7BA9E3	4441

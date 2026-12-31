@@ -1,0 +1,21 @@
+{
+ "panel": "FibMural",
+ "cohort": "Atlas",
+ "lineage": "02_Mesenchymal",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_FibMural.tsv.gz",
+ "embedding_sha256": "abf14de87a7655826fbe1ac83c2090f0dc1cbdb379b3e7674260edf2c800e229",
+ "stored_cells": 150000,
+ "cells_plotted": 147627,
+ "cells_in_release": 200111,
+ "states": 20,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 834,
+ "point_size_pt2": 0.273,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

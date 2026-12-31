@@ -1,0 +1,6 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	03_B_Plasma	Plasma cells	unspecified	Plasma_Unresolved_IFIT1	Plasma_3	Plasma_01_IFIT1	16	IFIT1	False	0.09	0.031	16318	517	3986	65	yes	Plasma	#CFC452	16318
+Atlas	03_B_Plasma	Plasma cells	Stress	Plasma_Stress_BAG3	Plasma_4	Plasma_02_Stress_BAG3	17	BAG3	False	0.314	0.082	25449	456	10081	62	yes	Plasma	#F490E9	25449
+Atlas	03_B_Plasma	Plasma cells	Cycling	Plasma_Cycling_MKI67	Plasma_5	Plasma_05_Cycling_MKI67	20	MKI67	True	0.564	0.01	2111	292	475	62	yes	Plasma	#B23278	2111
+Atlas	03_B_Plasma	Plasma cells	IEG	Plasma_IEG_NR4A1	Plasma_1	Plasma_06_IEG	21	NA	False	NA	NA	39153	512	10325	63	no_gene	Plasma	#609496	39153
+Atlas	03_B_Plasma	Plasma cells	Unresolved	Plasma_Unresolved_NA	Plasma_0	Plasma_07_Unresolved	22	NA	False	NA	NA	30487	466	8856	66	no_gene	Plasma	#CF7069	30487

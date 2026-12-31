@@ -1,0 +1,21 @@
+{
+ "panel": "MonoMac",
+ "cohort": "Atlas",
+ "lineage": "05_Myeloid",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_MonoMac.tsv.gz",
+ "embedding_sha256": "eee06917ce72983bf153d5f2e2ec6401424a90ef9915aaf333b351d6f497e515",
+ "stored_cells": 150000,
+ "cells_plotted": 149806,
+ "cells_in_release": 434139,
+ "states": 22,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1470,
+ "point_size_pt2": 0.27,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

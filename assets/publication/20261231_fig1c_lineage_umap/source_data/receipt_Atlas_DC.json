@@ -1,0 +1,21 @@
+{
+ "panel": "DC",
+ "cohort": "Atlas",
+ "lineage": "05_Myeloid",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_DC.tsv.gz",
+ "embedding_sha256": "07bbb8e522851862c4352744d8e325af2d4827b6e81a86ffe70c69f87bcc7d7d",
+ "stored_cells": 53800,
+ "cells_plotted": 51429,
+ "cells_in_release": 51429,
+ "states": 12,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 571,
+ "point_size_pt2": 0.513,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

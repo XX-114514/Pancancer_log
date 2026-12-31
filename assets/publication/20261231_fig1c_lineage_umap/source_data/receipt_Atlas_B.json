@@ -1,0 +1,21 @@
+{
+ "panel": "B",
+ "cohort": "Atlas",
+ "lineage": "03_B_Plasma",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_B.tsv.gz",
+ "embedding_sha256": "d289946fa83cb662b65a4909924494a15dc008ff20f10acb440fa8d144c145f3",
+ "stored_cells": 150000,
+ "cells_plotted": 145298,
+ "cells_in_release": 189848,
+ "states": 11,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 2650,
+ "point_size_pt2": 0.275,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

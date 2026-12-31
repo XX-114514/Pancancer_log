@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_Myeloid",
+ "cohort": "ICI",
+ "lineage": "05_Myeloid",
+ "embedding": "${PANCANCER_DATA1_ROOT}/20261217_ici_atlas_v2_upstream_remediation_v1/stage6_fine/v4_myeloid/clusters/umap_subsample_private.tsv.gz",
+ "embedding_sha256": "73f5639d37fc9aa3700867e63a8b4fc0a547d11b0c4e164e98a2342bad471681",
+ "stored_cells": 251514,
+ "cells_plotted": 229059,
+ "cells_in_release": 466530,
+ "states": 15,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1089,
+ "point_size_pt2": 0.209,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

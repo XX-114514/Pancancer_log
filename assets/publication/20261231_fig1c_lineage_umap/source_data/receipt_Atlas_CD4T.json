@@ -1,0 +1,21 @@
+{
+ "panel": "CD4T",
+ "cohort": "Atlas",
+ "lineage": "04_T_NK",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_CD4T.tsv.gz",
+ "embedding_sha256": "7455a938e5f05261e2cf4a9369a57e4a8db4ff2ed8aaa5078a241b148896036d",
+ "stored_cells": 150000,
+ "cells_plotted": 147027,
+ "cells_in_release": 485287,
+ "states": 17,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 2128,
+ "point_size_pt2": 0.273,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_Endothelial",
+ "cohort": "ICI",
+ "lineage": "01_Endothelial",
+ "embedding": "${PANCANCER_DATA1_ROOT}/20261217_ici_atlas_v2_upstream_remediation_v1/stage6_fine/v4_endothelial/clusters/umap_subsample_private.tsv.gz",
+ "embedding_sha256": "bac86c9b829a7f357afdc212310b65f7da69b217604d50d8a0bdff754dfb6de1",
+ "stored_cells": 57968,
+ "cells_plotted": 25589,
+ "cells_in_release": 25589,
+ "states": 6,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 656,
+ "point_size_pt2": 0.78,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

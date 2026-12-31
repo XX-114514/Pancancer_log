@@ -1,0 +1,13 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	05_Myeloid	Dendritic cells	cDC1	DC_cDC1_CLEC9A	DC_7	DC_01_cDC1_CLEC9A	1	CLEC9A	True	0.829	0.033	5133	594	630	64	yes	DC	#8FB3FF	5133
+Atlas	05_Myeloid	Dendritic cells	cDC1Like	DC_cDC1Like_MKI67	DC_11	DC_02_cDC1Like_MKI67	2	MKI67	False	0.66	0.018	571	245	72	60	yes	DC	#905179	571
+Atlas	05_Myeloid	Dendritic cells	CD1Cprog	DC_CD1Cprog_FCN1	DC_3	DC_03_CD1Cprog_FCN1	3	FCN1	False	0.455	0.084	3814	540	206	63	yes	DC	#83D299	3814
+Atlas	05_Myeloid	Dendritic cells	Inflammatory	DC_Inflammatory_EREG	DC_1	DC_04_Inflammatory_EREG	4	EREG	False	0.483	0.103	6408	528	748	64	yes	DC	#7B51B0	6408
+Atlas	05_Myeloid	Dendritic cells	C1Qhigh	DC_C1Qhigh_C1QC	DC_2	DC_05_C1Qhigh_C1QC	5	C1QC	False	0.7	0.21	7030	610	451	63	yes	DC	#E9B886	7030
+Atlas	05_Myeloid	Dendritic cells	ISG	DC_ISG_CXCL10	DC_5	DC_06_ISG_CXCL10	6	CXCL10	False	0.49	0.061	3413	512	237	63	yes	DC	#A34A45	3413
+Atlas	05_Myeloid	Dendritic cells	Stress	DC_Stress_BAG3	DC_0	DC_07_Stress_BAG3	7	BAG3	False	0.396	0.188	3704	472	259	64	yes	DC	#0498B8	3704
+Atlas	05_Myeloid	Dendritic cells	LCLike	DC_LCLike_CD207	DC_6	DC_08_LCLike_CD207	8	CD207	False	0.878	0.106	2423	232	123	51	yes	DC	#DBB7CD	2423
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_CCL19	DC_8	DC_09_mregLike_CCL19	9	CCL19	True	0.62	0.022	4922	545	542	62	yes	DC	#3A7056	4922
+Atlas	05_Myeloid	Dendritic cells	mregLike	DC_mregLike_IL2RA	DC_12	DC_10_mregLike_IL2RA	10	IL2RA	False	0.349	0.039	1693	350	150	63	yes	DC	#7B7428	1693
+Atlas	05_Myeloid	Dendritic cells	ASDCLike	DC_ASDCLike_SIGLEC6	DC_10	DC_11_ASDCLike_SIGLEC6	11	SIGLEC6	False	0.339	0.018	1041	322	52	60	yes	DC	#CD7532	1041
+Atlas	05_Myeloid	Dendritic cells	pDC	DC_pDC_LILRA4	DC_9	DC_12_pDC_LILRA4	12	LILRA4	True	0.875	0.04	11277	513	627	62	yes	DC	#F4699B	11277

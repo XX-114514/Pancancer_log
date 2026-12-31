@@ -1,0 +1,21 @@
+{
+ "panel": "NKILC",
+ "cohort": "Atlas",
+ "lineage": "04_T_NK",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_NKILC.tsv.gz",
+ "embedding_sha256": "8fc5b7a23521834519d4c30bfd6940d57b3b191ea5639d75a7afa4dcc78e9e6c",
+ "stored_cells": 121603,
+ "cells_plotted": 121445,
+ "cells_in_release": 121445,
+ "states": 10,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 2559,
+ "point_size_pt2": 0.306,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

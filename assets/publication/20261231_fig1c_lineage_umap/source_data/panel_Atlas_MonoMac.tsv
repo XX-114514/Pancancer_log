@@ -1,0 +1,23 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+Atlas	05_Myeloid	Monocytes	Classical	MonoMac_ClassicalMono_FCN1	MonoMac_8	Mo_01_Classical_FCN1	15	FCN1	False	0.87	0.209	47337	831	3314	66	yes	MonoMac	#928C6C	16440
+Atlas	05_Myeloid	Monocytes	Nonclassical	MonoMac_NonclassicalMono_CDKN1C	MonoMac_9	Mo_02_Nonclassical_FCGR3A	16	FCGR3A	True	0.884	0.711	15449	667	884	63	WEAK	MonoMac	#24D2FB	5364
+Atlas	05_Myeloid	Monocytes	MonoLike	MonoMac_MonoLike_THBS1	MonoMac_0	Mo_03_MonoLike_THBS1	17	THBS1	False	0.539	0.201	26022	683	1907	64	yes	MonoMac	#3A82C7	9056
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_FOLR2	MonoMac_10	Mph_01_ResidentLike_FOLR2	19	FOLR2	False	0.842	0.32	25138	666	907	64	yes	MonoMac	#F2B0B1	8664
+Atlas	05_Myeloid	Macrophages	ResidentLike	MonoMac_ResidentMacLike_CCL13	MonoMac_14	Mph_02_ResidentLike_CCL13	20	CCL13	False	0.309	0.071	14053	509	256	63	yes	MonoMac	#95CAD1	4803
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_LPL	MonoMac_4	Mph_03_LAMLike_LPL	21	LPL	False	0.383	0.147	26406	716	1631	65	yes	MonoMac	#B82F68	8955
+Atlas	05_Myeloid	Macrophages	LAMLike	MonoMac_LAMLike_CHIT1	MonoMac_15	Mph_04_LAMLike_CHIT1	22	CHIT1	False	0.208	0.036	26622	720	1527	65	yes	MonoMac	#FEB15A	9153
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_SPP1	MonoMac_12	Mph_05_SPP1	23	SPP1	False	0.848	0.517	26430	667	2210	65	yes	MonoMac	#07717A	9209
+Atlas	05_Myeloid	Macrophages	SPP1Like	MonoMac_SPP1MacLike_HILPDA	MonoMac_3	Mph_06_SPP1Like_HILPDA	24	HILPDA	False	0.329	0.063	21660	542	1658	65	yes	MonoMac	#888104	7474
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL9	MonoMac_1	Mph_07_CXCL9	25	CXCL9	False	0.746	0.099	11341	590	508	64	yes	MonoMac	#A36306	3931
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_IFIT1	MonoMac_11	Mph_08_IFIT1	26	IFIT1	False	0.781	0.129	17103	621	618	65	yes	MonoMac	#905558	5885
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CXCL5	MonoMac_2	Mph_09_CXCL5	27	CXCL5	False	0.453	0.051	14186	530	813	64	yes	MonoMac	#C5BBEB	4924
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CD1C	MonoMac_6	Mph_10_CD1C	28	CD1C	False	0.26	0.037	8042	556	408	63	yes	MonoMac	#518D2B	2837
+Atlas	05_Myeloid	Macrophages	unspecified	MonoMac_MacLike_CX3CR1	MonoMac_18	Mph_11_CX3CR1	29	CX3CR1	False	0.495	0.132	28185	569	1102	65	yes	MonoMac	#B0402A	9733
+Atlas	05_Myeloid	Macrophages	MicrogliaLike	MonoMac_MicrogliaLike_CX3CR1	MonoMac_17	Mph_12_MicrogliaLike_CX3CR1	30	CX3CR1	False	0.501	0.132	27722	685	723	65	yes	MonoMac	#7ED579	9465
+Atlas	05_Myeloid	Macrophages	AlveolarLike	MonoMac_AlveolarMacLike_CES1	MonoMac_16	Mph_13_AlveolarLike_CES1	31	CES1	False	0.508	0.055	13568	308	3033	60	yes	MonoMac	#C0C776	4658
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_GINS2	MonoMac_21	Mph_14_Cycling_GINS2	32	GINS2	False	0.568	0.018	15327	676	949	64	yes	MonoMac	#237441	5316
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_PCLAF	MonoMac_20	Mph_15_Cycling_PCLAF	33	PCLAF	False	0.364	0.075	4292	507	920	62	yes	MonoMac	#FCA6DC	1470
+Atlas	05_Myeloid	Macrophages	Cycling	MonoMac_MacLike_CDC20	MonoMac_19	Mph_16_Cycling_CDC20	34	CDC20	False	0.736	0.02	10828	652	793	65	yes	MonoMac	#715D87	3688
+Atlas	05_Myeloid	Other mono/mac	IEG	MonoMac_IEG_NR4A3	MonoMac_5	MoMac_01_IEG_NR4A3	40	NR4A3	False	0.782	0.365	30228	646	2011	64	yes	MonoMac	#B374C4	10457
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_CLEC5A	MonoMac_7	MoMac_02_CLEC5A	41	CLEC5A	False	0.685	0.276	9586	545	701	64	yes	MonoMac	#F76B78	3324
+Atlas	05_Myeloid	Other mono/mac	unspecified	MonoMac_Unresolved_SERPINB2	MonoMac_13	MoMac_03_SERPINB2	42	SERPINB2	False	0.16	0.034	14614	595	1858	65	yes	MonoMac	#4DD6C0	5000

@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="239.268189pt" height="154.488189pt" viewBox="0 0 239.268189 154.488189" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 154.488189 
+L 239.268189 154.488189 
+L 239.268189 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.834646 14.740157 
+L 113.964803 14.740157 
+L 113.964803 2.834646 
+L 2.834646 2.834646 
+z
+" style="fill: #7fa8cf"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.795276 28.346457 
+C 9.11085 28.346457 10.372719 27.823773 11.302971 26.893522 
+C 12.233222 25.96327 12.755906 24.701401 12.755906 23.385827 
+C 12.755906 22.070252 12.233222 20.808383 11.302971 19.878132 
+C 10.372719 18.94788 9.11085 18.425197 7.795276 18.425197 
+C 6.479701 18.425197 5.217832 18.94788 4.287581 19.878132 
+C 3.357329 20.808383 2.834646 22.070252 2.834646 23.385827 
+C 2.834646 24.701401 3.357329 25.96327 4.287581 26.893522 
+C 5.217832 27.823773 6.479701 28.346457 7.795276 28.346457 
+z
+" style="fill: #8fb3ff"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 7.795276 40.535433 
+C 9.11085 40.535433 10.372719 40.01275 11.302971 39.082498 
+C 12.233222 38.152247 12.755906 36.890378 12.755906 35.574803 
+C 12.755906 34.259229 12.233222 32.99736 11.302971 32.067108 
+C 10.372719 31.136856 9.11085 30.614173 7.795276 30.614173 
+C 6.479701 30.614173 5.217832 31.136856 4.287581 32.067108 
+C 3.357329 32.99736 2.834646 34.259229 2.834646 35.574803 
+C 2.834646 36.890378 3.357329 38.152247 4.287581 39.082498 
+C 5.217832 40.01275 6.479701 40.535433 7.795276 40.535433 
+z
+" style="fill: #3a7056"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 7.795276 52.724409 
+C 9.11085 52.724409 10.372719 52.201726 11.302971 51.271475 
+C 12.233222 50.341223 12.755906 49.079354 12.755906 47.76378 
+C 12.755906 46.448205 12.233222 45.186336 11.302971 44.256084 
+C 10.372719 43.325833 9.11085 42.80315 7.795276 42.80315 
+C 6.479701 42.80315 5.217832 43.325833 4.287581 44.256084 
+C 3.357329 45.186336 2.834646 46.448205 2.834646 47.76378 
+C 2.834646 49.079354 3.357329 50.341223 4.287581 51.271475 
+C 5.217832 52.201726 6.479701 52.724409 7.795276 52.724409 
+z
+" style="fill: #f4699b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.795276 64.913386 
+C 9.11085 64.913386 10.372719 64.390703 11.302971 63.460451 
+C 12.233222 62.530199 12.755906 61.26833 12.755906 59.952756 
+C 12.755906 58.637181 12.233222 57.375312 11.302971 56.445061 
+C 10.372719 55.514809 9.11085 54.992126 7.795276 54.992126 
+C 6.479701 54.992126 5.217832 55.514809 4.287581 56.445061 
+C 3.357329 57.375312 2.834646 58.637181 2.834646 59.952756 
+C 2.834646 61.26833 3.357329 62.530199 4.287581 63.460451 
+C 5.217832 64.390703 6.479701 64.913386 7.795276 64.913386 
+z
+" style="fill: #516f14"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 7.795276 77.102362 
+C 9.11085 77.102362 10.372719 76.579679 11.302971 75.649427 
+C 12.233222 74.719176 12.755906 73.457307 12.755906 72.141732 
+C 12.755906 70.826158 12.233222 69.564289 11.302971 68.634037 
+C 10.372719 67.703786 9.11085 67.181102 7.795276 67.181102 
+C 6.479701 67.181102 5.217832 67.703786 4.287581 68.634037 
+C 3.357329 69.564289 2.834646 70.826158 2.834646 72.141732 
+C 2.834646 73.457307 3.357329 74.719176 4.287581 75.649427 
+C 5.217832 76.579679 6.479701 77.102362 7.795276 77.102362 
+z
+" style="fill: #974890"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 2.834646 94.110236 
+L 113.964803 94.110236 
+L 113.964803 82.204724 
+L 2.834646 82.204724 
+z
+" style="fill: #c39ad3"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 7.795276 107.716535 
+C 9.11085 107.716535 10.372719 107.193852 11.302971 106.263601 
+C 12.233222 105.333349 12.755906 104.07148 12.755906 102.755906 
+C 12.755906 101.440331 12.233222 100.178462 11.302971 99.24821 
+C 10.372719 98.317959 9.11085 97.795276 7.795276 97.795276 
+C 6.479701 97.795276 5.217832 98.317959 4.287581 99.24821 
+C 3.357329 100.178462 2.834646 101.440331 2.834646 102.755906 
+C 2.834646 104.07148 3.357329 105.333349 4.287581 106.263601 
+C 5.217832 107.193852 6.479701 107.716535 7.795276 107.716535 
+z
+" style="fill: #24d2fb"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 7.795276 119.905512 
+C 9.11085 119.905512 10.372719 119.382829 11.302971 118.452577 
+C 12.233222 117.522325 12.755906 116.260456 12.755906 114.944882 
+C 12.755906 113.629307 12.233222 112.367438 11.302971 111.437187 
+C 10.372719 110.506935 9.11085 109.984252 7.795276 109.984252 
+C 6.479701 109.984252 5.217832 110.506935 4.287581 111.437187 
+C 3.357329 112.367438 2.834646 113.629307 2.834646 114.944882 
+C 2.834646 116.260456 3.357329 117.522325 4.287581 118.452577 
+C 5.217832 119.382829 6.479701 119.905512 7.795276 119.905512 
+z
+" style="fill: #aa808c"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 2.834646 136.913386 
+L 113.964803 136.913386 
+L 113.964803 125.007874 
+L 2.834646 125.007874 
+z
+" style="fill: #f2c9dd"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 7.795276 150.519685 
+C 9.11085 150.519685 10.372719 149.997002 11.302971 149.06675 
+C 12.233222 148.136499 12.755906 146.87463 12.755906 145.559055 
+C 12.755906 144.243481 12.233222 142.981612 11.302971 142.05136 
+C 10.372719 141.121108 9.11085 140.598425 7.795276 140.598425 
+C 6.479701 140.598425 5.217832 141.121108 4.287581 142.05136 
+C 3.357329 142.981612 2.834646 144.243481 2.834646 145.559055 
+C 2.834646 146.87463 3.357329 148.136499 4.287581 149.06675 
+C 5.217832 149.997002 6.479701 150.519685 7.795276 150.519685 
+z
+" style="fill: #e0be51"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 130.264016 13.889764 
+C 131.57959 13.889764 132.841459 13.367081 133.771711 12.436829 
+C 134.701962 11.506577 135.224646 10.244708 135.224646 8.929134 
+C 135.224646 7.613559 134.701962 6.35169 133.771711 5.421439 
+C 132.841459 4.491187 131.57959 3.968504 130.264016 3.968504 
+C 128.948441 3.968504 127.686572 4.491187 126.756321 5.421439 
+C 125.826069 6.35169 125.303386 7.613559 125.303386 8.929134 
+C 125.303386 10.244708 125.826069 11.506577 126.756321 12.436829 
+C 127.686572 13.367081 128.948441 13.889764 130.264016 13.889764 
+z
+" style="fill: #02bd80"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 130.264016 26.07874 
+C 131.57959 26.07874 132.841459 25.556057 133.771711 24.625805 
+C 134.701962 23.695554 135.224646 22.433685 135.224646 21.11811 
+C 135.224646 19.802536 134.701962 18.540667 133.771711 17.610415 
+C 132.841459 16.680164 131.57959 16.15748 130.264016 16.15748 
+C 128.948441 16.15748 127.686572 16.680164 126.756321 17.610415 
+C 125.826069 18.540667 125.303386 19.802536 125.303386 21.11811 
+C 125.303386 22.433685 125.826069 23.695554 126.756321 24.625805 
+C 127.686572 25.556057 128.948441 26.07874 130.264016 26.07874 
+z
+" style="fill: #e397f8"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 130.264016 38.267717 
+C 131.57959 38.267717 132.841459 37.745033 133.771711 36.814782 
+C 134.701962 35.88453 135.224646 34.622661 135.224646 33.307087 
+C 135.224646 31.991512 134.701962 30.729643 133.771711 29.799392 
+C 132.841459 28.86914 131.57959 28.346457 130.264016 28.346457 
+C 128.948441 28.346457 127.686572 28.86914 126.756321 29.799392 
+C 125.826069 30.729643 125.303386 31.991512 125.303386 33.307087 
+C 125.303386 34.622661 125.826069 35.88453 126.756321 36.814782 
+C 127.686572 37.745033 128.948441 38.267717 130.264016 38.267717 
+z
+" style="fill: #fe8265"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 130.264016 50.456693 
+C 131.57959 50.456693 132.841459 49.93401 133.771711 49.003758 
+C 134.701962 48.073506 135.224646 46.811637 135.224646 45.496063 
+C 135.224646 44.180489 134.701962 42.91862 133.771711 41.988368 
+C 132.841459 41.058116 131.57959 40.535433 130.264016 40.535433 
+C 128.948441 40.535433 127.686572 41.058116 126.756321 41.988368 
+C 125.826069 42.91862 125.303386 44.180489 125.303386 45.496063 
+C 125.303386 46.811637 125.826069 48.073506 126.756321 49.003758 
+C 127.686572 49.93401 128.948441 50.456693 130.264016 50.456693 
+z
+" style="fill: #a9ce5f"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 125.303386 67.464567 
+L 236.433543 67.464567 
+L 236.433543 55.559055 
+L 125.303386 55.559055 
+z
+" style="fill: #d3d3cb"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 130.264016 81.070866 
+C 131.57959 81.070866 132.841459 80.548183 133.771711 79.617931 
+C 134.701962 78.68768 135.224646 77.425811 135.224646 76.110236 
+C 135.224646 74.794662 134.701962 73.532793 133.771711 72.602541 
+C 132.841459 71.67229 131.57959 71.149606 130.264016 71.149606 
+C 128.948441 71.149606 127.686572 71.67229 126.756321 72.602541 
+C 125.826069 73.532793 125.303386 74.794662 125.303386 76.110236 
+C 125.303386 77.425811 125.826069 78.68768 126.756321 79.617931 
+C 127.686572 80.548183 128.948441 81.070866 130.264016 81.070866 
+z
+" style="fill: #855f05"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 130.264016 93.259843 
+C 131.57959 93.259843 132.841459 92.737159 133.771711 91.806908 
+C 134.701962 90.876656 135.224646 89.614787 135.224646 88.299213 
+C 135.224646 86.983638 134.701962 85.721769 133.771711 84.791518 
+C 132.841459 83.861266 131.57959 83.338583 130.264016 83.338583 
+C 128.948441 83.338583 127.686572 83.861266 126.756321 84.791518 
+C 125.826069 85.721769 125.303386 86.983638 125.303386 88.299213 
+C 125.303386 89.614787 125.826069 90.876656 126.756321 91.806908 
+C 127.686572 92.737159 128.948441 93.259843 130.264016 93.259843 
+z
+" style="fill: #2d6c8d"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 125.303386 110.267717 
+L 236.433543 110.267717 
+L 236.433543 98.362205 
+L 125.303386 98.362205 
+z
+" style="fill: #df8a80"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 130.264016 123.874016 
+C 131.57959 123.874016 132.841459 123.351332 133.771711 122.421081 
+C 134.701962 121.490829 135.224646 120.22896 135.224646 118.913386 
+C 135.224646 117.597811 134.701962 116.335942 133.771711 115.405691 
+C 132.841459 114.475439 131.57959 113.952756 130.264016 113.952756 
+C 128.948441 113.952756 127.686572 114.475439 126.756321 115.405691 
+C 125.826069 116.335942 125.303386 117.597811 125.303386 118.913386 
+C 125.303386 120.22896 125.826069 121.490829 126.756321 122.421081 
+C 127.686572 123.351332 128.948441 123.874016 130.264016 123.874016 
+z
+" style="fill: #a3cab5"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="58.399724" y="11.323808" transform="rotate(-0 58.399724 11.323808)">Dendritic cells</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="25.378717" transform="rotate(-0 7.795276 25.378717)">1</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="25.922233" transform="rotate(-0 16.15748 25.922233)">DC_01_cDC1_CLEC9A</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="37.567694" transform="rotate(-0 7.795276 37.567694)">9</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="38.111209" transform="rotate(-0 16.15748 38.111209)">DC_09_mregLike_CCL19</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="49.75667" transform="rotate(-0 7.795276 49.75667)">12</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="50.300186" transform="rotate(-0 16.15748 50.300186)">DC_12_pDC_LILRA4</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="61.945647" transform="rotate(-0 7.795276 61.945647)">13</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="62.489162" transform="rotate(-0 16.15748 62.489162)">DC_13_CD1Cprog_CLEC10A</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="74.134623" transform="rotate(-0 7.795276 74.134623)">14</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="74.678139" transform="rotate(-0 16.15748 74.678139)">DC_14_CD1Cprog_LAMP3</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="58.399724" y="90.693887" transform="rotate(-0 58.399724 90.693887)">Monocytes</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="104.748796" transform="rotate(-0 7.795276 104.748796)">16</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="105.292312" transform="rotate(-0 16.15748 105.292312)">Mo_02_Nonclassical_FCGR3A</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="116.937773" transform="rotate(-0 7.795276 116.937773)">18</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="117.481288" transform="rotate(-0 16.15748 117.481288)">Mo_04_CD14_VCAN</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="58.399724" y="133.497036" transform="rotate(-0 58.399724 133.497036)">Macrophages</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="147.551946" transform="rotate(-0 7.795276 147.551946)">35</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="148.095461" transform="rotate(-0 16.15748 148.095461)">Mph_17_C1Q_FOLR2</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="130.264016" y="10.922024" transform="rotate(-0 130.264016 10.922024)">36</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="11.46554" transform="rotate(-0 138.62622 11.46554)">Mph_18_SPP1_TREM2</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="130.264016" y="23.111001" transform="rotate(-0 130.264016 23.111001)">37</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="23.654516" transform="rotate(-0 138.62622 23.654516)">Mph_19_IFN_CXCL9</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="130.264016" y="35.299977" transform="rotate(-0 130.264016 35.299977)">38</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="35.843493" transform="rotate(-0 138.62622 35.843493)">Mph_20_Inflam_IL1B</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="130.264016" y="47.488954" transform="rotate(-0 130.264016 47.488954)">39</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="48.032469" transform="rotate(-0 138.62622 48.032469)">Mph_21_MARCO</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="180.868465" y="64.048217" transform="rotate(-0 180.868465 64.048217)">Other myeloid</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="130.264016" y="78.103127" transform="rotate(-0 130.264016 78.103127)">43</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="78.646642" transform="rotate(-0 138.62622 78.646642)">Mye_01_ISG_IFIT1</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="130.264016" y="90.292103" transform="rotate(-0 130.264016 90.292103)">44</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="90.835619" transform="rotate(-0 138.62622 90.835619)">Mye_02_Cycling_MKI67</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="180.868465" y="106.851367" transform="rotate(-0 180.868465 106.851367)">Neutrophils</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="130.264016" y="120.906276" transform="rotate(-0 130.264016 120.906276)">45</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="138.62622" y="121.449792" transform="rotate(-0 138.62622 121.449792)">Neu_01_FCGR3B</text>
+   </g>
+  </g>
+ </g>
+</svg>

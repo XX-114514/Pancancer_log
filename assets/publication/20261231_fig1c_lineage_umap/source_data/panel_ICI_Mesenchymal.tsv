@@ -1,0 +1,8 @@
+cohort	major_lineage	cell_type	cell_subtype	cell_state	original_cluster	display_name	display_number	representative_markers	shared_number	marker_pct_in	marker_pct_rest	n_cells	n_patients	n_cells_without_patient	n_datasets	marker_supported	panel	hex_color	n_cells_plotted
+ICI	02_Mesenchymal	Fibroblasts	MatrixCAF	Stromal_CAF_matrix_c11;Stromal_CAF_matrix_c12;Stromal_CAF_matrix_c16;Stromal_CAF_matrix_c28;Stromal_CAF_matrix_c7;Stromal_CAF_matrix_c8	Stromal_11;Stromal_12;Stromal_16;Stromal_28;Stromal_7;Stromal_8	Fb_05_MatrixCAF_CTHRC1	5	CTHRC1	False	0.809	0.403	18086	191	0	11	yes	ICI_Mesenchymal	#928C6C	18086
+ICI	02_Mesenchymal	Fibroblasts	InflamCAF	Stromal_CAF_inflam_c4	Stromal_4	Fb_08_InflamCAF_CXCL8	8	CXCL8	False	0.553	0.12	3178	124	0	7	yes	ICI_Mesenchymal	#966ACC	3178
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_PI16_c2;Stromal_Fib_PI16_c46	Stromal_2;Stromal_46	Fb_12_PI16	12	PI16	False	0.287	0.024	6406	165	0	11	yes	ICI_Mesenchymal	#15AFFE	6406
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_APOD_c10	Stromal_10	Fb_13_APOD	13	APOD	False	0.823	0.341	1937	131	0	7	yes	ICI_Mesenchymal	#F58957	1937
+ICI	02_Mesenchymal	Fibroblasts	unspecified	Stromal_Fib_CCL19_c25	Stromal_25	Fb_14_CCL19	14	CCL19	False	0.637	0.072	5535	160	0	11	yes	ICI_Mesenchymal	#3FD99A	5535
+ICI	02_Mesenchymal	Fibroblasts	Cycling	Stromal_Fib_prolif_c32	Stromal_32	Fb_17_Cycling_MKI67	17	MKI67	False	0.564	0.009	1497	130	0	11	yes	ICI_Mesenchymal	#20D5DA	1497
+ICI	02_Mesenchymal	Mural cells	Pericyte	Stromal_Pericyte_c38	Stromal_38	Mu_04_Pericyte_COX4I2	21	COX4I2	False	0.684	0.031	10788	202	0	11	yes	ICI_Mesenchymal	#E55B8E	10788

@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_T_NK_matched",
+ "cohort": "ICI",
+ "lineage": "04_T_NK",
+ "embedding": "coords/ici_T_NK.tsv.gz",
+ "embedding_sha256": "d5011860c40d6a719d0d204544d6b9abb4f7b932d576af94619872e6e2a11e10",
+ "stored_cells": 600000,
+ "cells_plotted": 600000,
+ "cells_in_release": 3069079,
+ "states": 18,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 264,
+ "point_size_pt2": 0.12,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

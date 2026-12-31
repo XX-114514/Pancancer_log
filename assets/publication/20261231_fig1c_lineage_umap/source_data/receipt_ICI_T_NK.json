@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_T_NK",
+ "cohort": "ICI",
+ "lineage": "04_T_NK",
+ "embedding": "${PANCANCER_DATA1_ROOT}/20261217_ici_atlas_v2_upstream_remediation_v1/stage6_fine/v4_t_nk/clusters/umap_subsample_private.tsv.gz",
+ "embedding_sha256": "ba0a5e0e4df3c601e4967777e8a286e6a01ea373e3d51c2c47cd694de63c01d4",
+ "stored_cells": 400828,
+ "cells_plotted": 375723,
+ "cells_in_release": 3069079,
+ "states": 18,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 31,
+ "point_size_pt2": 0.156,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

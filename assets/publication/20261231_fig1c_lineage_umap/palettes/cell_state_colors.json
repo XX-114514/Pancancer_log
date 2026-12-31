@@ -1,0 +1,720 @@
+{
+ "01_Endothelial": {
+  "EC_01_Arterial_GJA5": {
+   "number": 1,
+   "color": "#A9481B"
+  },
+  "EC_02_ArterialLike_GJA4": {
+   "number": 2,
+   "color": "#AA3887"
+  },
+  "EC_03_Capillary_CD300LG": {
+   "number": 3,
+   "color": "#6D672C"
+  },
+  "EC_04_CapillaryLike_BTNL9": {
+   "number": 4,
+   "color": "#297FE1"
+  },
+  "EC_05_CapVenous_COL15A1": {
+   "number": 5,
+   "color": "#05A3DE"
+  },
+  "EC_06_Venous_ACKR1": {
+   "number": 6,
+   "color": "#AA808C"
+  },
+  "EC_07_Venous_IL6": {
+   "number": 7,
+   "color": "#BDC957"
+  },
+  "EC_08_VenousLike_SELE": {
+   "number": 8,
+   "color": "#24D2FB"
+  },
+  "EC_09_Venous_SELP": {
+   "number": 9,
+   "color": "#928C6C"
+  },
+  "EC_10_TipLike_PGF": {
+   "number": 10,
+   "color": "#EBA9FD"
+  },
+  "EC_11_TipLike_FOLH1": {
+   "number": 11,
+   "color": "#199D7D"
+  },
+  "EC_12_LSECLike_FCGR2B": {
+   "number": 12,
+   "color": "#2D6C8D"
+  },
+  "EC_13_Lymphatic_CCL21": {
+   "number": 13,
+   "color": "#FEB15A"
+  },
+  "EC_14_ISG_CXCL10": {
+   "number": 14,
+   "color": "#C2C493"
+  },
+  "EC_15_ISG_IFIT1": {
+   "number": 15,
+   "color": "#3FD99A"
+  },
+  "EC_16_Cycling_MKI67": {
+   "number": 16,
+   "color": "#F76989"
+  }
+ },
+ "02_Mesenchymal": {
+  "Fb_01_MatrixCAF_POSTN": {
+   "number": 1,
+   "color": "#B0402A"
+  },
+  "Fb_02_MatrixCAF_COL11A1": {
+   "number": 2,
+   "color": "#2D6C8D"
+  },
+  "Fb_03_MatrixCAF_COMP": {
+   "number": 3,
+   "color": "#9E4096"
+  },
+  "Fb_04_MatrixCAFLike_CA9": {
+   "number": 4,
+   "color": "#BA2F58"
+  },
+  "Fb_05_MatrixCAF_CTHRC1": {
+   "number": 5,
+   "color": "#928C6C"
+  },
+  "Fb_06_iCAFLike_MMP1": {
+   "number": 6,
+   "color": "#297FE1"
+  },
+  "Fb_07_iCAFLike_IL11": {
+   "number": 7,
+   "color": "#B5C6A7"
+  },
+  "Fb_08_InflamCAF_CXCL8": {
+   "number": 8,
+   "color": "#966ACC"
+  },
+  "Fb_09_AdventitialLike_PI16": {
+   "number": 9,
+   "color": "#24D2FB"
+  },
+  "Fb_10_AdventitialLike_ADH1B": {
+   "number": 10,
+   "color": "#65693C"
+  },
+  "Fb_11_AdventitialLike_CCL19": {
+   "number": 11,
+   "color": "#95D16B"
+  },
+  "Fb_12_PI16": {
+   "number": 12,
+   "color": "#15AFFE"
+  },
+  "Fb_13_APOD": {
+   "number": 13,
+   "color": "#F58957"
+  },
+  "Fb_14_CCL19": {
+   "number": 14,
+   "color": "#3FD99A"
+  },
+  "Fb_15_WNT4Like_HSD17B2": {
+   "number": 15,
+   "color": "#F8847B"
+  },
+  "Fb_16_ISG_CXCL10": {
+   "number": 16,
+   "color": "#36730E"
+  },
+  "Fb_17_Cycling_MKI67": {
+   "number": 17,
+   "color": "#20D5DA"
+  },
+  "Mu_01_Pericyte_HIGD1B": {
+   "number": 18,
+   "color": "#199D7D"
+  },
+  "Mu_02_PericyteLike_RGS5": {
+   "number": 19,
+   "color": "#AA808C"
+  },
+  "Mu_03_PericyteLike_ANGPT2": {
+   "number": 20,
+   "color": "#D6B2FD"
+  },
+  "Mu_04_Pericyte_COX4I2": {
+   "number": 21,
+   "color": "#E55B8E"
+  },
+  "Mu_05_SMC_MYH11": {
+   "number": 22,
+   "color": "#A58918"
+  },
+  "Mu_06_SMC_ACTG2": {
+   "number": 23,
+   "color": "#4C7A71"
+  },
+  "Str_01_Cycling_GINS2": {
+   "number": 24,
+   "color": "#8B5B22"
+  },
+  "Str_02_Cycling_CLSPN": {
+   "number": 25,
+   "color": "#FAB17E"
+  },
+  "Str_03_Cycling_CDC20": {
+   "number": 26,
+   "color": "#F281B7"
+  },
+  "Str_04_CCL21": {
+   "number": 27,
+   "color": "#7BA9E3"
+  }
+ },
+ "03_B_Plasma": {
+  "B_01_Naive_IGHD": {
+   "number": 1,
+   "color": "#C93E64"
+  },
+  "B_02_Naive_TCL1A": {
+   "number": 2,
+   "color": "#23C1F5"
+  },
+  "B_03_Naive_FCER2": {
+   "number": 3,
+   "color": "#02BD80"
+  },
+  "B_04_Memory_COCH": {
+   "number": 4,
+   "color": "#928C6C"
+  },
+  "B_05_MemoryLike_IFIT3": {
+   "number": 5,
+   "color": "#38D6CD"
+  },
+  "B_06_MemoryLike_TNFSF9": {
+   "number": 6,
+   "color": "#885DBE"
+  },
+  "B_07_MemoryLike_HSPA1A": {
+   "number": 7,
+   "color": "#7ED579"
+  },
+  "B_08_MemoryLike_CCL22": {
+   "number": 8,
+   "color": "#0569AB"
+  },
+  "B_09_Memory_TNFRSF13B": {
+   "number": 9,
+   "color": "#AA808C"
+  },
+  "B_10_Atypical_FCRL4": {
+   "number": 10,
+   "color": "#FCA6DC"
+  },
+  "B_11_Atypical_ITGAX": {
+   "number": 11,
+   "color": "#F58957"
+  },
+  "B_12_ISG_IFIT1": {
+   "number": 12,
+   "color": "#5AD0E8"
+  },
+  "B_13_GC_RGS13": {
+   "number": 13,
+   "color": "#07717A"
+  },
+  "B_14_GCLike_MKI67": {
+   "number": 14,
+   "color": "#407220"
+  },
+  "B_15_Unresolved": {
+   "number": 15,
+   "color": "#A9481B"
+  },
+  "Plasma_01_IFIT1": {
+   "number": 16,
+   "color": "#CFC452"
+  },
+  "Plasma_02_Stress_BAG3": {
+   "number": 17,
+   "color": "#F490E9"
+  },
+  "Plasma_03_IgG_IGHG1": {
+   "number": 18,
+   "color": "#297FE1"
+  },
+  "Plasma_04_Other_PRDM1": {
+   "number": 19,
+   "color": "#A58918"
+  },
+  "Plasma_05_Cycling_MKI67": {
+   "number": 20,
+   "color": "#B23278"
+  },
+  "Plasma_06_IEG": {
+   "number": 21,
+   "color": "#609496"
+  },
+  "Plasma_07_Unresolved": {
+   "number": 22,
+   "color": "#CF7069"
+  }
+ },
+ "04_T_NK": {
+  "CD4T_01_TnTcm_TCF7": {
+   "number": 1,
+   "color": "#977C03"
+  },
+  "CD4T_02_TnTcm_AREG": {
+   "number": 2,
+   "color": "#B82F68"
+  },
+  "CD4T_03_MemoryLike_S1PR1": {
+   "number": 3,
+   "color": "#905558"
+  },
+  "CD4T_04_MemoryLike_GZMK": {
+   "number": 4,
+   "color": "#8E84BF"
+  },
+  "CD4T_05_Th17_IL17A": {
+   "number": 5,
+   "color": "#D4BEA0"
+  },
+  "CD4T_06_MAITLike_SLC4A10": {
+   "number": 6,
+   "color": "#587D0B"
+  },
+  "CD4T_07_TfhTphLike_CXCL13": {
+   "number": 7,
+   "color": "#23C1F5"
+  },
+  "CD4T_08_TfhTphLike_IFNG": {
+   "number": 8,
+   "color": "#FDA9C2"
+  },
+  "CD4T_09_CytotoxicLike_CX3CR1": {
+   "number": 9,
+   "color": "#76642C"
+  },
+  "CD4T_10_CD8Like_CD8B": {
+   "number": 10,
+   "color": "#26A9AC"
+  },
+  "CD4T_11_Stress_HSPA1A": {
+   "number": 11,
+   "color": "#A9CE5F"
+  },
+  "CD4T_12_ISG_IFIT1": {
+   "number": 12,
+   "color": "#63D789"
+  },
+  "CD4T_13_Cycling_MKI67": {
+   "number": 13,
+   "color": "#1F6D8A"
+  },
+  "CD4T_14_Naive_CCR7": {
+   "number": 14,
+   "color": "#CFC452"
+  },
+  "CD4T_15_HelperMemory_CD40LG": {
+   "number": 15,
+   "color": "#AA808C"
+  },
+  "CD4T_16_TfhTph_CXCL13": {
+   "number": 16,
+   "color": "#B93348"
+  },
+  "Treg_01_FOXP3": {
+   "number": 17,
+   "color": "#4F8B60"
+  },
+  "Treg_02_RTKN2": {
+   "number": 18,
+   "color": "#D775CD"
+  },
+  "Treg_03_TNFRSF9": {
+   "number": 19,
+   "color": "#E47B61"
+  },
+  "Treg_04_ISG_IFIT1": {
+   "number": 20,
+   "color": "#3D60C1"
+  },
+  "Treg_05_IL2RA": {
+   "number": 21,
+   "color": "#06D5E7"
+  },
+  "CD8T_01_TnTcm_CCR7": {
+   "number": 22,
+   "color": "#F2B1AA"
+  },
+  "CD8T_02_TemLike_IL7R": {
+   "number": 23,
+   "color": "#C5B9F7"
+  },
+  "CD8T_03_MemoryLike_CXCR5": {
+   "number": 24,
+   "color": "#B0402A"
+  },
+  "CD8T_04_TemLike_GZMK": {
+   "number": 25,
+   "color": "#F0B854"
+  },
+  "CD8T_05_TemLike_CXCR5": {
+   "number": 26,
+   "color": "#387237"
+  },
+  "CD8T_06_TemLike_PTGDR": {
+   "number": 27,
+   "color": "#2587B5"
+  },
+  "CD8T_07_TemraLike_CX3CR1": {
+   "number": 28,
+   "color": "#79B651"
+  },
+  "CD8T_08_TrmLike_ZNF683": {
+   "number": 29,
+   "color": "#4DD6C0"
+  },
+  "CD8T_09_TexLike_XCL1": {
+   "number": 30,
+   "color": "#FC9B6F"
+  },
+  "CD8T_10_TexLike_HAVCR2": {
+   "number": 31,
+   "color": "#966ACC"
+  },
+  "CD8T_11_TexLike_LAYN": {
+   "number": 32,
+   "color": "#A1AA89"
+  },
+  "CD8T_12_TexLike_ENTPD1": {
+   "number": 33,
+   "color": "#865D30"
+  },
+  "CD8T_13_CD84": {
+   "number": 34,
+   "color": "#7A7413"
+  },
+  "CD8T_14_MAITLike_SLC4A10": {
+   "number": 35,
+   "color": "#A14283"
+  },
+  "CD8T_15_IEG_EGR3": {
+   "number": 36,
+   "color": "#3B8B85"
+  },
+  "CD8T_16_Stress_BAG3": {
+   "number": 37,
+   "color": "#E8729A"
+  },
+  "CD8T_17_ISG_IFIT1": {
+   "number": 38,
+   "color": "#715D87"
+  },
+  "CD8T_18_Cycling_MCM2": {
+   "number": 39,
+   "color": "#98C8DA"
+  },
+  "CD8T_19_Cycling_TOP2A": {
+   "number": 40,
+   "color": "#1D66B7"
+  },
+  "CD8T_20_Naive_CD8B": {
+   "number": 41,
+   "color": "#157621"
+  },
+  "CD8T_21_Tem_GZMK": {
+   "number": 42,
+   "color": "#02BD80"
+  },
+  "CD8T_22_Temra_FGFBP2": {
+   "number": 43,
+   "color": "#A3CAB5"
+  },
+  "CD8T_23_Trm_ZNF683": {
+   "number": 44,
+   "color": "#9E4096"
+  },
+  "CD8T_24_TrmTex_ITGAE": {
+   "number": 45,
+   "color": "#466890"
+  },
+  "CD8T_25_Activated_PRF1": {
+   "number": 46,
+   "color": "#F1B578"
+  },
+  "CD8T_26_CytotoxicTex_LAG3": {
+   "number": 47,
+   "color": "#297FE1"
+  },
+  "CD8T_27_Minor_CD8A": {
+   "number": 48,
+   "color": "#EE6BAC"
+  },
+  "MAIT_01_SLC4A10": {
+   "number": 49,
+   "color": "#626B1F"
+  },
+  "T_01_Stress_HSPA1A": {
+   "number": 50,
+   "color": "#99C6F0"
+  },
+  "T_02_Cycling_MKI67": {
+   "number": 51,
+   "color": "#FBA4F0"
+  },
+  "T_03_Unresolved": {
+   "number": 52,
+   "color": "#81A269"
+  },
+  "NK_01_CD16_FGFBP2": {
+   "number": 53,
+   "color": "#E0B3D9"
+  },
+  "NK_02_CD16Like_FCGR3A": {
+   "number": 54,
+   "color": "#EB8F4B"
+  },
+  "NK_03_CD56brightLike_SELL": {
+   "number": 55,
+   "color": "#845393"
+  },
+  "NK_04_CD56dim_FCGR3A": {
+   "number": 56,
+   "color": "#9F5008"
+  },
+  "NK_05_CD56bright_XCL1": {
+   "number": 57,
+   "color": "#3A6E6F"
+  },
+  "ILC_01_ILC3Like_KIT": {
+   "number": 58,
+   "color": "#86C280"
+  },
+  "NKILC_01_ZNF683": {
+   "number": 59,
+   "color": "#15AFFE"
+  },
+  "NKILC_02_GZMK": {
+   "number": 60,
+   "color": "#666849"
+  },
+  "NKILC_03_CD160": {
+   "number": 61,
+   "color": "#93A02F"
+  },
+  "NKILC_04_CRTAM": {
+   "number": 62,
+   "color": "#F76B78"
+  },
+  "NKILC_05_ISG_IFIT1": {
+   "number": 63,
+   "color": "#6791A6"
+  },
+  "NKILC_06_Cycling_MKI67": {
+   "number": 64,
+   "color": "#D7BF82"
+  }
+ },
+ "05_Myeloid": {
+  "DC_01_cDC1_CLEC9A": {
+   "number": 1,
+   "color": "#8FB3FF"
+  },
+  "DC_02_cDC1Like_MKI67": {
+   "number": 2,
+   "color": "#905179"
+  },
+  "DC_03_CD1Cprog_FCN1": {
+   "number": 3,
+   "color": "#83D299"
+  },
+  "DC_04_Inflammatory_EREG": {
+   "number": 4,
+   "color": "#7B51B0"
+  },
+  "DC_05_C1Qhigh_C1QC": {
+   "number": 5,
+   "color": "#E9B886"
+  },
+  "DC_06_ISG_CXCL10": {
+   "number": 6,
+   "color": "#A34A45"
+  },
+  "DC_07_Stress_BAG3": {
+   "number": 7,
+   "color": "#0498B8"
+  },
+  "DC_08_LCLike_CD207": {
+   "number": 8,
+   "color": "#DBB7CD"
+  },
+  "DC_09_mregLike_CCL19": {
+   "number": 9,
+   "color": "#3A7056"
+  },
+  "DC_10_mregLike_IL2RA": {
+   "number": 10,
+   "color": "#7B7428"
+  },
+  "DC_11_ASDCLike_SIGLEC6": {
+   "number": 11,
+   "color": "#CD7532"
+  },
+  "DC_12_pDC_LILRA4": {
+   "number": 12,
+   "color": "#F4699B"
+  },
+  "DC_13_CD1Cprog_CLEC10A": {
+   "number": 13,
+   "color": "#516F14"
+  },
+  "DC_14_CD1Cprog_LAMP3": {
+   "number": 14,
+   "color": "#974890"
+  },
+  "Mo_01_Classical_FCN1": {
+   "number": 15,
+   "color": "#928C6C"
+  },
+  "Mo_02_Nonclassical_FCGR3A": {
+   "number": 16,
+   "color": "#24D2FB"
+  },
+  "Mo_03_MonoLike_THBS1": {
+   "number": 17,
+   "color": "#3A82C7"
+  },
+  "Mo_04_CD14_VCAN": {
+   "number": 18,
+   "color": "#AA808C"
+  },
+  "Mph_01_ResidentLike_FOLR2": {
+   "number": 19,
+   "color": "#F2B0B1"
+  },
+  "Mph_02_ResidentLike_CCL13": {
+   "number": 20,
+   "color": "#95CAD1"
+  },
+  "Mph_03_LAMLike_LPL": {
+   "number": 21,
+   "color": "#B82F68"
+  },
+  "Mph_04_LAMLike_CHIT1": {
+   "number": 22,
+   "color": "#FEB15A"
+  },
+  "Mph_05_SPP1": {
+   "number": 23,
+   "color": "#07717A"
+  },
+  "Mph_06_SPP1Like_HILPDA": {
+   "number": 24,
+   "color": "#888104"
+  },
+  "Mph_07_CXCL9": {
+   "number": 25,
+   "color": "#A36306"
+  },
+  "Mph_08_IFIT1": {
+   "number": 26,
+   "color": "#905558"
+  },
+  "Mph_09_CXCL5": {
+   "number": 27,
+   "color": "#C5BBEB"
+  },
+  "Mph_10_CD1C": {
+   "number": 28,
+   "color": "#518D2B"
+  },
+  "Mph_11_CX3CR1": {
+   "number": 29,
+   "color": "#B0402A"
+  },
+  "Mph_12_MicrogliaLike_CX3CR1": {
+   "number": 30,
+   "color": "#7ED579"
+  },
+  "Mph_13_AlveolarLike_CES1": {
+   "number": 31,
+   "color": "#C0C776"
+  },
+  "Mph_14_Cycling_GINS2": {
+   "number": 32,
+   "color": "#237441"
+  },
+  "Mph_15_Cycling_PCLAF": {
+   "number": 33,
+   "color": "#FCA6DC"
+  },
+  "Mph_16_Cycling_CDC20": {
+   "number": 34,
+   "color": "#715D87"
+  },
+  "Mph_17_C1Q_FOLR2": {
+   "number": 35,
+   "color": "#E0BE51"
+  },
+  "Mph_18_SPP1_TREM2": {
+   "number": 36,
+   "color": "#02BD80"
+  },
+  "Mph_19_IFN_CXCL9": {
+   "number": 37,
+   "color": "#E397F8"
+  },
+  "Mph_20_Inflam_IL1B": {
+   "number": 38,
+   "color": "#FE8265"
+  },
+  "Mph_21_MARCO": {
+   "number": 39,
+   "color": "#A9CE5F"
+  },
+  "MoMac_01_IEG_NR4A3": {
+   "number": 40,
+   "color": "#B374C4"
+  },
+  "MoMac_02_CLEC5A": {
+   "number": 41,
+   "color": "#F76B78"
+  },
+  "MoMac_03_SERPINB2": {
+   "number": 42,
+   "color": "#4DD6C0"
+  },
+  "Mye_01_ISG_IFIT1": {
+   "number": 43,
+   "color": "#855F05"
+  },
+  "Mye_02_Cycling_MKI67": {
+   "number": 44,
+   "color": "#2D6C8D"
+  },
+  "Neu_01_FCGR3B": {
+   "number": 45,
+   "color": "#A3CAB5"
+  },
+  "Neu_02_NeutrophilLike_PI3": {
+   "number": 46,
+   "color": "#BE7C4C"
+  },
+  "Mast_01_TPSAB1": {
+   "number": 47,
+   "color": "#3D60C1"
+  },
+  "Mast_02_Cycling_MKI67": {
+   "number": 48,
+   "color": "#C06080"
+  }
+ }
+}

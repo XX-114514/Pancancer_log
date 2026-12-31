@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="237.828189pt" height="154.204724pt" viewBox="0 0 237.828189 154.204724" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 154.204724 
+L 237.828189 154.204724 
+L 237.828189 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.834646 14.740157 
+L 113.244803 14.740157 
+L 113.244803 2.834646 
+L 2.834646 2.834646 
+z
+" style="fill: #bbd477"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.795276 28.346457 
+C 9.11085 28.346457 10.372719 27.823773 11.302971 26.893522 
+C 12.233222 25.96327 12.755906 24.701401 12.755906 23.385827 
+C 12.755906 22.070252 12.233222 20.808383 11.302971 19.878132 
+C 10.372719 18.94788 9.11085 18.425197 7.795276 18.425197 
+C 6.479701 18.425197 5.217832 18.94788 4.287581 19.878132 
+C 3.357329 20.808383 2.834646 22.070252 2.834646 23.385827 
+C 2.834646 24.701401 3.357329 25.96327 4.287581 26.893522 
+C 5.217832 27.823773 6.479701 28.346457 7.795276 28.346457 
+z
+" style="fill: #b0402a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 7.795276 40.535433 
+C 9.11085 40.535433 10.372719 40.01275 11.302971 39.082498 
+C 12.233222 38.152247 12.755906 36.890378 12.755906 35.574803 
+C 12.755906 34.259229 12.233222 32.99736 11.302971 32.067108 
+C 10.372719 31.136856 9.11085 30.614173 7.795276 30.614173 
+C 6.479701 30.614173 5.217832 31.136856 4.287581 32.067108 
+C 3.357329 32.99736 2.834646 34.259229 2.834646 35.574803 
+C 2.834646 36.890378 3.357329 38.152247 4.287581 39.082498 
+C 5.217832 40.01275 6.479701 40.535433 7.795276 40.535433 
+z
+" style="fill: #2d6c8d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 7.795276 52.724409 
+C 9.11085 52.724409 10.372719 52.201726 11.302971 51.271475 
+C 12.233222 50.341223 12.755906 49.079354 12.755906 47.76378 
+C 12.755906 46.448205 12.233222 45.186336 11.302971 44.256084 
+C 10.372719 43.325833 9.11085 42.80315 7.795276 42.80315 
+C 6.479701 42.80315 5.217832 43.325833 4.287581 44.256084 
+C 3.357329 45.186336 2.834646 46.448205 2.834646 47.76378 
+C 2.834646 49.079354 3.357329 50.341223 4.287581 51.271475 
+C 5.217832 52.201726 6.479701 52.724409 7.795276 52.724409 
+z
+" style="fill: #9e4096"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 7.795276 64.913386 
+C 9.11085 64.913386 10.372719 64.390703 11.302971 63.460451 
+C 12.233222 62.530199 12.755906 61.26833 12.755906 59.952756 
+C 12.755906 58.637181 12.233222 57.375312 11.302971 56.445061 
+C 10.372719 55.514809 9.11085 54.992126 7.795276 54.992126 
+C 6.479701 54.992126 5.217832 55.514809 4.287581 56.445061 
+C 3.357329 57.375312 2.834646 58.637181 2.834646 59.952756 
+C 2.834646 61.26833 3.357329 62.530199 4.287581 63.460451 
+C 5.217832 64.390703 6.479701 64.913386 7.795276 64.913386 
+z
+" style="fill: #ba2f58"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 7.795276 77.102362 
+C 9.11085 77.102362 10.372719 76.579679 11.302971 75.649427 
+C 12.233222 74.719176 12.755906 73.457307 12.755906 72.141732 
+C 12.755906 70.826158 12.233222 69.564289 11.302971 68.634037 
+C 10.372719 67.703786 9.11085 67.181102 7.795276 67.181102 
+C 6.479701 67.181102 5.217832 67.703786 4.287581 68.634037 
+C 3.357329 69.564289 2.834646 70.826158 2.834646 72.141732 
+C 2.834646 73.457307 3.357329 74.719176 4.287581 75.649427 
+C 5.217832 76.579679 6.479701 77.102362 7.795276 77.102362 
+z
+" style="fill: #297fe1"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 7.795276 89.291339 
+C 9.11085 89.291339 10.372719 88.768655 11.302971 87.838404 
+C 12.233222 86.908152 12.755906 85.646283 12.755906 84.330709 
+C 12.755906 83.015134 12.233222 81.753265 11.302971 80.823014 
+C 10.372719 79.892762 9.11085 79.370079 7.795276 79.370079 
+C 6.479701 79.370079 5.217832 79.892762 4.287581 80.823014 
+C 3.357329 81.753265 2.834646 83.015134 2.834646 84.330709 
+C 2.834646 85.646283 3.357329 86.908152 4.287581 87.838404 
+C 5.217832 88.768655 6.479701 89.291339 7.795276 89.291339 
+z
+" style="fill: #b5c6a7"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 7.795276 101.480315 
+C 9.11085 101.480315 10.372719 100.957632 11.302971 100.02738 
+C 12.233222 99.097128 12.755906 97.835259 12.755906 96.519685 
+C 12.755906 95.204111 12.233222 93.942242 11.302971 93.01199 
+C 10.372719 92.081738 9.11085 91.559055 7.795276 91.559055 
+C 6.479701 91.559055 5.217832 92.081738 4.287581 93.01199 
+C 3.357329 93.942242 2.834646 95.204111 2.834646 96.519685 
+C 2.834646 97.835259 3.357329 99.097128 4.287581 100.02738 
+C 5.217832 100.957632 6.479701 101.480315 7.795276 101.480315 
+z
+" style="fill: #24d2fb"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 7.795276 113.669291 
+C 9.11085 113.669291 10.372719 113.146608 11.302971 112.216356 
+C 12.233222 111.286105 12.755906 110.024236 12.755906 108.708661 
+C 12.755906 107.393087 12.233222 106.131218 11.302971 105.200966 
+C 10.372719 104.270715 9.11085 103.748031 7.795276 103.748031 
+C 6.479701 103.748031 5.217832 104.270715 4.287581 105.200966 
+C 3.357329 106.131218 2.834646 107.393087 2.834646 108.708661 
+C 2.834646 110.024236 3.357329 111.286105 4.287581 112.216356 
+C 5.217832 113.146608 6.479701 113.669291 7.795276 113.669291 
+z
+" style="fill: #65693c"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 7.795276 125.858268 
+C 9.11085 125.858268 10.372719 125.335584 11.302971 124.405333 
+C 12.233222 123.475081 12.755906 122.213212 12.755906 120.897638 
+C 12.755906 119.582063 12.233222 118.320194 11.302971 117.389943 
+C 10.372719 116.459691 9.11085 115.937008 7.795276 115.937008 
+C 6.479701 115.937008 5.217832 116.459691 4.287581 117.389943 
+C 3.357329 118.320194 2.834646 119.582063 2.834646 120.897638 
+C 2.834646 122.213212 3.357329 123.475081 4.287581 124.405333 
+C 5.217832 125.335584 6.479701 125.858268 7.795276 125.858268 
+z
+" style="fill: #95d16b"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 7.795276 138.047244 
+C 9.11085 138.047244 10.372719 137.524561 11.302971 136.594309 
+C 12.233222 135.664058 12.755906 134.402189 12.755906 133.086614 
+C 12.755906 131.77104 12.233222 130.509171 11.302971 129.578919 
+C 10.372719 128.648668 9.11085 128.125984 7.795276 128.125984 
+C 6.479701 128.125984 5.217832 128.648668 4.287581 129.578919 
+C 3.357329 130.509171 2.834646 131.77104 2.834646 133.086614 
+C 2.834646 134.402189 3.357329 135.664058 4.287581 136.594309 
+C 5.217832 137.524561 6.479701 138.047244 7.795276 138.047244 
+z
+" style="fill: #f8847b"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 7.795276 150.23622 
+C 9.11085 150.23622 10.372719 149.713537 11.302971 148.783286 
+C 12.233222 147.853034 12.755906 146.591165 12.755906 145.275591 
+C 12.755906 143.960016 12.233222 142.698147 11.302971 141.767895 
+C 10.372719 140.837644 9.11085 140.314961 7.795276 140.314961 
+C 6.479701 140.314961 5.217832 140.837644 4.287581 141.767895 
+C 3.357329 142.698147 2.834646 143.960016 2.834646 145.275591 
+C 2.834646 146.591165 3.357329 147.853034 4.287581 148.783286 
+C 5.217832 149.713537 6.479701 150.23622 7.795276 150.23622 
+z
+" style="fill: #36730e"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 124.583386 14.740157 
+L 234.993543 14.740157 
+L 234.993543 2.834646 
+L 124.583386 2.834646 
+z
+" style="fill: #8fc1b5"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 129.544016 28.346457 
+C 130.85959 28.346457 132.121459 27.823773 133.051711 26.893522 
+C 133.981962 25.96327 134.504646 24.701401 134.504646 23.385827 
+C 134.504646 22.070252 133.981962 20.808383 133.051711 19.878132 
+C 132.121459 18.94788 130.85959 18.425197 129.544016 18.425197 
+C 128.228441 18.425197 126.966572 18.94788 126.036321 19.878132 
+C 125.106069 20.808383 124.583386 22.070252 124.583386 23.385827 
+C 124.583386 24.701401 125.106069 25.96327 126.036321 26.893522 
+C 126.966572 27.823773 128.228441 28.346457 129.544016 28.346457 
+z
+" style="fill: #199d7d"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 129.544016 40.535433 
+C 130.85959 40.535433 132.121459 40.01275 133.051711 39.082498 
+C 133.981962 38.152247 134.504646 36.890378 134.504646 35.574803 
+C 134.504646 34.259229 133.981962 32.99736 133.051711 32.067108 
+C 132.121459 31.136856 130.85959 30.614173 129.544016 30.614173 
+C 128.228441 30.614173 126.966572 31.136856 126.036321 32.067108 
+C 125.106069 32.99736 124.583386 34.259229 124.583386 35.574803 
+C 124.583386 36.890378 125.106069 38.152247 126.036321 39.082498 
+C 126.966572 40.01275 128.228441 40.535433 129.544016 40.535433 
+z
+" style="fill: #aa808c"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 129.544016 52.724409 
+C 130.85959 52.724409 132.121459 52.201726 133.051711 51.271475 
+C 133.981962 50.341223 134.504646 49.079354 134.504646 47.76378 
+C 134.504646 46.448205 133.981962 45.186336 133.051711 44.256084 
+C 132.121459 43.325833 130.85959 42.80315 129.544016 42.80315 
+C 128.228441 42.80315 126.966572 43.325833 126.036321 44.256084 
+C 125.106069 45.186336 124.583386 46.448205 124.583386 47.76378 
+C 124.583386 49.079354 125.106069 50.341223 126.036321 51.271475 
+C 126.966572 52.201726 128.228441 52.724409 129.544016 52.724409 
+z
+" style="fill: #d6b2fd"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 129.544016 64.913386 
+C 130.85959 64.913386 132.121459 64.390703 133.051711 63.460451 
+C 133.981962 62.530199 134.504646 61.26833 134.504646 59.952756 
+C 134.504646 58.637181 133.981962 57.375312 133.051711 56.445061 
+C 132.121459 55.514809 130.85959 54.992126 129.544016 54.992126 
+C 128.228441 54.992126 126.966572 55.514809 126.036321 56.445061 
+C 125.106069 57.375312 124.583386 58.637181 124.583386 59.952756 
+C 124.583386 61.26833 125.106069 62.530199 126.036321 63.460451 
+C 126.966572 64.390703 128.228441 64.913386 129.544016 64.913386 
+z
+" style="fill: #a58918"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 129.544016 77.102362 
+C 130.85959 77.102362 132.121459 76.579679 133.051711 75.649427 
+C 133.981962 74.719176 134.504646 73.457307 134.504646 72.141732 
+C 134.504646 70.826158 133.981962 69.564289 133.051711 68.634037 
+C 132.121459 67.703786 130.85959 67.181102 129.544016 67.181102 
+C 128.228441 67.181102 126.966572 67.703786 126.036321 68.634037 
+C 125.106069 69.564289 124.583386 70.826158 124.583386 72.141732 
+C 124.583386 73.457307 125.106069 74.719176 126.036321 75.649427 
+C 126.966572 76.579679 128.228441 77.102362 129.544016 77.102362 
+z
+" style="fill: #4c7a71"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 124.583386 94.110236 
+L 234.993543 94.110236 
+L 234.993543 82.204724 
+L 124.583386 82.204724 
+z
+" style="fill: #d3d3cb"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 129.544016 107.716535 
+C 130.85959 107.716535 132.121459 107.193852 133.051711 106.263601 
+C 133.981962 105.333349 134.504646 104.07148 134.504646 102.755906 
+C 134.504646 101.440331 133.981962 100.178462 133.051711 99.24821 
+C 132.121459 98.317959 130.85959 97.795276 129.544016 97.795276 
+C 128.228441 97.795276 126.966572 98.317959 126.036321 99.24821 
+C 125.106069 100.178462 124.583386 101.440331 124.583386 102.755906 
+C 124.583386 104.07148 125.106069 105.333349 126.036321 106.263601 
+C 126.966572 107.193852 128.228441 107.716535 129.544016 107.716535 
+z
+" style="fill: #8b5b22"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 129.544016 119.905512 
+C 130.85959 119.905512 132.121459 119.382829 133.051711 118.452577 
+C 133.981962 117.522325 134.504646 116.260456 134.504646 114.944882 
+C 134.504646 113.629307 133.981962 112.367438 133.051711 111.437187 
+C 132.121459 110.506935 130.85959 109.984252 129.544016 109.984252 
+C 128.228441 109.984252 126.966572 110.506935 126.036321 111.437187 
+C 125.106069 112.367438 124.583386 113.629307 124.583386 114.944882 
+C 124.583386 116.260456 125.106069 117.522325 126.036321 118.452577 
+C 126.966572 119.382829 128.228441 119.905512 129.544016 119.905512 
+z
+" style="fill: #fab17e"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 129.544016 132.094488 
+C 130.85959 132.094488 132.121459 131.571805 133.051711 130.641553 
+C 133.981962 129.711302 134.504646 128.449433 134.504646 127.133858 
+C 134.504646 125.818284 133.981962 124.556415 133.051711 123.626163 
+C 132.121459 122.695912 130.85959 122.173228 129.544016 122.173228 
+C 128.228441 122.173228 126.966572 122.695912 126.036321 123.626163 
+C 125.106069 124.556415 124.583386 125.818284 124.583386 127.133858 
+C 124.583386 128.449433 125.106069 129.711302 126.036321 130.641553 
+C 126.966572 131.571805 128.228441 132.094488 129.544016 132.094488 
+z
+" style="fill: #f281b7"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 129.544016 144.283465 
+C 130.85959 144.283465 132.121459 143.760781 133.051711 142.83053 
+C 133.981962 141.900278 134.504646 140.638409 134.504646 139.322835 
+C 134.504646 138.00726 133.981962 136.745391 133.051711 135.81514 
+C 132.121459 134.884888 130.85959 134.362205 129.544016 134.362205 
+C 128.228441 134.362205 126.966572 134.884888 126.036321 135.81514 
+C 125.106069 136.745391 124.583386 138.00726 124.583386 139.322835 
+C 124.583386 140.638409 125.106069 141.900278 126.036321 142.83053 
+C 126.966572 143.760781 128.228441 144.283465 129.544016 144.283465 
+z
+" style="fill: #7ba9e3"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="58.039724" y="11.323808" transform="rotate(-0 58.039724 11.323808)">Fibroblasts</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="25.378717" transform="rotate(-0 7.795276 25.378717)">1</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="25.922233" transform="rotate(-0 16.15748 25.922233)">Fb_01_MatrixCAF_POSTN</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="37.567694" transform="rotate(-0 7.795276 37.567694)">2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="38.111209" transform="rotate(-0 16.15748 38.111209)">Fb_02_MatrixCAF_COL11A1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="49.75667" transform="rotate(-0 7.795276 49.75667)">3</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="50.300186" transform="rotate(-0 16.15748 50.300186)">Fb_03_MatrixCAF_COMP</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="61.945647" transform="rotate(-0 7.795276 61.945647)">4</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="62.489162" transform="rotate(-0 16.15748 62.489162)">Fb_04_MatrixCAFLike_CA9</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="74.134623" transform="rotate(-0 7.795276 74.134623)">6</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="74.678139" transform="rotate(-0 16.15748 74.678139)">Fb_06_iCAFLike_MMP1</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="86.323599" transform="rotate(-0 7.795276 86.323599)">7</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="86.867115" transform="rotate(-0 16.15748 86.867115)">Fb_07_iCAFLike_IL11</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="98.512576" transform="rotate(-0 7.795276 98.512576)">9</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="99.056091" transform="rotate(-0 16.15748 99.056091)">Fb_09_AdventitialLike_PI16</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="110.701552" transform="rotate(-0 7.795276 110.701552)">10</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="111.245068" transform="rotate(-0 16.15748 111.245068)">Fb_10_AdventitialLike_ADH1B</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="122.890528" transform="rotate(-0 7.795276 122.890528)">11</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="123.434044" transform="rotate(-0 16.15748 123.434044)">Fb_11_AdventitialLike_CCL19</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="7.795276" y="135.079505" transform="rotate(-0 7.795276 135.079505)">15</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="135.62302" transform="rotate(-0 16.15748 135.62302)">Fb_15_WNT4Like_HSD17B2</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="7.795276" y="147.268481" transform="rotate(-0 7.795276 147.268481)">16</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="16.15748" y="147.811997" transform="rotate(-0 16.15748 147.811997)">Fb_16_ISG_CXCL10</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="179.788465" y="11.323808" transform="rotate(-0 179.788465 11.323808)">Mural cells</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="25.378717" transform="rotate(-0 129.544016 25.378717)">18</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="25.922233" transform="rotate(-0 137.90622 25.922233)">Mu_01_Pericyte_HIGD1B</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="37.567694" transform="rotate(-0 129.544016 37.567694)">19</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="38.111209" transform="rotate(-0 137.90622 38.111209)">Mu_02_PericyteLike_RGS5</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="49.75667" transform="rotate(-0 129.544016 49.75667)">20</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="50.300186" transform="rotate(-0 137.90622 50.300186)">Mu_03_PericyteLike_ANGPT2</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="61.945647" transform="rotate(-0 129.544016 61.945647)">22</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="62.489162" transform="rotate(-0 137.90622 62.489162)">Mu_05_SMC_MYH11</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="129.544016" y="74.134623" transform="rotate(-0 129.544016 74.134623)">23</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="74.678139" transform="rotate(-0 137.90622 74.678139)">Mu_06_SMC_ACTG2</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #1f1f1f" x="179.788465" y="90.693887" transform="rotate(-0 179.788465 90.693887)">Other stromal cells</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="129.544016" y="104.748796" transform="rotate(-0 129.544016 104.748796)">24</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="105.292312" transform="rotate(-0 137.90622 105.292312)">Str_01_Cycling_GINS2</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="116.937773" transform="rotate(-0 129.544016 116.937773)">25</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="117.481288" transform="rotate(-0 137.90622 117.481288)">Str_02_Cycling_CLSPN</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="129.126749" transform="rotate(-0 129.544016 129.126749)">26</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="129.670265" transform="rotate(-0 137.90622 129.670265)">Str_03_Cycling_CDC20</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: middle" x="129.544016" y="141.315725" transform="rotate(-0 129.544016 141.315725)">27</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', sans-serif; text-anchor: start; fill: #1f1f1f" x="137.90622" y="141.859241" transform="rotate(-0 137.90622 141.859241)">Str_04_CCL21</text>
+   </g>
+  </g>
+ </g>
+</svg>

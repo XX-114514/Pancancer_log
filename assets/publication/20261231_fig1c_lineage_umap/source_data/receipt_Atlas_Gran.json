@@ -1,0 +1,21 @@
+{
+ "panel": "Gran",
+ "cohort": "Atlas",
+ "lineage": "05_Myeloid",
+ "embedding": "${PANCANCER_ROOT}/atlas31_v14_figdata_20261223/out/umap_Gran.tsv.gz",
+ "embedding_sha256": "0c2968e42de263a6398bf2369262df878b37895849ddfa74d60ad92a2dc4889f",
+ "stored_cells": 80719,
+ "cells_plotted": 75137,
+ "cells_in_release": 75137,
+ "states": 4,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1021,
+ "point_size_pt2": 0.409,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}

@@ -1,0 +1,17 @@
+panel	states	same_state_neighbours	macro_mean	expected_at_random
+DC	12	0.85	0.833	0.12
+Gran	4	0.975	0.955	0.345
+MonoMac	22	0.563	0.552	0.056
+CD4T	17	0.643	0.612	0.079
+B	11	0.829	0.817	0.146
+EC	13	0.761	0.761	0.105
+Plasma	5	0.91	0.916	0.263
+NKILC	10	0.854	0.816	0.158
+CD8T	19	0.547	0.571	0.06
+FibMural	20	0.776	0.749	0.065
+ICI_Endothelial	6	0.737	0.626	0.269
+ICI_Mesenchymal	7	0.778	0.682	0.236
+ICI_Myeloid	15	0.637	0.664	0.161
+ICI_B_Plasma	9	0.799	0.731	0.271
+ICI_T_NK	18	0.422	0.328	0.084
+ICI_T_NK_matched	18	0.604	0.487	0.084

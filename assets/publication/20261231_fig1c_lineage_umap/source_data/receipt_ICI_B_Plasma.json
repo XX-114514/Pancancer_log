@@ -1,0 +1,21 @@
+{
+ "panel": "ICI_B_Plasma",
+ "cohort": "ICI",
+ "lineage": "03_B_Plasma",
+ "embedding": "${PANCANCER_DATA1_ROOT}/20261217_ici_atlas_v2_upstream_remediation_v1/stage6_fine/v4_b_plasma/clusters/umap_subsample_private.tsv.gz",
+ "embedding_sha256": "95227b0f36edfcb3e1d74e5b6b74a09bbd4872c582799c6f4aec3dd9d9365cf5",
+ "stored_cells": 251262,
+ "cells_plotted": 211625,
+ "cells_in_release": 390524,
+ "states": 9,
+ "states_without_plotted_cells": [],
+ "duplicate_numbers": 0,
+ "duplicate_colors": 0,
+ "label_overlaps": [],
+ "leader_lines": [],
+ "labels_inside": true,
+ "min_state_cells_plotted": 1940,
+ "point_size_pt2": 0.22,
+ "alpha": 0.85,
+ "draw_seed": 20261231
+}
