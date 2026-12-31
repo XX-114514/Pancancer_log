@@ -6,7 +6,7 @@
 
 **Research article · Exploratory analysis** · [中文全文](README.zh-CN.md) · [Manuscript](MANUSCRIPT.md) · [中文证据核查](VALIDATION.zh-CN.md) · [All 13 signatures](assets/publication/atlas31_abc/overview.png) · [Analysis protocol](docs/EXPLORATORY_FULL_RERUN_ABC_PROTOCOL_20261227.md) · [Figure sources](assets/publication/atlas31_article/README.md)
 
-[Atlas](#fig1) · [Parenchymal programmes](#fig2) · [Prognosis](#fig3) · [Tissue](#fig4) · [Clonal change](#fig5) · [Treatment cohorts](#fig6) · [Discussion](#discussion) · [Methods](#methods) · [References](#references)
+[Atlas](#fig1) · [Parenchymal programmes](#fig2) · [Prognosis](#fig3) · [Tissue](#fig4) · [Clonal change](#fig5) · [Treatment cohorts](#fig6) · [F9 malignant–TME](#f9) · [Discussion](#discussion) · [Methods](#methods) · [References](#references)
 
 <a name="abstract"></a>
 
@@ -217,3 +217,13 @@ This secondary analysis uses archived results. This draft requires individual so
 ## Extended results and earlier work
 
 [All-module clinical comparison](assets/publication/atlas31_abc/overview.png) · [Interferon study](IFN_20261227.md) · [Two-scale paper](PREPRINT_20261214.md) · [Earlier results](docs/homepage/PROGRESS_20261227.en.md) · [Data inventory](docs/homepage/DATA_AND_FIGURES_20261227.md)
+
+<a name="f9"></a>
+
+### Malignant–TME coupling factor F9 and Xenium 5K spatial validation (`integration_v2`)
+
+In six-view pseudobulk MOFAcell on `integration_v2` (4,720,931 cells; 1,150 units across 65 sources), **Factor 9 (F9)** was the sole malignant–TME coupled factor passing all pre-registered criteria (malignant hypoxia/p-EMT/squamous states coupled with inflammatory CAFs, *SPP1*/*CXCL1–3* macrophages, activated Treg/*CXCL13* T/NK and *PGF* angiogenic endothelium; retained at 94–100% across CNV `hc`/`strict` tiers and reproduced by CNV-strict full refit, |*r*| = 0.929). Across three independent Xenium 5K cohorts (TNBC, RCC and melanoma), within-section 100 µm local covariation (**SP1**) and malignant hypoxia gradients with distance to the nearest endothelial cell (**SP2**) argue against a purely ex vivo ischaemia artefact. **Limitation:** F9 derives from `integration_v2`; after upgrading to Atlas31 L4 v1.4, MOFAcell (10 TME views) passed only stress-dominated Factor 1 and Factor 5 and has not yet incorporated a malignant view.
+
+[![F9 malignant–TME coupling and spatial validation](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.png)](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.png)
+
+**Figure S-F9. Pan-cancer malignant–TME coupling factor F9 and spatial validation across three Xenium 5K cohorts.** **A**, Multi-view *R*² and pre-registered factor gates (F1–F10). **B**, Top signed F9 loadings across five active views and Gavish et al. (2023) malignant metaprogram correlations (*n* = 994 units). **C**, Stress/shared-gene ablation (71–88% retained), CNV-confidence tiers (94–100% retained) and cross-setting/CNV-strict refit weight matches. **D**, Representative anonymized TNBC Xenium 5K section (100 µm grid; scale bar, 1 mm). **E**, SP1 within-section 100 µm local covariation across TNBC (*n* = 44 patients), RCC (*n* = 10 patients / 42 sections) and melanoma (*n* = 15 sections) with full and lineage-specific signatures plus sensitivity checks. **F**, SP2 malignant hypoxia trajectories and malignant-specific-null-adjusted gradients Δ*ρ* across vessel-distance bins (0–25 to >200 µm; TNBC and melanoma pass, RCC non-significant in VHL/HIF-constitutive context). [Vector PDF](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.pdf) · [Figure sources](assets/publication/f9_malignant_tme_spatial/README.md) · [MOFAcell run](runs/20261208_integration_v2_MOFAcell_malignant_view_v1.md) · [TNBC spatial](runs/20261209_F9_spatial_TNBC_v1.md) · [RCC/MEL replication](runs/20261209_F9_spatial_replication_RCC_MEL_v1.md)

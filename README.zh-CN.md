@@ -6,7 +6,7 @@
 
 **研究工作稿** · 2026 年 12 月 27 日 · [English](README.md) · [完整英文论文](MANUSCRIPT.md) · [证据核查](VALIDATION.zh-CN.md) · [图表与数据](assets/publication/atlas31_article/README.md)
 
-[图谱](#fig1) · [实质细胞程序](#fig2) · [泛癌预后](#fig3) · [空间邻域](#fig4) · [克隆动态](#fig5) · [治疗队列](#fig6) · [讨论](#discussion) · [方法](#methods)
+[图谱](#fig1) · [实质细胞程序](#fig2) · [泛癌预后](#fig3) · [空间邻域](#fig4) · [克隆动态](#fig5) · [治疗队列](#fig6) · [F9 恶性–TME](#f9) · [讨论](#discussion) · [方法](#methods)
 
 <a name="abstract"></a>
 
@@ -242,3 +242,13 @@ TCGA 实现使用 500 次癌种内置换，协议要求 1,000 次。现有汇总
 ## 扩展结果与前期工作
 
 [全模块临床对照](assets/publication/atlas31_abc/overview.png) · [干扰素专题](IFN_20261227.md) · [双尺度论文](PREPRINT_20261214.zh-CN.md) · [前期进展](docs/homepage/PROGRESS_20261227.md) · [数据目录](docs/homepage/DATA_AND_FIGURES_20261227.md)
+
+<a name="f9"></a>
+
+### 恶性–TME 耦合因子 F9 与三癌种 Xenium 5K 空间验证（`integration_v2`）
+
+在 `integration_v2`（4,720,931 个细胞、1,150 个样本单元、65 个来源）的 6 视图伪批量 MOFAcell 分解中，**F9** 是唯一通过全部预登记门控的恶性–TME 耦合因子（恶性缺氧/p-EMT/鳞状状态 ↔ 炎性 CAF / *SPP1*–*CXCL1–3* 巨噬 / 活化 Treg–*CXCL13* / *PGF* 血管生成内皮），在 CNV `hc`/`strict` 分档复查中保留 94–100% 且在 CNV-strict 全量重拟合中重现（|*r*| = 0.929）。在 TNBC、RCC 与黑色素瘤三套 Xenium 5K 数据上，切片内 100 µm 方格局部共变（**SP1**）与离最近血管距离的缺氧梯度（**SP2**）排除了「纯离体缺血伪影」的解释。**局限**：F9 停留在旧版 `integration_v2`；升级至 Atlas31 L4 v1.4 后，MOFAcell（10 个 TME 视图）仅通过被应激主导的 Factor1/5，尚未接入恶性视图。
+
+[![F9 恶性–TME 耦合与 Xenium 5K 空间验证](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.png)](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.png)
+
+**附图 S-F9. 泛癌恶性–TME 耦合因子 F9 与三癌种 Xenium 5K 空间验证。** **A**，6 视图 × 10 因子方差解释（*R*²）与五项预登记门控。**B**，五个活跃视图的 F9 正/负极载荷及与 Gavish 2023 恶性元程序的关联（*n* = 994 单元）。**C**，应激与共享基因剥离（保留 71–88%）、CNV 置信分档（保留 94–100%）与跨设定/CNV-strict 重拟合匹配。**D**，匿名示例 TNBC 切片的 100 µm 空间网格（标尺 1 mm）。**E**，TNBC（44 例患者）、RCC（10 例患者 / 42 切片）和黑色素瘤（15 切片）的 SP1 局部共变（完整 F9 与谱系特异签名）及敏感性核查。**F**，SP2 离最近内皮细胞距离分档（0–25 至 >200 µm）的恶性缺氧轨迹及恶性特异零分布校正梯度 Δ*ρ*（TNBC 与黑色素瘤通过；RCC 在 VHL/HIF 组成性激活背景下不显著）。[矢量 PDF](assets/publication/f9_malignant_tme_spatial/Figure_F9_Malignant_TME_Spatial.pdf) · [图件来源说明](assets/publication/f9_malignant_tme_spatial/README.md) · [MOFAcell 报告](runs/20261208_integration_v2_MOFAcell_malignant_view_v1.md) · [TNBC 空间检验](runs/20261209_F9_spatial_TNBC_v1.md) · [RCC/MEL 空间重复](runs/20261209_F9_spatial_replication_RCC_MEL_v1.md)
