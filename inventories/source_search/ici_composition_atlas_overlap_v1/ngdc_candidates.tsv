@@ -1,0 +1,16 @@
+tier	pmid	journal_year	cancer_design	accessions	access	value_to_us
+verified	43014324	Cell Rep Med 2026	ESCC，配对 pre/post scRNA+TCR，三臂 NICT vs NCRT vs NICRT	HRA012272 (raw); CRA050752 (mouse); OMIX021218 (processed T cell count matrix)	HRA 受控 / OMIX021218 开放	设计正中方案混杂；但公开那份只有 T 细胞矩阵，按 L2 分母规则只能做谱系内状态，不能做组成。同文列出 HRA003312（NICE-1，14 对）与 HRA003591
+verified	41916996	Nat Commun 2026	aRCC，61 肿瘤样本 / 34 患者，TKI 单药 vs TKI+ICI	HRA006643 (raw); OMIX011087 (mouse); HRA005878 (bulk)	受控，需向通讯作者申请	同一研究内的 ±ICI 臂对照。注意复用 GSE235863 / GSE236581 / SCP1288 / GSE243013，与两个图谱都有来源重叠
+verified	42901719	JITC 2026	胃癌新辅助免疫化疗，TLS 中 B 细胞成熟受阻，scRNA + Visium；21 患者（4 未治 / 5 MPR / 12 NMPR）	OMIX020529 (BioProject PRJCA074020); OMIX002020 (NanoString)	受控，原文明写按人类遗传资源管理规定	胃癌（他们无此癌种）+ B 细胞/TLS 轴，直接对应 TIME-B 因子
+verified	42826719	Cell Rep Med 2026	晚期 HCC 前瞻试验 TACE + ICB，n=61，空间多组学为主	PRJCA017273; HRA004695; HRA007308; HRA007307; HRA004737; HRA020344; OMIX018501; OMIX006713	多为受控	HCC 第三个来源；TACE+ICB 是新 arm。单细胞仅为子集
+title_only	42994431	Cell Rep Med 2026	膀胱癌新辅助免疫治疗 TME 时空动态演化	未核	未核	膀胱/尿路上皮两个图谱都没有，且明写动态演化
+title_only	42399240	STTT 2026	NAIVE 试验：替雷利珠单抗 + 化疗治晚期上皮性卵巢癌	未核	未核	卵巢癌两个图谱都没有
+title_only	41530529	NPJ Precis Oncol 2026	宫颈腺癌 PD-1 超进展的纵向单细胞与空间监测	未核	未核	宫颈癌两边都没有；超进展可与我方 GSE256326（RMC 超进展）配成第二个来源
+title_only	42686743	Nat Commun 2026	维生素 B5 与 HER2+ 胃癌 anti-PD1 应答，naive B 与 T 互作	未核	未核	胃癌 + B 细胞轴
+title_only	42840204	未核	胃癌 GULP1 与 PD-1 耐药	未核	未核	胃癌
+title_only	42984148	未核	HCC 有效 anti-PD-1 降低中性粒浸润	未核	未核	HCC
+title_only	41930357	MedComm 2026	NSCLC 新辅助免疫化疗的动态 T 细胞重编程	未核	未核	NSCLC 配对
+title_only	41912871	EMBO Mol Med 2026	肺鳞癌免疫化疗疗效的单核细胞框架	未核	未核	髓系轴；肺鳞癌
+title_only	42462726	Cell Rep Med 2026	CRC 腹膜转移 SPP1+ 腔隙巨噬细胞与免疫治疗耐药	未核	未核	CRC 非重叠来源
+title_only	42151180	Nat Commun 2026	DurHope 二期：度伐利尤 + HAIC-FOLFOX 治 HCC	未核	未核	HCC，新 arm
+title_only	41958669	未核	宫颈癌 PIK3CA 突变与免疫治疗敏感性	未核	未核	宫颈癌

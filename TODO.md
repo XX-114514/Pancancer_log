@@ -1,3 +1,25 @@
+## 2027-01-01 ICI 免疫组成图谱：来源对照与扩充检索（只检索核对，未跑分析）
+
+对照与四张逐条清单见[来源对照 v1](inventories/source_search/ici_composition_atlas_overlap_v1/README.md)；
+过程与失败尝试见[任务日志](logs/codex/2027/2027-01-01_ici-composition-atlas-overlap-and-source-search.md)。
+
+- [x] 与 Lin 等 2026 *Cancer Cell*（PMID 42679812）逐队列对照：scRNA 重叠 6/16、bulk 6/6；
+      3v 口径患者重合 43%、**配对 67%**；剔除重叠后两个终点家族的配对各只剩 1 个来源，按 Shorer 先例均不成立。
+- [x] GEO 扩充检索（2025-03 之后）：A 档 17 组 / 23 个登录号逐个核 GEO 逐样本记录，**0 组存活**；
+      降 B 档 2（GSE317051、GSE320212）。查实一例论文做了但未公开：GSE317605。
+- [x] NGDC OMIX / GSA 检索（部分兑现上文「到 GEO 以外检索」一项；EGA 仍未完成，端点 404）。
+- [ ] **核 `HRA*` 受控访问的申请流程、是否接受本单位申请、周期多长** —— NGDC 这条路的总闸门，先于一切核样本数的动作。
+- [ ] 修订准入表：修正 **GSE235863 的 arm 缺 TKI（lenvatinib）**；新增 `overlap_Lin2026`、`arm`(4 档)、
+      `neoadjuvant`、`cycle`、`subset`、`endpoint_metric`、`site`、`capture_consistent_across_phase` 列，
+      并产出 `arm × 终点家族 × 时点 × subset × overlap` 交叉表。零计算。
+- [ ] 核 [ngdc_candidates.tsv](inventories/source_search/ici_composition_atlas_overlap_v1/ngdc_candidates.tsv)
+      中 11 个 `title_only` 候选的登录号与样本数（含膀胱、卵巢、宫颈、胃四个两个图谱都没有的癌种）。
+- [ ] 核 GSE291246 与 GSE123813 的患者重叠（`su001…` 命名旁证，按 G-55 使用前必须核）。
+- [ ] 取 Zenodo `10.5281/zenodo.19586163`（Lin 等自产 SKCM 的处理后对象），作准入敏感性对标的锚。
+- [ ] 待用户决定：图谱主框架取 **ICI 特异性（非 ICI 参照臂）** 还是**对标其「转变→应答」主张**（本会话建议前者为主）；
+      以及是否采纳其样本层门槛（<200 非恶性 / <50 免疫细胞）。
+- [ ] 由用户执行 G-02 第 5 步的留言板检查（本机沙箱隐藏 `~/.ssh`，本轮未完成，未绕过沙箱）。
+
 
 ## 2026-12-25 ICI Atlas v2 L4 v1 多细胞生态状态重跑规划（2026-12-26 P0–P4 + P4b 完成）
 

@@ -1,0 +1,18 @@
+cohort	cancer	pmid	repository	subset	overlaps_ours	our_role	pats_3v_AB20	pair_3v_AB20	note
+Yost	BCC	31359002	GSE123814	All TME	yes	query_tumour	8	6	我方为 GSE123813；T 分选/混合
+Zhang	TNBC	34653365	GSE169246	CD45+sorted	yes	query_tumour	4	2	我方另有紫杉醇单药非 ICI 臂 7 人
+Luoma	HNSCC	35803260	GSE200996	CD45+sorted	yes	query_tumour	19	6	新辅助 nivo 或 nivo+ipi，无化疗
+Chen	CRC	38981439	GSE236581	All TME	yes	backbone	22	20	whole_tissue；22 人与 Chen 2024 摘要一致
+Shiao	TNBC	38194915	GSE246613	All TME	yes	backbone	35	29	我方记为 CD45 正/负分馏；含 ICI+RT 臂
+Guo	HCC	39889705	GSE235863	CD45+sorted	yes	query_tumour	9	5	方案为 antiPD1+lenvatinib；我方 arm 列缺 TKI，待修
+vanderLeun	HNSCC	37548431	GSE232240	CD45+sorted	planned	wave1_candidate	NA	NA	IMCISION；nivo±ipi 无化疗，是拆方案混杂的来源
+Li	CRC	37172580	GSE205506	All TME	no	NA	NA	NA	我方无；PREPRINT 的 CRC 比较用过同号 bulk 语境
+Ma	HCC	31588021	GSE151530	All TME	no	NA	NA	NA	我方无
+Yan	NSCLC	39658657	Zenodo 14728962	All TME+Visium	no	NA	NA	NA	19 人配对；已证实不等于 GSE241934
+Hawley	PCa	37922910	Mendeley 10.17632/5nnw8xrh5m.1	All TME	no	NA	NA	NA	我方无
+Bi	RCC	33711272	Broad SCP1288	All TME	no	NA	NA	NA	我方无；PMID 41916996 亦复用
+Plozniak	SKCM	38181739	KU Leuven RDR doi:10.48804/GSAXBN	All TME	no	NA	NA	NA	我方无黑色素瘤 ICI scRNA 来源
+Bassez1	BRCA	33958794	lambrechtslab.sites.vib.be	All TME	no	NA	NA	NA	需注册
+Bassez2	BRCA	33958794	lambrechtslab.sites.vib.be	All TME	no	NA	NA	NA	需注册
+Franken	HNSCC	38442708	lambrechtslab.sites.vib.be/en/hnscc	All TME	no	NA	NA	NA	需注册
+in_house	SKCM	NA	EGAS50000000459 (raw, controlled) / Zenodo 10.5281/zenodo.19586163 (processed, open)	All TME	no	NA	NA	NA	17 例自产；处理后对象开放可取
