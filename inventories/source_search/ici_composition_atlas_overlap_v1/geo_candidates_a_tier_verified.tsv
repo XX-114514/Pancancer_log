@@ -1,0 +1,23 @@
+accession	cancer_or_study	verdict	samples_checked	decisive_fact	dismissal_class	note
+GSE317051	RCC 纵向多组学	B	185	185 样本 = 112 PBMC + 73 肿瘤；肿瘤层 T0 与 T2 都有的仅 5 人；特征字段无应答或 RECIST	mixed_PBMC_no_endpoint	方案 4 种（Ipi+Nivo 134 样本、Pembro+axitinib 16、Nivo+cabozantinib 12、Pembro+lenvatinib 8），2 种为 ICI+TKI；患者总数未精确去重
+GSE356012	同上 Xenium	C	2	仅 2 样本	too_few	GSE317051 的配套空间
+GSE320212	去分化脂肪肉瘤 CDK4/6+PD-1	B	23	23 样本（含重复）/ 12 患者全为 tumor biopsy；但「前」时点为 C1D14 palbociclib alone，不是未治基线	baseline_not_naive	双时点患者数未统计
+GSE324815	转移性黑色素瘤 sotigalimab+pembro	OUT	24	24 样本 source 全部为 PBMCs（multiome）	PBMC_only	摘要所述 tumour biopsy 分析的数据未沉积于此
+GSE325923	同上	OUT	NA	小鼠	mouse	NA
+GSE318418	HCC 索拉非尼+纳武	C	16	肿瘤+癌旁、live / live+CD45 分选；特征字段只有 tissue，无时点、无应答	no_timepoint_no_endpoint	患者数少
+GSE318420	同上 超级系列	OUT	NA	主体为外周血时间序列	PBMC_only	NA
+GSE313642	同上 CITE	OUT	NA	主体为外周血时间序列	PBMC_only	NA
+GSE287372	胶质母细胞瘤 放疗+纳武+BMS-986205	OUT	3	scRNA 仅 3 样本（试验 12 人）	too_few	全新癌种但容量不足
+GSE317605	晚期胆道癌 pembro+GM-CSF	OUT	168	168 样本 cell type 全部标注为 peripheral blood mononuclear cells；tissue: Biliary tract cancer 指疾病不是标本	PBMC_only	本轮唯一确凿的「论文做了但未公开」新例：配对肿瘤活检分析数据未沉积
+GSE301720	HNSCC ICB 空间	OUT	8	沉积部分为空间；522,399 细胞 / 26 患者的 scRNA 是公开数据复用	spatial_or_reuse	NA
+GSE289272	鼻咽癌 IFN-HEV	OUT	NA	gdsType 仅 Other（空间）；单细胞部分用公开泛癌数据	spatial_or_reuse	NA
+GSE206245	鼻咽癌 TLS	OUT	18	沉积为空间（NPC_ST*）+ BCR，16 鼻咽 + 2 胃；摘要所述 77 样本 / 343,829 细胞 scRNA 未沉积于此	spatial_or_reuse	NA
+GSE239676	转移性胃癌图谱	OUT	20	20 例 treatment-naive，无 ICI 暴露	no_ICI_exposure	仅与应答相关
+GSE284219	BAP1 失活 SPP1+ 中性粒	OUT	NA	小鼠	mouse	NA
+GSE316301	寡转移 CRC SBRT+pembro	OUT	24	24 样本 source 全部为 PBMC	PBMC_only	NA
+GSE273127	食管癌亚型比较	OUT	11	复用 35 例公开数据，本系列仅沉积 11 样本；队列未接受 ICI	no_ICI_exposure	NA
+GSE359017	PD-1 失败后 p38i+纳武	OUT	6	仅 6 样本（试验 50 人）	too_few	治疗线是他们完全没有的，但容量不足
+GSE295600	RACIN 低剂量放疗+ICB	C	18	方案为 nivo + ipi + 阿司匹林/塞来昔布 + 低剂量环磷酰胺 + LDRT 五联	arm_not_attributable	配套 GSE295599 为 bulk
+GSE279852	软组织肉瘤 BO-112+纳武	C	10	瘤内 BO-112（TLR3 激动剂）± 纳武 + 术前大分割放疗	arm_not_attributable	NA
+GSE291246	BCC aPD-1 诱导 BCR 多样性	OVERLAP_RISK	35	21 PD-1 治疗后瘤 + 8 未治瘤 + 4 引流淋巴结 + 2 瘤周皮肤；样本命名 su001… 与 Yost 2019 患者编号体系一致	overlap_suspected	很可能与 Lin 的 Yost 队列（= 我方 GSE123813）为同一批患者；未证实，使用前必须按 G-55 核
+GSE205335	肺癌 ICI	C	33	原发灶仅 3 Lung + 2 Bronchus，其余 18 LN、4 肝、3 正常 LN、1 正常肺、1 脑、1 积液	site_heterogeneous	但 recist 字段在 GEO 公开，值得记录

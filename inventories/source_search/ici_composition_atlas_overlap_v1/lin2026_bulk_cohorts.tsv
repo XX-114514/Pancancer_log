@@ -1,0 +1,21 @@
+cohort	cancer	pmid	platform	repository	treatment	used_by_ours
+Riaz(checkmate038)	Melanoma	29033130	RNA-seq	GSE91061	aPD1	yes
+Nathanson	Melanoma	27956380	RNA-seq	doi:10.1158/2326-6066.CIR-16-0019	aCTLA4	no
+VanAllen	Melanoma	26359337	RNA-seq	phs000452.v2.p1	aCTLA4	no
+Hugo	Melanoma	26997480	RNA-seq	GSE78220	aPD1	yes
+Auslander	Melanoma	30127394	RNA-seq	GSE115821	aPD1/PD1+CTLA4	no
+Liu	Melanoma	31792460	RNA-seq	Supplementary	aPD1/CTLA4	no
+Ribas	Melanoma	33288749	RNA-seq	GSE158403	aPD1	no
+Gide	Melanoma	30753825	RNA-seq	PRJEB23709	aPD1/PD1+CTLA4	no
+Uppaluri	HNSCC	32665297	RNA-seq	phs001623	aPD1	no
+Obradovic	HNSCC	35262677	RNA-seq	GSE195832	aPD1	yes
+Liu	HNSCC	34755131	RNA-seq	GSE179730	aPD1	no
+LUD2015-005	EAC	37433281	RNA-seq	doi:10.5281/zenodo.8003609	aPDL1/PDL1+CTLA4	no
+Mariathasan(IMvigor210)	UC	29443960	RNA-seq	IMvigor210CoreBiologies	aPDL1	yes
+IMotion150	RCC	29443960	RNA-seq	IMvigor210CoreBiologies	aPDL1	no(signature_only)
+Braun(CheckMate009010025)	RCC	32472114	RNA-seq	doi:10.1038/s41591-020-0839-y	aPD1	no
+Kang	NSCLC	38744958	RNA-seq	GSE218989	aPD1/aPDL1	yes
+SU2C-MARK	NSCLC	37024582	RNA-seq	phs002822.v1.p1	aPD1/aPDL1	yes
+UNC-108	UC	36333289	RNA-seq	Source Data	aPDL1/PDL1+CTLA4	no
+Kim	STAD	30013197	RNA-seq	PRJEB25780	aPD1	no
+Choueiri	RCC	27169994	Microarray	E-MTAB-3218	aPD1	no
