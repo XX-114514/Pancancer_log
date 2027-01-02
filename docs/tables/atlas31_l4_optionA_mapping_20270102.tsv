@@ -1,0 +1,137 @@
+group	cluster_key	v14_l4_name	cells	v14_grade	v14_identity_node	v14_state_node	v14_distinct	optionA_node	optionA_tier	merge_rationale
+B	B_0	B_Naive_IGHD	23869	B	B_Naive	B_IEG	True	B_Naive	core	合并两个B_Naive（B_0仅带轻度IEG）
+B	B_1	B_MemoryLike_IFIT3	8422	B	B_MemoryLike	B_ISG	True	B_ISG	core	干扰素应答B（保留八谱系ISG轴）
+B	B_2	B_Naive_TCL1A	25030	A	B_Naive		True	B_Naive	core	A级初始B核心
+B	B_3	B_Unresolved_ABCA1	15972	C			True	B_Unresolved	unresolved_review	C级，Naive与Memory预测冲突，待核CD27/IGHD
+B	B_4	B_MemoryLike_TNFSF9	32956	B	B_MemoryLike	B_Activation	True	B_Activated	core	TNFSF9/NR4A3活化记忆B
+B	B_6	B_MemoryLike_HSPA1A	10905	B	B_MemoryLike	B_HSP	True	B_Stress	stress_quarantine	HSP热休克应激态，显式隔离
+B	B_7	B_Memory_HOPX	27554	B	B_Memory		True	B_Memory	core	与B_8合并，消除G-48 HOPX近邻相对命名陷阱
+B	B_8	B_Memory_COCH	21349	B	B_Memory		False	B_Memory	core	原表distinct=False，与B_7同属经典记忆B
+B	B_9	B_Atypical_FCRL4	7591	A	B_Atypical		True	B_Atypical_FCRL4	core	A级非典型/TAAB（ITGAX/FCRL4）
+B	B_10	B_MemoryLike_CCL22	3496	B	B_MemoryLike		True	B_Activated	core	CCL22/MIR155HG活化B（小簇3.5k，留意LILRA4）
+B	B_12	B_GC_RGS13	6351	A	B_GC		True	B_GC	core	A级生发中心B（SERPINA9/MEF2B/RGS13）
+B	B_13	B_GCLike_MKI67	6353	B	B_GCLike	B_Cycling	True	B_GC	core	增殖期GC B
+CD4T	CD4T_0	CD4T_MemoryLike_GZMK	70036	C			True	CD4T_Memory	core	ANXA1/GZMK记忆CD4（70k，原identity_node缺失）
+CD4T	CD4T_1	CD4T_Stress_HSPA1A	31301	B		CD4T_HSP	True	CD4T_Stress	stress_quarantine	HSPA1A/DNAJB1应激态，显式隔离
+CD4T	CD4T_2	CD4T_Th17_IL17A	34222	A	CD4T_Th17		True	CD4T_Th17	core	A级IL17A/RORC经典Th17
+CD4T	CD4T_3	CD4T_TfhTphLike_CXCL13	33665	C			True	CD4T_TfhTph_CXCL13	core	CXCL13/IL21 B辅助程序（原identity_node缺失）
+CD4T	CD4T_4	CD4T_TnTcm_TCF7	37942	B	CD4T_TnTcm			CD4T_TnTcm	core	TCF7/LEF1/CCR7早期初始-中央记忆CD4
+CD4T	CD4T_5	CD4T_MemoryLike_S1PR1	25997	C			True	CD4T_Memory	core	S1PR1/SELL迁移记忆CD4（26k，原identity_node缺失）
+CD4T	CD4T_6	CD4T_TnTcm_AREG	35045	B	CD4T_TnTcm		True	CD4T_TnTcm	core	与CD4T_4同属TnTcm（仅近邻轻度AREG/NR4A3）
+CD4T	CD4T_7	CD4T_Treg_FOXP3	49134	A	CD4T_Treg		True	CD4T_Treg_Resting	core	A级FOXP3/IKZF2常规Treg（用户确认与活化Treg分列）
+CD4T	CD4T_8	CD4T_CD8Like_CD8B	10411	C		CD4T_Cytotoxic	True	CD4T_CrossLineage_Review	unresolved_review	C级CD8A/B+ZNF683+跨组混入，隔离待方式B边界校正
+CD4T	CD4T_9	CD4T_TfhTphLike_IFNG	23103	C		CD4T_Cytotoxic	True	CD4T_TfhTph_CXCL13	core	CXCL13/IL21伴IFNG，合并为统一Tfh/Tph轴
+CD4T	CD4T_10	CD4T_Treg_TNFRSF9	49199	A	CD4T_Treg	CD4T_Activation	True	CD4T_Treg_Activated	core	A级TNFRSF9/CCR8/IL1R2活化肿瘤Treg（用户确认保留）
+CD4T	CD4T_11	CD4T_Treg_RTKN2	27952	B	CD4T_Treg		True	CD4T_Treg_Resting	core	原表注与CD4T_7共用身份（轻度HSP差异）
+CD4T	CD4T_12	CD4T_MAITLike_SLC4A10	8455	C			True	CD4T_CrossLineage_Review	unresolved_review	C级MAIT/TRGC/CD8A混杂，隔离待核
+CD4T	CD4T_13	CD4T_ISG_IFIT1	15826	B		CD4T_ISG	True	CD4T_ISG	core	IFIT1/IFIT3/RSAD2干扰素应答CD4
+CD4T	CD4T_15	CD4T_CytotoxicLike_CX3CR1	6956	C			True	CD4T_CrossLineage_Review	unresolved_review	C级CX3CR1/FGFBP2伴CD8/NK评分，隔离待核
+CD4T	CD4T_17	CD4T_TregLike_IFIT1	10780	B	CD4T_TregLike	CD4T_ISG	True	CD4T_ISG	core	ISG主导（L2偏Treg，合并为统一CD4T_ISG）
+CD4T	CD4T_18	CD4T_Cycling_MKI67	15263	B		CD4T_Cycling	True	CD4T_Cycling	core	MKI67增殖CD4
+CD8T	CD8T_0	CD8T_Stress_BAG3	47542	B		CD8T_HSP	True	CD8T_Stress	stress_quarantine	BAG3/HSPA1A热休克应激态，显式隔离
+CD8T	CD8T_1	CD8T_IEG_EGR3	13550	B		CD8T_IEG	True	CD8T_Stress	stress_quarantine	EGR3/NR4A1/DUSP1早期应激态，显式隔离
+CD8T	CD8T_2	CD8T_TemLike_IL7R	31569	B	CD8T_TemLike		True	CD8T_Tm_IL7R_CXCR5	core	IL7R早期记忆CD8（用户确认与Tem_GZMK分列）
+CD8T	CD8T_3	CD8T_Unresolved_CD84	20613	C			True	CD8T_Unresolved	unresolved_review	C级CD84未定簇（20.6k，L2偏Tem但Tex弱），待核
+CD8T	CD8T_4	CD8T_MemoryLike_CXCR5	29198	B	CD8T_MemoryLike		True	CD8T_Tm_IL7R_CXCR5	core	CXCR5/CD28记忆CD8（用户确认与Tem_GZMK分列）
+CD8T	CD8T_5	CD8T_TemLike_GZMK	37096	B	CD8T_TemLike	CD8T_IEG	True	CD8T_Tem_GZMK	core	GZMK效应记忆CD8
+CD8T	CD8T_6	CD8T_TnTcm_CCR7	22332	B	CD8T_TnTcm		True	CD8T_TnTcm	core	CCR7/LEF1/SELL早期CD8
+CD8T	CD8T_7	CD8T_MAITLike_SLC4A10	12786	B	CD8T_MAITLike	CD8T_Type17	True	CD8T_MAIT	core	SLC4A10/ZBTB16/TRAV1-2 MAIT样CD8
+CD8T	CD8T_8	CD8T_TexLike_LAYN	31965	B	CD8T_TexLike		True	CD8T_Tex	core	合并4个单次Harmony分区TexLike，消除跨嵌入不复现伪细分
+CD8T	CD8T_9	CD8T_TexLike_HAVCR2	35798	A	CD8T_TexLike		True	CD8T_Tex	core	A级HAVCR2/LAG3/PDCD1核心耗竭CD8
+CD8T	CD8T_10	CD8T_TexLike_ENTPD1	39880	C			True	CD8T_Tex	core	ENTPD1/LAYN/HAVCR2耗竭样（收回40k孤儿细胞）
+CD8T	CD8T_11	CD8T_TemLike_PTGDR	43118	B	CD8T_TemLike		True	CD8T_Tem_GZMK	core	PTGDR记忆/Tem CD8，标志少与Tem合并
+CD8T	CD8T_12	CD8T_TrmLike_ZNF683	37870	B	CD8T_TrmLike		True	CD8T_Trm	core	ZNF683/HOPX组织驻留样CD8
+CD8T	CD8T_13	CD8T_TemLike_CXCR5	32632	B	CD8T_TemLike		True	CD8T_Tem_GZMK	core	GZMK/CXCR5效应记忆CD8
+CD8T	CD8T_15	CD8T_ISG_IFIT1	31053	B		CD8T_ISG	True	CD8T_ISG	core	IFIT1/IFIT3/RSAD2，保留IFN_20261227核心锚点
+CD8T	CD8T_16	CD8T_TemraLike_CX3CR1	42635	B	CD8T_TemraLike	CD8T_Cytotoxic	True	CD8T_Temra	core	CX3CR1/FGFBP2/S1PR5末端效应细胞毒CD8
+CD8T	CD8T_17	CD8T_TexLike_XCL1	12945	C		CD8T_Activation	True	CD8T_Tex	core	CXCL13/XCL1耗竭样（连续分期用States.*）
+CD8T	CD8T_19	CD8T_Cycling_MCM2	18358	B		CD8T_Cycling	True	CD8T_Cycling	core	S期复制（MCM2/GINS2），与G2/M期合并
+CD8T	CD8T_20	CD8T_Cycling_TOP2A	17698	B		CD8T_Cycling	True	CD8T_Cycling	core	G2/M期分裂（TOP2A/CDC20），与S期合并
+DC	DC_0	DC_Stress_BAG3	3704	B		DC_HSP	True	DC_Stress	stress_quarantine	低UMI+BAG3热休克应激DC，显式隔离
+DC	DC_1	DC_Inflammatory_EREG	6408	C		DC_Inflammation	True	DC_cDC2_DC3	core	DC审计证实CD1C/FCER1A/CLEC10A高阳性cDC2/DC3主体
+DC	DC_2	DC_C1Qhigh_C1QC	7030	C		DC_C1Qhigh	True	DC_C1Qhigh	core	C1QC 70%+cDC2/Mac双高，用户确认独立保留审计透明性
+DC	DC_3	DC_CD1Cprog_FCN1	3814	C		DC_Inflammation	True	DC_cDC2_DC3	core	CD1C 77.8% cDC2/DC3程序，遵ADR-0009不强拆两者
+DC	DC_5	DC_ISG_CXCL10	3413	B		DC_ISG	True	DC_ISG	core	CXCL10/IFIT干扰素应答DC（保留八谱系ISG轴）
+DC	DC_6	DC_LCLike_CD207	2423	B	DC_LCLike		True	DC_LCLike	core	CD207/CD1A朗格汉斯样DC（2.4k）
+DC	DC_7	DC_cDC1_CLEC9A	5133	A	DC_cDC1		True	DC_cDC1	core	A级CLEC9A/XCR1/CADM1 cDC1
+DC	DC_8	DC_mregLike_CCL19	4922	B		DC_Maturation	True	DC_mregDC	core	CCL19/CCR7/FSCN1成熟迁移mregDC
+DC	DC_9	DC_pDC_LILRA4	11277	A	DC_pDC		True	DC_pDC	core	A级LILRA4/CLEC4C经典pDC
+DC	DC_10	DC_ASDCLike_SIGLEC6	1041	B	DC_ASDCLike		True	DC_pDC	core	SIGLEC6 ASDC样（仅1,041细胞，并入pDC避免零膨胀）
+DC	DC_11	DC_cDC1Like_MKI67	571	B	DC_cDC1Like	DC_Cycling	True	DC_cDC1	core	增殖cDC1（仅571细胞，曾致G-46零列崩溃，并入cDC1根治）
+DC	DC_12	DC_mregLike_IL2RA	1693	C		DC_Maturation	True	DC_mregDC	core	IL2RA/LAMP3成熟迁移mregDC，与簇8合并
+EC	EC_0	EC_VenousLike_SELE	9968	B	EC_VenousLike	EC_Activation	True	EC_Venous	core	SELE促炎活化静脉（用户确认并入EC_Venous）
+EC	EC_1	EC_ISG_CXCL10	2029	B		EC_ISG	True	EC_ISG	core	CXCL10/IFIT干扰素应答内皮（2.0k，保留八谱系ISG轴）
+EC	EC_2	EC_Venous_ACKR1	16928	A	EC_Venous		True	EC_Venous	core	A级ACKR1/SELP经典静脉内皮
+EC	EC_3	EC_Venous_IL6	10725	A	EC_Venous	EC_Inflammation	True	EC_Venous	core	A级ACKR1/IL6静脉内皮，与簇0、2合并为统一EC_Venous
+EC	EC_4	EC_TipLike_FOLH1	14543	B	EC_TipLike	EC_Angiogenesis	True	EC_Tip	core	FOLH1/KCNE3血管生成Tip内皮
+EC	EC_5	EC_Capillary_CD300LG	6606	B	EC_Capillary		True	EC_Capillary	core	CA4/CD300LG/BTNL9毛细血管内皮
+EC	EC_6	EC_CapillaryLike_BTNL9	12473	C			True	EC_Capillary	core	BTNL9毛细血管样（收回12.5k孤儿细胞）
+EC	EC_7	EC_ArterialLike_GJA4	8278	B	EC_ArterialLike		True	EC_Arterial	core	GJA4/GJA5动脉内皮
+EC	EC_8	EC_Lymphatic_CCL21	3109	A	EC_Lymphatic		True	EC_Lymphatic	core	A级CCL21/PDPN淋巴管内皮
+EC	EC_9	EC_Arterial_GJA5	9010	A	EC_Arterial		True	EC_Arterial	core	A级GJA5/FBLN5动脉内皮，与簇7合并
+EC	EC_10	EC_TipLike_PGF	7036	B	EC_TipLike	EC_Angiogenesis	True	EC_Tip	core	PGF/APLN血管生成Tip内皮，与簇4合并
+EC	EC_11	EC_Cycling_MKI67	2133	B		EC_Cycling	True	EC_Cycling	core	MKI67/TOP2A增殖内皮（2.1k）
+EC	EC_14	EC_LSECLike_FCGR2B	1237	B	EC_LSECLike			EC_Capillary	core	肝窦毛细血管样（仅1,237细胞，并入防零膨胀）
+FibMural	FibMural_0	Fib_MatrixCAF_POSTN	13466	A	Fib_MatrixCAF		True	Fib_MatrixCAF	core	A级POSTN/COL11A1/CTHRC1基质重塑CAF（CM08核心）
+FibMural	FibMural_1	Fib_MatrixCAF_COL11A1	8528	A	Fib_MatrixCAF		True	Fib_MatrixCAF	core	A级COL11A1/LRRC15基质重塑CAF
+FibMural	FibMural_2	Fib_iCAFLike_MMP1	14742	B	Fib_iCAFLike	FibMural_Inflammation	True	Fib_iCAF	core	MMP1/CXCL5炎症CAF（CM04核心）
+FibMural	FibMural_3	Fib_MatrixCAF_COMP	12372	B	Fib_MatrixCAF		True	Fib_MatrixCAF	core	COMP/SFRP4基质重塑CAF，三簇合一
+FibMural	FibMural_4	Mural_PericyteLike_RGS5	22563	B	Mural_PericyteLike		True	Mural_Pericyte	core	RGS5/HIGD1B周细胞
+FibMural	FibMural_5	Mural_SMC_MYH11	15863	A	Mural_SMC		True	Mural_SMC	core	A级MYH11/CASQ2平滑肌
+FibMural	FibMural_6	Mural_SMC_ACTG2	1827	A	Mural_SMC		True	Mural_SMC	core	A级ACTG2/DES/MYH11平滑肌，两簇合一
+FibMural	FibMural_8	Fib_MatrixCAFLike_CA9	6015	B	Fib_MatrixCAFLike	FibMural_Hypoxia	True	Fib_Hypoxia	core	CA9/HILPDA/BNIP3缺氧CAF（与Mac_Hypoxia对齐）
+FibMural	FibMural_9	Fib_ISG_CXCL10	7437	B		FibMural_ISG	True	Fib_ISG	core	CXCL10/IFIT干扰素应答成纤维（保留八谱系ISG轴）
+FibMural	FibMural_10	Fib_AdventitialLike_PI16	12774	B	Fib_AdventitialLike			Fib_Adventitial	core	PI16/CD34/CFD外膜常驻成纤维
+FibMural	FibMural_11	Fib_AdventitialLike_ADH1B	9924	B	Fib_AdventitialLike		True	Fib_Adventitial	core	ADH1B/C7/APOD常驻成纤维
+FibMural	FibMural_12	Mural_Pericyte_HIGD1B	20147	B	Mural_Pericyte		True	Mural_Pericyte	core	HIGD1B/RGS5/COX4I2周细胞
+FibMural	FibMural_13	FibMural_Cycling_GINS2	1138	B		FibMural_Cycling	True	FibMural_Cycling	core	S期（GINS2），三期合一
+FibMural	FibMural_14	Mural_PericyteLike_ANGPT2	7942	C			True	Mural_Pericyte	core	C级ANGPT2/KCNJ8周细胞样（收回7.9k孤儿细胞，留意EC混入）
+FibMural	FibMural_15	FibMural_Unresolved_CCL21	5929	C			True	FibMural_Unresolved_CCL21	unresolved_review	C级CCL21/周细胞/内皮冲突（5.9k），隔离待核PDPN/PROX1/RGS5
+FibMural	FibMural_16	Fib_iCAFLike_IL11	7686	B	Fib_iCAFLike	FibMural_Inflammation	True	Fib_iCAF	core	IL11/IL6/CXCL8炎症CAF，与簇2合一
+FibMural	FibMural_18	FibMural_Cycling_CDC20	6989	B		FibMural_Cycling	True	FibMural_Cycling	core	G2/M期（CDC20/MKI67），三期合一
+FibMural	FibMural_19	Fib_AdventitialLike_CCL19	12059	B	Fib_AdventitialLike		True	Fib_Adventitial	core	CCL19/C7/ADH1B常驻成纤维，三簇合一
+FibMural	FibMural_20	Fib_WNT4Like_HSD17B2	5604	B	Fib_WNT4Like		True	Fib_WNT4	core	WNT4/HSD17B2器官偏向成纤维（独立防污染）
+FibMural	FibMural_21	FibMural_Cycling_CLSPN	7106	B		FibMural_Cycling	True	FibMural_Cycling	core	S期（CLSPN），三期合一
+Gran	Gran_0	Gran_Mast_CTSG	15194	B	Gran_Mast		False	Gran_Mast	core	肥大细胞（与Gran_1原本distinct=False）
+Gran	Gran_1	Gran_Mast_FBLN2	17190	B	Gran_Mast		False	Gran_Mast	core	肥大细胞
+Gran	Gran_2	Gran_Mast_MKI67	1021	B	Gran_Mast	Gran_Cycling	True	Gran_Mast	core	增殖肥大（仅1,021细胞，并入Mast）
+Gran	Gran_4	Gran_Neutrophil_S100A12	17106	B	Gran_Neutrophil		True	Gran_Neutrophil	core	S100A12/CXCR2中性粒细胞
+Gran	Gran_5	Gran_NeutrophilLike_PI3	24626	C		Gran_Inflammation	True	Gran_Neutrophil	core	C级PI3/FCGR3B炎症中性粒，与簇4合并
+MonoMac	MonoMac_0	MonoMac_MonoLike_THBS1	26022	C		MonoMac_Inflammation	True	MonoMac_Inflammatory	core	THBS1/EREG/IL1B促炎单核-巨噬过渡（对应CM04）
+MonoMac	MonoMac_1	MonoMac_MacLike_CXCL9	11341	B	MonoMac_MacLike	MonoMac_ISG	True	Mac_CXCL9	core	CXCL9/10/11/IDO1，保留（IFN_20261227与ICI H2锚点）
+MonoMac	MonoMac_2	MonoMac_MacLike_CXCL5	14186	B	MonoMac_MacLike	MonoMac_Inflammation	True	MonoMac_Inflammatory	core	CXCL5/CXCL3/CCL20促炎巨噬
+MonoMac	MonoMac_3	MonoMac_SPP1MacLike_HILPDA	21660	B	MonoMac_SPP1MacLike	MonoMac_Hypoxia	True	Mac_Hypoxia	core	HILPDA/SLC2A1/BNIP3缺氧巨噬（用户确认与Mac_SPP1分列，与Fib_Hypoxia对齐）
+MonoMac	MonoMac_4	MonoMac_LAMLike_LPL	26406	B	MonoMac_LAMLike		True	Mac_LAM	core	LPL/FABP5脂质相关巨噬
+MonoMac	MonoMac_5	MonoMac_IEG_NR4A3	30228	C		MonoMac_IEG	True	MonoMac_Stress_IEG	stress_quarantine	NR4A3早期应激态，显式隔离
+MonoMac	MonoMac_6	MonoMac_MacLike_CD1C	8042	C			True	Mac_MoDC_CD1C	core	DC审计确认巨噬评分1.74>cDC2 0.61，为CD1C+巨噬/MoDC
+MonoMac	MonoMac_7	MonoMac_Unresolved_CLEC5A	9586	C			True	Mac_MoDC_CD1C	core	C级CLEC5A伴CD1C/CD1E/CCR2，与簇6合并
+MonoMac	MonoMac_8	MonoMac_ClassicalMono_FCN1	47337	A	MonoMac_ClassicalMono		True	Mono_Classical	core	A级FCN1/S100A8/9经典单核
+MonoMac	MonoMac_9	MonoMac_NonclassicalMono_CDKN1C	15449	B	MonoMac_NonclassicalMono		True	Mono_Nonclassical	core	CDKN1C/LYPD2非经典单核
+MonoMac	MonoMac_10	MonoMac_ResidentMacLike_FOLR2	25138	A	MonoMac_ResidentMacLike		True	Mac_Resident_FOLR2	core	A级FOLR2/LYVE1/SELENOP组织驻留巨噬
+MonoMac	MonoMac_11	MonoMac_MacLike_IFIT1	17103	B	MonoMac_MacLike	MonoMac_ISG	True	Mac_ISG_IFIT1	core	IFIT1/2/3/RSAD2，保留（IFN_20261227核心锚点）
+MonoMac	MonoMac_12	MonoMac_MacLike_SPP1	26430	B	MonoMac_MacLike		True	Mac_SPP1	core	SPP1+重塑巨噬（用户确认与Mac_Hypoxia分列）
+MonoMac	MonoMac_13	MonoMac_Unresolved_SERPINB2	14614	C			True	MonoMac_Inflammatory	core	SERPINB2/HILPDA促炎单核-巨噬过渡
+MonoMac	MonoMac_14	MonoMac_ResidentMacLike_CCL13	14053	C			True	Mac_Resident_FOLR2	core	CCL13驻留样巨噬（合并收回14k孤儿细胞）
+MonoMac	MonoMac_15	MonoMac_LAMLike_CHIT1	26622	B	MonoMac_LAMLike		True	Mac_LAM	core	CHIT1/APOE/GPNMB脂质相关巨噬，与簇4合并
+MonoMac	MonoMac_16	MonoMac_AlveolarMacLike_CES1	13568	B	MonoMac_AlveolarMacLike		True	Mac_Alveolar	core	CES1/MARCO/PPARG肺泡巨噬（器官偏向，独立防污染）
+MonoMac	MonoMac_17	MonoMac_MicrogliaLike_CX3CR1	27722	C			True	Mac_Microglia_CX3CR1	core	CX3CR1/OLFML3/GPR34小胶质样（器官偏向，独立防污染）
+MonoMac	MonoMac_18	MonoMac_MacLike_CX3CR1	28185	B	MonoMac_MacLike	MonoMac_HSP	True	MonoMac_Stress_IEG	stress_quarantine	BAG3/DNAJB1热休克应激态，显式隔离
+MonoMac	MonoMac_19	MonoMac_MacLike_CDC20	10828	B		MonoMac_Cycling	True	MonoMac_Cycling	core	G2/M期（CDC20/TOP2A），三期合一
+MonoMac	MonoMac_20	MonoMac_MacLike_PCLAF	4292	B		MonoMac_Cycling	True	MonoMac_Cycling	core	混合期（PCLAF/TYMS），三期合一
+MonoMac	MonoMac_21	MonoMac_MacLike_GINS2	15327	B		MonoMac_Cycling	True	MonoMac_Cycling	core	S期（GINS2/MCM10），三期合一
+NKILC	NKILC_0	NKILC_Unresolved_ZNF683	16578	C			True	NKILC_Unresolved_TrmGdT	unresolved_review	C级ZNF683驻留NK/gdT冲突，重点方式B复核对象
+NKILC	NKILC_1	NKILC_Unresolved_GZMK	16593	C			True	NKILC_Unresolved_TrmGdT	unresolved_review	C级GZMK标志弱，重点方式B复核对象
+NKILC	NKILC_2	NKILC_Unresolved_CD160	2559	C			True	NKILC_Unresolved_TrmGdT	unresolved_review	C级CD160 gdT/NK冲突，重点方式B复核对象
+NKILC	NKILC_3	NKILC_Unresolved_CRTAM	14192	C			True	NKILC_Unresolved_TrmGdT	unresolved_review	C级CRTAM NK/T界限不清，重点方式B复核对象
+NKILC	NKILC_4	NKILC_ISG_IFIT1	4105	B		NKILC_ISG	True	NKILC_ISG	core	IFIT1/IFIT3干扰素应答NK/ILC
+NKILC	NKILC_5	NKILC_CD56brightLike_SELL	6405	B	NKILC_CD56brightLike		True	NK_CD56bright	core	SELL/SPINK2 CD56bright样NK
+NKILC	NKILC_6	NKILC_Cycling_MKI67	3748	C		NKILC_Cycling	True	NKILC_Cycling	core	MKI67增殖NK/ILC（留意CD3D/T混入）
+NKILC	NKILC_7	NKILC_CD16NK_FGFBP2	17088	B	NKILC_CD16NK	NKILC_Cytotoxic	False	NK_CD16	core	FCGR3A/FGFBP2细胞毒NK（与11原本distinct=False）
+NKILC	NKILC_8	NKILC_CD16NKLike_FCGR3A	19229	C		NKILC_Cytotoxic	True	NK_CD16	core	FCGR3A/FGFBP2/S1PR5 NK样，与NK_CD16合并
+NKILC	NKILC_10	NKILC_ILC3Like_KIT	4662	B	NKILC_ILC3Like	NKILC_Type17	True	ILC3	core	KIT/RORC/IL23R ILC3样
+NKILC	NKILC_11	NKILC_CD16NK_CX3CR1	16286	B	NKILC_CD16NK	NKILC_Cytotoxic	False	NK_CD16	core	FCGR3A/CX3CR1细胞毒NK
+Plasma	Plasma_0	Plasma_Unresolved_NA	30487	C			True	Plasma_Canonical	core	高Ig占比常规浆细胞主体；与Plasma_1合并修复0%身份覆盖
+Plasma	Plasma_1	Plasma_IEG_NR4A1	39153	B		Plasma_IEG	True	Plasma_Canonical	core	修复G-48假IEG（NR4A1仅高于Plasma_0，低于其余浆细胞）
+Plasma	Plasma_3	Plasma_Unresolved_IFIT1	16318	C			True	Plasma_ISG_Transitional	core	IFIT1+伴MS4A1过渡信号，保留监测并留意B过渡
+Plasma	Plasma_4	Plasma_Stress_BAG3	25449	B		Plasma_HSP	True	Plasma_Stress	stress_quarantine	BAG3/HSP热休克应激态，显式隔离
+Plasma	Plasma_5	Plasma_Cycling_MKI67	2111	B		Plasma_Cycling	True	Plasma_Cycling	core	增殖期浆细胞/浆母（小簇2.1k）
