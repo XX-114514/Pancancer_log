@@ -1,0 +1,15 @@
+cm	max_abs_cov_rho	eta2_source	eta2_oncotree	seed_cosine_min	seed_overlap_min	loso_median	cross_lineage_r	null_max_median	null_max_q95	maxT_p	g1_seed	g2_coverage	g3_loso	g4_perm	pass_all	net_nodes	net_edges	net_nodes_r05	net_edges_r05
+CM01	0.3305	0.1914	0.1463	0.841	12	0.75	0.0329	0.0086	0.0143	0.005	False	True	False	True	False	13	15	0	0
+CM02	0.4803	0.234	0.1866	0.9501	14	0.9375	0.0446	0.0086	0.0143	0.005	True	False	True	True	False	12	17	2	1
+CM03	0.148	0.2978	0.1836	0.6478	9	0.8281	0.0618	0.0086	0.0143	0.005	False	True	True	True	False	14	17	3	3
+CM04	0.5014	0.2071	0.1502	0.5234	6	0.6094	0.0256	0.0086	0.0143	0.005	False	False	False	True	False	14	28	2	1
+CM05	0.5688	0.3111	0.1753	0.9935	13	1.0	0.0452	0.0086	0.0143	0.005	True	False	True	True	False	14	29	0	0
+CM06	0.2815	0.3972	0.3184	0.7791	13	1.0	0.0185	0.0086	0.0143	0.01	False	True	True	True	False	8	6	0	0
+CM07	0.4559	0.3283	0.2454	0.9947	15	1.0	0.0767	0.0086	0.0143	0.005	True	False	True	True	False	12	27	4	2
+CM08	0.6475	0.2641	0.2243	0.9983	11	1.0	0.0445	0.0086	0.0143	0.005	False	False	True	True	False	14	18	0	0
+CM09	0.5803	0.3568	0.3028	0.9871	13	0.9688	0.0116	0.0086	0.0143	0.1692	True	False	True	False	False	13	17	0	0
+CM10	0.2379	0.2419	0.1852	0.9981	14	1.0	0.0734	0.0086	0.0143	0.005	True	True	True	True	True	11	22	2	1
+CM11	0.3498	0.2701	0.1887	0.9881	14	0.9844	0.2066	0.0086	0.0143	0.005	True	True	True	True	True	15	57	5	9
+CM12	0.7624	0.2608	0.2294	0.9918	13	1.0	0.0015	0.0086	0.0143	1.0	True	False	True	False	False	10	19	0	0
+CM13	0.4765	0.2096	0.1529	0.9046	14	0.9844	0.0202	0.0086	0.0143	0.01	True	False	True	True	False	14	27	0	0
+CM14	0.7325	0.2142	0.1206	0.9901	14	0.875	0.0206	0.0086	0.0143	0.01	True	False	True	True	False	10	13	2	1
